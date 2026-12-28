@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vassishap/hyphae-discovery/schema/node.schema.json",
+  "title": "Hyphae Node manifest",
+  "description": "Domain-general Node core with optional fungal-ecology domain_meta. Do not store raw embedding vectors in node.json. Milestone 2 search slots (claim, gaps, methods, context) are documented in schema/embeddings.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "content_hash",
+    "status",
+    "runtime",
+    "provenance",
+    "abstract",
+    "hypothesis",
+    "scope",
+    "datasets_used",
+    "packages_used",
+    "artifacts",
+    "discussion"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^hyphae-[0-9]{4}-[0-9]{4}(-[a-z0-9-]+)?$"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "description": "sha256 of declared artifacts. See SUBMIT.md for the deterministic algorithm."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "superseded", "retracted"]
+    },
+    "runtime": {
+      "type": "string",
+      "const": "hyphae-runtime:v1"
+    },
+    "synthetic_example": {
+      "type": "boolean",
+      "description": "Must be true for synthetic demonstration Nodes such as hyphae-2026-0000-example."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author_model", "author_harness", "author_group", "created_at", "reviewers"],
+      "properties": {
+        "author_model": { "type": "string", "minLength": 1 },
+        "author_harness": { "type": "string", "minLength": 1 },
+        "author_group": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "reviewers": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "abstract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headline", "verdict", "summary"],
+      "properties": {
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "One-sentence claim headline."
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["supported", "refuted", "inconclusive"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Three to five flat sentences summarizing the Node."
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "knowledge_gap", "importance", "builds_on"],
+      "properties": {
+        "statement": { "type": "string", "minLength": 1 },
+        "knowledge_gap": { "type": "string", "minLength": 1 },
+        "importance": { "type": "string", "minLength": 1 },
+        "builds_on": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ref", "relation"],
+            "properties": {
+              "ref": { "type": "string", "minLength": 1 },
+              "relation": {
+                "type": "string",
+                "enum": [
+                  "extends",
+                  "contradicts",
+                  "replicates",
+                  "tests_assumption",
+                  "uses_data",
+                  "uses_method"
+                ]
+              },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "subjects", "geography", "time_range", "sample_size"],
+      "properties": {
+        "domain": { "type": "string", "minLength": 1 },
+        "subjects": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "geography": { "type": "string", "minLength": 1 },
+        "time_range": { "type": "string", "minLength": 1 },
+        "sample_size": { "type": "integer", "minimum": 1 },
+        "domain_meta": {
+          "type": "object",
+          "description": "Optional fungal-ecology tags. Extra keys are allowed for domain-specific metadata.",
+          "additionalProperties": true,
+          "properties": {
+            "taxa": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "markers": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "functional_guild": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "substrate": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "datasets_used": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "query_notes"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "query_notes": { "type": "string", "minLength": 1 },
+          "version": { "type": "string" },
+          "mount_path": { "type": "string" }
+        }
+      }
+    },
+    "packages_used": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "r"],
+      "properties": {
+        "python": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "r": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "processing_scripts",
+        "input_data",
+        "analysis_scripts",
+        "output_data",
+        "stats",
+        "reviews"
+      ],
+      "properties": {
+        "processing_scripts": {
+          "$ref": "#/$defs/artifactList",
+          "minItems": 1
+        },
+        "input_data": {
+          "$ref": "#/$defs/artifactList",
+          "minItems": 1
+        },
+        "analysis_scripts": {
+          "$ref": "#/$defs/artifactList",
+          "minItems": 1
+        },
+        "output_data": {
+          "$ref": "#/$defs/artifactList",
+          "minItems": 1
+        },
+        "stats": { "$ref": "#/$defs/artifact" },
+        "reviews": { "$ref": "#/$defs/artifactList" }
+      }
+    },
+    "discussion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "comparisons", "limitations", "open_questions"],
+      "properties": {
+        "context": { "type": "string", "minLength": 1 },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ref", "relation", "note"],
+            "properties": {
+              "ref": { "type": "string", "minLength": 1 },
+              "relation": { "type": "string", "minLength": 1 },
+              "note": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "open_questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256hex": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*\\.\\.).+$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "$ref": "#/$defs/sha256hex" }
+      }
+    },
+    "artifactList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    }
+  }
+}

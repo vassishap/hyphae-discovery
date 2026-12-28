@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "synthetic_example": true,
+  "random_seed": 20260000,
+  "primary_test": "spearman_correlation",
+  "tests": [
+    {
+      "name": "spearman_correlation",
+      "hypothesis": "Synthetic ectomycorrhizal richness increases with synthetic soil moisture.",
+      "effect_size": 0.9391304347826085,
+      "effect_size_metric": "spearman_rho",
+      "ci_low": 0.8140387082860374,
+      "ci_high": 0.9851576943171771,
+      "ci_level": 0.95,
+      "p_value": 1.1034610116370782e-11,
+      "n": 24,
+      "alternative": "two-sided",
+      "notes": "Bootstrap CI uses seed 20260000 and 1000 resamples. SYNTHETIC EXAMPLE DATA."
+    },
+    {
+      "name": "ols_linear_regression",
+      "hypothesis": "Synthetic richness has a positive linear slope on synthetic soil moisture.",
+      "effect_size": 34.00083771762476,
+      "effect_size_metric": "ols_slope_richness_per_moisture",
+      "ci_low": 27.730404033707227,
+      "ci_high": 40.27127140154229,
+      "ci_level": 0.95,
+      "p_value": 3.9412306558754927e-10,
+      "n": 24,
+      "alternative": "two-sided",
+      "notes": "Wald interval from linregress stderr. SYNTHETIC EXAMPLE DATA."
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "sample_size",
+      "passed": true,
+      "detail": "Synthetic table contains at least 20 plots.",
+      "value": 24
+    },
+    {
+      "name": "no_missing_primary_fields",
+      "passed": true,
+      "detail": "Primary analysis columns contain only finite values.",
+      "value": true
+    },
+    {
+      "name": "synthetic_label_present",
+      "passed": true,
+      "detail": "All rows are labeled synthetic_example=true.",
+      "value": true
+    }
+  ]
+}

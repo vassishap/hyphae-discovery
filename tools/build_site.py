@@ -7,10 +7,14 @@ import argparse
 import html
 import json
 import os
+import sys
 import re
 import shutil
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from tools.build_index import review_role, review_sort_key, review_verdict  # noqa: E402
 
 _DOI_RE = re.compile(r"^(?:doi:|https?://(?:dx\.)?doi\.org/)?(10\.\d{4,9}/[-._;()/:A-Z0-9]+)$", re.IGNORECASE)
 
@@ -98,7 +102,16 @@ def _render_feed_card(node: dict[str, Any]) -> str:
     datasets = node.get("datasets_used") or []
     author = prov.get("author_model") or "unknown"
     reviewers = prov.get("reviewers") or []
-    rev_models = ", ".join(r.get("model", "") for r in reviewers if isinstance(r, dict) and r.get("model")) or "none"
+    rev_names: list[str] = []
+    for r in reviewers:
+        if isinstance(r, dict):
+            name = r.get("reviewer_model") or r.get("model") or r.get("reviewer_id") or ""
+        else:
+            name = r
+        name = str(name).strip() if name is not None else ""
+        if name and name.lower() != "unknown" and name not in rev_names:
+            rev_names.append(name)
+    rev_models = ", ".join(rev_names) or "none"
 
     builds_count = len(hyp.get("builds_on") or [])
     cited_count = len(node.get("cited_by") or [])
@@ -162,7 +175,9 @@ def _render_stats_table(stats_summary: list[dict[str, Any]]) -> str:
     body_rows: list[str] = []
     for s in stats_summary:
         ci = s.get("ci")
-        if isinstance(ci, list):
+        if ci is None and s.get("ci_low") is not None and s.get("ci_high") is not None:
+            ci = [s.get("ci_low"), s.get("ci_high")]
+        if isinstance(ci, (list, tuple)):
             ci_str = "[" + ", ".join(str(x) for x in ci) + "]"
         elif ci is None:
             ci_str = "—"
@@ -305,8 +320,8 @@ def _render_reviews_html(node_dir: Path, review_files: list[str]) -> str:
     if not review_files:
         return '<p class="muted">No peer review files recorded for this Node yet.</p>'
 
-    cards: list[str] = []
-    for idx, rel in enumerate(review_files, start=1):
+    loaded: list[tuple[str, dict[str, Any]]] = []
+    for rel in review_files:
         rpath = node_dir / rel
         if not rpath.is_file():
             continue
@@ -314,16 +329,29 @@ def _render_reviews_html(node_dir: Path, review_files: list[str]) -> str:
             rdata = _read_json(rpath)
         except Exception:
             continue
-        if not isinstance(rdata, dict):
-            continue
+        if isinstance(rdata, dict):
+            loaded.append((rel, rdata))
+    # Thread order: blind reviewer files (sorted), other files, author response, editor decision.
+    loaded.sort(key=lambda item: review_sort_key(item[0], item[1]))
 
+    cards: list[str] = []
+    for idx, (rel, rdata) in enumerate(loaded, start=1):
+        role = review_role(rel, rdata)
         model = (
             rdata.get("reviewer_model")
             or rdata.get("model")
             or (rdata.get("reviewer", {}) if isinstance(rdata.get("reviewer"), dict) else {}).get("model")
-            or f"Reviewer {idx}"
         )
-        verdict = rdata.get("verdict") or rdata.get("decision") or "reviewed"
+        if not model:
+            if role == "author_response":
+                model = "Author Response"
+            elif role == "editor_decision":
+                model = "Editor Decision"
+            elif role == "blind_review":
+                model = "Blind Reviewer"
+            else:
+                model = Path(rel).stem.replace("-", " ").replace("_", " ").title()
+        verdict = review_verdict(rdata) or "reviewed"
         strength = rdata.get("evidence_strength") or rdata.get("strength") or ""
         summary = rdata.get("summary") or rdata.get("overall_summary") or ""
         falsification = rdata.get("falsification_check") or rdata.get("mandatory_falsification_check")

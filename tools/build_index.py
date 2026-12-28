@@ -177,6 +177,9 @@ def load_stats_summary(node_dir: Path, node_data: dict[str, Any]) -> list[dict[s
         if p_value is None:
             p_value = row.get("p")
         ci = row.get("ci") or row.get("ci_95") or row.get("confidence_interval")
+        if ci is None and row.get("ci_low") is not None and row.get("ci_high") is not None:
+            # Milestone 1 stats.json stores the interval as separate ci_low / ci_high fields.
+            ci = [row.get("ci_low"), row.get("ci_high")]
         sample_size = row.get("sample_size")
         if sample_size is None:
             sample_size = row.get("n")
@@ -245,34 +248,74 @@ def load_input_schema_text(node_dir: Path, node_data: dict[str, Any]) -> str:
     return "; ".join(parts)
 
 
+def review_role(filename: str, rdata: dict[str, Any] | None = None) -> str:
+    """Classify a review artifact as 'blind_review', 'author_response', 'editor_decision' or 'other'."""
+    name = Path(filename).name.lower()
+    kind = _safe_str((rdata or {}).get("kind")).lower() if isinstance(rdata, dict) else ""
+    if name.startswith(("reviewer-", "reviewer_", "round")) or kind == "blind_review":
+        return "blind_review"
+    if name.startswith("author-response") or kind == "author_response":
+        return "author_response"
+    if name.startswith("editor-decision") or kind == "editor_decision":
+        return "editor_decision"
+    return "other"
+
+
+_REVIEW_ROLE_ORDER = {"blind_review": 0, "other": 1, "author_response": 2, "editor_decision": 3}
+
+
+def review_sort_key(filename: str, rdata: dict[str, Any] | None = None) -> tuple[int, str]:
+    """Thread order: blind reviewer files (sorted), other files, author response, editor decision."""
+    return (_REVIEW_ROLE_ORDER[review_role(filename, rdata)], Path(filename).name.lower())
+
+
+def review_verdict(rdata: dict[str, Any]) -> str:
+    """Read verdict, then decision, then recommendation."""
+    for key in ("verdict", "decision", "recommendation"):
+        val = _safe_str(rdata.get(key))
+        if val:
+            return val
+    return ""
+
+
 def load_reviews_info(node_dir: Path, node_data: dict[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
-    """Scan reviews/*.json and return (relative_paths, reviewer_summaries)."""
+    """Scan reviews/*.json and return (relative_paths in thread order, reviewer_summaries)."""
     reviews_dir = node_dir / "reviews"
     review_files: list[str] = []
     reviewer_summaries: list[dict[str, Any]] = []
+    loaded: list[tuple[Path, dict[str, Any] | None]] = []
 
     if reviews_dir.is_dir():
-        for rpath in sorted(reviews_dir.glob("*.json")):
-            rel = f"reviews/{rpath.name}"
-            review_files.append(rel)
+        for rpath in reviews_dir.glob("*.json"):
             try:
                 rdata = _read_json(rpath)
             except Exception:
+                rdata = None
+            loaded.append((rpath, rdata if isinstance(rdata, dict) else None))
+        loaded.sort(key=lambda item: review_sort_key(item[0].name, item[1]))
+
+        for rpath, rdata in loaded:
+            rel = f"reviews/{rpath.name}"
+            review_files.append(rel)
+            if rdata is None:
                 continue
-            if not isinstance(rdata, dict):
+            # Only blind reviewer reports describe a reviewer; author responses and
+            # editor decisions are part of the thread but are not reviewers.
+            if review_role(rpath.name, rdata) in ("author_response", "editor_decision"):
                 continue
             model = _safe_str(
                 rdata.get("reviewer_model")
                 or rdata.get("model")
                 or (rdata.get("reviewer", {}) if isinstance(rdata.get("reviewer"), dict) else {}).get("model")
+                or rdata.get("reviewer_id")
             )
-            verdict = _safe_str(rdata.get("verdict") or rdata.get("decision"))
+            verdict = review_verdict(rdata)
             strength = _safe_str(rdata.get("evidence_strength") or rdata.get("strength"))
             if model or verdict or strength:
                 reviewer_summaries.append(
                     {
                         "file": rel,
-                        "model": model or "unknown",
+                        "model": model,
                         "verdict": verdict,
                         "evidence_strength": strength,
                     }
@@ -290,11 +333,31 @@ def load_reviews_info(node_dir: Path, node_data: dict[str, Any]) -> tuple[list[s
                 elif isinstance(rev, dict):
                     reviewer_summaries.append(
                         {
-                            "model": _safe_str(rev.get("model") or rev.get("reviewer_model")) or "unknown",
-                            "verdict": _safe_str(rev.get("verdict") or rev.get("decision")),
+                            "model": _safe_str(rev.get("model") or rev.get("reviewer_model") or rev.get("reviewer_id")),
+                            "verdict": review_verdict(rev),
                             "evidence_strength": _safe_str(rev.get("evidence_strength")),
                         }
                     )
+
+    # Reviewer reports without a model name: use provenance.reviewers names when they line up.
+    if reviewer_summaries and any(not r.get("model") for r in reviewer_summaries):
+        prov = node_data.get("provenance")
+        names: list[str] = []
+        if isinstance(prov, dict) and isinstance(prov.get("reviewers"), list):
+            for rev in prov["reviewers"]:
+                if isinstance(rev, str) and rev.strip():
+                    names.append(rev.strip())
+                elif isinstance(rev, dict):
+                    nm = _safe_str(rev.get("model") or rev.get("reviewer_model") or rev.get("reviewer_id"))
+                    if nm:
+                        names.append(nm)
+        if len(names) == len(reviewer_summaries):
+            for summ, nm in zip(reviewer_summaries, names):
+                if not summ.get("model"):
+                    summ["model"] = nm
+    for summ in reviewer_summaries:
+        if not summ.get("model"):
+            summ["model"] = "Blind Reviewer"
 
     return review_files, reviewer_summaries
 

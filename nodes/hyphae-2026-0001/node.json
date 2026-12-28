@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "id": "hyphae-2026-0001",
-  "content_hash": "sha256:5fb74185ddb65340806f4680ebfdbc1dcca4620a73ff0e7ef89dc832cd649642",
+  "content_hash": "sha256:5754aa7d049d94a2f02ac3b4b16caf82ab627c37138dae4db2edb6def9c0c057",
   "status": "draft",
   "runtime": "hyphae-runtime:v1",
   "provenance": {
@@ -14,7 +14,7 @@
   "abstract": {
     "headline": "Across 27 paired GlobalFungi 6 studies, cropland soils carry a higher relative read share of putative plant-pathogenic fungal genera than forest soils, with significance concentrated in ITSboth studies.",
     "verdict": "supported",
-    "summary": "We tested whether cropland soils carry a higher putative plant-pathogen share of genus-assigned fungal ITS reads than forest soils within GlobalFungi 6 studies that sampled both land uses (27 paired studies, 7,879 unmanipulated soil samples with >=1,000 genus-assigned reads across six continents). In the primary study-level paired Wilcoxon test, cropland medians exceeded forest medians by a Hodges-Lehmann pseudomedian of +0.0490 (+4.90 percentage points; 95% bootstrap CI [0.0187, 0.0842], W = 63.0, p = 0.00169, BH-FDR q = 0.00443; 20/27 studies positive; paired logit t-test +0.941, 95% CI [0.453, 1.430], p = 0.000520). A covariate-adjusted random-slope mixed model accounting for between-study effect heterogeneity, nested 0.01-degree spatial clusters, CHELSA v2.1 climate, and SoilGrids v2.0 pH yielded +1.025 logit units (SE = 0.214, 95% CI [0.607, 1.444], p = 1.58e-6, exp(beta) = 2.79 on the logit-share scale; slope SD tau = 0.960, 95% PI [-1.000, +3.050], n = 7,508), consistent with a two-stage random-effects meta-analysis (+1.213, 95% CI [0.706, 1.720], p = 2.76e-6, I2 = 90.0%, k = 19). Across ITS barcoding strata, significance is concentrated in ITSboth (n = 10, 6,715 samples, HL +0.0988, p = 0.00586), whereas smaller ITS2 (n = 10, 572 samples, HL +0.0369, p = 0.193) and ITS1 (n = 7, 592 samples, HL +0.0116, p = 0.813) strata are directionally positive but non-significant (Kruskal-Wallis heterogeneity p = 0.0549; random-slope interaction p = 0.0768). The pooled within-study association persists after removing ectomycorrhizal genera from the denominator (HL +0.0414, p = 0.0104), in the pathogen-to-saprotroph log-ratio (HL +0.620, p = 0.00388), and in spatially matched pairs within the same country (n = 26, HL +0.0539, p = 0.00130) or within 100 km (n = 26, HL +0.0462, p = 0.000935); no difference in depth-rarefied pathogen genus richness was detected (+1.00 genus, 95% CI [-1.00, +3.25], p = 0.287; increases up to ~3-5 genera not excluded), and paired genus contrasts with leave-one-genus-out checks show Fusarium and Alternaria jointly drive much of the signal."
+    "summary": "We tested whether cropland soils carry a higher putative plant-pathogen share of genus-assigned fungal ITS reads than forest soils within GlobalFungi 6 studies that sampled both land uses (27 paired studies, 7,879 unmanipulated soil samples with >=1,000 genus-assigned reads across six continents). In the primary study-level paired Wilcoxon test, cropland medians exceeded forest medians by a Hodges-Lehmann pseudomedian of +0.0490 (+4.90 percentage points; 95% bootstrap CI [0.0187, 0.0842], W = 63.0, p = 0.00169, BH-FDR q = 0.00434; 20/27 studies positive; paired logit t-test +0.941, 95% CI [0.453, 1.430], p = 0.000520). A covariate-adjusted random-slope mixed model accounting for between-study effect heterogeneity, nested 0.01-degree spatial clusters, CHELSA v2.1 climate, and SoilGrids v2.0 pH yielded +1.025 logit units (SE = 0.213, 95% CI [0.607, 1.444], p = 1.58e-06, exp(beta) = 2.79 on the logit-share scale; slope SD tau = 0.960, 95% PI [-1.000, +3.050], n = 7,508), consistent with a two-stage random-effects meta-analysis (+1.213, 95% CI [0.706, 1.720], p = 2.76e-06, I2 = 92.9%, Q = 253.96, k = 19). Across ITS barcoding strata, significance is concentrated in ITSboth (n = 10, 6,715 samples, HL +0.0988, p = 0.00586), whereas smaller ITS2 (n = 10, 572 samples, HL +0.0369, p = 0.193) and ITS1 (n = 7, 592 samples, HL +0.0116, p = 0.812) strata are directionally positive but non-significant (effective-N WLS heterogeneity F(2,24) = 8.04, p = 0.0021; Kruskal-Wallis p = 0.0549; random-slope interaction p = 0.0768). The pooled association persists after equal-depth 1,000-read rarefaction (HL +0.0490, p = 0.00394), cross-study coordinate deduplication (n = 26, HL +0.0535, p = 0.00117) or merging overlapping studies (n = 24 clusters, HL +0.0448, p = 0.00434), removing ectomycorrhizal genera from the denominator (HL +0.0414, p = 0.0104), in the pathogen-to-saprotroph log-ratio (HL +0.620, p = 0.00388), and in same-country (n = 26, p = 0.00130) or within-100 km pairs (n = 26, p = 0.000935); no difference in rarefied pathogen genus richness was detected (+1.00 genus, 95% CI [-1.00, +3.25], p = 0.287), and paired genus contrasts with leave-one-genus-out checks show Fusarium and Alternaria jointly drive much of the signal."
   },
   "hypothesis": {
     "statement": "Within GlobalFungi 6 studies that sampled both unmanipulated forest and cropland soils, cropland soils have a higher study-median primary plant_pathogen share of genus-assigned fungal ITS reads than forest soils; this pooled within-study association persists after accounting for between-study effect heterogeneity, nested spatial clustering, climate (CHELSA v2.1 bio1 and bio12), soil pH (SoilGrids v2.0 0-5 cm), and ectomycorrhizal compositional dilution, and we evaluate its consistency across ITS barcoding region strata (ITS1, ITS2, ITSboth).",
@@ -130,7 +130,7 @@
     "processing_scripts": [
       {
         "path": "scripts/process/build_platinum_input.py",
-        "sha256": "eccea64cec893c3d1a3bf7f4cd1bd889612d1010fc4a26a3f72f1ff090b0ede5"
+        "sha256": "c08d6632617ffb43d314da6d6b6ef0d93958b4cc6af8d4a11d0287c4f6c5c924"
       },
       {
         "path": "scripts/process/extract_rasters.R",
@@ -144,7 +144,7 @@
       },
       {
         "path": "data/input/paired_forest_cropland_samples.parquet",
-        "sha256": "5453b8c8b84ef40bd7cacf65bfaa9e5dc4b8fa063f49643eeb78ba71d9f4f8d6"
+        "sha256": "8e7e78a8b3e05429ac5e2c4289b166502ae4988bb48869d5f0f1b85bb06884c0"
       },
       {
         "path": "data/input/paired_pathogen_genera.parquet",
@@ -152,13 +152,13 @@
       },
       {
         "path": "data/input/schema.json",
-        "sha256": "f1b500e7b4de7d54c4fa9218288070c855d5df5cd31673b0506405213641f972"
+        "sha256": "f484848e8d63512a3d12472383a16589a801248795e864acb3687684123b4017"
       }
     ],
     "analysis_scripts": [
       {
         "path": "scripts/analyze/analyze_pathogens.py",
-        "sha256": "08ae23221da5a790c0ee33e78b5864351b3beeb429861aaf10168616da77eb48"
+        "sha256": "a6b95bcf032d1d441f4ac2e47973a2b50cbe33384a6266086d1701bff9423cc7"
       }
     ],
     "output_data": [
@@ -176,7 +176,7 @@
       },
       {
         "path": "data/output/study_paired_contrasts.parquet",
-        "sha256": "11450139e322ad30d9f1c70599fce1d7c5b58d80e48c661d62ee028d0084eab0"
+        "sha256": "ab59efc4a5858fd869d4bcade3c980e7a4a692046f036f35f053655d05d44032"
       },
       {
         "path": "data/output/top_pathogen_genera.csv",
@@ -189,7 +189,7 @@
     ],
     "stats": {
       "path": "data/output/stats.json",
-      "sha256": "b401d04a59d7153f94b7d4c9bbc63fbce03728b7722c9487775e376c8c092a02"
+      "sha256": "220acc15794a7c810562f431dc668656dc4747807421ce9dbf95db47930d2d46"
     },
     "reviews": [
       {
@@ -207,11 +207,27 @@
       {
         "path": "reviews/round1_author_response.json",
         "sha256": "1a30cc4b7d77ca77418bceda4dde29873a2f6b4d59ca368b9bf3f97e05c7cf5f"
+      },
+      {
+        "path": "reviews/round2_review_1.json",
+        "sha256": "6db271ab378f9a9b458c016df39723c880134fd3ca634efd3b6846b3c5cb441a"
+      },
+      {
+        "path": "reviews/round2_review_2.json",
+        "sha256": "d17c5785d712191268bea5d587e0f19e16c7b2c5b98915c89e23a4758055ab01"
+      },
+      {
+        "path": "reviews/round2_review_3.json",
+        "sha256": "8cd567f3bd9912f2e05ad660fa6b0ca3d870bd8d279846bd41f63e94659dd5e7"
+      },
+      {
+        "path": "reviews/round2_author_response.json",
+        "sha256": "8c00f501a0addd9894b25d511554481774167a9fc8353622928f5df72bec9b5f"
       }
     ]
   },
   "discussion": {
-    "context": "Pairing forest and cropland soil samples within the same GlobalFungi 6 studies holds study-level DNA extraction, primer pair, ITS marker region (27/27 single-region), sequencing platform (27/27 platform-constant), and substrate (27/27 soil-only) constant. Cropland soils show a clear, strictly associational enrichment in putative primary plant-pathogen read share (+4.90 percentage points Hodges-Lehmann pseudomedian across 27 studies, p = 0.00169, BH-FDR q = 0.00443; study-level logit contrast +0.941, p = 0.000520). Allowing by-study random slopes in the covariate-adjusted mixed model yields +1.025 logit units (SE = 0.214, 95% CI [0.607, 1.444], p = 1.58e-6, exp(beta) = 2.79 on the logit-share scale; tau = 0.960, 95% PI [-1.000, +3.050]), aligning closely with both the unweighted study contrast (+0.941) and a two-stage random-effects meta-analysis of within-study covariate-adjusted effects (+1.213, 95% CI [0.706, 1.720], p = 2.76e-6, I2 = 90.0%, k = 19) while correcting the sample-weighting bias of a random-intercept-only model (+1.568; driven by ITSboth holding 85.2% of samples). Two key falsification checks support the association: removing all 327 ectomycorrhizal genera from the denominator (median ECM share 24.4% in forest vs. 0.04% in cropland) leaves a significant cropland enrichment (HL +0.0414, p = 0.0104; pathogen-to-saprotroph log-ratio HL +0.620, p = 0.00388), and restricting each study to spatially matched pairs in the same country (n = 26, HL +0.0539, p = 0.00130) or within 100 km (n = 26, 3,773 samples, HL +0.0462, p = 0.000935) yields virtually identical estimates. Study-level paired Wilcoxon tests confirm significant enrichment of Fusarium (HL +0.0254, p = 0.000243), Alternaria (+0.00235, p = 0.00988), and Gibellulopsis (+0.000139, p = 0.00539); leave-one-genus-out reruns remain positive when excluding Fusarium (p = 0.0362) or Alternaria (p = 0.0140) alone but attenuate to non-significance when both are removed (+0.0187, p = 0.148). Cropland samples had higher sequencing depth (HL +2,985 reads, p = 0.0319); after rarefaction to 1,000 reads (HL +1.00 genus, 95% CI [-1.00, +3.25], p = 0.287) or depth-adjusted mixed modeling (+1.95 genera, 95% CI [-0.97, +4.87], p = 0.190), no richness difference was detected, though increases up to ~3-5 genera cannot be excluded. All code and outputs were generated deterministically inside hyphae-runtime:v1 (pinned Python 3.12.3: numpy 2.5.5, pandas 3.1.2, pyarrow 27.0.0, scipy 1.18.1, statsmodels 0.15.0; R 4.4.2: terra 1.9.67).",
+    "context": "Pairing forest and cropland soil samples within the same GlobalFungi 6 studies holds study-level DNA extraction, primer pair, ITS marker region (27/27 single-region), sequencing platform (27/27 platform-constant), and substrate (27/27 soil-only) constant. Cropland soils show a clear, strictly associational enrichment in putative primary plant-pathogen read share (+4.90 percentage points Hodges-Lehmann pseudomedian across 27 studies, p = 0.00169, BH-FDR q = 0.00434; study-level logit contrast +0.941, p = 0.000520). Allowing by-study random slopes in the covariate-adjusted mixed model yields +1.025 logit units (SE = 0.213, 95% CI [0.607, 1.444], p = 1.58e-06, exp(beta) = 2.79 on the logit-share scale; tau = 0.960, 95% PI [-1.000, +3.050]), aligning closely with both the unweighted study contrast (+0.941) and a two-stage random-effects meta-analysis of within-study covariate-adjusted effects (+1.213, 95% CI [0.706, 1.720], p = 2.76e-06, I2 = 92.9%, Q = 253.96, 95% PI [-1.057, +3.482], k = 19) while correcting the sample-weighting bias of a random-intercept-only model (+1.5879, SE = 0.0629, p = 1.20e-140; driven by ITSboth holding 85.2% of samples). Key falsification and robustness checks support the association: equal-depth hypergeometric rarefaction to 1,000 reads reproduces the primary share contrast (HL +0.0490, p = 0.00394; logit t-test +0.924, p = 0.000723), dropping all 493 samples on the 216 coordinates shared across paper_IDs (n = 26, HL +0.0535, p = 0.00117) or collapsing overlapping studies into 24 independent clusters (HL +0.0448, p = 0.00434) preserves significance, removing all 327 ectomycorrhizal genera from the denominator leaves a significant cropland enrichment (HL +0.0414, p = 0.0104; pathogen-to-saprotroph log-ratio HL +0.620, p = 0.00388), and restricting each study to same-country (n = 26, HL +0.0539, p = 0.00130) or within-100 km pairs (n = 26, 3,773 samples, HL +0.0462, p = 0.000935) yields consistent estimates. Study-level paired Wilcoxon tests confirm significant enrichment of Fusarium (HL +0.0254, p = 0.000243), Alternaria (+0.00235, p = 0.00988), and Gibellulopsis (+0.000139, p = 0.00539); leave-one-genus-out reruns remain positive when excluding Fusarium (p = 0.0362) or Alternaria (p = 0.0140) alone but attenuate to non-significance when both are removed (+0.0187, p = 0.148). Cropland samples had higher sequencing depth (HL +2,985 reads, p = 0.0319); after rarefaction to 1,000 reads (HL +1.00 genus, 95% CI [-1.00, +3.25], p = 0.287) or depth-adjusted mixed modeling (+1.95 genera, 95% CI [-0.97, +4.87], p = 0.190), no richness difference was detected, though increases up to ~3-5 genera cannot be excluded. All code and outputs were generated deterministically inside hyphae-runtime:v1 (pinned Python 3.12.3: numpy 2.5.5, pandas 3.1.2, pyarrow 27.0.0, scipy 1.18.1, statsmodels 0.15.0; R 4.4.2: terra 1.9.67).",
     "comparisons": [
       {
         "ref": "doi:10.1016/j.apsoil.2023.105090",
@@ -231,8 +247,8 @@
     ],
     "limitations": [
       "Observational cross-sectional data cannot establish causality; unmeasured land-use history, tillage, fertilization, pesticide regimes, and crop identity may confound the cropland-forest contrast.",
-      "Marker-stratified power and effect sizes are uneven and heterogeneous (random-slope tau = 0.960, two-stage I2 = 90.0%, 95% PI [-1.000, +3.050] crossing zero): ITSboth carries 6,715 of 7,879 samples (85.2%) and drives statistical significance (n = 10, HL = +0.0988, p = 0.00586), whereas smaller ITS2 (n = 10, 572 samples, HL = +0.0369, p = 0.193) and ITS1 (n = 7, 592 samples, HL = +0.0116, p = 0.813) strata do not independently reject the null (Kruskal-Wallis p = 0.0549; interaction p = 0.0768).",
-      "Within-study forest and cropland samples are not experimentally paired in space: median within-study distance to the nearest opposite-habitat sample is 14.7 km (IQR 0.9-183.3 km), cropland sites had slightly lower annual precipitation (-81.9 mm, p = 0.015) and higher SoilGrids pH (+0.275, p = 0.0016), and 216 exact (lat, lon) coordinates appear across distinct paper_IDs (0 shared sample_IDs), though same-country and within-100 km sensitivities reproduce the main contrast.",
+      "Marker-stratified power and effect sizes are uneven and heterogeneous (random-slope tau = 0.960, two-stage I2 = 92.9%, Q = 253.96, 95% PI [-1.000, +3.050] crossing zero): ITSboth carries 6,715 of 7,879 samples (85.2%) and drives statistical significance (n = 10, HL = +0.0988, p = 0.00586), whereas smaller ITS2 (n = 10, 572 samples, HL = +0.0369, p = 0.193) and ITS1 (n = 7, 592 samples, HL = +0.0116, p = 0.812) strata do not independently reject the null (effective-N WLS F(2,24) = 8.04, p = 0.0021; Kruskal-Wallis p = 0.0549; interaction p = 0.0768).",
+      "Within-study forest and cropland samples are not experimentally paired in space: median within-study distance to the nearest opposite-habitat sample is 14.7 km (IQR 0.9-183.3 km), cropland sites had slightly lower annual precipitation (-81.9 mm, p = 0.015) and higher SoilGrids pH (+0.275, p = 0.0016), and 216 exact (lat, lon) coordinates appear across distinct paper_IDs (0 shared sample_IDs; 165 shared between Mikryukov_2023_CEG and Tedersoo_2021_TJ), though same-country, within-100 km, coordinate-deduplicated (n = 26, p = 0.00117), and merged-cluster (n = 24, p = 0.00434) sensitivities reproduce the main contrast.",
       "Random-slope LMM residuals exhibit heavy tails (excess kurtosis = 3.50; zero-share samples = 44/7,879 or 0.56%, though LOGIT_EPS sensitivity across 1e-5 to 1e-3 is invariant), and removing both Fusarium and Alternaria attenuates the primary contrast to non-significance (p = 0.148), showing strong dependence on those two genera.",
       "FungalTraits assigns plant_pathogen lifestyles at the genus level, lumping true agricultural pathogens with saprotrophic and endophytic species/strains within Fusarium and Alternaria; ITS read shares remain compositional (subject to rDNA copy-number variation, primer bias, and partial ectomycorrhizal dilution in forests, though non-ECM denominator and pathogen-to-saprotroph log-ratio checks remain positive).",
       "Sequencing depth was higher in cropland (+2,985 reads, p = 0.0319), leaving depth-controlled richness CIs wide enough that increases of ~3-5 pathogen genera cannot be excluded; additionally, 371 of 7,879 samples (4.7%) lacked CHELSA bio12 or SoilGrids pH for the complete-case LMM (n = 7,508), geographic sampling is Europe/Asia-heavy, and study-measured pH was missing in 72.5% of samples."

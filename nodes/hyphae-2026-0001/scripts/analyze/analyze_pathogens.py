@@ -271,6 +271,14 @@ def build_study_table(df: pd.DataFrame) -> pd.DataFrame:
                 c["rarefied_pp_primary_richness_1000"].median()
                 - f["rarefied_pp_primary_richness_1000"].median()
             ),
+            "n_forest_rarefied_1000": int(f["rarefied_pp_primary_share_1000"].notna().sum()),
+            "n_cropland_rarefied_1000": int(c["rarefied_pp_primary_share_1000"].notna().sum()),
+            "forest_median_rare_pp_share_1000": float(f["rarefied_pp_primary_share_1000"].median()),
+            "cropland_median_rare_pp_share_1000": float(c["rarefied_pp_primary_share_1000"].median()),
+            "diff_rare_pp_share_1000": float(
+                c["rarefied_pp_primary_share_1000"].median()
+                - f["rarefied_pp_primary_share_1000"].median()
+            ),
             "forest_median_rare_genus_richness_1000": float(f["rarefied_genus_richness_1000"].median()),
             "cropland_median_rare_genus_richness_1000": float(c["rarefied_genus_richness_1000"].median()),
             "diff_rare_genus_richness_1000": float(
@@ -699,10 +707,12 @@ def run_two_stage_meta(
         "alternative": "two-sided",
         "notes": (
             f"Two-stage DerSimonian-Laird random-effects meta-analysis of within-study covariate-adjusted "
-            f"OLS logit contrasts (k={dl_all['k']}/27 studies: {dl_var['k']} with all 3 varying raster "
+            f"OLS logit contrasts (k={dl_all['k']}/{int(df['paper_ID'].nunique())} studies: {dl_var['k']} with all 3 varying raster "
             f"covariates + {n_const_inc} single-grid-cell studies where covariates are constant within study; "
             f"excluded: {n_exc_rank} rank-deficient/collinear with is_cropland, {n_exc_small} with <2 "
-            f"complete-case samples in a habitat [Sene_2025_CRT]). SE={dl_all['se']:.4f}, z={dl_all['z']:.3f}; "
+            f"complete-case samples in a habitat"
+            + (f" [{', '.join(sorted(exc['paper_ID'].tolist()))}]" if len(exc) else "")
+            + f"). SE={dl_all['se']:.4f}, z={dl_all['z']:.3f}; "
             f"exp(beta)={math.exp(dl_all['beta']):.3f} (multiplicative change on logit-share scale); "
             f"tau2={dl_all['tau2']:.4f} (tau={dl_all['tau']:.4f}), I2={dl_all['I2']:.1f}%, "
             f"Q={dl_all['Q']:.2f} (p={dl_all['Q_p']:.4g}), 95% PI [{dl_all['pi_low']:.4f}, {dl_all['pi_high']:.4f}]. "
@@ -756,7 +766,7 @@ def fit_depth_controlled_richness_lmm(df: pd.DataFrame) -> dict[str, Any]:
         "notes": (
             f"statsmodels MixedLM REML (lbfgs, converged={bool(fit.converged)}); "
             f"n_pp_primary_genera ~ is_cropland + log10(genus_assigned_reads) with random intercept+slope "
-            f"by paper_ID (27 studies) and coord_cluster_id VC; SE={beta_se:.4f}, tau2_slope={tau2:.4f}; "
+            f"by paper_ID ({int(sub['paper_ID'].nunique())} studies) and coord_cluster_id VC; SE={beta_se:.4f}, tau2_slope={tau2:.4f}; "
             f"log10_reads beta={b_reads:.3f} genera/decade (p={p_reads:.3g})."
         ),
     }
@@ -826,7 +836,7 @@ def run_spatial_matched_checks(df: pd.DataFrame) -> tuple[dict[str, Any], dict[s
         metric="hodges_lehmann_pseudomedian_diff_proportion",
         seed=RANDOM_SEED + 30,
         extra_note=(
-            f"Qualifying samples={same_country_samples} across {len(same_country_diffs)}/27 studies "
+            f"Qualifying samples={same_country_samples} across {len(same_country_diffs)}/{int(df['paper_ID'].nunique())} studies "
             f"({multi_country_studies} studies span >1 shared country). Alternative study-country pair "
             f"analysis ({len(sc_pairs_arr)} pairs): HL={sc_pairs_hl:.6f}, p={sc_pairs_p:.4g}."
         ),
@@ -840,7 +850,7 @@ def run_spatial_matched_checks(df: pd.DataFrame) -> tuple[dict[str, Any], dict[s
         diffs=np.asarray(within100_diffs, dtype=np.float64),
         metric="hodges_lehmann_pseudomedian_diff_proportion",
         seed=RANDOM_SEED + 31,
-        extra_note=f"Qualifying samples={within100_samples} across {len(within100_diffs)}/27 studies.",
+        extra_note=f"Qualifying samples={within100_samples} across {len(within100_diffs)}/{int(df['paper_ID'].nunique())} studies.",
     )
     meta_info = {
         "same_country_studies": len(same_country_diffs),
@@ -856,6 +866,110 @@ def run_spatial_matched_checks(df: pd.DataFrame) -> tuple[dict[str, Any], dict[s
         ),
     }
     return t_same_country, t_within_100km, meta_info
+
+
+def fit_random_intercept_lmm(df: pd.DataFrame, eps: float = LOGIT_EPS) -> dict[str, Any]:
+    """Prior random-intercept-only REML MixedLM (re_formula='1') on the same
+    complete-case frame, covariates, and spatial variance component as the
+    random-slope model. Used only to explain the sample-weighting gap."""
+    sub = prepare_lmm_frame(df, eps=eps)
+    formula = (
+        "logit_pp ~ is_cropland + C(barcoding_region, Treatment(reference='ITS2')) "
+        "+ z_bio1 + z_bio12 + z_ph"
+    )
+    model = smf.mixedlm(
+        formula=formula,
+        data=sub,
+        groups=sub["paper_ID"],
+        re_formula="1",
+        vc_formula={"coord_cluster": "0 + C(coord_cluster_id)"},
+    )
+    fit = model.fit(reml=True, method="lbfgs")
+    beta = float(fit.fe_params["is_cropland"])
+    se = float(fit.bse_fe["is_cropland"])
+    ci = fit.conf_int().loc["is_cropland"]
+    p_val = float(2.0 * stats.norm.sf(abs(beta / se)))
+    return {
+        "beta": beta,
+        "se": se,
+        "ci_low": float(ci[0]),
+        "ci_high": float(ci[1]),
+        "p_value": p_val,
+        "converged": bool(fit.converged),
+        "n_samples": int(len(sub)),
+        "n_studies": int(sub["paper_ID"].nunique()),
+        "n_clusters": int(sub["coord_cluster_id"].nunique()),
+        "var_study_intercept": float(fit.cov_re.iloc[0, 0]),
+    }
+
+
+def shared_coordinate_index(df: pd.DataFrame) -> pd.MultiIndex:
+    """Exact (latitude, longitude) coordinates occurring in >1 distinct paper_ID."""
+    counts = (
+        df.dropna(subset=["latitude", "longitude"])
+        .groupby(["latitude", "longitude"])["paper_ID"]
+        .nunique()
+    )
+    return counts[counts > 1].index
+
+
+def overlapping_study_components(df: pd.DataFrame) -> dict[str, list[str]]:
+    """Connected components of paper_IDs linked by >=1 shared exact coordinate.
+
+    Returns mapping paper_ID -> sorted list of paper_IDs in its component
+    (singletons map to a one-element list).
+    """
+    papers = sorted(df["paper_ID"].unique().tolist())
+    parent = {p: p for p in papers}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            # Deterministic: attach the lexicographically larger root to the smaller.
+            lo, hi = sorted([ra, rb])
+            parent[hi] = lo
+
+    coord_papers = (
+        df.dropna(subset=["latitude", "longitude"])
+        .groupby(["latitude", "longitude"])["paper_ID"]
+        .unique()
+    )
+    for plist in coord_papers:
+        plist = sorted(str(x) for x in plist)
+        for other in plist[1:]:
+            union(plist[0], other)
+
+    comps: dict[str, list[str]] = {}
+    for p in papers:
+        comps.setdefault(find(p), []).append(p)
+    return {p: sorted(comps[find(p)]) for p in papers}
+
+
+def habitat_median_diffs(
+    df: pd.DataFrame, group_col: str, value_col: str = "pp_primary_share"
+) -> tuple[pd.DataFrame, np.ndarray]:
+    rows = []
+    for gid, grp in df.groupby(group_col, sort=True):
+        f = grp.loc[grp["environment_type"] == "forest", value_col].dropna()
+        c = grp.loc[grp["environment_type"] == "cropland", value_col].dropna()
+        if len(f) == 0 or len(c) == 0:
+            continue
+        rows.append(
+            {
+                group_col: gid,
+                "n_forest": int(len(f)),
+                "n_cropland": int(len(c)),
+                "diff": float(c.median() - f.median()),
+            }
+        )
+    out = pd.DataFrame(rows, columns=[group_col, "n_forest", "n_cropland", "diff"])
+    return out, out["diff"].to_numpy(dtype=np.float64)
 
 
 def main() -> None:
@@ -1005,10 +1119,10 @@ def main() -> None:
             "n": int(len(study_df)),
             "alternative": "two-sided",
             "notes": (
-                f"Kruskal-Wallis H={kw_stat:.4f} (df=2, p={kw_p:.4g}, epsilon2={kw_eps2:.4f}) on 27 "
-                f"study-level share diffs. Study-level logit contrast ANOVA F(2,24)={anova_f:.4f} "
+                f"Kruskal-Wallis H={kw_stat:.4f} (df=2, p={kw_p:.4g}, epsilon2={kw_eps2:.4f}) on {len(study_df)} "
+                f"study-level share diffs. Study-level logit contrast ANOVA F(2,{len(study_df) - 3})={anova_f:.4f} "
                 f"(p={anova_p:.4g}, OLS R2={float(ols_reg.rsquared):.4f}); "
-                f"effective-N WLS F(2,24)={float(wls_reg.fvalue):.4f} (p={float(wls_reg.f_pvalue):.4g}, "
+                f"effective-N WLS F(2,{len(study_df) - 3})={float(wls_reg.fvalue):.4f} (p={float(wls_reg.f_pvalue):.4g}, "
                 f"R2={float(wls_reg.rsquared):.4f}). {lmm_int['note']}"
             ),
         }
@@ -1060,7 +1174,7 @@ def main() -> None:
             name="falsification_non_ecm_denominator_ttest_logit",
             hypothesis=(
                 "Parametric logit paired t-test on non-ECM-denominator primary plant_pathogen share "
-                "remains positive across the 27 paired studies."
+                f"remains positive across the {len(study_df)} paired studies."
             ),
             crop_vals=study_df["cropland_median_pp_non_ecm"].to_numpy(),
             forest_vals=study_df["forest_median_pp_non_ecm"].to_numpy(),
@@ -1084,7 +1198,7 @@ def main() -> None:
             name="falsification_pathogen_to_saprotroph_log_ratio_ttest",
             hypothesis=(
                 "Parametric paired t-test on study-median ln((pp+0.5)/(sap+0.5)) log-ratio is positive "
-                "across the 27 paired studies."
+                f"across the {len(study_df)} paired studies."
             ),
             diffs=study_df["diff_pp_sap_logratio"].to_numpy(),
             metric="mean_paired_log_ratio_diff",
@@ -1150,7 +1264,7 @@ def main() -> None:
             name="sensitivity_logo_excl_fusarium_wilcoxon",
             hypothesis=(
                 "Excluding Fusarium reads from primary plant_pathogen share preserves the positive "
-                "27-study cropland-vs-forest contrast."
+                f"{len(study_df)}-study cropland-vs-forest contrast."
             ),
             diffs=study_df["diff_logo_excl_fusarium"].to_numpy(),
             metric="hodges_lehmann_pseudomedian_diff_proportion",
@@ -1162,7 +1276,7 @@ def main() -> None:
             name="sensitivity_logo_excl_alternaria_wilcoxon",
             hypothesis=(
                 "Excluding Alternaria reads from primary plant_pathogen share preserves the positive "
-                "27-study cropland-vs-forest contrast."
+                f"{len(study_df)}-study cropland-vs-forest contrast."
             ),
             diffs=study_df["diff_logo_excl_alternaria"].to_numpy(),
             metric="hodges_lehmann_pseudomedian_diff_proportion",
@@ -1174,7 +1288,7 @@ def main() -> None:
             name="sensitivity_logo_excl_fusarium_and_alternaria_wilcoxon",
             hypothesis=(
                 "Excluding both Fusarium and Alternaria reads from primary plant_pathogen share "
-                "preserves the positive 27-study cropland-vs-forest contrast."
+                f"preserves the positive {len(study_df)}-study cropland-vs-forest contrast."
             ),
             diffs=study_df["diff_logo_excl_fusarium_alternaria"].to_numpy(),
             metric="hodges_lehmann_pseudomedian_diff_proportion",
@@ -1201,6 +1315,123 @@ def main() -> None:
     t_same_country, t_within_100km, spatial_info = run_spatial_matched_checks(samples)
     tests.append(t_same_country)
     tests.append(t_within_100km)
+
+    # 9. Equal-depth rarefaction of the PRIMARY outcome (1,000 genus-assigned reads)
+    rare_ok = study_df[
+        (study_df["n_forest_rarefied_1000"] >= 1) & (study_df["n_cropland_rarefied_1000"] >= 1)
+    ]
+    n_rare_samples = int(samples["rarefied_pp_primary_share_1000"].notna().sum())
+    n_rare_missing = int(samples["rarefied_pp_primary_share_1000"].isna().sum())
+    rare_note = (
+        f"rarefied_pp_primary_share_1000 = primary plant_pathogen reads in the hypergeometric "
+        f"rarefied draw to 1,000 genus-assigned reads / 1,000 (same draw and seed as "
+        f"rarefied_pp_primary_richness_1000); {n_rare_samples}/{len(samples)} samples rarefied, "
+        f"{n_rare_missing} samples with <1,000 genus-assigned reads excluded (NaN); "
+        f"{len(rare_ok)} studies retain >=1 rarefied forest and >=1 rarefied cropland sample "
+        f"({int(rare_ok['n_forest_rarefied_1000'].sum())} forest, "
+        f"{int(rare_ok['n_cropland_rarefied_1000'].sum())} cropland samples); study medians."
+    )
+    tests.append(
+        paired_wilcoxon_test(
+            name="sensitivity_rarefied_primary_share_1000_wilcoxon",
+            hypothesis=(
+                "After equal-depth hypergeometric rarefaction to 1,000 genus-assigned reads per sample, "
+                "cropland soils have a higher study-median primary plant_pathogen read share than forest soils."
+            ),
+            diffs=rare_ok["diff_rare_pp_share_1000"].to_numpy(),
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            seed=RANDOM_SEED + 60,
+            extra_note=rare_note,
+        )
+    )
+    tests.append(
+        paired_ttest_logit(
+            name="sensitivity_rarefied_primary_share_1000_ttest_logit",
+            hypothesis=(
+                "After equal-depth hypergeometric rarefaction to 1,000 genus-assigned reads per sample, "
+                "cropland soils have a higher logit-transformed study-median primary plant_pathogen read "
+                "share than forest soils."
+            ),
+            crop_vals=rare_ok["cropland_median_rare_pp_share_1000"].to_numpy(),
+            forest_vals=rare_ok["forest_median_rare_pp_share_1000"].to_numpy(),
+            eps=LOGIT_EPS,
+            extra_note=rare_note,
+        )
+    )
+
+    # 10. Cross-study site-overlap sensitivities (exact coordinates shared across paper_IDs)
+    shared_idx_t = shared_coordinate_index(samples)
+    n_shared_coords_t = int(len(shared_idx_t))
+    on_shared = pd.Series(
+        pd.MultiIndex.from_frame(samples[["latitude", "longitude"]]).isin(shared_idx_t),
+        index=samples.index,
+    )
+    dedup = samples[~on_shared]
+    dedup_tbl, dedup_diffs = habitat_median_diffs(dedup, "paper_ID")
+    excl_total = int(on_shared.sum())
+    excl_forest = int((on_shared & (samples["environment_type"] == "forest")).sum())
+    excl_crop = int((on_shared & (samples["environment_type"] == "cropland")).sum())
+    dropped_studies_dedup = sorted(set(study_df["paper_ID"]) - set(dedup_tbl["paper_ID"]))
+    tests.append(
+        paired_wilcoxon_test(
+            name="sensitivity_coord_dedup_across_papers_wilcoxon",
+            hypothesis=(
+                "After excluding every sample located on an exact (latitude, longitude) coordinate "
+                "shared by more than one paper_ID, cropland soils have a higher study-median primary "
+                "plant_pathogen read share than forest soils."
+            ),
+            diffs=dedup_diffs,
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            seed=RANDOM_SEED + 61,
+            extra_note=(
+                f"{n_shared_coords_t} exact coordinates shared across distinct paper_IDs; excluded "
+                f"{excl_total} samples ({excl_forest} forest, {excl_crop} cropland); retained "
+                f"{len(dedup)} samples ({int(dedup_tbl['n_forest'].sum())} forest, "
+                f"{int(dedup_tbl['n_cropland'].sum())} cropland in qualifying studies); "
+                f"{len(dedup_tbl)}/{len(study_df)} studies retain >=1 forest and >=1 cropland sample"
+                + (f" (dropped: {', '.join(dropped_studies_dedup)})" if dropped_studies_dedup else "")
+                + "."
+            ),
+        )
+    )
+
+    comp_map = overlapping_study_components(samples)
+    merged = samples.copy()
+    merged["overlap_cluster"] = merged["paper_ID"].map(lambda p: "+".join(comp_map[p]))
+    clus_tbl, clus_diffs = habitat_median_diffs(merged, "overlap_cluster")
+    multi_clusters = sorted(
+        {"+".join(v) for v in comp_map.values() if len(v) > 1}
+    )
+    multi_desc = "; ".join(
+        f"{{{c.replace('+', ', ')}}} ({int((merged['overlap_cluster'] == c).sum())} samples: "
+        f"{int(((merged['overlap_cluster'] == c) & (merged['environment_type'] == 'forest')).sum())} forest, "
+        f"{int(((merged['overlap_cluster'] == c) & (merged['environment_type'] == 'cropland')).sum())} cropland)"
+        for c in multi_clusters
+    ) or "none"
+    n_clusters_total = int(merged["overlap_cluster"].nunique())
+    dropped_clusters = sorted(set(merged["overlap_cluster"]) - set(clus_tbl["overlap_cluster"]))
+    tests.append(
+        paired_wilcoxon_test(
+            name="sensitivity_merged_overlapping_study_clusters_wilcoxon",
+            hypothesis=(
+                "When paper_IDs linked by shared exact (latitude, longitude) coordinates are merged into "
+                "independent study clusters, cropland soils have a higher cluster-median primary "
+                "plant_pathogen read share than forest soils."
+            ),
+            diffs=clus_diffs,
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            seed=RANDOM_SEED + 62,
+            extra_note=(
+                f"Connected components of paper_IDs joined by >=1 shared exact coordinate: "
+                f"{len(study_df)} studies -> {n_clusters_total} clusters, of which {len(clus_tbl)} have "
+                f">=1 forest and >=1 cropland sample"
+                + (f" (dropped: {', '.join(dropped_clusters)})" if dropped_clusters else "")
+                + f"; {int(clus_tbl['n_forest'].sum())} forest and {int(clus_tbl['n_cropland'].sum())} "
+                f"cropland samples in qualifying clusters. Merged multi-study clusters: {multi_desc}. "
+                f"Cluster medians pool all samples of the component's studies within each habitat."
+            ),
+        )
+    )
 
     # Note: Redundant 0-read Caudospora test is intentionally EXCLUDED from tests
     # and the BH-FDR family (0 reads in paired cohort; logged in diagnostics below).
@@ -1251,7 +1482,9 @@ def main() -> None:
     )
     top_gen.to_csv(args.out_dir / "top_pathogen_genera.csv", index=False)
 
-    # Sample-weighting explanation
+    # Sample-weighting explanation (random-intercept-only LMM refitted dynamically)
+    ri_lmm = fit_random_intercept_lmm(samples, eps=LOGIT_EPS)
+    n_studies_all = int(len(study_df))
     unweighted_logit = float(study_df["diff_logit_pp_primary"].mean())
     weighted_logit_n = float(
         np.average(study_df["diff_logit_pp_primary"], weights=study_df["n_total"])
@@ -1382,7 +1615,7 @@ def main() -> None:
             "passed": bool(min_hl > 0 and max_p < 0.05),
             "value": max_p,
             "detail": (
-                f"Leave-one-study-out across all 27 paired studies: HL pseudomedian range "
+                f"Leave-one-study-out across all {len(study_df)} paired studies: HL pseudomedian range "
                 f"[{min_hl:.6f}, {max_hl:.6f}]; min_hl={min_hl:.6f} tied across {len(min_hl_tied)} "
                 f"studies ({', '.join(min_hl_tied)}); max_hl={max_hl:.6f} ({', '.join(max_hl_tied)}); "
                 f"max p-value={max_p:.8f} tied across {len(max_p_tied)} studies "
@@ -1410,10 +1643,11 @@ def main() -> None:
         },
         {
             "name": "sample_weighting_gap_explanation",
-            "passed": True,
-            "value": round(weighted_logit_n - unweighted_logit, 4),
+            "passed": bool(ri_lmm["converged"]),
+            "value": ri_lmm["beta"],
             "detail": (
-                f"Why the prior random-intercept-only LMM (+1.568) exceeded the unweighted 27-study "
+                f"Why the prior random-intercept-only LMM ({ri_lmm['beta']:+.4f}) exceeded the unweighted "
+                f"{n_studies_all}-study "
                 f"logit contrast ({unweighted_logit:+.4f}): sample-size weighting heavily favors large "
                 f"ITSboth studies ({itsboth_samples}/{len(samples)} = {100.0*itsboth_samples/len(samples):.1f}% "
                 f"of samples; ITSboth mean study logit diff={itsboth_mean_logit:+.4f} vs ITS1/ITS2 "
@@ -1422,7 +1656,14 @@ def main() -> None:
                 f"studies: {top3_desc}. Adding a by-study random slope reduces the sample-level LMM "
                 f"estimate to {lmm_diag['beta']:+.4f} (SE={lmm_diag['se']:.4f}, p={lmm_diag['p_value']:.4g}), "
                 f"closely matching the unweighted study-level contrast ({unweighted_logit:+.4f}) and "
-                f"two-stage meta-analysis ({meta_info['dl_all']['beta']:+.4f})."
+                f"two-stage meta-analysis ({meta_info['dl_all']['beta']:+.4f}). Random-intercept-only "
+                f"REML MixedLM refitted here (re_formula='1', same complete-case n={ri_lmm['n_samples']} "
+                f"dataset, {ri_lmm['n_studies']} studies, {ri_lmm['n_clusters']} coordinate clusters, "
+                f"standardized covariates z_bio1/z_bio12/z_ph, barcoding_region, "
+                f"vc_formula={{'coord_cluster': '0 + C(coord_cluster_id)'}}): beta={ri_lmm['beta']:.6f}, "
+                f"SE={ri_lmm['se']:.6f}, 95% CI [{ri_lmm['ci_low']:.6f}, {ri_lmm['ci_high']:.6f}], "
+                f"p={ri_lmm['p_value']:.6g}, converged={ri_lmm['converged']}, "
+                f"study-intercept variance={ri_lmm['var_study_intercept']:.4f}."
             ),
         },
         {
@@ -1434,8 +1675,8 @@ def main() -> None:
                 f"({'every paired study uses a single barcoding region' if max_regions_per_study == 1 else 'multi-region studies present'}). "
                 f"Strata: {'; '.join(region_parts)}. "
                 f"Formal heterogeneity: Kruskal-Wallis H={kw_stat:.4f} (p={kw_p:.4g}); "
-                f"logit ANOVA F(2,24)={anova_f:.4f} (p={anova_p:.4g}); "
-                f"WLS meta-regression F(2,24)={float(wls_reg.fvalue):.4f} (p={float(wls_reg.f_pvalue):.4g}); "
+                f"logit ANOVA F(2,{len(study_df) - 3})={anova_f:.4f} (p={anova_p:.4g}); "
+                f"WLS meta-regression F(2,{len(study_df) - 3})={float(wls_reg.fvalue):.4f} (p={float(wls_reg.f_pvalue):.4g}); "
                 f"random-slope LMM interaction joint Wald chi2({lmm_int['df']})={lmm_int['chi2']:.4f} "
                 f"(p={lmm_int['p_value']:.4g})."
             ),
@@ -1473,19 +1714,22 @@ def main() -> None:
             "passed": True,
             "value": round(spatial_info["median_study_nearest_km"], 2),
             "detail": (
-                f"Within-study habitat overlap: same_continent_pair={int(cohort_meta['same_continent_pair'].sum())}/27, "
-                f"same_country_pair={spatial_info['same_country_studies']}/27 "
+                f"Within-study habitat overlap: same_continent_pair={int(cohort_meta['same_continent_pair'].sum())}/{len(study_df)}, "
+                f"same_country_pair={spatial_info['same_country_studies']}/{len(study_df)} "
                 f"({spatial_info['multi_country_studies']} multi-shared-country studies; "
                 f"{spatial_info['same_country_pairs']} study-country pairs), "
-                f"within_100km={spatial_info['within100_studies']}/27 ({spatial_info['within100_samples']} samples). "
+                f"within_100km={spatial_info['within100_studies']}/{len(study_df)} ({spatial_info['within100_samples']} samples). "
                 f"Median study-level nearest opposite-habitat distance={spatial_info['median_study_nearest_km']:.2f} km "
                 f"(IQR [{spatial_info['iqr_study_nearest_km'][0]:.2f}, {spatial_info['iqr_study_nearest_km'][1]:.2f}] km). "
                 f"Paired within-study covariate diffs (cropland-forest): {'; '.join(cov_diff_notes)}. "
-                f"Protocol constancy: platform_constant_within_study={n_const_plat}/27, "
-                f"sample_type_constant_within_study={n_const_stype}/27 "
-                f"(soil-only studies={n_soil_only_studies}/27, topsoil studies={n_topsoil_studies}/27; "
-                f"0 topsoil samples occur in the 27 paired studies, so soil-only and same-sample-type "
-                f"sensitivities are identical to the primary 27-study Wilcoxon)."
+                f"Protocol constancy: platform_constant_within_study={n_const_plat}/{len(study_df)}, "
+                f"sample_type_constant_within_study={n_const_stype}/{len(study_df)} "
+                f"(soil-only studies={n_soil_only_studies}/{len(study_df)}, topsoil studies={n_topsoil_studies}/{len(study_df)}; "
+                f"{int((samples['sample_type'] == 'topsoil').sum())} topsoil samples occur in the "
+                f"{len(study_df)} paired studies"
+                + (", so soil-only and same-sample-type sensitivities are identical to the primary "
+                   f"{len(study_df)}-study Wilcoxon" if int((samples['sample_type'] == 'topsoil').sum()) == 0 else "")
+                + ")."
             ),
         },
         {
@@ -1506,13 +1750,14 @@ def main() -> None:
             "passed": bool(int((samples["caudospora_reads"] > 0).sum()) == 0),
             "value": int((samples["caudospora_reads"] > 0).sum()),
             "detail": (
-                "Official FungalTraits_1.2.csv (CP1252): 3 exact duplicates deduplicated "
-                "(Adelolecia, Echinoascotheca, Phialophoropsis); 3 conflicting homonyms flagged "
+                f"Official FungalTraits_1.2.csv (CP1252): exact duplicate genus rows deduplicated "
+                "(Adelolecia, Echinoascotheca, Phialophoropsis); conflicting homonyms flagged "
                 f"ambiguous (Campanulospora, Caudospora, Paranectriella) with "
                 f"{int((samples['caudospora_reads'] > 0).sum())} Caudospora, "
                 f"{int((samples['campanulospora_reads'] > 0).sum())} Campanulospora, and "
                 f"{int((samples['paranectriella_reads'] > 0).sum())} Paranectriella nonzero samples "
-                "(0 reads total) in the paired cohort (redundant Caudospora test excluded from BH-FDR family). "
+                f"({int(samples[['caudospora_reads', 'campanulospora_reads', 'paranectriella_reads']].to_numpy().sum())} "
+                "reads total) in the paired cohort (redundant Caudospora test excluded from BH-FDR family). "
                 f"Diacritic/ASCII matches in paired cohort: {diacritic_row['note']}."
             ),
         },
@@ -1527,7 +1772,8 @@ def main() -> None:
             "passed": True,
             "value": str(top_gen.iloc[0]["genus"]),
             "detail": (
-                "Top 5 primary plant_pathogen genera by total reads (pooled mean share; 27-study paired Wilcoxon): "
+                f"Top {len(TOP5_GENERA)} primary plant_pathogen genera by total reads (pooled mean share; "
+                f"{len(study_df)}-study paired Wilcoxon): "
                 + "; ".join(
                     f"{row['genus']} (crop={row['cropland_mean_share']*100:.2f}%, "
                     f"forest={row['forest_mean_share']*100:.2f}%, "

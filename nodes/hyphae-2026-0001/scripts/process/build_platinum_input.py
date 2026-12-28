@@ -65,7 +65,7 @@ def sha256_file(path: Path) -> str:
 
 
 def load_fungaltraits(ft_path: Path) -> dict[str, Any]:
-    # Official FungalTraits v1.2 CSV is CP1252-encoded (13 genera have diaereses)
+    # Official FungalTraits v1.2 CSV is CP1252-encoded (some genus names carry diaereses)
     ft = pd.read_csv(ft_path, encoding="cp1252")
     total_rows = int(len(ft))
     unique_genera = int(ft["GENUS"].nunique())
@@ -516,23 +516,48 @@ def main() -> None:
     rng = np.random.default_rng(RAREFACTION_SEED)
     rare_gen_richness: dict[str, int] = {}
     rare_pp_richness: dict[str, int] = {}
+    rare_pp_share: dict[str, float] = {}
+    n_rare_below_depth = 0
+    n_rare_depth_mismatch = 0
     for sid in sorted(paired_env_map.keys()):
         items = sorted(sample_genus_counts[sid], key=lambda x: x[0])
         counts = np.array([c for _, c in items], dtype=np.int64)
         is_pp = np.array([g in primary_pp for g, _ in items], dtype=bool)
-        if int(counts.sum()) == RAREFACTION_DEPTH:
+        total_genus_reads = int(counts.sum())
+        if total_genus_reads != int(paired_depth_map[sid]):
+            n_rare_depth_mismatch += 1
+        if total_genus_reads < RAREFACTION_DEPTH:
+            # Samples with < RAREFACTION_DEPTH genus-assigned reads cannot be
+            # rarefied without replacement: excluded (NaN) for every rarefied
+            # column, and no random numbers are drawn for them.
+            n_rare_below_depth += 1
+            rare_gen_richness[sid] = np.nan
+            rare_pp_richness[sid] = np.nan
+            rare_pp_share[sid] = np.nan
+            continue
+        if total_genus_reads == RAREFACTION_DEPTH:
             drawn = counts
         else:
             drawn = rng.multivariate_hypergeometric(counts, RAREFACTION_DEPTH)
         present = drawn > 0
         rare_gen_richness[sid] = int(present.sum())
         rare_pp_richness[sid] = int((present & is_pp).sum())
+        # Primary plant_pathogen read share from the SAME rarefied draw.
+        rare_pp_share[sid] = float(drawn[is_pp].sum()) / float(RAREFACTION_DEPTH)
 
     paired["rarefied_genus_richness_1000"] = (
         paired["sample_ID"].map(rare_gen_richness).astype(np.int64)
     )
     paired["rarefied_pp_primary_richness_1000"] = (
         paired["sample_ID"].map(rare_pp_richness).astype(np.int64)
+    )
+    if n_rare_below_depth > 0:
+        paired["rarefied_genus_richness_1000"] = paired["rarefied_genus_richness_1000"].astype(np.float64)
+        paired["rarefied_pp_primary_richness_1000"] = paired[
+            "rarefied_pp_primary_richness_1000"
+        ].astype(np.float64)
+    paired["rarefied_pp_primary_share_1000"] = (
+        paired["sample_ID"].map(rare_pp_share).astype(np.float64)
     )
     print(
         f"   Completed pass 4 + hypergeometric rarefaction (depth={RAREFACTION_DEPTH}, "
@@ -576,6 +601,7 @@ def main() -> None:
         "n_pp_broad_genera",
         "rarefied_genus_richness_1000",
         "rarefied_pp_primary_richness_1000",
+        "rarefied_pp_primary_share_1000",
         "pp_primary_share",
         "pp_broad_share",
         "pp_primary_share_all_fungal",
@@ -630,9 +656,9 @@ def main() -> None:
     summary_rows = [
         {"stage": "gf6_metadata_total", "samples": n_meta_total, "studies": n_papers_total, "note": "All rows in GlobalFungi_6_sample_metadata.txt.gz"},
         {"stage": "unmanipulated_NO", "samples": n_unmanip, "studies": int(m1["paper_ID"].nunique()), "note": "Kept manipulated == NO; excluded YES"},
-        {"stage": "soil_or_topsoil", "samples": n_soil, "studies": int(m2["paper_ID"].nunique()), "note": "Kept sample_type in {soil, topsoil}; excluded 16 other types"},
-        {"stage": "forest_or_cropland", "samples": n_cand, "studies": n_cand_papers, "note": "Kept environment_type in {forest, cropland}; excluded 9 other types"},
-        {"stage": "qualifying_unpaired_all", "samples": n_qual_total, "studies": n_qual_papers, "note": "genus_assigned_reads >= 1000 (excluding all_other_fungal_sequences)"},
+        {"stage": "soil_or_topsoil", "samples": n_soil, "studies": int(m2["paper_ID"].nunique()), "note": f"Kept sample_type in {{soil, topsoil}}; excluded {int(m1['sample_type'].nunique() - m2['sample_type'].nunique())} other types"},
+        {"stage": "forest_or_cropland", "samples": n_cand, "studies": n_cand_papers, "note": f"Kept environment_type in {{forest, cropland}}; excluded {int(m2['environment_type'].nunique() - cand['environment_type'].nunique())} other types"},
+        {"stage": "qualifying_unpaired_all", "samples": n_qual_total, "studies": n_qual_papers, "note": f"genus_assigned_reads >= {MIN_GENUS_ASSIGNED_READS} (excluding all_other_fungal_sequences)"},
         {"stage": "qualifying_unpaired_forest", "samples": n_qual_forest, "studies": n_qual_forest_papers, "note": "All qualifying forest samples"},
         {"stage": "qualifying_unpaired_cropland", "samples": n_qual_cropland, "studies": n_qual_cropland_papers, "note": "All qualifying cropland samples"},
         {"stage": "paired_cohort_all", "samples": n_paired_samples, "studies": n_paired_studies, "note": "Studies with >=1 qualifying forest AND >=1 qualifying cropland sample"},
@@ -687,6 +713,7 @@ def main() -> None:
         "n_pp_broad_genera": "genera",
         "rarefied_genus_richness_1000": "genera",
         "rarefied_pp_primary_richness_1000": "genera",
+        "rarefied_pp_primary_share_1000": "proportion",
         "pp_primary_share": "proportion",
         "pp_broad_share": "proportion",
         "pp_primary_share_all_fungal": "proportion",
@@ -725,11 +752,14 @@ def main() -> None:
         "source_note": (
             "Generated by scripts/process/build_platinum_input.py from GlobalFungi 6 "
             "(GlobalFungi_6_sample_metadata.txt.gz + GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz), "
-            f"official FungalTraits_1.2.csv (CP1252, sha256={ft_sha}, NFKD ASCII folding for 13 diacritic genera; "
+            f"official FungalTraits_1.2.csv (CP1252, sha256={ft_sha}, NFKD ASCII folding for {len(diacritic_map)} diacritic genera; "
             f"ECM primary_lifestyle=='ectomycorrhizal' [{ft_info['n_ecm_canonical']} genera]; "
             f"saprotroph primary_lifestyle in {sap_lifestyles} [{ft_info['n_sap_canonical']} genera]), "
             "CHELSA v2.1 (bio1, bio12 1981-2010 COGs), SoilGrids v2.0 (phh2o_0-5cm_mean.vrt), "
-            f"and deterministic hypergeometric rarefaction to {RAREFACTION_DEPTH} reads (seed={RAREFACTION_SEED})."
+            f"and deterministic hypergeometric rarefaction to {RAREFACTION_DEPTH} reads (seed={RAREFACTION_SEED}; "
+            f"rarefied_pp_primary_share_1000 = rarefied primary plant_pathogen reads / {RAREFACTION_DEPTH} "
+            f"from the same draw as rarefied_pp_primary_richness_1000; samples with < {RAREFACTION_DEPTH} "
+            f"genus-assigned reads are NaN in all rarefied columns: {n_rare_below_depth} such samples)."
         ),
     }
 
@@ -758,6 +788,8 @@ def main() -> None:
     print("rarefied pp richness (1000 reads) median forest/cropland:",
           float(out_samples.loc[out_samples["environment_type"] == "forest", "rarefied_pp_primary_richness_1000"].median()),
           float(out_samples.loc[out_samples["environment_type"] == "cropland", "rarefied_pp_primary_richness_1000"].median()))
+    print("rarefaction: samples below depth (NaN):", n_rare_below_depth,
+          "samples whose genus-count sum != genus_assigned_reads:", n_rare_depth_mismatch)
     print("Caudospora nonzero samples in paired cohort:",
           int((out_samples["caudospora_reads"] > 0).sum()),
           "total reads:", int(out_samples["caudospora_reads"].sum()))

@@ -1,0 +1,45 @@
+{
+  "rubric_version": "v1",
+  "reviewer_model": "gemini-3.1-pro",
+  "criteria": {
+    "hypothesis_grounding": {
+      "rating": "pass",
+      "evidence": "The hypothesis clearly states the expected outcome, the covariates to adjust for, and the specific barcoding strata to evaluate. It explicitly ties the within-study paired design to the knowledge gap of cross-study protocol confounding (e.g., DNA extraction, primers) referenced in the cited literature.",
+      "required_fix": null
+    },
+    "data_scope_validity": {
+      "rating": "pass",
+      "evidence": "Data filtering logic in `build_platinum_input.py` is thorough, explicitly restricting to unmanipulated soil samples and validating that all 27 paired studies hold sequencing platform and sample type constant. Missing data in covariates (371 samples) is correctly tracked and dropped for the complete-case LMM.",
+      "required_fix": null
+    },
+    "methods_stats_rigor": {
+      "rating": "pass",
+      "evidence": "The authors employ a highly rigorous tiered approach: non-parametric study-level Wilcoxon tests to avoid sample pseudoreplication, a random-slope LMM to adjust for covariates and nested spatial clusters (coord_cluster_id), and a two-stage meta-analysis. They also correctly use ALR (pathogen-to-saprotroph log ratio) to address compositional dilution.",
+      "required_fix": null
+    },
+    "reproducibility_consistency": {
+      "rating": "pass",
+      "evidence": "All numbers in `abstract.summary` exactly match the outputs in `stats.json` (e.g., HL +0.0490, p=0.00169; LMM +1.025, p=1.58e-6). Random seeds (e.g., 20260001) and package versions are declared, and the preprocessing scripts deterministically resolve FungalTraits diacritics and homonyms.",
+      "required_fix": null
+    },
+    "claim_calibration": {
+      "rating": "pass",
+      "evidence": "The verdict and abstract stay strictly within the evidence. The authors actively highlight that the effect is driven by ITSboth studies, explicitly state the lack of a significant depth-rarefied richness difference, and openly admit the heavy dependence on Fusarium and Alternaria.",
+      "required_fix": null
+    },
+    "context_limitations": {
+      "rating": "pass",
+      "evidence": "The limitations accurately discuss the observational nature of the data, the genus-level resolution limits of FungalTraits (lumping saprotrophs/endophytes into Fusarium/Alternaria), and the fact that forest and cropland samples within studies are not experimentally paired in space (median distance 14.7 km).",
+      "required_fix": null
+    }
+  },
+  "falsification_check": {
+    "alternative_explanation": "The observed cropland pathogen enrichment could be driven by the hyper-abundance of Fusarium and Alternaria, which are diverse genera containing many ubiquitous saprotrophs and endophytes whose presence does not guarantee actual plant disease burden, or by the compositional dilution of other reads by forest ectomycorrhizal (ECM) fungi.",
+    "addressed_by_node": true
+  },
+  "evidence_strength": "compelling",
+  "verdict": "accept",
+  "escalate_to_human": false,
+  "escalation_reason": null,
+  "summary": "This Node features an exceptionally rigorous analytical pipeline that uses within-study pairing to eliminate widespread protocol confounding in global soil metabarcoding data. The authors proactively stress-test their own findings with robust compositional falsification checks, leave-one-genus-out sensitivities, and spatial-matching subsets. The claims are perfectly calibrated to the evidence, making this a model submission."
+}

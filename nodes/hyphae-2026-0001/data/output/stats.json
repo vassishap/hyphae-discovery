@@ -1,0 +1,226 @@
+{
+  "schema_version": "0.1",
+  "random_seed": 20260001,
+  "primary_test": "paired_wilcoxon_primary_share",
+  "tests": [
+    {
+      "name": "paired_wilcoxon_primary_share",
+      "hypothesis": "Within GlobalFungi 6 paired studies, cropland soils have a higher study-median primary plant_pathogen share of genus-assigned fungal ITS reads than forest soils.",
+      "effect_size": 0.04901804262271651,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.01867088695001793,
+      "ci_high": 0.08415356165929694,
+      "ci_level": 0.95,
+      "p_value": 0.001686975359916687,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=63.0; median_diff=0.033398, mean_diff=0.056043, positive=20/27 (neg=7, zero=0); bootstrap 95% CI (10000 resamples, seed=20260001). BH-FDR q=0.00302019 (across 13 tests)."
+    },
+    {
+      "name": "paired_ttest_logit_study_medians",
+      "hypothesis": "Within paired studies, mean logit-transformed cropland median plant_pathogen share exceeds forest median plant_pathogen share.",
+      "effect_size": 0.9380873569878775,
+      "effect_size_metric": "mean_paired_diff_logit",
+      "ci_low": 0.4512176849662526,
+      "ci_high": 1.4249570290095024,
+      "ci_level": 0.95,
+      "p_value": 0.0005181358249534377,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Paired t-test on logit((p+0.0001)/(1+2*0.0001)) study medians: t=3.9605, df=26, SE=0.2369, exp(mean_diff)=2.555 (odds ratio). BH-FDR q=0.00168394 (across 13 tests)."
+    },
+    {
+      "name": "mixed_effects_logit_pathogen_share",
+      "hypothesis": "Cropland soils have a higher logit-transformed plant_pathogen read share than forest soils within studies after accounting for nested coordinate clusters, ITS barcoding region, CHELSA v2.1 bio1/bio12, and SoilGrids v2.0 pH (0-5 cm).",
+      "effect_size": 1.5684718968330298,
+      "effect_size_metric": "lmm_fixed_effect_logit_cropland_vs_forest",
+      "ci_low": 1.4469515865417952,
+      "ci_high": 1.6899922071242643,
+      "ci_level": 0.95,
+      "p_value": 3.411371809561934e-141,
+      "n": 7508,
+      "alternative": "two-sided",
+      "notes": "REML MixedLM on logit((p+0.0001)/(1+2*0.0001)) across 7508 complete-case samples (6402 forest, 1106 cropland) in 27 studies and 5518 0.01-deg coordinate clusters nested in paper_ID. SE=0.0620, z=25.30, OR=exp(beta)=4.799 (95% CI 4.250-5.419); Var(paper_ID)=0.5406, Var(coord_cluster)=0.7107, Var(resid)=0.7949 (ICC_paper=0.264, ICC_paper+cluster=0.612); converged=True. BH-FDR q=4.43478e-140 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_min5_per_habitat_wilcoxon",
+      "hypothesis": "Paired cropland vs. forest difference persists in studies with >=5 samples in both habitats.",
+      "effect_size": 0.05785256679440902,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.022752421675245153,
+      "ci_high": 0.08969599234953102,
+      "ci_level": 0.95,
+      "p_value": 0.0017795562744140625,
+      "n": 24,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=45.0; median_diff=0.046566, mean_diff=0.062148, positive=19/24 (neg=5, zero=0); bootstrap 95% CI (10000 resamples, seed=20260002). Subset of 24/27 studies (7785 samples). BH-FDR q=0.00302019 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_min5_per_habitat_ttest_logit",
+      "hypothesis": "Logit-scale paired difference persists in studies with >=5 samples in both habitats.",
+      "effect_size": 1.073492820246799,
+      "effect_size_metric": "mean_paired_diff_logit",
+      "ci_low": 0.5526211450434851,
+      "ci_high": 1.594364495450113,
+      "ci_level": 0.95,
+      "p_value": 0.00029203830532577833,
+      "n": 24,
+      "alternative": "two-sided",
+      "notes": "Paired t-test on logit((p+0.0001)/(1+2*0.0001)) study medians: t=4.2634, df=23, SE=0.2518, exp(mean_diff)=2.926 (odds ratio). BH-FDR q=0.0012655 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_region_ITS1_wilcoxon",
+      "hypothesis": "Paired cropland vs. forest difference among ITS1 studies.",
+      "effect_size": 0.01160143896176953,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.03424820033137819,
+      "ci_high": 0.03792203425703552,
+      "ci_level": 0.95,
+      "p_value": 0.8125,
+      "n": 7,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=12.0; median_diff=0.016110, mean_diff=0.005303, positive=5/7 (neg=2, zero=0); bootstrap 95% CI (10000 resamples, seed=20260011). Barcoding region ITS1: 7 studies, 592 samples. BH-FDR q=0.8125 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_region_ITS2_wilcoxon",
+      "hypothesis": "Paired cropland vs. forest difference among ITS2 studies.",
+      "effect_size": 0.036939386437610355,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.004768761533887854,
+      "ci_high": 0.11360732567388071,
+      "ci_level": 0.95,
+      "p_value": 0.193359375,
+      "n": 10,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=14.0; median_diff=0.019204, mean_diff=0.051781, positive=6/10 (neg=4, zero=0); bootstrap 95% CI (10000 resamples, seed=20260012). Barcoding region ITS2: 10 studies, 572 samples. BH-FDR q=0.228516 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_region_ITSboth_wilcoxon",
+      "hypothesis": "Paired cropland vs. forest difference among ITSboth studies.",
+      "effect_size": 0.0988176348082873,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.05300674980488622,
+      "ci_high": 0.1421811508631125,
+      "ci_level": 0.95,
+      "p_value": 0.005859375,
+      "n": 10,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=2.0; median_diff=0.104913, mean_diff=0.095821, positive=9/10 (neg=1, zero=0); bootstrap 95% CI (10000 resamples, seed=20260013). Barcoding region ITSboth: 10 studies, 6715 samples. BH-FDR q=0.00846354 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_all_fungal_denominator_wilcoxon",
+      "hypothesis": "Paired cropland vs. forest difference persists when all_other_fungal_sequences are included in the total fungal read denominator.",
+      "effect_size": 0.03276497313161618,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.013881702945868548,
+      "ci_high": 0.04457442713175689,
+      "ci_level": 0.95,
+      "p_value": 7.987022399902344e-06,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=22.0; median_diff=0.014764, mean_diff=0.034861, positive=25/27 (neg=2, zero=0); bootstrap 95% CI (10000 resamples, seed=20260021). BH-FDR q=5.19156e-05 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_broad_guild_wilcoxon",
+      "hypothesis": "Paired cropland vs. forest difference persists under broad guild definition (primary_lifestyle == plant_pathogen OR Secondary_lifestyle == plant_pathogen).",
+      "effect_size": 0.061777967799354905,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.0231287823761451,
+      "ci_high": 0.10224420426748779,
+      "ci_level": 0.95,
+      "p_value": 0.0018585771322250366,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=64.0; median_diff=0.042831, mean_diff=0.067765, positive=20/27 (neg=7, zero=0); bootstrap 95% CI (10000 resamples, seed=20260022). BH-FDR q=0.00302019 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_pathogen_genus_richness_wilcoxon",
+      "hypothesis": "Cropland soils have higher median richness of detected primary plant_pathogen genera than forest soils within paired studies.",
+      "effect_size": 1.25,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_genera",
+      "ci_low": -1.25,
+      "ci_high": 4.25,
+      "ci_level": 0.95,
+      "p_value": 0.37326928171908813,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=140.5; median_diff=0.500000, mean_diff=1.981481, positive=14/27 (neg=12, zero=1); bootstrap 95% CI (10000 resamples, seed=20260023). BH-FDR q=0.404375 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_pathogen_genus_proportion_wilcoxon",
+      "hypothesis": "Cropland soils have a higher proportion of detected genera classified as primary plant_pathogen than forest soils, ruling out a single hyper-abundant taxon.",
+      "effect_size": 0.013962739946354,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_genus_proportion",
+      "ci_low": -0.00012881053712675774,
+      "ci_high": 0.023778130478207274,
+      "ci_level": 0.95,
+      "p_value": 0.05208057165145874,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=108.0; median_diff=0.005048, mean_diff=0.014701, positive=16/27 (neg=11, zero=0); bootstrap 95% CI (10000 resamples, seed=20260024). BH-FDR q=0.0677047 (across 13 tests)."
+    },
+    {
+      "name": "sensitivity_include_caudospora_wilcoxon",
+      "hypothesis": "Including ambiguous homonym Caudospora as plant_pathogen does not alter the primary paired-study contrast.",
+      "effect_size": 0.04901804262271651,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.018412520178279358,
+      "ci_high": 0.08415356165929694,
+      "ci_level": 0.95,
+      "p_value": 0.001686975359916687,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Exact/auto two-sided Wilcoxon signed-rank W=63.0; median_diff=0.033398, mean_diff=0.056043, positive=20/27 (neg=7, zero=0); bootstrap 95% CI (10000 resamples, seed=20260025). Caudospora occurs in 0 paired-cohort samples (0 reads); result is identical to primary. BH-FDR q=0.00302019 (across 13 tests)."
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "paired_cohort_size",
+      "passed": true,
+      "detail": "27 paired studies (7879 samples: 6731 forest, 1148 cropland); unpaired qualifying context: 38077 samples (28919 forest in 299 studies, 9158 cropland in 127 studies).",
+      "value": 27
+    },
+    {
+      "name": "loso_influence_stability",
+      "passed": true,
+      "detail": "Leave-one-study-out across all 27 paired studies: HL pseudomedian range [0.044872, 0.054419] (min when dropping Bissett_AAAA_2016); max p-value=0.00322914 (when dropping Bao_2020_PB).",
+      "value": 0.0032291412353515625
+    },
+    {
+      "name": "mixed_model_convergence_and_clustering",
+      "passed": true,
+      "detail": "REML MixedLM converged=True on 7508 complete-case samples (371 dropped for missing CHELSA/SoilGrids covariates) in 27 studies and 5518 0.01-deg coord clusters. ICC_paper=0.264, ICC_paper+cluster=0.612, residual skew=-0.585, excess kurtosis=3.212.",
+      "value": true
+    },
+    {
+      "name": "fungaltraits_homonyms_and_diacritics",
+      "passed": true,
+      "detail": "Official FungalTraits_1.2.csv (CP1252): 3 exact duplicates deduplicated (Adelolecia, Echinoascotheca, Phialophoropsis); 3 conflicting homonyms flagged ambiguous (Campanulospora, Caudospora, Paranectriella) with 0 occurrences in paired cohort. Diacritic/ASCII matches in paired cohort: Aseroe->Aseroe(2 samples,3 reads); Elsinoe->Elsinoe(23 samples,75 reads); Epichloe->Epichloe(6 samples,13 reads); Mycoenterolobium->Myco\u00ebnterolobium(45 samples,374 reads); Paraepicoccum->Paraepicoccum(1 samples,1 reads).",
+      "value": 0
+    },
+    {
+      "name": "geographic_distribution",
+      "passed": true,
+      "detail": "Paired-cohort coverage across all 6 inhabited continents: Africa: 5 studies (491 samples); Asia: 12 studies (1085 samples); Australia: 6 studies (893 samples); Europe: 12 studies (4363 samples); North America: 4 studies (568 samples); South America: 4 studies (479 samples).",
+      "value": 6
+    },
+    {
+      "name": "barcoding_region_consistency",
+      "passed": true,
+      "detail": "Direction of cropland > forest effect is positive in all 3 ITS barcoding strata (ITS1: n=7, ITS2: n=10, ITSboth: n=10); every paired study uses a single barcoding region.",
+      "value": true
+    },
+    {
+      "name": "top_contributing_pathogen_genera",
+      "passed": true,
+      "detail": "Top 5 primary plant_pathogen genera by total reads (mean sample share): Fusarium (crop=5.96%, forest=1.57%); Alternaria (crop=2.56%, forest=0.20%); Dactylonectria (crop=0.30%, forest=0.33%); Gibellulopsis (crop=1.14%, forest=0.07%); Ilyonectria (crop=0.04%, forest=0.26%).",
+      "value": 30
+    },
+    {
+      "name": "multiple_testing_fdr_summary",
+      "passed": true,
+      "detail": "BH-FDR across 13 tests: 9/13 tests have q < 0.05; primary Wilcoxon q=0.00302019, LMM q=4.43478e-140.",
+      "value": 9
+    }
+  ]
+}

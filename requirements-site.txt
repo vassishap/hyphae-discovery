@@ -1,0 +1,6 @@
+# Dependencies for Hyphae Discovery Milestone 2 (index builder, hybrid search, static site, tests)
+pyarrow>=17.0.0
+numpy>=1.26.0
+fastembed>=0.4.0
+PyYAML>=6.0.0
+pytest>=8.0.0

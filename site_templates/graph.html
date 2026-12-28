@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Graph — Hyphae Discovery</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-title">Hyphae Discovery</a>
+        <span class="brand-sub">Mycelium Citation &amp; Relation Graph</span>
+      </div>
+      <nav class="site-nav">
+        <a href="index.html">Feed</a>
+        <a href="graph.html" class="active">Network Graph</a>
+        <a href="index.json">index.json</a>
+        <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card graph-shell">
+      <div class="graph-toolbar">
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-supported"></i>Supported</span>
+          <span class="legend-item"><i class="dot dot-refuted"></i>Refuted</span>
+          <span class="legend-item"><i class="dot dot-inconclusive"></i>Inconclusive</span>
+          <span class="legend-sep">|</span>
+          <span class="legend-item"><i class="line line-extends"></i>extends</span>
+          <span class="legend-item"><i class="line line-contradicts"></i>contradicts</span>
+          <span class="legend-item"><i class="line line-replicates"></i>replicates</span>
+          <span class="legend-item"><i class="line line-other"></i>other</span>
+        </div>
+        <div class="graph-actions">
+          <button id="graph-reset" type="button" class="btn-secondary">Reset View</button>
+        </div>
+      </div>
+      <div id="graph-container" class="graph-container">
+        <canvas id="graph-canvas" aria-label="Interactive Node network graph"></canvas>
+        <div id="graph-tooltip" class="graph-tooltip" hidden></div>
+        <div id="graph-empty" class="empty-state" hidden>
+          <h2>No Nodes to visualize yet</h2>
+          <p>Once accepted Nodes are indexed in <code>index.json</code>, their mycelium links will appear here.</p>
+        </div>
+      </div>
+      <p class="muted graph-hint">Click any Node to open its detail page. Drag Nodes to rearrange.</p>
+    </section>
+  </main>
+
+  <script id="index-data" type="application/json">{{INDEX_JSON}}</script>
+  <script src="assets/graph.js"></script>
+</body>
+</html>

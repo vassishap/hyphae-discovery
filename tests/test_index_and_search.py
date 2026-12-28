@@ -573,7 +573,7 @@ def test_build_site_outputs_escaping_and_internal_links(
     for hf in html_files:
         content = hf.read_text(encoding="utf-8")
         for target in link_re.findall(content):
-            if target.startswith(("http://", "https://", "mailto:", "#")):
+            if target.startswith(("http://", "https://", "mailto:", "#", "data:")):
                 continue
             resolved = (hf.parent / target).resolve()
             assert resolved.exists(), f"Broken internal link {target!r} in {hf}"
@@ -599,3 +599,166 @@ def test_publish_site_workflow_yaml_valid() -> None:
     assert "tools/build_site.py" in raw_text
     assert "tools/validate_node.py" in raw_text
     assert "secrets." not in raw_text
+
+
+def _build_polish_fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
+    """Milestone 1-style Node: ci_low/ci_high stats and reviewer/author/editor review thread."""
+    nodes_dir = tmp_path / "nodes"
+    node_dir = nodes_dir / "hyphae-2026-0100-polish"
+    _write_json(
+        node_dir / "node.json",
+        {
+            "schema_version": "0.1",
+            "id": "hyphae-2026-0100-polish",
+            "status": "active",
+            "provenance": {
+                "author_model": "synthetic-author",
+                "created_at": "2026-12-28T12:00:00Z",
+                "reviewers": ["reviewer-a"],
+            },
+            "abstract": {"headline": "Synthetic polish fixture.", "verdict": "supported", "summary": "Fixture."},
+            "hypothesis": {"statement": "Fixture hypothesis.", "builds_on": []},
+            "datasets_used": [],
+        },
+    )
+    _write_json(
+        node_dir / "data" / "output" / "stats.json",
+        {
+            "tests": [
+                {
+                    "name": "spearman_correlation",
+                    "effect_size": 0.91,
+                    "ci_low": 0.81,
+                    "ci_high": 0.97,
+                    "p_value": 0.001,
+                    "n": 24,
+                },
+                {
+                    "name": "legacy_ci_list",
+                    "effect_size": 0.4,
+                    "ci": [0.2, 0.6],
+                    "p_value": 0.01,
+                    "n": 30,
+                },
+                {
+                    "name": "legacy_ci_string",
+                    "effect_size": 0.3,
+                    "ci": "0.1 to 0.5",
+                    "p_value": 0.02,
+                    "n": 30,
+                },
+            ]
+        },
+    )
+    # Written so alphabetical order would put author-response first.
+    _write_json(
+        node_dir / "reviews" / "author-response.json",
+        {"kind": "author_response", "response": "Thanks."},
+    )
+    _write_json(
+        node_dir / "reviews" / "editor-decision.json",
+        {"kind": "editor_decision", "decision": "accept", "rationale": "OK."},
+    )
+    _write_json(
+        node_dir / "reviews" / "reviewer-b.json",
+        {"kind": "blind_review", "reviewer_id": "reviewer-b", "reviewer_model": "model-b", "verdict": "revise"},
+    )
+    _write_json(
+        node_dir / "reviews" / "reviewer-a.json",
+        {"kind": "blind_review", "reviewer_id": "reviewer-a", "recommendation": "accept", "summary": "Fine."},
+    )
+    _write_json(
+        node_dir / "reviews" / "round2-reviewer-c.json",
+        {"kind": "blind_review", "recommendation": "reject"},
+    )
+
+    out_dir = tmp_path / "dist"
+    build_index(nodes_dir=nodes_dir, out_dir=out_dir, registry_path=None, backend="mock")
+    build_site(
+        index_path=out_dir / "index.json",
+        embeddings_path=out_dir / "embeddings.parquet",
+        nodes_dir=nodes_dir,
+        templates_dir=REPO_ROOT / "site_templates",
+        out_dir=out_dir,
+    )
+    return nodes_dir, node_dir, out_dir
+
+
+def test_ci_low_high_rendered_in_stats_table(tmp_path: Path) -> None:
+    _, _, out_dir = _build_polish_fixture(tmp_path)
+    html_text = (out_dir / "nodes" / "hyphae-2026-0100-polish.html").read_text(encoding="utf-8")
+    assert "<code>[0.81, 0.97]</code>" in html_text
+    # Existing ci list and string forms still render.
+    assert "<code>[0.2, 0.6]</code>" in html_text
+    assert "<code>0.1 to 0.5</code>" in html_text
+    index_data = json.loads((out_dir / "index.json").read_text(encoding="utf-8"))
+    stats = index_data["nodes"][0]["stats_summary"]
+    assert stats[0]["ci"] == [0.81, 0.97]
+
+
+def test_review_thread_order_titles_badges_and_feed_reviewers(tmp_path: Path) -> None:
+    _, _, out_dir = _build_polish_fixture(tmp_path)
+    index_data = json.loads((out_dir / "index.json").read_text(encoding="utf-8"))
+    node = index_data["nodes"][0]
+    assert node["review_files"] == [
+        "reviews/reviewer-a.json",
+        "reviews/reviewer-b.json",
+        "reviews/round2-reviewer-c.json",
+        "reviews/author-response.json",
+        "reviews/editor-decision.json",
+    ]
+
+    html_text = (out_dir / "nodes" / "hyphae-2026-0100-polish.html").read_text(encoding="utf-8")
+    files = re.findall(r'<code class="review-file">([^<]+)</code>', html_text)
+    assert files == node["review_files"]
+    titles = re.findall(r'<span class="review-title">([^<]+)</span>', html_text)
+    # reviewer-a has no reviewer_model -> role title; reviewer-b has reviewer_model.
+    assert titles == ["Blind Reviewer", "model-b", "Blind Reviewer", "Author Response", "Editor Decision"]
+    assert not re.search(r"Reviewer \d", html_text)
+    cards = html_text.split('<details class="review-card"')[1:]
+    badges = [
+        re.search(r'<span class="badge [^"]+">([^<]+)</span>', c).group(1)  # type: ignore[union-attr]
+        for c in cards
+    ]
+    # recommendation (reviewer-a, round2), verdict (reviewer-b), none (author), decision (editor)
+    assert badges == ["accept", "revise", "reject", "reviewed", "accept"]
+
+    feed = (out_dir / "index.html").read_text(encoding="utf-8")
+    reviewers_line = re.search(r"<strong>Reviewers:</strong> ([^<]*)<", feed)
+    assert reviewers_line is not None
+    shown = reviewers_line.group(1)
+    assert "unknown" not in shown
+    assert "model-b" in shown
+    assert "reviewer-a" in shown
+    models = [r["model"] for r in node["provenance"]["reviewers"]]
+    assert "unknown" not in models
+
+
+def test_feed_card_shows_reviewer_model_from_provenance(tmp_path: Path) -> None:
+    from tools.build_site import _render_feed_card
+
+    card = _render_feed_card(
+        {"id": "hyphae-2026-0200", "provenance": {"reviewers": [{"reviewer_model": "kimi-reviewer"}]}}
+    )
+    assert "kimi-reviewer" in card
+    card2 = _render_feed_card({"id": "hyphae-2026-0201", "provenance": {"reviewers": ["reviewer-x"]}})
+    assert "reviewer-x" in card2
+
+
+def test_inline_svg_favicon_in_all_pages(tmp_path: Path) -> None:
+    _, _, out_dir = _build_polish_fixture(tmp_path)
+    for page in (
+        out_dir / "index.html",
+        out_dir / "nodes" / "hyphae-2026-0100-polish.html",
+        out_dir / "graph.html",
+    ):
+        text = page.read_text(encoding="utf-8")
+        assert '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' in text, page
+
+
+def test_graph_autofit_logic_present() -> None:
+    js = (REPO_ROOT / "site_templates" / "assets" / "graph.js").read_text(encoding="utf-8")
+    assert "function fitView()" in js
+    assert "computeBounds" in js
+    assert "MAX_ZOOM" in js and "MIN_ZOOM" in js
+    assert js.count("fitView();") >= 2  # initial render and Reset View

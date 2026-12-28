@@ -1,0 +1,28 @@
+paper_ID,barcoding_region,n_complete,n_forest_complete,n_cropland_complete,n_clusters,n_varying_covariates,covariates_included,cov_type,status,exclusion_reason,beta,se
+Bahram_2020_AZ,ITSboth,71,67,4,68,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,-0.6264497325646489,0.9041402195177266
+Balami_2021_PJ,ITS2,15,10,5,12,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,0.0035475522034797424,0.5165328277316452
+Ballauff_2021_HI,ITS1,132,36,96,37,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,0.03319376116595818,0.21380500945825104
+Bao_2020_PB,ITS2,15,6,9,1,0,none_constant_within_study,HC1,included,,1.0005293913254838,0.3955186917317897
+Benucci_2019_EV,ITSboth,31,10,21,1,0,none_constant_within_study,HC1,included,,0.4881417335845528,0.3538152052144885
+Bissett_AAAA_2016,ITSboth,483,354,129,125,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,1.7395912383828458,0.24749127067632515
+Cowan_2022_AKY,ITSboth,212,203,9,207,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,0.2750176483252198,0.26772829630953415
+FernandezGonzalez_2020_JZ,ITS2,10,5,5,1,0,none_constant_within_study,HC1,included,,1.961138251224634,0.49028552599861525
+Froeslev_2019_CA74,ITS2,86,53,33,29,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,0.7524559427356767,0.36730397798908054
+George_2019_9BEA,ITS1,77,63,14,50,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,1.0819129230643512,0.32834390077574466
+Gschwend_2021_9214b,ITS2,300,150,150,20,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,3.372886273106565,0.2254999123740627
+Jiao_2018_19D7,ITS1,300,270,30,2,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,,excluded,rank-deficient design matrix (covariates collinear with is_cropland or each other),,
+Kerfahi_2016_19C8,ITS1,25,15,10,4,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,,excluded,rank-deficient design matrix (covariates collinear with is_cropland or each other),,
+Labouyrie_2023_BBS,ITSboth,597,275,322,597,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,2.5636449667015797,0.15182724000828673
+Mani_2026_CYU,ITSboth,8,4,4,8,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,0.04499234104309113,0.9539896047575122
+MerinoMartin_2021_4085,ITS2,9,6,3,3,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,,excluded,rank-deficient design matrix (covariates collinear with is_cropland or each other),,
+Mikryukov_2023_CEG,ITSboth,2181,2153,28,1910,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,1.6244227737398829,0.22594057146604724
+Mikryukov_2026_CZI,ITSboth,439,396,43,407,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,1.7300601950115957,0.19264561765775645
+Rao_2020_NW,ITS2,70,14,56,3,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,,excluded,rank-deficient design matrix (covariates collinear with is_cropland or each other),,
+Sene_2025_CRT,ITS2,6,6,0,1,0,none_constant_within_study,,excluded,"fewer than 2 complete-case samples in a habitat (n_forest=6, n_cropland=0)",,
+Singleton_2026_CYC,ITSboth,135,65,70,122,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,2.3798887941597338,0.6831578688682886
+Stenger_2025_CSK,ITS2,24,8,16,7,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,0.5992163389485932,0.596435301544654
+Tedersoo_2021_TJ,ITSboth,2209,2192,17,1890,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,cluster(coord_cluster_id),included,,2.4614814029403678,0.200960115906339
+Wang_2019_1D49,ITS1,18,12,6,3,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,,excluded,rank-deficient design matrix (covariates collinear with is_cropland or each other),,
+Wang_2021_KU,ITS1,18,6,12,4,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,,excluded,rank-deficient design matrix (covariates collinear with is_cropland or each other),,
+Yamauchi_2021_RO,ITS2,22,14,8,4,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,HC1,included,,0.14945450465704213,0.4195291885525968
+Zheng_2019_AAI,ITS1,15,9,6,2,3,chelsa_bio1_c;chelsa_bio12_mm;soilgrids_ph_0_5cm,,excluded,rank-deficient design matrix (covariates collinear with is_cropland or each other),,

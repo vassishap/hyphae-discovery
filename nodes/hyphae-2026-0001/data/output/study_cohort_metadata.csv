@@ -1,0 +1,28 @@
+paper_ID,barcoding_region,n_forest,n_cropland,continents_spanned,same_continent_pair,same_country_pair,n_shared_countries,median_nearest_opp_habitat_km,sequencing_platforms,platform_constant_within_study,n_soil_forest,n_topsoil_forest,n_soil_cropland,n_topsoil_cropland,sample_type_constant_within_study
+Bahram_2020_AZ,ITSboth,73,4,Europe,True,True,1,115.939,PacBio,True,73,0,4,0,True
+Balami_2021_PJ,ITS2,10,5,Asia,True,True,1,1.058,Illumina,True,10,0,5,0,True
+Ballauff_2021_HI,ITS1,36,96,Asia,True,True,1,28.628,Illumina,True,36,0,96,0,True
+Bao_2020_PB,ITS2,6,9,Asia,True,True,1,0.0,Illumina,True,6,0,9,0,True
+Benucci_2019_EV,ITSboth,10,21,Australia,True,True,1,0.0,Illumina,True,10,0,21,0,True
+Bissett_AAAA_2016,ITSboth,370,129,Australia,True,True,1,250.7,Illumina,True,370,0,129,0,True
+Cowan_2022_AKY,ITSboth,206,9,Africa,True,True,4,398.134,Illumina,True,206,0,9,0,True
+FernandezGonzalez_2020_JZ,ITS2,5,5,Europe,True,True,1,0.111,Illumina,True,5,0,5,0,True
+Froeslev_2019_CA74,ITS2,62,33,Europe,True,True,1,59.423,Illumina,True,62,0,33,0,True
+George_2019_9BEA,ITS1,66,18,Europe,True,True,1,14.118,Illumina,True,66,0,18,0,True
+Gschwend_2021_9214b,ITS2,150,150,Europe,True,True,1,24.838,Illumina,True,150,0,150,0,True
+Jiao_2018_19D7,ITS1,270,30,Asia,True,True,1,0.871,Illumina,True,270,0,30,0,True
+Kerfahi_2016_19C8,ITS1,15,10,Asia,True,True,1,28.522,Illumina,True,15,0,10,0,True
+Labouyrie_2023_BBS,ITSboth,275,326,Asia;Europe,True,True,20,84.809,PacBio,True,275,0,326,0,True
+Mani_2026_CYU,ITSboth,4,4,Asia,True,True,1,322.323,PacBio,True,4,0,4,0,True
+MerinoMartin_2021_4085,ITS2,6,3,Europe,True,True,1,0.688,Illumina,True,6,0,3,0,True
+Mikryukov_2023_CEG,ITSboth,2287,29,Africa;Asia;Australia;Europe;North America;South America,True,True,5,392.199,PacBio,True,2287,0,29,0,True
+Mikryukov_2026_CZI,ITSboth,412,52,Africa;Asia;Australia;Europe;North America;South America,True,True,6,2626.039,PacBio,True,412,0,52,0,True
+Rao_2020_NW,ITS2,14,56,North America,True,True,1,1.685,Illumina,True,14,0,56,0,True
+Sene_2025_CRT,ITS2,6,6,Africa,True,False,0,5660.742,Illumina,True,6,0,6,0,True
+Singleton_2026_CYC,ITSboth,76,88,Europe,True,True,1,14.657,PacBio,True,76,0,88,0,True
+Stenger_2025_CSK,ITS2,8,16,Australia,True,True,1,0.26,Illumina,True,8,0,16,0,True
+Tedersoo_2021_TJ,ITSboth,2323,17,Africa;Asia;Australia;Europe;North America;South America,True,True,1,936.827,PacBio,True,2323,0,17,0,True
+Wang_2019_1D49,ITS1,12,6,Asia,True,True,1,5.988,Illumina,True,12,0,6,0,True
+Wang_2021_KU,ITS1,6,12,Asia,True,True,1,0.864,IonTorrent,True,6,0,12,0,True
+Yamauchi_2021_RO,ITS2,14,8,South America,True,True,1,3.891,Illumina,True,14,0,8,0,True
+Zheng_2019_AAI,ITS1,9,6,Europe,True,True,1,0.0,Illumina,True,9,0,6,0,True

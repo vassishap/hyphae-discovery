@@ -36,19 +36,21 @@ import pandas as pd
 
 EXACT_DUPLICATE_GENERA = ("Adelolecia", "Echinoascotheca", "Phialophoropsis")
 CONFLICTING_HOMONYMS = ("Campanulospora", "Caudospora", "Paranectriella")
+TOP5_PATHOGEN_GENERA = (
+    "Fusarium",
+    "Alternaria",
+    "Gibellulopsis",
+    "Dactylonectria",
+    "Ilyonectria",
+)
 
 KEPT_MANIPULATED = ("NO",)
 KEPT_SAMPLE_TYPES = ("soil", "topsoil")
 KEPT_ENV_TYPES = ("forest", "cropland")
 MIN_GENUS_ASSIGNED_READS = 1000
+RAREFACTION_DEPTH = 1000
+RAREFACTION_SEED = 20260001
 
-EXACT_DUPLICATE_GENERA = ("Adelolecia", "Echinoascotheca", "Phialophoropsis")
-CONFLICTING_HOMONYMS = ("Campanulospora", "Caudospora", "Paranectriella")
-
-KEPT_MANIPULATED = ("NO",)
-KEPT_SAMPLE_TYPES = ("soil", "topsoil")
-KEPT_ENV_TYPES = ("forest", "cropland")
-MIN_GENUS_ASSIGNED_READS = 1000
 
 def fold_ascii(text: str) -> str:
     return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
@@ -100,7 +102,6 @@ def load_fungaltraits(ft_path: Path) -> dict[str, Any]:
     assert diacritic_no_twin["GENUS_ASCII"].nunique() == len(diacritic_no_twin), (
         "Unintended collision among diacritic-only genera!"
     )
-    # Track all 13 diacritic genera and their ASCII forms for diagnostics
     diacritic_map = dict(zip(diacritic_df["GENUS_ASCII"], diacritic_df["GENUS"]))
     fallback_map = dict(zip(diacritic_no_twin["GENUS_ASCII"], diacritic_no_twin["GENUS"]))
 
@@ -109,15 +110,27 @@ def load_fungaltraits(ft_path: Path) -> dict[str, Any]:
         (ft_clean["primary_lifestyle"] == "plant_pathogen")
         | (ft_clean["Secondary_lifestyle"] == "plant_pathogen")
     ]
+    ecm_rows = ft_clean[ft_clean["primary_lifestyle"] == "ectomycorrhizal"]
 
-    primary_pp_exact = set(primary_pp_rows["GENUS"])
-    broad_pp_exact = set(broad_pp_rows["GENUS"])
-    primary_pp = primary_pp_exact | {
-        asc for asc, canon in fallback_map.items() if canon in primary_pp_exact
-    }
-    broad_pp = broad_pp_exact | {
-        asc for asc, canon in fallback_map.items() if canon in broad_pp_exact
-    }
+    sap_lifestyles = sorted(
+        {
+            str(v)
+            for v in ft_clean["primary_lifestyle"].dropna().unique()
+            if str(v).endswith("saprotroph")
+        }
+    )
+    sap_rows = ft_clean[ft_clean["primary_lifestyle"].isin(sap_lifestyles)]
+
+    def expand_with_ascii(exact_set: set[str]) -> set[str]:
+        return exact_set | {
+            asc for asc, canon in fallback_map.items() if canon in exact_set
+        }
+
+    primary_pp = expand_with_ascii(set(primary_pp_rows["GENUS"]))
+    broad_pp = expand_with_ascii(set(broad_pp_rows["GENUS"]))
+    ecm_genera = expand_with_ascii(set(ecm_rows["GENUS"]))
+    sap_genera = expand_with_ascii(set(sap_rows["GENUS"]))
+
     ascii_to_canonical = {g: g for g in ft_clean["GENUS"]}
     for asc, canon in fallback_map.items():
         ascii_to_canonical[asc] = canon
@@ -135,8 +148,13 @@ def load_fungaltraits(ft_path: Path) -> dict[str, Any]:
         "ascii_to_canonical": ascii_to_canonical,
         "primary_pp": primary_pp,
         "broad_pp": broad_pp,
+        "ecm_genera": ecm_genera,
+        "sap_genera": sap_genera,
+        "sap_lifestyles": sap_lifestyles,
         "n_primary_pp_canonical": int(len(primary_pp_rows)),
         "n_broad_pp_canonical": int(len(broad_pp_rows)),
+        "n_ecm_canonical": int(len(ecm_rows)),
+        "n_sap_canonical": int(len(sap_rows)),
     }
 
 
@@ -186,7 +204,7 @@ def sample_rasters(
             stdout=sys.stdout,
             stderr=sys.stderr,
         )
-        extracted = pd.read_csv(out_csv, float_precision="round_trip")
+        extracted = pd.read_csv(out_csv)
     extracted = extracted.sort_values("coord_id").reset_index(drop=True)
     if len(extracted) != len(coords_df) or not np.array_equal(
         extracted["coord_id"].to_numpy(), coords_df["coord_id"].to_numpy()
@@ -229,12 +247,9 @@ def main() -> None:
 
     meta_path = data_root / "globalfungi" / "GlobalFungi_6_sample_metadata.txt.gz"
     abund_path = (
-        data_root
-        / "globalfungi"
-        / "GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz"
+        data_root / "globalfungi" / "GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz"
     )
     ft_path = data_root / "fungaltraits" / "FungalTraits_1.2.csv"
-
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     print("1. Loading official FungalTraits_1.2.csv (CP1252)...", flush=True)
@@ -242,12 +257,20 @@ def main() -> None:
     ft_info = load_fungaltraits(ft_path)
     primary_pp: set[str] = ft_info["primary_pp"]
     broad_pp: set[str] = ft_info["broad_pp"]
+    ecm_genera: set[str] = ft_info["ecm_genera"]
+    sap_genera: set[str] = ft_info["sap_genera"]
+    sap_lifestyles: list[str] = ft_info["sap_lifestyles"]
     diacritic_map: dict[str, str] = ft_info["diacritic_map"]
     ascii_to_canonical: dict[str, str] = ft_info["ascii_to_canonical"]
     print(
-        f"   SHA256={ft_sha}, rows={ft_info['total_rows']}, unique_genera={ft_info['unique_genera']}, "
-        f"primary_pp={ft_info['n_primary_pp_canonical']}, broad_pp={ft_info['n_broad_pp_canonical']}, "
-        f"diacritic_genera={ft_info['diacritic_count']} ({ft_info['diacritic_pp_count']} primary PP)",
+        f"   SHA256={ft_sha}, rows={ft_info['total_rows']}, "
+        f"unique_genera={ft_info['unique_genera']}, "
+        f"primary_pp={ft_info['n_primary_pp_canonical']}, "
+        f"broad_pp={ft_info['n_broad_pp_canonical']}, "
+        f"ecm={ft_info['n_ecm_canonical']}, "
+        f"saprotroph={ft_info['n_sap_canonical']} ({len(sap_lifestyles)} lifestyles: {sap_lifestyles}), "
+        f"diacritic_genera={ft_info['diacritic_count']} "
+        f"({ft_info['diacritic_pp_count']} primary PP)",
         flush=True,
     )
 
@@ -277,9 +300,12 @@ def main() -> None:
     other_reads = defaultdict(int)
     pp_pri_reads = defaultdict(int)
     pp_brd_reads = defaultdict(int)
+    ecm_reads = defaultdict(int)
+    sap_reads = defaultdict(int)
     caud_reads = defaultdict(int)
     camp_reads = defaultdict(int)
     para_reads = defaultdict(int)
+    top5_reads = {g: defaultdict(int) for g in TOP5_PATHOGEN_GENERA}
     n_genera = defaultdict(int)
     n_pp_pri_genera = defaultdict(int)
     n_pp_brd_genera = defaultdict(int)
@@ -316,12 +342,18 @@ def main() -> None:
                 if item in broad_pp:
                     pp_brd_reads[sid] += val
                     n_pp_brd_genera[sid] += 1
+                if item in ecm_genera:
+                    ecm_reads[sid] += val
+                if item in sap_genera:
+                    sap_reads[sid] += val
                 if item == "Caudospora":
                     caud_reads[sid] += val
                 elif item == "Campanulospora":
                     camp_reads[sid] += val
                 elif item == "Paranectriella":
                     para_reads[sid] += val
+                elif item in top5_reads:
+                    top5_reads[item][sid] += val
 
     print(
         f"   Streamed {total_abund_rows} rows in {time.time() - t_stream:.1f}s, "
@@ -334,32 +366,43 @@ def main() -> None:
     cand["total_fungal_reads"] = cand["genus_assigned_reads"] + cand["other_fungal_reads"]
     cand["pp_primary_reads"] = cand["sample_ID"].map(pp_pri_reads).fillna(0).astype(np.int64)
     cand["pp_broad_reads"] = cand["sample_ID"].map(pp_brd_reads).fillna(0).astype(np.int64)
+    cand["ecm_reads"] = cand["sample_ID"].map(ecm_reads).fillna(0).astype(np.int64)
+    cand["genus_assigned_non_ecm_reads"] = cand["genus_assigned_reads"] - cand["ecm_reads"]
+    cand["saprotroph_reads"] = cand["sample_ID"].map(sap_reads).fillna(0).astype(np.int64)
     cand["caudospora_reads"] = cand["sample_ID"].map(caud_reads).fillna(0).astype(np.int64)
     cand["campanulospora_reads"] = cand["sample_ID"].map(camp_reads).fillna(0).astype(np.int64)
     cand["paranectriella_reads"] = cand["sample_ID"].map(para_reads).fillna(0).astype(np.int64)
+    for g in TOP5_PATHOGEN_GENERA:
+        cand[f"{g.lower()}_reads"] = cand["sample_ID"].map(top5_reads[g]).fillna(0).astype(np.int64)
     cand["n_genera_detected"] = cand["sample_ID"].map(n_genera).fillna(0).astype(np.int64)
     cand["n_pp_primary_genera"] = cand["sample_ID"].map(n_pp_pri_genera).fillna(0).astype(np.int64)
     cand["n_pp_broad_genera"] = cand["sample_ID"].map(n_pp_brd_genera).fillna(0).astype(np.int64)
 
     qual = cand[cand["genus_assigned_reads"] >= MIN_GENUS_ASSIGNED_READS].copy()
     n_qual_total = int(len(qual))
-    n_qual_papers = int(qual["paper_ID"].nunique())
     n_qual_forest = int((qual["environment_type"] == "forest").sum())
     n_qual_cropland = int((qual["environment_type"] == "cropland").sum())
+    n_qual_papers = int(qual["paper_ID"].nunique())
     n_qual_forest_papers = int(qual.loc[qual["environment_type"] == "forest", "paper_ID"].nunique())
-    n_qual_cropland_papers = int(qual.loc[qual["environment_type"] == "cropland", "paper_ID"].nunique())
+    n_qual_cropland_papers = int(
+        qual.loc[qual["environment_type"] == "cropland", "paper_ID"].nunique()
+    )
 
     env_by_paper = qual.groupby("paper_ID")["environment_type"].nunique()
     paired_papers = sorted(env_by_paper[env_by_paper == 2].index.tolist())
-    paired = qual[qual["paper_ID"].isin(paired_papers)].copy()
-    paired = paired.sort_values(["paper_ID", "environment_type", "sample_ID"]).reset_index(drop=True)
+    paired = (
+        qual[qual["paper_ID"].isin(paired_papers)]
+        .sort_values(["paper_ID", "environment_type", "sample_ID"])
+        .reset_index(drop=True)
+    )
 
     n_paired_studies = len(paired_papers)
     n_paired_samples = int(len(paired))
     n_paired_forest = int((paired["environment_type"] == "forest").sum())
     n_paired_cropland = int((paired["environment_type"] == "cropland").sum())
     print(
-        f"   Qualifying (>=1000 reads): {n_qual_total} samples ({n_qual_forest} forest in {n_qual_forest_papers} papers, "
+        f"   Qualifying (>={MIN_GENUS_ASSIGNED_READS} reads): {n_qual_total} samples "
+        f"({n_qual_forest} forest in {n_qual_forest_papers} papers, "
         f"{n_qual_cropland} cropland in {n_qual_cropland_papers} papers; {n_qual_papers} total papers).",
         flush=True,
     )
@@ -371,11 +414,22 @@ def main() -> None:
 
     paired["pp_primary_share"] = paired["pp_primary_reads"] / paired["genus_assigned_reads"]
     paired["pp_broad_share"] = paired["pp_broad_reads"] / paired["genus_assigned_reads"]
-    paired["pp_primary_share_all_fungal"] = paired["pp_primary_reads"] / paired["total_fungal_reads"]
+    paired["pp_primary_share_all_fungal"] = (
+        paired["pp_primary_reads"] / paired["total_fungal_reads"]
+    )
     paired["pp_primary_plus_caudospora_share"] = (
-        (paired["pp_primary_reads"] + paired["caudospora_reads"]) / paired["genus_assigned_reads"]
+        (paired["pp_primary_reads"] + paired["caudospora_reads"])
+        / paired["genus_assigned_reads"]
     )
     paired["pp_primary_genus_prop"] = paired["n_pp_primary_genera"] / paired["n_genera_detected"]
+    paired["pp_primary_non_ecm_share"] = np.where(
+        paired["genus_assigned_non_ecm_reads"] > 0,
+        paired["pp_primary_reads"] / paired["genus_assigned_non_ecm_reads"],
+        np.nan,
+    )
+    paired["pp_to_saprotroph_log_ratio"] = np.log(
+        (paired["pp_primary_reads"] + 0.5) / (paired["saprotroph_reads"] + 0.5)
+    )
 
     paired["latitude"] = pd.to_numeric(paired["latitude"], errors="coerce")
     paired["longitude"] = pd.to_numeric(paired["longitude"], errors="coerce")
@@ -401,6 +455,92 @@ def main() -> None:
         + paired["longitude"].round(2).map(lambda v: f"{v:.2f}" if pd.notna(v) else "NA")
     )
 
+    print(
+        "4. Computing per-genus pathogen breakdown, diacritic audit, and 1,000-read "
+        "hypergeometric rarefaction for paired cohort...",
+        flush=True,
+    )
+    t_rare = time.time()
+    paired_env_map = dict(zip(paired["sample_ID"], paired["environment_type"]))
+    paired_depth_map = dict(zip(paired["sample_ID"], paired["genus_assigned_reads"]))
+    track_genera = broad_pp | set(CONFLICTING_HOMONYMS) | set(diacritic_map.keys()) | set(diacritic_map.values())
+
+    g_forest_reads = defaultdict(int)
+    g_crop_reads = defaultdict(int)
+    g_forest_samples = defaultdict(int)
+    g_crop_samples = defaultdict(int)
+    g_forest_share_sum = defaultdict(float)
+    g_crop_share_sum = defaultdict(float)
+    diacritic_hits = defaultdict(lambda: {"gf6_spelling": "", "canonical_ft": "", "reads": 0, "samples": 0})
+    sample_genus_counts: dict[str, list[tuple[str, int]]] = defaultdict(list)
+
+    with gzip.open(abund_path, "rt", encoding="utf-8") as fh:
+        fh.readline()
+        for line in fh:
+            if line.startswith("sample_ID\t"):
+                continue
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) != 3:
+                continue
+            sid, item, val_str = parts
+            if sid not in paired_env_map:
+                continue
+            val = int(val_str)
+            if val <= 0 or item == "all_other_fungal_sequences":
+                continue
+
+            sample_genus_counts[sid].append((item, val))
+
+            if item in diacritic_map or item in diacritic_map.values():
+                key = fold_ascii(item)
+                d = diacritic_hits[key]
+                d["gf6_spelling"] = item
+                d["canonical_ft"] = ascii_to_canonical.get(item, item)
+                d["reads"] += val
+                d["samples"] += 1
+
+            if item in track_genera and (item in broad_pp or item in CONFLICTING_HOMONYMS):
+                canon = ascii_to_canonical.get(item, item)
+                share = val / paired_depth_map[sid]
+                if paired_env_map[sid] == "forest":
+                    g_forest_reads[canon] += val
+                    g_forest_samples[canon] += 1
+                    g_forest_share_sum[canon] += share
+                else:
+                    g_crop_reads[canon] += val
+                    g_crop_samples[canon] += 1
+                    g_crop_share_sum[canon] += share
+
+    # Deterministic multivariate hypergeometric rarefaction (without replacement)
+    # to 1,000 genus-assigned reads per sample in sorted sample_ID / genus order.
+    rng = np.random.default_rng(RAREFACTION_SEED)
+    rare_gen_richness: dict[str, int] = {}
+    rare_pp_richness: dict[str, int] = {}
+    for sid in sorted(paired_env_map.keys()):
+        items = sorted(sample_genus_counts[sid], key=lambda x: x[0])
+        counts = np.array([c for _, c in items], dtype=np.int64)
+        is_pp = np.array([g in primary_pp for g, _ in items], dtype=bool)
+        if int(counts.sum()) == RAREFACTION_DEPTH:
+            drawn = counts
+        else:
+            drawn = rng.multivariate_hypergeometric(counts, RAREFACTION_DEPTH)
+        present = drawn > 0
+        rare_gen_richness[sid] = int(present.sum())
+        rare_pp_richness[sid] = int((present & is_pp).sum())
+
+    paired["rarefied_genus_richness_1000"] = (
+        paired["sample_ID"].map(rare_gen_richness).astype(np.int64)
+    )
+    paired["rarefied_pp_primary_richness_1000"] = (
+        paired["sample_ID"].map(rare_pp_richness).astype(np.int64)
+    )
+    print(
+        f"   Completed pass 4 + hypergeometric rarefaction (depth={RAREFACTION_DEPTH}, "
+        f"seed={RAREFACTION_SEED}) in {time.time() - t_rare:.1f}s.",
+        flush=True,
+    )
+    print("   Diacritic-folded genus hits in paired cohort:", dict(diacritic_hits), flush=True)
+
     keep_cols = [
         "sample_ID",
         "paper_ID",
@@ -420,16 +560,28 @@ def main() -> None:
         "total_fungal_reads",
         "pp_primary_reads",
         "pp_broad_reads",
+        "ecm_reads",
+        "genus_assigned_non_ecm_reads",
+        "saprotroph_reads",
+        "fusarium_reads",
+        "alternaria_reads",
+        "gibellulopsis_reads",
+        "dactylonectria_reads",
+        "ilyonectria_reads",
         "caudospora_reads",
         "campanulospora_reads",
         "paranectriella_reads",
         "n_genera_detected",
         "n_pp_primary_genera",
         "n_pp_broad_genera",
+        "rarefied_genus_richness_1000",
+        "rarefied_pp_primary_richness_1000",
         "pp_primary_share",
         "pp_broad_share",
         "pp_primary_share_all_fungal",
         "pp_primary_plus_caudospora_share",
+        "pp_primary_non_ecm_share",
+        "pp_to_saprotroph_log_ratio",
         "pp_primary_genus_prop",
         "gf_ph",
         "chelsa_bio1_c",
@@ -437,55 +589,6 @@ def main() -> None:
         "soilgrids_ph_0_5cm",
     ]
     out_samples = paired[keep_cols].copy()
-
-    print("4. Computing per-genus pathogen breakdown & diacritic audit for paired cohort...", flush=True)
-    paired_env_map = dict(zip(paired["sample_ID"], paired["environment_type"]))
-    paired_depth_map = dict(zip(paired["sample_ID"], paired["genus_assigned_reads"]))
-    track_genera = broad_pp | set(CONFLICTING_HOMONYMS) | set(diacritic_map.keys()) | set(diacritic_map.values())
-
-    g_forest_reads = defaultdict(int)
-    g_crop_reads = defaultdict(int)
-    g_forest_samples = defaultdict(int)
-    g_crop_samples = defaultdict(int)
-    g_forest_share_sum = defaultdict(float)
-    g_crop_share_sum = defaultdict(float)
-    diacritic_hits = defaultdict(lambda: {"gf6_spelling": "", "canonical_ft": "", "reads": 0, "samples": 0})
-
-    with gzip.open(abund_path, "rt", encoding="utf-8") as fh:
-        fh.readline()
-        for line in fh:
-            if line.startswith("sample_ID\t"):
-                continue
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) != 3:
-                continue
-            sid, item, val_str = parts
-            env = paired_env_map.get(sid)
-            if env is None or item not in track_genera:
-                continue
-            val = int(val_str)
-            if val <= 0:
-                continue
-            if item in diacritic_map or item in set(diacritic_map.values()):
-                canon = ascii_to_canonical.get(item, item)
-                rec = diacritic_hits[item]
-                rec["gf6_spelling"] = item
-                rec["canonical_ft"] = canon
-                rec["reads"] += val
-                rec["samples"] += 1
-            if item in broad_pp or item in CONFLICTING_HOMONYMS:
-                canon = ascii_to_canonical.get(item, item)
-                share = val / paired_depth_map[sid]
-                if env == "forest":
-                    g_forest_reads[canon] += val
-                    g_forest_samples[canon] += 1
-                    g_forest_share_sum[canon] += share
-                else:
-                    g_crop_reads[canon] += val
-                    g_crop_samples[canon] += 1
-                    g_crop_share_sum[canon] += share
-
-    print("   Diacritic-folded genus hits in paired cohort:", dict(diacritic_hits), flush=True)
 
     canonical_track = {ascii_to_canonical.get(g, g) for g in (broad_pp | set(CONFLICTING_HOMONYMS))}
     genus_rows = []
@@ -537,6 +640,7 @@ def main() -> None:
         {"stage": "paired_cohort_cropland", "samples": n_paired_cropland, "studies": n_paired_studies, "note": "Cropland samples in paired studies"},
         {"stage": "abund_repeated_headers_skipped", "samples": repeated_headers, "studies": 0, "note": "Repeated header lines skipped in GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz"},
         {"stage": "diacritic_folded_matches", "samples": sum(v["samples"] for v in diacritic_hits.values()), "studies": len(diacritic_hits), "note": diacritic_note},
+        {"stage": "saprotroph_primary_lifestyles", "samples": ft_info["n_sap_canonical"], "studies": len(sap_lifestyles), "note": ",".join(sap_lifestyles)},
     ]
     out_summary = pd.DataFrame(summary_rows)
 
@@ -567,16 +671,28 @@ def main() -> None:
         "total_fungal_reads": "reads",
         "pp_primary_reads": "reads",
         "pp_broad_reads": "reads",
+        "ecm_reads": "reads",
+        "genus_assigned_non_ecm_reads": "reads",
+        "saprotroph_reads": "reads",
+        "fusarium_reads": "reads",
+        "alternaria_reads": "reads",
+        "gibellulopsis_reads": "reads",
+        "dactylonectria_reads": "reads",
+        "ilyonectria_reads": "reads",
         "caudospora_reads": "reads",
         "campanulospora_reads": "reads",
         "paranectriella_reads": "reads",
         "n_genera_detected": "genera",
         "n_pp_primary_genera": "genera",
         "n_pp_broad_genera": "genera",
+        "rarefied_genus_richness_1000": "genera",
+        "rarefied_pp_primary_richness_1000": "genera",
         "pp_primary_share": "proportion",
         "pp_broad_share": "proportion",
         "pp_primary_share_all_fungal": "proportion",
         "pp_primary_plus_caudospora_share": "proportion",
+        "pp_primary_non_ecm_share": "proportion",
+        "pp_to_saprotroph_log_ratio": "log_ratio",
         "pp_primary_genus_prop": "proportion",
         "gf_ph": "pH",
         "chelsa_bio1_c": "degC",
@@ -609,8 +725,11 @@ def main() -> None:
         "source_note": (
             "Generated by scripts/process/build_platinum_input.py from GlobalFungi 6 "
             "(GlobalFungi_6_sample_metadata.txt.gz + GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz), "
-            f"official FungalTraits_1.2.csv (CP1252, sha256={ft_sha}, NFKD ASCII folding for 13 diacritic genera), "
-            "CHELSA v2.1 (bio1, bio12 1981-2010 COGs), and SoilGrids v2.0 (phh2o_0-5cm_mean.vrt)."
+            f"official FungalTraits_1.2.csv (CP1252, sha256={ft_sha}, NFKD ASCII folding for 13 diacritic genera; "
+            f"ECM primary_lifestyle=='ectomycorrhizal' [{ft_info['n_ecm_canonical']} genera]; "
+            f"saprotroph primary_lifestyle in {sap_lifestyles} [{ft_info['n_sap_canonical']} genera]), "
+            "CHELSA v2.1 (bio1, bio12 1981-2010 COGs), SoilGrids v2.0 (phh2o_0-5cm_mean.vrt), "
+            f"and deterministic hypergeometric rarefaction to {RAREFACTION_DEPTH} reads (seed={RAREFACTION_SEED})."
         ),
     }
 
@@ -633,11 +752,15 @@ def main() -> None:
           round(float(out_samples["soilgrids_ph_0_5cm"].median()), 2),
           round(float(out_samples["soilgrids_ph_0_5cm"].max()), 2),
           int(out_samples["soilgrids_ph_0_5cm"].isna().sum()))
+    print("zero non-ECM reads samples:", int((out_samples["genus_assigned_non_ecm_reads"] == 0).sum()),
+          "median ECM share forest:", round(float((out_samples.loc[out_samples["environment_type"] == "forest", "ecm_reads"] / out_samples.loc[out_samples["environment_type"] == "forest", "genus_assigned_reads"]).median()), 4),
+          "cropland:", round(float((out_samples.loc[out_samples["environment_type"] == "cropland", "ecm_reads"] / out_samples.loc[out_samples["environment_type"] == "cropland", "genus_assigned_reads"]).median()), 4))
+    print("rarefied pp richness (1000 reads) median forest/cropland:",
+          float(out_samples.loc[out_samples["environment_type"] == "forest", "rarefied_pp_primary_richness_1000"].median()),
+          float(out_samples.loc[out_samples["environment_type"] == "cropland", "rarefied_pp_primary_richness_1000"].median()))
     print("Caudospora nonzero samples in paired cohort:",
           int((out_samples["caudospora_reads"] > 0).sum()),
           "total reads:", int(out_samples["caudospora_reads"].sum()))
-    print("Campanulospora nonzero:", int((out_samples["campanulospora_reads"] > 0).sum()),
-          "Paranectriella nonzero:", int((out_samples["paranectriella_reads"] > 0).sum()))
     print("Wrote:", samples_parquet, genera_parquet, summary_parquet, schema_path)
 
 

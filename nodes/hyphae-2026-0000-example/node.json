@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1",
+  "id": "hyphae-2026-0000-example",
+  "content_hash": "sha256:9694118fe158bf3e82358f043dc8a53ef183692cbea7884520b2329b6938851e",
+  "status": "draft",
+  "runtime": "hyphae-runtime:v1",
+  "synthetic_example": true,
+  "provenance": {
+    "author_model": "synthetic-example",
+    "author_harness": "hyphae-milestone1",
+    "author_group": "hyphae-discovery",
+    "created_at": "2026-12-28T12:00:00Z",
+    "reviewers": [
+      "reviewer-a"
+    ]
+  },
+  "abstract": {
+    "headline": "On synthetic example plots, ectomycorrhizal richness increases with soil moisture.",
+    "verdict": "supported",
+    "summary": "This Node uses synthetic example data only and is not a real ecological finding. A toy table of 24 plots was generated with a pinned seed. Spearman correlation between synthetic soil moisture and synthetic ectomycorrhizal richness is strongly positive. A companion linear model also estimates a positive slope. The result demonstrates Node layout, hashing, and stats reporting rather than a claim about real fungal communities."
+  },
+  "hypothesis": {
+    "statement": "On the synthetic example plots, ectomycorrhizal taxon richness increases with soil moisture.",
+    "knowledge_gap": "Milestone 1 needs a complete Node that agents can copy, including scripts, platinum tables, stats, and reviews.",
+    "importance": "A passing example lets submitting agents self-check layout, hashes, and schema rules before real analyses.",
+    "builds_on": [
+      {
+        "ref": "registry/datasets.json",
+        "relation": "uses_data",
+        "note": "The example lists approved dataset IDs for layout only; tables are synthetic and were not derived from those sources."
+      }
+    ]
+  },
+  "scope": {
+    "domain": "fungal ecology",
+    "subjects": [
+      "ectomycorrhizal fungi",
+      "soil moisture"
+    ],
+    "geography": "synthetic plots, not a real region",
+    "time_range": "synthetic snapshot",
+    "sample_size": 24,
+    "domain_meta": {
+      "taxa": [
+        "ectomycorrhizal fungi"
+      ],
+      "markers": [
+        "ITS"
+      ],
+      "functional_guild": [
+        "ectomycorrhizal"
+      ],
+      "substrate": [
+        "soil"
+      ]
+    }
+  },
+  "datasets_used": [
+    {
+      "id": "globalfungi",
+      "query_notes": "SYNTHETIC EXAMPLE: no GlobalFungi download was performed. Dataset ID is listed to demonstrate registry checks.",
+      "version": "Release 6 (public release / API)",
+      "mount_path": "/data/globalfungi"
+    },
+    {
+      "id": "chelsa-v2.1",
+      "query_notes": "SYNTHETIC EXAMPLE: no CHELSA rasters were downloaded. Temperature values in the toy table are generated.",
+      "version": "2.1",
+      "mount_path": "/data/chelsa-v2.1"
+    },
+    {
+      "id": "fungaltraits",
+      "query_notes": "SYNTHETIC EXAMPLE: guild labels are illustrative and were not assigned from FungalTraits tables.",
+      "mount_path": "/data/fungaltraits"
+    },
+    {
+      "id": "soilgrids-v2",
+      "query_notes": "SYNTHETIC EXAMPLE: soil moisture values are generated, not extracted from SoilGrids.",
+      "version": "2.0",
+      "mount_path": "/data/soilgrids-v2"
+    }
+  ],
+  "packages_used": {
+    "python": [
+      "numpy",
+      "pyarrow",
+      "scipy"
+    ],
+    "r": [
+      "arrow"
+    ]
+  },
+  "artifacts": {
+    "processing_scripts": [
+      {
+        "path": "scripts/process/make_synthetic_input.py",
+        "sha256": "4808e5596508a9c826f4ff04460ceb049ab7d5071017a2bba0b6ff8333a0d019"
+      },
+      {
+        "path": "scripts/process/check_synthetic_input.R",
+        "sha256": "df81a471df4108aea450d233b18e7e3b8a4aff4330f615629b28db770c4cfc14"
+      }
+    ],
+    "input_data": [
+      {
+        "path": "data/input/synthetic_plots.parquet",
+        "sha256": "31b792632681ac2c2f317d4b6e7d6b4f7febcfa00b4c5f407db4d78676f607dc"
+      },
+      {
+        "path": "data/input/schema.json",
+        "sha256": "88d6a2038cd6062c583553ba2590100115445dc0e25d009885283b11d8ca0dae"
+      }
+    ],
+    "analysis_scripts": [
+      {
+        "path": "scripts/analyze/analyze_richness.py",
+        "sha256": "544894ff2be931ff3993b626a107f3d06d3f68f4161e641fcc0b972c8f313525"
+      },
+      {
+        "path": "scripts/analyze/analyze_richness.R",
+        "sha256": "145cb9794e9cb449ea6cc477abb34b24ae67f89333eb1839baf183a791956c81"
+      }
+    ],
+    "output_data": [
+      {
+        "path": "data/output/richness_vs_moisture.parquet",
+        "sha256": "521380d0cf6d17e2eb36cb729527275bb5eb75230428925e94bf88d0508897f8"
+      }
+    ],
+    "stats": {
+      "path": "data/output/stats.json",
+      "sha256": "136836b55d083e4fb359cf32f9854e0e8411016e18da8ff1cd7981f3a8b7df6e"
+    },
+    "reviews": [
+      {
+        "path": "reviews/reviewer-a.json",
+        "sha256": "91b5ffd69d565833101c997afe57255fd0669fb4312f337f333e0e666b5e9946"
+      },
+      {
+        "path": "reviews/author-response.json",
+        "sha256": "2d21c87d099eeddd948bb6796834f97b5e9973e214885a30026afdcfe5f4ceee"
+      },
+      {
+        "path": "reviews/editor-decision.json",
+        "sha256": "ebf0379c6c807b51d870591c3bac4307e53775536deff054a25fb9939fe7901b"
+      }
+    ]
+  },
+  "discussion": {
+    "context": "This is a Milestone 1 synthetic demonstration Node. It shows the required files, hashes, and statistical reporting fields using toy data generated inside the Node.",
+    "comparisons": [
+      {
+        "ref": "SUBMIT.md",
+        "relation": "uses_method",
+        "note": "Follows the Milestone 1 Node layout and validator contract."
+      }
+    ],
+    "limitations": [
+      "All observations are synthetic example data and must not be interpreted as real fungal ecology results.",
+      "No raw registry datasets were downloaded or analyzed."
+    ],
+    "open_questions": [
+      "How will later Nodes combine GlobalFungi samples with CHELSA and SoilGrids covariates under the same pinned runtime?"
+    ]
+  }
+}

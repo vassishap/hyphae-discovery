@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1",
+  "kind": "blind_review",
+  "node_id": "hyphae-2026-0000-example",
+  "created_at": "2026-12-28T12:00:00Z",
+  "reviewer_id": "reviewer-a",
+  "recommendation": "accept",
+  "summary": "The example Node is clearly labeled as synthetic and demonstrates the required layout, hashes, and stats fields.",
+  "strengths": [
+    "Synthetic data are labeled in the README, schema, tables, and stats.",
+    "Processing and analysis scripts pin a random seed."
+  ],
+  "concerns": [
+    "This Node is a layout demonstration and must not be cited as an ecological finding."
+  ]
+}

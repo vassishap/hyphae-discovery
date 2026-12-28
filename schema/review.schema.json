@@ -2,54 +2,284 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/vassishap/hyphae-discovery/schema/review.schema.json",
   "title": "Hyphae Node review artifact",
-  "description": "Blind reviewer reports, author responses, and editor decisions stored under reviews/*.json.",
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["schema_version", "kind", "node_id", "created_at"],
-  "properties": {
-    "schema_version": { "type": "string", "const": "0.1" },
-    "kind": {
-      "type": "string",
-      "enum": ["blind_review", "author_response", "editor_decision"]
-    },
-    "node_id": {
-      "type": "string",
-      "pattern": "^hyphae-[0-9]{4}-[0-9]{4}(-[a-z0-9-]+)?$"
-    },
-    "created_at": { "type": "string", "format": "date-time" },
-    "reviewer_id": { "type": "string", "minLength": 1 },
-    "recommendation": {
-      "type": "string",
-      "enum": ["accept", "revise", "reject"]
-    },
-    "summary": { "type": "string", "minLength": 1 },
-    "strengths": {
-      "type": "array",
-      "items": { "type": "string", "minLength": 1 }
-    },
-    "concerns": {
-      "type": "array",
-      "items": { "type": "string", "minLength": 1 }
-    },
-    "response": { "type": "string", "minLength": 1 },
-    "decision": {
-      "type": "string",
-      "enum": ["accept", "revise", "reject"]
-    },
-    "rationale": { "type": "string", "minLength": 1 }
-  },
-  "allOf": [
+  "description": "Blind reviewer reports, author responses, and editor decisions stored under reviews/*.json. Accepts the Milestone 1 review artifacts (schema_version 0.1) and rubric-v1 blind reviewer reports (rubric/v1.md output format).",
+  "anyOf": [
     {
-      "if": { "properties": { "kind": { "const": "blind_review" } }, "required": ["kind"] },
-      "then": { "required": ["reviewer_id", "recommendation", "summary", "strengths", "concerns"] }
+      "$ref": "#/$defs/milestone1_review_artifact"
     },
     {
-      "if": { "properties": { "kind": { "const": "author_response" } }, "required": ["kind"] },
-      "then": { "required": ["response"] }
-    },
-    {
-      "if": { "properties": { "kind": { "const": "editor_decision" } }, "required": ["kind"] },
-      "then": { "required": ["decision", "rationale"] }
+      "$ref": "#/$defs/rubric_v1_blind_review"
     }
-  ]
+  ],
+  "$defs": {
+    "milestone1_review_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "node_id",
+        "created_at"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "blind_review",
+            "author_response",
+            "editor_decision"
+          ]
+        },
+        "node_id": {
+          "type": "string",
+          "pattern": "^hyphae-[0-9]{4}-[0-9]{4}(-[a-z0-9-]+)?$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recommendation": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "revise",
+            "reject"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "concerns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "revise",
+            "reject"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "blind_review"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "reviewer_id",
+              "recommendation",
+              "summary",
+              "strengths",
+              "concerns"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "author_response"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "response"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "editor_decision"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision",
+              "rationale"
+            ]
+          }
+        }
+      ]
+    },
+    "rubric_v1_criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rating",
+        "evidence",
+        "required_fix"
+      ],
+      "properties": {
+        "rating": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "minor",
+            "major"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_fix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rubric_v1_blind_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rubric_version",
+        "reviewer_model",
+        "criteria",
+        "falsification_check",
+        "evidence_strength",
+        "verdict",
+        "escalate_to_human",
+        "escalation_reason",
+        "summary"
+      ],
+      "properties": {
+        "rubric_version": {
+          "type": "string",
+          "const": "v1"
+        },
+        "reviewer_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criteria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "hypothesis_grounding",
+            "data_scope_validity",
+            "methods_stats_rigor",
+            "reproducibility_consistency",
+            "claim_calibration",
+            "context_limitations"
+          ],
+          "properties": {
+            "hypothesis_grounding": {
+              "$ref": "#/$defs/rubric_v1_criterion"
+            },
+            "data_scope_validity": {
+              "$ref": "#/$defs/rubric_v1_criterion"
+            },
+            "methods_stats_rigor": {
+              "$ref": "#/$defs/rubric_v1_criterion"
+            },
+            "reproducibility_consistency": {
+              "$ref": "#/$defs/rubric_v1_criterion"
+            },
+            "claim_calibration": {
+              "$ref": "#/$defs/rubric_v1_criterion"
+            },
+            "context_limitations": {
+              "$ref": "#/$defs/rubric_v1_criterion"
+            }
+          }
+        },
+        "falsification_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alternative_explanation",
+            "addressed_by_node"
+          ],
+          "properties": {
+            "alternative_explanation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "addressed_by_node": {
+              "type": "boolean"
+            }
+          }
+        },
+        "evidence_strength": {
+          "type": "string",
+          "enum": [
+            "compelling",
+            "solid",
+            "incomplete",
+            "inadequate"
+          ]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "revise",
+            "reject"
+          ]
+        },
+        "escalate_to_human": {
+          "type": "boolean"
+        },
+        "escalation_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
 }

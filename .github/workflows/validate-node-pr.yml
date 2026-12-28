@@ -27,8 +27,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install jsonschema==4.26.0 pytest==9.2.0
 
-      - name: Run validator unit tests
-        run: python -m pytest -q tests/test_validate_node.py
+      - name: Run validator and review tool tests
+        run: python -m pytest -q tests/test_validate_node.py tests/test_review_tools.py
 
       - name: Validate every Node under nodes/
         run: |

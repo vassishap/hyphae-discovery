@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Statistical analysis for Hyphae Node hyphae-2026-0002.
+"""Statistical analysis for Hyphae Node hyphae-2026-0002 (Round 1 revision).
 
 Tests whether ectomycorrhizal (ECM) fungal read share differs between ITS2 and
-ITS1 within the same unmanipulated forest-soil samples in GlobalFungi v6, and
-whether the magnitude of the difference varies by sequencing platform or PCR
-primers.
+ITS1 subregions within the same full-ITS (ITSboth) unmanipulated forest-soil
+samples in GlobalFungi v6, and whether the magnitude of the difference varies
+by sequencing platform or PCR primers.
 
-Pre-registered primary test: study-level paired Wilcoxon signed-rank test on
+Pre-specified primary test: study-level paired Wilcoxon signed-rank test on
 per-study median (ECM_share_ITS2 - ECM_share_ITS1) across studies with >= 5
 paired samples, with Hodges-Lehmann pseudomedian and bootstrap 95% CI.
 The all-studies (n >= 1) version is also reported.
 
-Reads only data/input/ (plus nodes/hyphae-2026-0001/data/input/ for the
+Reads only data/input/ (plus an optional --node0001-parquet path for the
 cross-node overlap diagnostic) without modifying any input, and writes
 data/output/ tables and data/output/stats.json conforming strictly to
 schema/stats.schema.json. Zero hard-coded estimates or counts.
@@ -37,10 +37,12 @@ from statsmodels.regression.mixed_linear_model import MixedLM
 # Design constants (no hard-coded statistics or counts)
 RANDOM_SEED = 20260002
 BOOTSTRAP_N = 10000
+PERM_RESAMPLES = 99999
 CI_LEVEL = 0.95
 PRIMARY_MIN_STUDY_N = 5
 DEFAULT_LOGIT_EPS = 1e-4
 LOGIT_EPS_GRID = (1e-5, 1e-4, 1e-3)
+THRESHOLD_SENSITIVITY_GRID = (200, 500, 2000)
 TOP_K_ECM_GENERA = 5
 MIN_STRATUM_STUDIES = 4
 MIN_INTERPRETABLE_LEVEL_STUDIES = 3
@@ -88,6 +90,23 @@ def bootstrap_hl_ci(x: np.ndarray, seed: int, n_boot: int = BOOTSTRAP_N, level: 
     return float(lo), float(hi)
 
 
+def wilcoxon_exact_or_perm(arr: np.ndarray, perm_seed: int, zero_method: str = "wilcox") -> tuple[float, float, str]:
+    """Consistent exact signed-rank p-value when untied (wilcox), else permutation p-value."""
+    nz = arr[arr != 0.0]
+    if len(nz) == 0:
+        return 0.0, 1.0, "degenerate_all_zero"
+    has_ties = len(np.unique(np.abs(nz))) < len(nz)
+    if zero_method == "wilcox" and not has_ties:
+        res = stats.wilcoxon(arr, alternative="two-sided", zero_method="wilcox", method="exact")
+        return float(res.statistic), float(res.pvalue), "exact"
+    pm = stats.PermutationMethod(
+        n_resamples=PERM_RESAMPLES,
+        random_state=np.random.default_rng(perm_seed),
+    )
+    res = stats.wilcoxon(arr, alternative="two-sided", zero_method=zero_method, method=pm)
+    return float(res.statistic), float(res.pvalue), f"permutation(n_resamples={PERM_RESAMPLES}, seed={perm_seed})"
+
+
 def paired_wilcoxon_test(
     diffs: np.ndarray,
     seed: int,
@@ -95,6 +114,7 @@ def paired_wilcoxon_test(
     hypothesis: str,
     metric: str,
     extra_note: str = "",
+    zero_method: str = "wilcox",
 ) -> dict[str, Any]:
     arr = np.asarray(diffs, dtype=np.float64)
     arr = arr[~np.isnan(arr)]
@@ -104,17 +124,14 @@ def paired_wilcoxon_test(
     n_pos = int((arr > 0).sum())
     n_neg = int((arr < 0).sum())
     n_zero = int((arr == 0).sum())
-    if n_pos + n_neg == 0:
-        w_stat, p_val = 0.0, 1.0
-    else:
-        res = stats.wilcoxon(arr, alternative="two-sided", method="auto")
-        w_stat = float(res.statistic)
-        p_val = float(res.pvalue)
+    n_nz = n_pos + n_neg
+    w_stat, p_val, meth_label = wilcoxon_exact_or_perm(arr, perm_seed=seed + 100000, zero_method=zero_method)
     med = float(np.median(arr))
     mean = float(np.mean(arr))
     note = (
-        f"Two-sided Wilcoxon signed-rank W={w_stat:.4g}; median_diff={med:.6f}, "
-        f"mean_diff={mean:.6f}, positive={n_pos}/{n} (neg={n_neg}, zero={n_zero}); "
+        f"Two-sided Wilcoxon signed-rank (zero_method={zero_method}, method={meth_label}) "
+        f"W={w_stat:.4g}; median_diff={med:.6f}, mean_diff={mean:.6f}, "
+        f"nonzero={n_nz}/{n} (pos={n_pos}, neg={n_neg}, zero={n_zero}); "
         f"bootstrap 95% CI ({BOOTSTRAP_N} resamples, seed={seed})."
     )
     if extra_note:
@@ -154,7 +171,7 @@ def paired_one_sample_ttest(
     note = (
         f"Two-sided one-sample t-test t={float(t_res.statistic):.4f} (df={n - 1}), "
         f"SE={se:.6f}, SD={sd:.6f}, exp(mean)={math.exp(mean):.4f} "
-        f"(multiplicative change on logit-share scale)."
+        f"(odds ratio on the ECM share scale)."
     )
     if extra_note:
         note = f"{note} {extra_note}"
@@ -179,15 +196,16 @@ def fit_nested_lmm(
     group_col: str,
     vc_col: str,
     formula_rhs: str = "1",
+    re_formula: str = "1",
 ) -> dict[str, Any]:
-    """Fit statsmodels MixedLM (REML) with group random intercept + nested vc_col."""
+    """Fit statsmodels MixedLM (REML) with group RE + nested vc_col."""
     d = df.copy()
     d["_vc_nested"] = d[group_col].astype(str) + "__" + d[vc_col].astype(str)
     vc_formula = {"coord_001": "0 + C(_vc_nested)"}
     formula = f"{y_col} ~ {formula_rhs}"
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        mod = MixedLM.from_formula(formula, groups=group_col, re_formula="1", vc_formula=vc_formula, data=d)
+        mod = MixedLM.from_formula(formula, groups=group_col, re_formula=re_formula, vc_formula=vc_formula, data=d)
         fit = None
         used_method = "lbfgs"
         for method in ("lbfgs", "powell", "nm"):
@@ -203,12 +221,13 @@ def fit_nested_lmm(
             except Exception:
                 continue
     if fit is None:
-        raise RuntimeError(f"MixedLM failed for formula={formula}")
+        raise RuntimeError(f"MixedLM failed for formula={formula}, re_formula={re_formula}")
 
     resid = np.asarray(fit.resid, dtype=np.float64)
     kurt = float(stats.kurtosis(resid, fisher=True))
     skew = float(stats.skew(resid))
     tau2_group = float(fit.cov_re.iloc[0, 0])
+    tau2_slope = float(fit.cov_re.iloc[1, 1]) if fit.cov_re.shape[0] > 1 else float("nan")
     tau2_vc = float(fit.vcomp[0]) if len(fit.vcomp) > 0 else 0.0
     sigma2_resid = float(fit.scale)
 
@@ -228,7 +247,7 @@ def fit_nested_lmm(
                 "ci_low": lo,
                 "ci_high": hi,
                 "p_value": p,
-                "exp_beta": float(math.exp(b)) if abs(b) < 50 else float("nan"),
+                "odds_ratio": float(math.exp(b)) if abs(b) < 50 else float("nan"),
             }
         )
 
@@ -236,17 +255,44 @@ def fit_nested_lmm(
         "fit": fit,
         "converged": bool(fit.converged),
         "optimizer": used_method,
+        "re_formula": re_formula,
         "n_obs": int(len(d)),
         "n_groups": int(d[group_col].nunique()),
         "n_vc_clusters": int(d["_vc_nested"].nunique()),
         "tau2_group": tau2_group,
         "tau_group": math.sqrt(max(tau2_group, 0.0)),
+        "tau2_slope": tau2_slope,
+        "tau_slope": math.sqrt(max(tau2_slope, 0.0)) if not math.isnan(tau2_slope) else float("nan"),
         "tau2_vc": tau2_vc,
         "sigma2_resid": sigma2_resid,
         "resid_excess_kurtosis": kurt,
         "resid_skewness": skew,
         "fe_rows": fe_rows,
     }
+
+
+def fit_depth_within_between_lmm(
+    df: pd.DataFrame,
+    y_col: str,
+    x_col: str,
+    group_col: str = "paper_ID",
+    vc_col: str = "coord_001",
+) -> dict[str, Any]:
+    """Within/between-study decomposition + by-study random slope for x_within."""
+    d = df.dropna(subset=[y_col, x_col]).copy()
+    st_means = d.groupby(group_col)[x_col].transform("mean")
+    d["x_between"] = st_means
+    d["x_within"] = d[x_col] - st_means
+    res = fit_nested_lmm(
+        d,
+        y_col=y_col,
+        group_col=group_col,
+        vc_col=vc_col,
+        formula_rhs="1 + x_within + x_between",
+        re_formula="~x_within",
+    )
+    res["n_dropped_na"] = int(len(df) - len(d))
+    return res
 
 
 def wald_moderator_test(fit_obj: Any, prefix: str) -> dict[str, Any]:
@@ -325,11 +371,11 @@ def bh_fdr(p_values: list[float]) -> list[float]:
     return [float(v) for v in out]
 
 
-def build_connected_components(df: pd.DataFrame) -> tuple[set[str], dict[str, str], list[list[str]]]:
-    c_papers = df.groupby("coord_exact")["paper_ID"].nunique()
+def build_connected_components(df: pd.DataFrame, coord_col: str) -> tuple[set[str], dict[str, str], list[list[str]]]:
+    c_papers = df.groupby(coord_col)["paper_ID"].nunique()
     shared_coords = set(c_papers[c_papers > 1].index)
     adj: dict[str, set[str]] = defaultdict(set)
-    for _, grp in df[df["coord_exact"].isin(shared_coords)].groupby("coord_exact"):
+    for _, grp in df[df[coord_col].isin(shared_coords)].groupby(coord_col):
         ps = sorted(grp["paper_ID"].unique())
         for a in ps:
             for b in ps:
@@ -358,21 +404,43 @@ def build_connected_components(df: pd.DataFrame) -> tuple[set[str], dict[str, st
     return shared_coords, paper_to_cluster, comps
 
 
-def format_level_counts(df: pd.DataFrame, col: str) -> tuple[str, list[str]]:
+def format_level_counts(df: pd.DataFrame, col: str, unit_col: str = "paper_ID", unit_label: str = "studies") -> tuple[str, list[str]]:
     parts = []
     low_levels = []
     for lvl, grp in df.groupby(col, sort=True):
-        n_st = int(grp["paper_ID"].nunique())
+        n_u = int(grp[unit_col].nunique())
         n_sa = int(len(grp))
-        parts.append(f"{lvl}: {n_st} studies ({n_sa} samples)")
-        if n_st < MIN_INTERPRETABLE_LEVEL_STUDIES:
-            low_levels.append(f"{lvl} ({n_st} study/studies, {n_sa} samples)")
+        parts.append(f"{lvl}: {n_u} {unit_label} ({n_sa} samples)")
+        if n_u < MIN_INTERPRETABLE_LEVEL_STUDIES:
+            low_levels.append(f"{lvl} ({n_u} {unit_label}, {n_sa} samples)")
     return "; ".join(parts), low_levels
+
+
+def omnibus_test_entry(name: str, hypothesis: str, stat_val: float, metric: str, p_val: float, n: int, notes: str) -> dict[str, Any]:
+    """Schema/stats.schema.json requires numeric ci_low/ci_high (not nullable), so repeat point stat and document."""
+    return {
+        "name": name,
+        "hypothesis": hypothesis,
+        "effect_size": float(stat_val),
+        "effect_size_metric": metric,
+        "ci_low": float(stat_val),
+        "ci_high": float(stat_val),
+        "ci_level": CI_LEVEL,
+        "p_value": float(p_val),
+        "n": int(n),
+        "alternative": "two-sided",
+        "notes": f"{notes} CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated.",
+    }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze ITS1 vs ITS2 ECM share for hyphae-2026-0002")
     parser.add_argument("--node-dir", default="nodes/hyphae-2026-0002")
+    parser.add_argument(
+        "--node0001-parquet",
+        default="nodes/hyphae-2026-0001/data/input/paired_forest_cropland_samples.parquet",
+        help="Optional path to hyphae-2026-0001 platinum sample table for cross-node overlap diagnostic",
+    )
     args = parser.parse_args()
 
     node_dir = Path(args.node_dir)
@@ -382,6 +450,7 @@ def main() -> None:
 
     samples = pd.read_parquet(in_dir / "paired_its1_its2_forest_samples.parquet")
     genera = pd.read_parquet(in_dir / "paired_ecm_genera.parquet")
+    thresh_df = pd.read_parquet(in_dir / "threshold_sensitivity_samples_min200.parquet")
     filtering = pd.read_parquet(in_dir / "cohort_filtering_summary.parquet")
     input_schema = json.loads((in_dir / "schema.json").read_text(encoding="utf-8"))
 
@@ -400,8 +469,10 @@ def main() -> None:
     samples["depth_diff_its2_minus_its1"] = (
         samples["genus_assigned_reads_its2"] - samples["genus_assigned_reads_its1"]
     )
+    samples["has_ecm_either"] = (samples["ecm_primary_reads_its1"] > 0) | (samples["ecm_primary_reads_its2"] > 0)
+    samples["single_marker_zero_ecm"] = (samples["ecm_primary_reads_its1"] == 0) ^ (samples["ecm_primary_reads_its2"] == 0)
 
-    # Study-level summary table & cohort metadata CSV
+    # Study-level summary table & cohort metadata CSV (with ECM prevalence & unmatched shares)
     study_rows = []
     for pid, grp in samples.groupby("paper_ID", sort=True):
         plats = sorted(grp["sequencing_platform"].dropna().unique().tolist())
@@ -415,11 +486,18 @@ def main() -> None:
         mean_y = float(np.mean(y_vals))
         sd_y = float(np.std(y_vals, ddof=1)) if n_g >= 2 else float("nan")
         se_y = float(sd_y / math.sqrt(n_g)) if n_g >= 2 else float("nan")
+        n_ecm_1 = int((grp["ecm_primary_reads_its1"] > 0).sum())
+        n_ecm_2 = int((grp["ecm_primary_reads_its2"] > 0).sum())
+        n_ecm_either = int(grp["has_ecm_either"].sum())
         study_rows.append(
             {
                 "paper_ID": pid,
                 "n_samples": n_g,
                 "qualifies_primary_min5": n_g >= PRIMARY_MIN_STUDY_N,
+                "n_ecm_bearing_samples": n_ecm_either,
+                "ecm_prevalence_its1": float(n_ecm_1 / n_g),
+                "ecm_prevalence_its2": float(n_ecm_2 / n_g),
+                "ecm_prevalence_either": float(n_ecm_either / n_g),
                 "barcoding_region": "|".join(regs),
                 "n_regions": len(regs),
                 "sequencing_platform": "|".join(plats),
@@ -434,11 +512,16 @@ def main() -> None:
                 "median_reads_its1": float(np.median(grp["genus_assigned_reads_its1"])),
                 "median_reads_its2": float(np.median(grp["genus_assigned_reads_its2"])),
                 "median_log_depth_ratio": float(np.median(grp["log_depth_ratio_its2_its1"])),
+                "median_unmatched_share_its1": float(np.median(grp["ft_unmatched_share_its1"])),
+                "median_unmatched_share_its2": float(np.median(grp["ft_unmatched_share_its2"])),
+                "median_diff_unmatched_share": float(np.median(grp["diff_ft_unmatched_share"])),
+                "median_diff_ecm_share_of_ft_matched": float(np.nanmedian(grp["diff_ecm_share_of_ft_matched"])),
                 "median_ecm_share_its1": float(np.median(grp["ecm_primary_share_its1"])),
                 "median_ecm_share_its2": float(np.median(grp["ecm_primary_share_its2"])),
                 "median_diff_ecm_primary_share": float(np.median(grp["diff_ecm_primary_share"])),
                 "mean_diff_ecm_primary_share": float(np.mean(grp["diff_ecm_primary_share"])),
                 "median_diff_rarefied_1000": float(np.median(grp["diff_rarefied_ecm_primary_share_1000"])),
+                "median_diff_rarefied_10draw_mean": float(np.median(grp["diff_rarefied_10draw_mean_ecm_primary_share"])),
                 "median_diff_ecm_alt_share": float(np.median(grp["diff_ecm_alt_share"])),
                 "median_diff_rarefied_alt_1000": float(np.median(grp["diff_rarefied_ecm_alt_share_1000"])),
                 "median_diff_ecm_richness": float(np.median(grp["diff_ecm_primary_richness"])),
@@ -461,11 +544,17 @@ def main() -> None:
     n_samples_min5 = int(study_min5["n_samples"].sum())
     excl_min5 = study_df[study_df["n_samples"] < PRIMARY_MIN_STUDY_N][["paper_ID", "n_samples"]].to_dict("records")
     excl_min5_str = ", ".join(f"{r['paper_ID']} (n={r['n_samples']})" for r in excl_min5)
+    min5_pids = set(study_min5["paper_ID"])
+    samples_min5 = samples[samples["paper_ID"].isin(min5_pids)].reset_index(drop=True)
 
     meta_cols = [
         "paper_ID",
         "n_samples",
         "qualifies_primary_min5",
+        "n_ecm_bearing_samples",
+        "ecm_prevalence_its1",
+        "ecm_prevalence_its2",
+        "ecm_prevalence_either",
         "barcoding_region",
         "sequencing_platform",
         "platform_constant",
@@ -476,6 +565,8 @@ def main() -> None:
         "countries",
         "median_reads_its1",
         "median_reads_its2",
+        "median_unmatched_share_its1",
+        "median_unmatched_share_its2",
         "median_ecm_share_its1",
         "median_ecm_share_its2",
         "median_diff_ecm_primary_share",
@@ -485,6 +576,7 @@ def main() -> None:
 
     tests: list[dict[str, Any]] = []
     diagnostics: list[dict[str, Any]] = []
+    lmm_all_fe_rows: list[dict[str, Any]] = []
     seed_counter = RANDOM_SEED
 
     def next_seed() -> int:
@@ -493,7 +585,7 @@ def main() -> None:
         return seed_counter
 
     # =========================================================================
-    # 1. PRIMARY ANALYSIS (PRE-REGISTERED: studies with >= 5 samples) + ALL-25
+    # 1. PRIMARY ANALYSIS (PRE-SPECIFIED: studies with >= 5 samples) + FLOOR/PRATT
     # =========================================================================
     primary_name = "primary_study_paired_wilcoxon_ecm_share_min5"
     primary_test = paired_wilcoxon_test(
@@ -501,19 +593,75 @@ def main() -> None:
         seed=next_seed(),
         name=primary_name,
         hypothesis=(
-            f"Pre-registered primary test: across unmanipulated forest-soil studies with >= {PRIMARY_MIN_STUDY_N} "
-            "paired ITS1/ITS2 samples, the study-median within-sample difference in primary ECM read share "
-            "(ITS2 minus ITS1) differs from zero."
+            f"Pre-specified primary test: across unmanipulated forest-soil studies with >= {PRIMARY_MIN_STUDY_N} "
+            "paired ITSboth samples, the study-median within-sample difference in primary ECM read share "
+            "(ITS2 minus ITS1 subregion) differs from zero."
         ),
         metric="hodges_lehmann_pseudomedian_diff_proportion",
         extra_note=(
-            f"Pre-registered primary analysis across {n_studies_min5} studies ({n_samples_min5} samples; "
+            f"Pre-specified primary analysis across {n_studies_min5} studies ({n_samples_min5} samples; "
             f"excluded n<{PRIMARY_MIN_STUDY_N}: {excl_min5_str}). "
             f"Median study-median ITS1 ECM share={float(np.median(study_min5['median_ecm_share_its1'])):.4f}, "
-            f"ITS2 ECM share={float(np.median(study_min5['median_ecm_share_its2'])):.4f}."
+            f"ITS2={float(np.median(study_min5['median_ecm_share_its2'])):.4f}."
         ),
     )
     tests.append(primary_test)
+
+    # Pratt zero-handling sensitivity on primary >=5 studies
+    tests.append(
+        paired_wilcoxon_test(
+            study_min5["median_diff_ecm_primary_share"].to_numpy(),
+            seed=next_seed(),
+            name="check_floor_primary_pratt_zeros_wilcoxon_min5",
+            hypothesis=(
+                f"With Pratt zero-handling, study-median primary ECM share difference (ITS2 minus ITS1) "
+                f"differs from zero across studies with >= {PRIMARY_MIN_STUDY_N} samples."
+            ),
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note="Pratt zero-handling sensitivity retaining zero-median studies in rank assignment.",
+            zero_method="pratt",
+        )
+    )
+
+    # Floor-effect sensitivity: restrict to ECM-bearing samples (>0 ECM reads in at least one marker)
+    ecm_bearing = samples[samples["has_ecm_either"]].copy()
+    eb_st = ecm_bearing.groupby("paper_ID").agg(
+        n=("sample_ID", "count"),
+        med=("diff_ecm_primary_share", "median"),
+    )
+    eb_min5 = eb_st[eb_st["n"] >= PRIMARY_MIN_STUDY_N]
+    tests.append(
+        paired_wilcoxon_test(
+            eb_min5["med"].to_numpy(),
+            seed=next_seed(),
+            name="check_floor_ecm_bearing_samples_wilcoxon_min5",
+            hypothesis=(
+                f"Restricted to ECM-bearing samples (ECM reads >0 in at least one marker) and studies "
+                f"with >= {PRIMARY_MIN_STUDY_N} such samples, study-median ECM share difference differs from zero."
+            ),
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note=(
+                f"Retained {int(eb_min5['n'].sum())}/{n_samples} ECM-bearing samples across "
+                f"{int(len(eb_min5))}/{n_studies} studies (excluded {n_studies - int(len(eb_min5))} studies with <{PRIMARY_MIN_STUDY_N} ECM-bearing samples)."
+            ),
+        )
+    )
+    tests.append(
+        paired_wilcoxon_test(
+            eb_st["med"].to_numpy(),
+            seed=next_seed(),
+            name="check_floor_ecm_bearing_samples_wilcoxon_all",
+            hypothesis=(
+                "Restricted to ECM-bearing samples (ECM reads >0 in at least one marker) across all "
+                "ECM-bearing studies, study-median ECM share difference differs from zero."
+            ),
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note=(
+                f"Retained {int(len(ecm_bearing))}/{n_samples} ECM-bearing samples across "
+                f"{int(len(eb_st))}/{n_studies} studies."
+            ),
+        )
+    )
 
     # All-25-studies version
     tests.append(
@@ -526,11 +674,7 @@ def main() -> None:
                 "the study-median within-sample primary ECM read share difference (ITS2 minus ITS1) differs from zero."
             ),
             metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=(
-                f"All {n_studies} studies ({n_samples} paired samples). "
-                f"Median study-median ITS1 ECM share={float(np.median(study_df['median_ecm_share_its1'])):.4f}, "
-                f"ITS2 ECM share={float(np.median(study_df['median_ecm_share_its2'])):.4f}."
-            ),
+            extra_note=f"All {n_studies} studies ({n_samples} paired samples).",
         )
     )
 
@@ -540,7 +684,7 @@ def main() -> None:
             study_min5["mean_logit_diff"].to_numpy(),
             name="secondary_study_paired_logit_ttest_min5",
             hypothesis=(
-                f"Across studies with >= {PRIMARY_MIN_STUDY_N} samples, the study-mean within-sample "
+                f"Across studies with >= {PRIMARY_MIN_STUDY_N} samples, study-mean within-sample "
                 "logit difference in primary ECM share (ITS2 minus ITS1, eps=1e-4) differs from zero."
             ),
             metric="mean_study_logit_diff_its2_minus_its1",
@@ -552,7 +696,7 @@ def main() -> None:
             study_df["mean_logit_diff"].to_numpy(),
             name="secondary_study_paired_logit_ttest_all",
             hypothesis=(
-                "Across all qualifying studies, the study-mean within-sample logit difference in "
+                "Across all qualifying studies, study-mean within-sample logit difference in "
                 "primary ECM share (ITS2 minus ITS1, eps=1e-4) differs from zero."
             ),
             metric="mean_study_logit_diff_its2_minus_its1",
@@ -561,13 +705,11 @@ def main() -> None:
     )
 
     # =========================================================================
-    # 2. SECONDARY: SAMPLE-LEVEL LMMs + TWO-STAGE RANDOM-EFFECTS META-ANALYSIS
+    # 2. SECONDARY: SAMPLE-LEVEL LMMs (ALL-25 & MIN5 + n<5 LOO INFLUENCE) + META
     # =========================================================================
-    lmm_all_fe_rows: list[dict[str, Any]] = []
-
     lmm_unadj = fit_nested_lmm(samples, "logit_diff_ecm_primary", "paper_ID", "coord_001", "1")
     for r in lmm_unadj["fe_rows"]:
-        lmm_all_fe_rows.append({"model": "lmm_unadjusted", **r})
+        lmm_all_fe_rows.append({"model": "lmm_unadjusted_all25", **r})
     b0 = lmm_unadj["fe_rows"][0]
     t_pi_lmm = float(stats.t.ppf(0.975, df=max(lmm_unadj["n_groups"] - 2, 1)))
     pi_half_lmm = t_pi_lmm * math.sqrt(b0["se"] ** 2 + lmm_unadj["tau2_group"])
@@ -575,9 +717,8 @@ def main() -> None:
         {
             "name": "secondary_lmm_logit_diff_unadjusted",
             "hypothesis": (
-                "In a sample-level linear mixed model with paper_ID random intercept and nested "
-                "0.01-degree coordinate-cluster variance component, the within-sample logit "
-                "difference in primary ECM share (ITS2 minus ITS1) differs from zero."
+                "In a sample-level linear mixed model (all studies) with paper_ID random intercept and "
+                "nested 0.01-degree coordinate-cluster variance component, logit ECM share difference differs from zero."
             ),
             "effect_size": b0["beta"],
             "effect_size_metric": "lmm_fixed_intercept_logit_diff",
@@ -589,7 +730,7 @@ def main() -> None:
             "alternative": "two-sided",
             "notes": (
                 f"REML MixedLM ({lmm_unadj['optimizer']}, converged={lmm_unadj['converged']}); "
-                f"SE={b0['se']:.6f}, exp(beta)={b0['exp_beta']:.4f} (multiplicative change on logit-share scale); "
+                f"SE={b0['se']:.6f}, exp(beta)={b0['odds_ratio']:.4f} (odds ratio on the ECM share scale); "
                 f"groups={lmm_unadj['n_groups']} studies, nested_0.01deg_clusters={lmm_unadj['n_vc_clusters']}; "
                 f"tau2_study={lmm_unadj['tau2_group']:.4f} (tau={lmm_unadj['tau_group']:.4f}), "
                 f"tau2_coord001={lmm_unadj['tau2_vc']:.4f}, sigma2_resid={lmm_unadj['sigma2_resid']:.4f}, "
@@ -598,6 +739,58 @@ def main() -> None:
             ),
         }
     )
+
+    # Item 4: Refit LMM on studies with n >= 5 + LOO influence of each n < 5 study on tau2_study
+    lmm_min5 = fit_nested_lmm(samples_min5, "logit_diff_ecm_primary", "paper_ID", "coord_001", "1")
+    for r in lmm_min5["fe_rows"]:
+        lmm_all_fe_rows.append({"model": "lmm_unadjusted_min5", **r})
+    bm5 = lmm_min5["fe_rows"][0]
+    t_pi_m5 = float(stats.t.ppf(0.975, df=max(lmm_min5["n_groups"] - 2, 1)))
+    pi_half_m5 = t_pi_m5 * math.sqrt(bm5["se"] ** 2 + lmm_min5["tau2_group"])
+    tests.append(
+        {
+            "name": "secondary_lmm_logit_diff_min5",
+            "hypothesis": (
+                f"Restricted to studies with >= {PRIMARY_MIN_STUDY_N} samples, the nested LMM intercept "
+                "for logit ECM share difference (ITS2 minus ITS1) differs from zero."
+            ),
+            "effect_size": bm5["beta"],
+            "effect_size_metric": "lmm_fixed_intercept_logit_diff",
+            "ci_low": bm5["ci_low"],
+            "ci_high": bm5["ci_high"],
+            "ci_level": CI_LEVEL,
+            "p_value": bm5["p_value"],
+            "n": lmm_min5["n_obs"],
+            "alternative": "two-sided",
+            "notes": (
+                f"REML MixedLM ({lmm_min5['optimizer']}, converged={lmm_min5['converged']}); "
+                f"SE={bm5['se']:.6f}, exp(beta)={bm5['odds_ratio']:.4f} (odds ratio on the ECM share scale); "
+                f"groups={lmm_min5['n_groups']} studies, tau2_study={lmm_min5['tau2_group']:.4f} "
+                f"(vs {lmm_unadj['tau2_group']:.4f} across all {n_studies} studies), "
+                f"95% PI=[{bm5['beta'] - pi_half_m5:.4f}, {bm5['beta'] + pi_half_m5:.4f}], "
+                f"resid_excess_kurtosis={lmm_min5['resid_excess_kurtosis']:.3f}."
+            ),
+        }
+    )
+
+    small_study_loo = []
+    for rec in excl_min5:
+        spid = rec["paper_ID"]
+        sub_loo = samples[samples["paper_ID"] != spid]
+        lm_i = fit_nested_lmm(sub_loo, "logit_diff_ecm_primary", "paper_ID", "coord_001", "1")
+        bi = lm_i["fe_rows"][0]
+        small_study_loo.append(
+            {
+                "dropped_paper_ID": spid,
+                "n_samples_dropped": int(rec["n_samples"]),
+                "beta": bi["beta"],
+                "se": bi["se"],
+                "p_value": bi["p_value"],
+                "tau2_study": lm_i["tau2_group"],
+                "delta_tau2_vs_all25": lm_i["tau2_group"] - lmm_unadj["tau2_group"],
+                "resid_excess_kurtosis": lm_i["resid_excess_kurtosis"],
+            }
+        )
 
     # Two-stage random-effects meta-analysis (DerSimonian-Laird)
     meta_elig_mask = (study_df["n_samples"] >= 2) & (study_df["se_logit_diff"] > 0)
@@ -643,27 +836,25 @@ def main() -> None:
             "alternative": "two-sided",
             "notes": (
                 f"DerSimonian-Laird RE meta-analysis across k={dl['k']} studies (excluded {len(meta_excl)}: {excl_desc}); "
-                f"SE={dl['se']:.6f}, z={dl['z']:.4f}, tau2={dl['tau2']:.4f} (tau={dl['tau']:.4f}), "
-                f"I2={dl['I2_pct']:.1f}%, Cochran Q={dl['Q']:.2f} (df={dl['Q_df']}, p={dl['Q_p']:.3e}), "
+                f"SE={dl['se']:.6f}, z={dl['z']:.4f}, exp(beta)={math.exp(dl['beta']):.4f} (odds ratio on ECM share scale), "
+                f"tau2={dl['tau2']:.4f} (tau={dl['tau']:.4f}), I2={dl['I2_pct']:.1f}%, "
+                f"Cochran Q={dl['Q']:.2f} (df={dl['Q_df']}, p={dl['Q_p']:.3e}), "
                 f"95% PI=[{dl['pi_low']:.4f}, {dl['pi_high']:.4f}]."
             ),
         }
     )
 
     # =========================================================================
-    # 3(a). EQUAL-DEPTH HYPERGEOMETRIC RAREFACTION (1,000 READS/MARKER) ON PRIMARY
+    # 3(a). EQUAL-DEPTH HYPERGEOMETRIC RAREFACTION (SINGLE & 10-DRAW MEAN)
     # =========================================================================
     tests.append(
         paired_wilcoxon_test(
             study_min5["median_diff_rarefied_1000"].to_numpy(),
             seed=next_seed(),
             name="check_a_rarefied_1000_ecm_share_wilcoxon_min5",
-            hypothesis=(
-                f"After equal-depth hypergeometric rarefaction to 1,000 reads per marker, "
-                f"study-median primary ECM share difference differs from zero (studies with >= {PRIMARY_MIN_STUDY_N} samples)."
-            ),
+            hypothesis=f"After equal-depth 1,000-read rarefaction per marker, study-median primary ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
             metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"Rarefied 1,000 reads/marker (seed={RANDOM_SEED}); 0 samples dropped ({n_studies_min5} studies, {n_samples_min5} samples).",
+            extra_note=f"Single draw to 1,000 reads/marker (seed={RANDOM_SEED}); 0 samples dropped.",
         )
     )
     tests.append(
@@ -671,227 +862,237 @@ def main() -> None:
             study_df["median_diff_rarefied_1000"].to_numpy(),
             seed=next_seed(),
             name="check_a_rarefied_1000_ecm_share_wilcoxon_all",
-            hypothesis=(
-                "After equal-depth 1,000-read rarefaction per marker, study-median primary ECM "
-                "share difference differs from zero across all qualifying studies."
-            ),
+            hypothesis="After equal-depth 1,000-read rarefaction per marker, study-median primary ECM share difference differs from zero across all studies.",
             metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"Rarefied 1,000 reads/marker (seed={RANDOM_SEED}); all {n_studies} studies ({n_samples} samples).",
+            extra_note=f"Single draw to 1,000 reads/marker (seed={RANDOM_SEED}); all {n_studies} studies.",
+        )
+    )
+    tests.append(
+        paired_wilcoxon_test(
+            study_min5["median_diff_rarefied_10draw_mean"].to_numpy(),
+            seed=next_seed(),
+            name="check_a_rarefied_10draw_mean_ecm_share_wilcoxon_min5",
+            hypothesis=f"Averaged over 10 independent 1,000-read rarefaction draws per marker, study-median primary ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note=f"10 deterministic hypergeometric draws (seeds {RANDOM_SEED}..{RANDOM_SEED + 9}) averaged per sample.",
         )
     )
     tests.append(
         paired_one_sample_ttest(
             study_min5["mean_logit_diff_rarefied_1000"].to_numpy(),
             name="check_a_rarefied_1000_ecm_share_logit_ttest_min5",
-            hypothesis=(
-                f"After equal-depth 1,000-read rarefaction per marker, study-mean logit primary "
-                f"ECM share difference differs from zero (studies with >= {PRIMARY_MIN_STUDY_N} samples)."
-            ),
+            hypothesis=f"After 1,000-read rarefaction per marker, study-mean logit primary ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
             metric="mean_study_logit_diff_its2_minus_its1",
             extra_note=f"Rarefied 1,000 reads/marker (seed={RANDOM_SEED}), eps={DEFAULT_LOGIT_EPS}.",
         )
     )
 
     # =========================================================================
-    # 3(b). CROSS-STUDY DUPLICATE-COORDINATE SENSITIVITY
+    # 3(b) & ITEM 6. CROSS-STUDY OVERLAP AT EXACT COORDS AND coord_001 (~1 km)
     # =========================================================================
-    shared_coords, paper_to_cluster, comps = build_connected_components(samples)
-    multi_comps = [c for c in comps if len(c) > 1]
-    dedup_samples = samples[~samples["coord_exact"].isin(shared_coords)].copy()
-    dedup_st = dedup_samples.groupby("paper_ID").agg(
+    shared_exact, paper_to_clust_exact, comps_exact = build_connected_components(samples, "coord_exact")
+    multi_comps_exact = [c for c in comps_exact if len(c) > 1]
+    dedup_exact = samples[~samples["coord_exact"].isin(shared_exact)].copy()
+    dedup_ex_st = dedup_exact.groupby("paper_ID").agg(n=("sample_ID", "count"), med=("diff_ecm_primary_share", "median"))
+    dedup_ex_min5 = dedup_ex_st[dedup_ex_st["n"] >= PRIMARY_MIN_STUDY_N]
+
+    tests.append(
+        paired_wilcoxon_test(
+            dedup_ex_min5["med"].to_numpy(),
+            seed=next_seed(),
+            name="check_b1_coord_exact_dedup_wilcoxon_min5",
+            hypothesis=f"After excluding samples on cross-study shared exact (lat, lon) coordinates, study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} remaining samples).",
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note=f"Excluded {int(len(samples) - len(dedup_exact))} samples on {len(shared_exact)} shared exact coords; retained {int(dedup_ex_min5['n'].sum())} samples across {int(len(dedup_ex_min5))} studies.",
+        )
+    )
+
+    samples["study_cluster_exact"] = samples["paper_ID"].map(paper_to_clust_exact)
+    cl_ex_st = samples.groupby("study_cluster_exact").agg(n=("sample_ID", "count"), med=("diff_ecm_primary_share", "median"))
+    cl_ex_min5 = cl_ex_st[cl_ex_st["n"] >= PRIMARY_MIN_STUDY_N]
+    tests.append(
+        paired_wilcoxon_test(
+            cl_ex_min5["med"].to_numpy(),
+            seed=next_seed(),
+            name="check_b2_merged_exact_clusters_wilcoxon_min5",
+            hypothesis=f"After merging paper_IDs sharing exact coordinates into independent clusters (>= {PRIMARY_MIN_STUDY_N} samples), cluster-median ECM share difference differs from zero.",
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note=f"{int(len(cl_ex_min5))} clusters with n>={PRIMARY_MIN_STUDY_N} (all exact clusters={len(comps_exact)}); multi-study clusters={multi_comps_exact}.",
+        )
+    )
+
+    # Item 6: coord_001 (~1 km) cross-study deduplication and connected-component merging
+    shared_001, paper_to_clust_001, comps_001 = build_connected_components(samples, "coord_001")
+    multi_comps_001 = [c for c in comps_001 if len(c) > 1]
+    dedup_001 = samples[~samples["coord_001"].isin(shared_001)].copy()
+    dedup_001_st = dedup_001.groupby("paper_ID").agg(n=("sample_ID", "count"), med=("diff_ecm_primary_share", "median"))
+    dedup_001_min5 = dedup_001_st[dedup_001_st["n"] >= PRIMARY_MIN_STUDY_N]
+
+    tests.append(
+        paired_wilcoxon_test(
+            dedup_001_min5["med"].to_numpy(),
+            seed=next_seed(),
+            name="check_b3_coord_001_dedup_wilcoxon_min5",
+            hypothesis=f"After excluding samples on cross-study shared 0.01-degree (~1 km) cells, study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} remaining samples).",
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note=f"Excluded {int(len(samples) - len(dedup_001))} samples across {len(shared_001)} shared 0.01-deg cells; retained {int(dedup_001_min5['n'].sum())} samples across {int(len(dedup_001_min5))} studies.",
+        )
+    )
+
+    samples["study_cluster_001"] = samples["paper_ID"].map(paper_to_clust_001)
+    cl_001_st = samples.groupby("study_cluster_001").agg(
         n=("sample_ID", "count"),
         med=("diff_ecm_primary_share", "median"),
-    )
-    dedup_min5 = dedup_st[dedup_st["n"] >= PRIMARY_MIN_STUDY_N]
+        mean_logit=("logit_diff_ecm_primary", "mean"),
+        platform=("sequencing_platform", lambda s: "|".join(sorted(s.unique()))),
+        primers=("PCR_primers", lambda s: "|".join(sorted(s.unique()))),
+    ).reset_index()
+    cl_001_min5 = cl_001_st[cl_001_st["n"] >= PRIMARY_MIN_STUDY_N]
+
     tests.append(
         paired_wilcoxon_test(
-            dedup_min5["med"].to_numpy(),
+            cl_001_min5["med"].to_numpy(),
             seed=next_seed(),
-            name="check_b1_coord_dedup_primary_wilcoxon_min5",
-            hypothesis=(
-                f"After excluding samples on exact (lat, lon) coordinates shared across >1 paper_ID, "
-                f"study-median primary ECM share difference differs from zero (studies with >= {PRIMARY_MIN_STUDY_N} remaining samples)."
-            ),
+            name="check_b4_merged_001_clusters_wilcoxon_min5",
+            hypothesis=f"After merging paper_IDs sharing 0.01-degree (~1 km) cells into independent clusters (>= {PRIMARY_MIN_STUDY_N} samples), cluster-median ECM share difference differs from zero.",
             metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=(
-                f"Excluded {int(len(samples) - len(dedup_samples))} samples on {len(shared_coords)} shared exact coords; "
-                f"retained {int(dedup_min5['n'].sum())} samples across {int(len(dedup_min5))} studies with n>={PRIMARY_MIN_STUDY_N} "
-                f"(all-studies dedup: {int(len(dedup_st))} studies, {int(len(dedup_samples))} samples)."
-            ),
-        )
-    )
-    tests.append(
-        paired_wilcoxon_test(
-            dedup_st["med"].to_numpy(),
-            seed=next_seed(),
-            name="check_b1_coord_dedup_primary_wilcoxon_all",
-            hypothesis=(
-                "After excluding samples on cross-study shared exact coordinates, study-median "
-                "primary ECM share difference differs from zero across all remaining studies."
-            ),
-            metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"Retained {int(len(dedup_samples))} samples across {int(len(dedup_st))} studies.",
+            extra_note=f"{int(len(cl_001_min5))} clusters with n>={PRIMARY_MIN_STUDY_N} (all 0.01-deg clusters={len(comps_001)}); multi-study clusters={multi_comps_001}.",
         )
     )
 
-    lmm_dedup = fit_nested_lmm(dedup_samples, "logit_diff_ecm_primary", "paper_ID", "coord_001", "1")
-    for r in lmm_dedup["fe_rows"]:
-        lmm_all_fe_rows.append({"model": "lmm_coord_dedup", **r})
-    bd = lmm_dedup["fe_rows"][0]
+    lmm_cl001 = fit_nested_lmm(samples, "logit_diff_ecm_primary", "study_cluster_001", "coord_001", "1")
+    for r in lmm_cl001["fe_rows"]:
+        lmm_all_fe_rows.append({"model": "lmm_merged_001_clusters", **r})
+    bc001 = lmm_cl001["fe_rows"][0]
     tests.append(
         {
-            "name": "check_b1_coord_dedup_lmm",
-            "hypothesis": (
-                "After excluding samples on cross-study shared exact coordinates, the nested LMM "
-                "intercept for logit ECM share difference (ITS2 minus ITS1) differs from zero."
-            ),
-            "effect_size": bd["beta"],
+            "name": "check_b4_merged_001_clusters_lmm",
+            "hypothesis": "In a nested LMM grouped by 0.01-degree (~1 km) connected-component study clusters, logit ECM share difference differs from zero.",
+            "effect_size": bc001["beta"],
             "effect_size_metric": "lmm_fixed_intercept_logit_diff",
-            "ci_low": bd["ci_low"],
-            "ci_high": bd["ci_high"],
+            "ci_low": bc001["ci_low"],
+            "ci_high": bc001["ci_high"],
             "ci_level": CI_LEVEL,
-            "p_value": bd["p_value"],
-            "n": lmm_dedup["n_obs"],
+            "p_value": bc001["p_value"],
+            "n": lmm_cl001["n_obs"],
             "alternative": "two-sided",
-            "notes": (
-                f"REML MixedLM ({lmm_dedup['optimizer']}, converged={lmm_dedup['converged']}); "
-                f"SE={bd['se']:.6f}, groups={lmm_dedup['n_groups']} studies, "
-                f"nested_0.01deg_clusters={lmm_dedup['n_vc_clusters']}, tau2_study={lmm_dedup['tau2_group']:.4f}."
-            ),
-        }
-    )
-
-    samples["study_cluster"] = samples["paper_ID"].map(paper_to_cluster)
-    clust_st = samples.groupby("study_cluster").agg(
-        n=("sample_ID", "count"),
-        med=("diff_ecm_primary_share", "median"),
-    )
-    clust_min5 = clust_st[clust_st["n"] >= PRIMARY_MIN_STUDY_N]
-    tests.append(
-        paired_wilcoxon_test(
-            clust_min5["med"].to_numpy(),
-            seed=next_seed(),
-            name="check_b2_merged_study_clusters_wilcoxon_min5",
-            hypothesis=(
-                f"After merging paper_IDs that share exact (lat, lon) coordinates into independent "
-                f"connected-component clusters (with >= {PRIMARY_MIN_STUDY_N} samples), cluster-median ECM share difference differs from zero."
-            ),
-            metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=(
-                f"{int(len(clust_min5))} clusters with n>={PRIMARY_MIN_STUDY_N} ({int(clust_min5['n'].sum())} samples); "
-                f"all clusters={len(comps)}, multi-study clusters={multi_comps}."
-            ),
-        )
-    )
-    tests.append(
-        paired_wilcoxon_test(
-            clust_st["med"].to_numpy(),
-            seed=next_seed(),
-            name="check_b2_merged_study_clusters_wilcoxon_all",
-            hypothesis=(
-                "After merging overlapping paper_IDs into independent study clusters, cluster-median "
-                "primary ECM share difference differs from zero across all clusters."
-            ),
-            metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"All {len(comps)} independent study clusters ({n_samples} samples); multi-study clusters={multi_comps}.",
-        )
-    )
-
-    lmm_clust = fit_nested_lmm(samples, "logit_diff_ecm_primary", "study_cluster", "coord_001", "1")
-    for r in lmm_clust["fe_rows"]:
-        lmm_all_fe_rows.append({"model": "lmm_merged_study_clusters", **r})
-    bc = lmm_clust["fe_rows"][0]
-    tests.append(
-        {
-            "name": "check_b2_merged_study_clusters_lmm",
-            "hypothesis": (
-                "In a nested LMM grouped by independent merged study clusters (connected components "
-                "by shared exact coordinates), the logit ECM share difference differs from zero."
-            ),
-            "effect_size": bc["beta"],
-            "effect_size_metric": "lmm_fixed_intercept_logit_diff",
-            "ci_low": bc["ci_low"],
-            "ci_high": bc["ci_high"],
-            "ci_level": CI_LEVEL,
-            "p_value": bc["p_value"],
-            "n": lmm_clust["n_obs"],
-            "alternative": "two-sided",
-            "notes": (
-                f"REML MixedLM ({lmm_clust['optimizer']}, converged={lmm_clust['converged']}); "
-                f"SE={bc['se']:.6f}, groups={lmm_clust['n_groups']} independent clusters, "
-                f"nested_0.01deg_clusters={lmm_clust['n_vc_clusters']}, tau2_cluster={lmm_clust['tau2_group']:.4f}."
-            ),
+            "notes": f"REML MixedLM ({lmm_cl001['optimizer']}, converged={lmm_cl001['converged']}); SE={bc001['se']:.6f}, groups={lmm_cl001['n_groups']} 0.01-deg clusters, tau2_cluster={lmm_cl001['tau2_group']:.4f}.",
         }
     )
 
     # =========================================================================
-    # 3(c). SEQUENCING DEPTH & DEPTH-RATIO COVARIATE / STRATA
+    # ITEM 1. DEPTH-RATIO SLOPE (NON-COUPLED REFITS + RANDOM SLOPE + WITHIN/BETWEEN + STUDY-LEVEL)
     # =========================================================================
     tests.append(
         paired_wilcoxon_test(
             study_min5["median_log_depth_ratio"].to_numpy(),
             seed=next_seed(),
             name="check_c_marker_depth_difference_wilcoxon_min5",
-            hypothesis=(
-                f"Within studies with >= {PRIMARY_MIN_STUDY_N} samples, genus-assigned sequencing "
-                "depth differs between ITS2 and ITS1 (study-median log(ITS2/ITS1))."
-            ),
+            hypothesis=f"Within studies (>= {PRIMARY_MIN_STUDY_N} samples), genus-assigned sequencing depth differs between ITS2 and ITS1.",
             metric="hodges_lehmann_pseudomedian_log_depth_ratio",
-            extra_note=(
-                f"Overall median ITS1 genus reads={float(np.median(samples['genus_assigned_reads_its1'])):.1f}, "
-                f"ITS2={float(np.median(samples['genus_assigned_reads_its2'])):.1f}; "
-                f"exp(HL)={math.exp(hodges_lehmann(study_min5['median_log_depth_ratio'].to_numpy())):.4f}."
-            ),
+            extra_note=f"Overall median ITS1 genus reads={float(np.median(samples['genus_assigned_reads_its1'])):.1f}, ITS2={float(np.median(samples['genus_assigned_reads_its2'])):.1f}.",
         )
     )
 
-    lmm_depth = fit_nested_lmm(
-        samples, "logit_diff_ecm_primary", "paper_ID", "coord_001", "1 + log_depth_ratio_its2_its1"
-    )
-    for r in lmm_depth["fe_rows"]:
-        lmm_all_fe_rows.append({"model": "lmm_depth_ratio_adjusted", **r})
-    d_int = next(r for r in lmm_depth["fe_rows"] if r["term"] == "Intercept")
-    d_slp = next(r for r in lmm_depth["fe_rows"] if r["term"] == "log_depth_ratio_its2_its1")
+    # Study-level test: Spearman & OLS across >=5-sample studies (median log depth ratio vs median ECM contrast)
+    sp_r, sp_p = stats.spearmanr(study_min5["median_log_depth_ratio"], study_min5["median_diff_ecm_primary_share"])
+    ols_res = stats.linregress(study_min5["median_log_depth_ratio"], study_min5["median_diff_ecm_primary_share"])
+    t_ols_crit = float(stats.t.ppf(0.975, df=n_studies_min5 - 2))
+    # Fisher z CI for Spearman rho
+    z_sp = np.arctanh(np.clip(sp_r, -0.9999, 0.9999))
+    se_z = 1.0 / math.sqrt(max(n_studies_min5 - 3, 1))
+    sp_lo = float(np.tanh(z_sp - 1.959963984540054 * se_z))
+    sp_hi = float(np.tanh(z_sp + 1.959963984540054 * se_z))
     tests.append(
         {
-            "name": "check_c_lmm_equal_depth_intercept",
-            "hypothesis": (
-                "Adjusted for log(ITS2_reads / ITS1_reads), the LMM intercept (logit ECM share "
-                "difference at equal marker sequencing depth) differs from zero."
-            ),
-            "effect_size": d_int["beta"],
-            "effect_size_metric": "lmm_intercept_logit_diff_at_equal_depth",
-            "ci_low": d_int["ci_low"],
-            "ci_high": d_int["ci_high"],
+            "name": "check_c_study_level_depth_vs_ecm_spearman_min5",
+            "hypothesis": f"Across studies (>= {PRIMARY_MIN_STUDY_N} samples), study-median log(ITS2/ITS1 depth) correlates with study-median ECM share contrast.",
+            "effect_size": float(sp_r),
+            "effect_size_metric": "spearman_rho",
+            "ci_low": sp_lo,
+            "ci_high": sp_hi,
             "ci_level": CI_LEVEL,
-            "p_value": d_int["p_value"],
-            "n": lmm_depth["n_obs"],
+            "p_value": float(sp_p),
+            "n": n_studies_min5,
             "alternative": "two-sided",
             "notes": (
-                f"REML MixedLM ({lmm_depth['optimizer']}, converged={lmm_depth['converged']}); "
-                f"SE={d_int['se']:.6f}, tau2_study={lmm_depth['tau2_group']:.4f}."
+                f"Study-level Spearman rho={float(sp_r):.4f} (p={float(sp_p):.4g}, Fisher-z 95% CI); "
+                f"companion OLS slope={float(ols_res.slope):.5f} (SE={float(ols_res.stderr):.5f}, "
+                f"95% CI=[{float(ols_res.slope - t_ols_crit * ols_res.stderr):.5f}, {float(ols_res.slope + t_ols_crit * ols_res.stderr):.5f}], "
+                f"p={float(ols_res.pvalue):.4g}, R2={float(ols_res.rvalue**2):.4f})."
             ),
-        }
-    )
-    tests.append(
-        {
-            "name": "check_c_lmm_depth_ratio_slope",
-            "hypothesis": (
-                "Within-sample log(ITS2_reads / ITS1_reads) is associated with the logit ECM share "
-                "difference (ITS2 minus ITS1) in the nested LMM."
-            ),
-            "effect_size": d_slp["beta"],
-            "effect_size_metric": "lmm_slope_per_unit_log_depth_ratio",
-            "ci_low": d_slp["ci_low"],
-            "ci_high": d_slp["ci_high"],
-            "ci_level": CI_LEVEL,
-            "p_value": d_slp["p_value"],
-            "n": lmm_depth["n_obs"],
-            "alternative": "two-sided",
-            "notes": f"REML MixedLM covariate slope; SE={d_slp['se']:.6f}.",
         }
     )
 
+    # Three non-coupled random-slope within/between LMMs + single-marker-zero-excluded refit
+    n_single_marker_zero = int(samples["single_marker_zero_ecm"].sum())
+    depth_specs = [
+        (
+            "check_c1_depth_total_reads_lmm_within_slope",
+            "lmm_depth_total_reads_rs",
+            samples,
+            "logit_diff_ecm_primary",
+            "log_total_depth_ratio_its2_its1",
+            "Using total_reads ratio (unconfounded by genus-assignment coupling), within-study log(total_ITS2/total_ITS1) is associated with logit ECM share difference (random-slope LMM).",
+        ),
+        (
+            "check_c2_depth_non_ecm_reads_lmm_within_slope",
+            "lmm_depth_non_ecm_reads_rs",
+            samples,
+            "logit_diff_ecm_primary",
+            "log_non_ecm_depth_ratio_its2_its1",
+            "Using non-ECM genus-read ratio (breaking ECM part-whole coupling), within-study log(nonECM_ITS2/nonECM_ITS1) is associated with logit ECM share difference (random-slope LMM).",
+        ),
+        (
+            "check_c3_depth_rarefied_1000_outcome_lmm_within_slope",
+            "lmm_depth_rarefied_outcome_rs",
+            samples,
+            "logit_diff_rarefied_1000",
+            "log_depth_ratio_its2_its1",
+            "With equal-depth 1,000-read rarefied logit ECM share difference as outcome, within-study log(ITS2/ITS1 assigned depth) is associated with the rarefied contrast (random-slope LMM).",
+        ),
+        (
+            "check_c4_depth_excl_single_marker_zero_lmm_within_slope",
+            "lmm_depth_excl_single_zero_rs",
+            samples[~samples["single_marker_zero_ecm"]].copy(),
+            "logit_diff_ecm_primary",
+            "log_depth_ratio_its2_its1",
+            "Excluding samples with zero ECM reads in only one marker, within-study log(ITS2/ITS1 assigned depth) is associated with logit ECM share difference (random-slope LMM).",
+        ),
+    ]
+
+    for tname, mlabel, df_in, ycol, xcol, hyp in depth_specs:
+        dres = fit_depth_within_between_lmm(df_in, y_col=ycol, x_col=xcol)
+        for r in dres["fe_rows"]:
+            lmm_all_fe_rows.append({"model": mlabel, **r})
+        rw = next(r for r in dres["fe_rows"] if r["term"] == "x_within")
+        rb = next(r for r in dres["fe_rows"] if r["term"] == "x_between")
+        ri = next(r for r in dres["fe_rows"] if r["term"] == "Intercept")
+        tests.append(
+            {
+                "name": tname,
+                "hypothesis": hyp,
+                "effect_size": rw["beta"],
+                "effect_size_metric": "lmm_within_study_random_slope",
+                "ci_low": rw["ci_low"],
+                "ci_high": rw["ci_high"],
+                "ci_level": CI_LEVEL,
+                "p_value": rw["p_value"],
+                "n": dres["n_obs"],
+                "alternative": "two-sided",
+                "notes": (
+                    f"REML MixedLM ({dres['optimizer']}, converged={dres['converged']}, re_formula='~x_within', "
+                    f"n_obs={dres['n_obs']}, dropped_na={dres['n_dropped_na']}, groups={dres['n_groups']}); "
+                    f"within-study slope={rw['beta']:.4f} (SE={rw['se']:.4f}, p={rw['p_value']:.4g}); "
+                    f"between-study slope={rb['beta']:.4f} (SE={rb['se']:.4f}, p={rb['p_value']:.4g}); "
+                    f"intercept={ri['beta']:.4f} (p={ri['p_value']:.4g}); "
+                    f"tau2_intercept={dres['tau2_group']:.4f}, tau2_slope={dres['tau2_slope']:.4f} (tau_slope={dres['tau_slope']:.4f}), "
+                    f"resid_excess_kurtosis={dres['resid_excess_kurtosis']:.3f}."
+                ),
+            }
+        )
+
+    # Depth strata (ITS2 deeper vs ITS1 deeper/equal)
     for label, mask in (
         ("its2_deeper", samples["genus_assigned_reads_its2"] > samples["genus_assigned_reads_its1"]),
         ("its1_deeper_or_equal", samples["genus_assigned_reads_its1"] >= samples["genus_assigned_reads_its2"]),
@@ -903,26 +1104,22 @@ def main() -> None:
                 st_med.to_numpy(),
                 seed=next_seed(),
                 name=f"check_c_depth_stratum_{label}_wilcoxon",
-                hypothesis=(
-                    f"Within the depth stratum '{label}', the study-median primary ECM share "
-                    "difference (ITS2 minus ITS1) differs from zero."
-                ),
+                hypothesis=f"Within depth stratum '{label}', study-median primary ECM share difference differs from zero.",
                 metric="hodges_lehmann_pseudomedian_diff_proportion",
                 extra_note=f"Stratum {label}: {int(len(st_med))} studies, {int(len(sub_d))} samples.",
             )
         )
 
     # =========================================================================
-    # 3(d). ECM GENUS RICHNESS & GENUS PROPORTION (PRIMARY >=5-SAMPLE STUDIES)
+    # 3(d). ECM GENUS RICHNESS & GENUS PROPORTION (PRIMARY >=5 STUDIES)
     # =========================================================================
     tests.append(
         paired_wilcoxon_test(
             study_min5["median_diff_ecm_richness"].to_numpy(),
             seed=next_seed(),
             name="check_d_raw_ecm_richness_wilcoxon_min5",
-            hypothesis=f"Across studies with >= {PRIMARY_MIN_STUDY_N} samples, raw primary ECM genus richness differs between ITS2 and ITS1.",
+            hypothesis=f"Across studies (>= {PRIMARY_MIN_STUDY_N} samples), raw primary ECM genus richness differs between ITS2 and ITS1.",
             metric="hodges_lehmann_pseudomedian_diff_genera",
-            extra_note=f"Primary scope ({n_studies_min5} studies, {n_samples_min5} samples).",
         )
     )
     tests.append(
@@ -930,9 +1127,8 @@ def main() -> None:
             study_min5["median_diff_rarefied_ecm_richness_1000"].to_numpy(),
             seed=next_seed(),
             name="check_d_rarefied_1000_ecm_richness_wilcoxon_min5",
-            hypothesis=f"After 1,000-read rarefaction per marker, primary ECM genus richness differs between ITS2 and ITS1 (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            hypothesis=f"After 1,000-read rarefaction, primary ECM genus richness differs between ITS2 and ITS1 (>= {PRIMARY_MIN_STUDY_N} samples/study).",
             metric="hodges_lehmann_pseudomedian_diff_genera",
-            extra_note=f"Rarefied 1,000 reads/marker ({n_studies_min5} studies, {n_samples_min5} samples).",
         )
     )
     tests.append(
@@ -940,9 +1136,8 @@ def main() -> None:
             study_min5["median_diff_ecm_genus_prop"].to_numpy(),
             seed=next_seed(),
             name="check_d_raw_ecm_genus_proportion_wilcoxon_min5",
-            hypothesis=f"Across studies with >= {PRIMARY_MIN_STUDY_N} samples, the proportion of detected genera that are ECM differs between ITS2 and ITS1.",
+            hypothesis=f"Across studies (>= {PRIMARY_MIN_STUDY_N} samples), ECM proportion of detected genera differs between ITS2 and ITS1.",
             metric="hodges_lehmann_pseudomedian_diff_genus_proportion",
-            extra_note="Raw ECM richness / all-genus richness per sample.",
         )
     )
     tests.append(
@@ -950,27 +1145,27 @@ def main() -> None:
             study_min5["median_diff_rarefied_ecm_genus_prop_1000"].to_numpy(),
             seed=next_seed(),
             name="check_d_rarefied_1000_ecm_genus_proportion_wilcoxon_min5",
-            hypothesis=f"After 1,000-read rarefaction, the proportion of detected genera that are ECM differs between ITS2 and ITS1 (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            hypothesis=f"After 1,000-read rarefaction, ECM proportion of detected genera differs between ITS2 and ITS1 (>= {PRIMARY_MIN_STUDY_N} samples/study).",
             metric="hodges_lehmann_pseudomedian_diff_genus_proportion",
-            extra_note="Rarefied 1,000-read ECM richness / all-genus richness per sample.",
         )
     )
 
     # =========================================================================
-    # 3(e). LOSO (ON PRIMARY >=5 STUDIES) + TOP-5 ECM GENERA + LOGO
+    # 3(e) & ITEM 2. LOSO + TOP-5 ECM GENERA + SUBCOMPOSITIONALLY RE-CLOSED LOGO
     # =========================================================================
     loso_rows = []
     for pid in study_min5["paper_ID"]:
         sub_s = study_min5[study_min5["paper_ID"] != pid]["median_diff_ecm_primary_share"].to_numpy()
         hl_i = hodges_lehmann(sub_s)
-        w_res = stats.wilcoxon(sub_s, alternative="two-sided", method="auto")
+        w_i, p_i, m_i = wilcoxon_exact_or_perm(sub_s, perm_seed=next_seed())
         loso_rows.append(
             {
                 "dropped_paper_ID": pid,
                 "n_remaining_studies": int(len(sub_s)),
                 "hl_pseudomedian": hl_i,
-                "wilcoxon_W": float(w_res.statistic),
-                "p_value": float(w_res.pvalue),
+                "wilcoxon_W": w_i,
+                "p_value": p_i,
+                "method": m_i,
             }
         )
     loso_df = pd.DataFrame(loso_rows).sort_values("dropped_paper_ID").reset_index(drop=True)
@@ -985,7 +1180,6 @@ def main() -> None:
     max_p_ties = loso_df.loc[np.isclose(loso_df["p_value"], max_p_val, rtol=0, atol=1e-12), "dropped_paper_ID"].tolist()
     min_p_ties = loso_df.loc[np.isclose(loso_df["p_value"], min_p_val, rtol=0, atol=1e-12), "dropped_paper_ID"].tolist()
 
-    # Dynamic top-K ECM genera by total ITS1 + ITS2 reads across full cohort
     gen_totals = (
         genera.groupby("genus", as_index=False)
         .agg(
@@ -998,12 +1192,11 @@ def main() -> None:
     gen_totals = gen_totals.sort_values(["total_reads_both", "genus"], ascending=[False, True]).reset_index(drop=True)
     top_genera = gen_totals.head(TOP_K_ECM_GENERA)["genus"].tolist()
 
-    min5_pids = set(study_min5["paper_ID"])
-    samples_min5 = samples[samples["paper_ID"].isin(min5_pids)].reset_index(drop=True)
-
     top_gen_sub = genera[genera["genus"].isin(top_genera)]
-    piv1 = top_gen_sub.pivot(index="sample_ID", columns="genus", values="reads_its1").reindex(samples_min5["sample_ID"]).fillna(0).astype(np.int64)
-    piv2 = top_gen_sub.pivot(index="sample_ID", columns="genus", values="reads_its2").reindex(samples_min5["sample_ID"]).fillna(0).astype(np.int64)
+    piv1_all = top_gen_sub.pivot(index="sample_ID", columns="genus", values="reads_its1").reindex(samples["sample_ID"]).fillna(0).astype(np.int64)
+    piv2_all = top_gen_sub.pivot(index="sample_ID", columns="genus", values="reads_its2").reindex(samples["sample_ID"]).fillna(0).astype(np.int64)
+    piv1 = piv1_all.reindex(samples_min5["sample_ID"])
+    piv2 = piv2_all.reindex(samples_min5["sample_ID"])
 
     top_gen_report = []
     for g in top_genera:
@@ -1014,7 +1207,7 @@ def main() -> None:
             st_med_g.to_numpy(),
             seed=next_seed(),
             name=f"check_e_genus_{g}_wilcoxon_min5",
-            hypothesis=f"Across studies with >= {PRIMARY_MIN_STUDY_N} samples, the relative read share of ECM genus {g} differs between ITS2 and ITS1.",
+            hypothesis=f"Across studies (>= {PRIMARY_MIN_STUDY_N} samples), relative read share of ECM genus {g} differs between ITS2 and ITS1.",
             metric="hodges_lehmann_pseudomedian_diff_proportion",
             extra_note=(
                 f"Total cohort reads ITS1={int(gen_totals.loc[gen_totals['genus']==g, 'total_reads_its1'].iloc[0]):,}, "
@@ -1024,16 +1217,21 @@ def main() -> None:
         )
         tests.append(t_g)
 
-        logo_s1 = (samples_min5["ecm_primary_reads_its1"].to_numpy() - piv1[g].to_numpy()) / samples_min5["genus_assigned_reads_its1"].to_numpy()
-        logo_s2 = (samples_min5["ecm_primary_reads_its2"].to_numpy() - piv2[g].to_numpy()) / samples_min5["genus_assigned_reads_its2"].to_numpy()
-        st_logo = pd.DataFrame({"paper_ID": samples_min5["paper_ID"].to_numpy(), "d": logo_s2 - logo_s1}).groupby("paper_ID")["d"].median()
+        # Item 2: Subcompositionally re-closed LOGO: (ecm - g) / (genus_assigned - g)
+        den1 = samples_min5["genus_assigned_reads_its1"].to_numpy() - piv1[g].to_numpy()
+        den2 = samples_min5["genus_assigned_reads_its2"].to_numpy() - piv2[g].to_numpy()
+        valid_rc = (den1 > 0) & (den2 > 0)
+        n_drop_rc = int((~valid_rc).sum())
+        rc_s1 = (samples_min5["ecm_primary_reads_its1"].to_numpy()[valid_rc] - piv1[g].to_numpy()[valid_rc]) / den1[valid_rc]
+        rc_s2 = (samples_min5["ecm_primary_reads_its2"].to_numpy()[valid_rc] - piv2[g].to_numpy()[valid_rc]) / den2[valid_rc]
+        st_logo = pd.DataFrame({"paper_ID": samples_min5["paper_ID"].to_numpy()[valid_rc], "d": rc_s2 - rc_s1}).groupby("paper_ID")["d"].median()
         t_logo = paired_wilcoxon_test(
             st_logo.to_numpy(),
             seed=next_seed(),
-            name=f"check_e_logo_excl_{g}_wilcoxon_min5",
-            hypothesis=f"Excluding {g} from the ECM numerator, study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            name=f"check_e_logo_reclosed_excl_{g}_wilcoxon_min5",
+            hypothesis=f"With subcompositional re-closure (ecm-g)/(assigned-g) excluding {g}, study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
             metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"Leave-one-genus-out excluding {g} across {n_studies_min5} studies.",
+            extra_note=f"Subcompositionally re-closed LOGO excluding {g} (dropped {n_drop_rc} samples with zero denominator).",
         )
         tests.append(t_logo)
 
@@ -1047,30 +1245,104 @@ def main() -> None:
                 "n_samples_present": int(row_meta["n_samples_present"]),
                 "genus_hl_diff_min5": t_g["effect_size"],
                 "genus_p_value_min5": t_g["p_value"],
-                "logo_hl_diff_min5": t_logo["effect_size"],
-                "logo_p_value_min5": t_logo["p_value"],
+                "logo_reclosed_hl_diff_min5": t_logo["effect_size"],
+                "logo_reclosed_p_value_min5": t_logo["p_value"],
             }
         )
 
+    # Item 2: Cortinarius re-closed exclusion under merged exact AND merged coord_001 clusters
+    if "Cortinarius" in top_genera:
+        den1_c = samples["genus_assigned_reads_its1"].to_numpy() - piv1_all["Cortinarius"].to_numpy()
+        den2_c = samples["genus_assigned_reads_its2"].to_numpy() - piv2_all["Cortinarius"].to_numpy()
+        v_c = (den1_c > 0) & (den2_c > 0)
+        rc_diff_c = (
+            (samples["ecm_primary_reads_its2"].to_numpy()[v_c] - piv2_all["Cortinarius"].to_numpy()[v_c]) / den2_c[v_c]
+            - (samples["ecm_primary_reads_its1"].to_numpy()[v_c] - piv1_all["Cortinarius"].to_numpy()[v_c]) / den1_c[v_c]
+        )
+        for cl_col, cl_tag, cl_label in (
+            ("study_cluster_exact", "exact_clusters", "exact-coordinate merged study clusters"),
+            ("study_cluster_001", "coord001_clusters", "0.01-degree (~1 km) merged study clusters"),
+        ):
+            tmp_c = pd.DataFrame({"cl": samples[cl_col].to_numpy()[v_c], "d": rc_diff_c})
+            grp_c = tmp_c.groupby("cl").agg(n=("d", "count"), med=("d", "median"))
+            grp_c_m5 = grp_c[grp_c["n"] >= PRIMARY_MIN_STUDY_N]
+            tests.append(
+                paired_wilcoxon_test(
+                    grp_c_m5["med"].to_numpy(),
+                    seed=next_seed(),
+                    name=f"check_e_logo_reclosed_excl_Cortinarius_{cl_tag}_min5",
+                    hypothesis=f"Excluding Cortinarius with re-closure under {cl_label} (>= {PRIMARY_MIN_STUDY_N} samples), cluster-median ECM share difference differs from zero.",
+                    metric="hodges_lehmann_pseudomedian_diff_proportion",
+                    extra_note=f"Subcompositionally re-closed Cortinarius exclusion across {int(len(grp_c_m5))} {cl_label} (dropped {int((~v_c).sum())} zero-denom samples).",
+                )
+            )
+
+    # Re-closed LOGO excluding all top-5 ECM genera simultaneously
     all_top1 = piv1[top_genera].sum(axis=1).to_numpy()
     all_top2 = piv2[top_genera].sum(axis=1).to_numpy()
-    logo_all_s1 = (samples_min5["ecm_primary_reads_its1"].to_numpy() - all_top1) / samples_min5["genus_assigned_reads_its1"].to_numpy()
-    logo_all_s2 = (samples_min5["ecm_primary_reads_its2"].to_numpy() - all_top2) / samples_min5["genus_assigned_reads_its2"].to_numpy()
-    st_logo_all = pd.DataFrame({"paper_ID": samples_min5["paper_ID"].to_numpy(), "d": logo_all_s2 - logo_all_s1}).groupby("paper_ID")["d"].median()
+    den1_all = samples_min5["genus_assigned_reads_its1"].to_numpy() - all_top1
+    den2_all = samples_min5["genus_assigned_reads_its2"].to_numpy() - all_top2
+    v_all = (den1_all > 0) & (den2_all > 0)
+    rc_all1 = (samples_min5["ecm_primary_reads_its1"].to_numpy()[v_all] - all_top1[v_all]) / den1_all[v_all]
+    rc_all2 = (samples_min5["ecm_primary_reads_its2"].to_numpy()[v_all] - all_top2[v_all]) / den2_all[v_all]
+    st_logo_all = pd.DataFrame({"paper_ID": samples_min5["paper_ID"].to_numpy()[v_all], "d": rc_all2 - rc_all1}).groupby("paper_ID")["d"].median()
     tests.append(
         paired_wilcoxon_test(
             st_logo_all.to_numpy(),
             seed=next_seed(),
-            name="check_e_logo_excl_all_top5_wilcoxon_min5",
-            hypothesis=f"Excluding all top-{TOP_K_ECM_GENERA} ECM genera simultaneously, study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            name="check_e_logo_reclosed_excl_all_top5_wilcoxon_min5",
+            hypothesis=f"With re-closure excluding all top-{TOP_K_ECM_GENERA} ECM genera simultaneously, study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
             metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"Excluded top-{TOP_K_ECM_GENERA} ECM genera ({', '.join(top_genera)}) across {n_studies_min5} studies.",
+            extra_note=f"Excluded {', '.join(top_genera)} with denominator re-closure (dropped {int((~v_all).sum())} zero-denom samples).",
         )
     )
     pd.DataFrame(top_gen_report).to_csv(out_dir / "top_ecm_genera.csv", index=False)
 
     # =========================================================================
-    # 3(f). PLATFORM & PRIMER STRATIFICATION + FORMAL HETEROGENEITY TESTS
+    # ITEM 5. READ-THRESHOLD SENSITIVITY (200, 500, 2,000 GENUS-ASSIGNED READS)
+    # =========================================================================
+    thresh_summary_rows = []
+    for thr in (200, 500, 1000, 2000):
+        sub_t = thresh_df[thresh_df[f"pass_{thr}"]].copy()
+        st_t = sub_t.groupby("paper_ID").agg(
+            n=("sample_ID", "count"),
+            med=("diff_ecm_primary_share", "median"),
+            platform=("sequencing_platform", lambda s: "|".join(sorted(s.unique()))),
+        ).reset_index()
+        st_t_m5 = st_t[st_t["n"] >= PRIMARY_MIN_STUDY_N]
+        plat_bal, _ = format_level_counts(sub_t, "sequencing_platform")
+        plat_bal_m5, _ = format_level_counts(sub_t[sub_t["paper_ID"].isin(set(st_t_m5["paper_ID"]))], "sequencing_platform")
+        hl_t = hodges_lehmann(st_t_m5["med"].to_numpy())
+        thresh_summary_rows.append(
+            {
+                "threshold_reads_per_marker": thr,
+                "n_samples_all": int(len(sub_t)),
+                "n_studies_all": int(len(st_t)),
+                "n_samples_min5": int(st_t_m5["n"].sum()),
+                "n_studies_min5": int(len(st_t_m5)),
+                "hl_min5": hl_t,
+                "platform_balance_all": plat_bal,
+                "platform_balance_min5": plat_bal_m5,
+            }
+        )
+        if thr in THRESHOLD_SENSITIVITY_GRID:
+            tests.append(
+                paired_wilcoxon_test(
+                    st_t_m5["med"].to_numpy(),
+                    seed=next_seed(),
+                    name=f"check_threshold_{thr}_reads_primary_wilcoxon_min5",
+                    hypothesis=f"At >= {thr} genus-assigned reads per marker, study-median primary ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+                    metric="hodges_lehmann_pseudomedian_diff_proportion",
+                    extra_note=(
+                        f"Threshold >= {thr} reads/marker: {int(len(st_t_m5))} studies ({int(st_t_m5['n'].sum())} samples) with n>={PRIMARY_MIN_STUDY_N} "
+                        f"[{plat_bal_m5}]; all qualifying: {int(len(st_t))} studies ({int(len(sub_t))} samples) [{plat_bal}]."
+                    ),
+                )
+            )
+    pd.DataFrame(thresh_summary_rows).to_csv(out_dir / "threshold_sensitivity.csv", index=False)
+
+    # =========================================================================
+    # 3(f) & ITEM 6. PLATFORM & PRIMER STRATIFICATION + HETEROGENEITY (STUDY & 0.01° CLUSTERS)
     # =========================================================================
     plat_counts_str, plat_low = format_level_counts(samples, "sequencing_platform")
     prim_counts_str, prim_low = format_level_counts(samples, "PCR_primers")
@@ -1085,7 +1357,6 @@ def main() -> None:
         else ""
     )
 
-    # Stratified Wilcoxon by platform (using >=5-sample studies; note all-studies count too)
     for plat, grp in study_min5.groupby("sequencing_platform", sort=True):
         if len(grp) >= MIN_STRATUM_STUDIES:
             all_plat_n = int((study_df["sequencing_platform"] == plat).sum())
@@ -1096,14 +1367,10 @@ def main() -> None:
                     name=f"check_f_stratum_platform_{plat}_wilcoxon_min5",
                     hypothesis=f"Within {plat} studies (>= {PRIMARY_MIN_STUDY_N} samples), study-median primary ECM share difference differs from zero.",
                     metric="hodges_lehmann_pseudomedian_diff_proportion",
-                    extra_note=(
-                        f"Platform stratum {plat}: {int(len(grp))} studies with n>={PRIMARY_MIN_STUDY_N} "
-                        f"({int(grp['n_samples'].sum())} samples; {all_plat_n} studies total)."
-                    ),
+                    extra_note=f"Platform stratum {plat}: {int(len(grp))} studies with n>={PRIMARY_MIN_STUDY_N} ({int(grp['n_samples'].sum())} samples; {all_plat_n} studies total).",
                 )
             )
 
-    # Stratified Wilcoxon by PCR_primers (multi-study primers with >= MIN_STRATUM_STUDIES in min5)
     for prim, grp in study_min5.groupby("PCR_primers", sort=True):
         if len(grp) >= MIN_STRATUM_STUDIES:
             safe_prim = prim.replace("/", "_").replace(" ", "_")
@@ -1115,49 +1382,37 @@ def main() -> None:
                     name=f"check_f_stratum_primers_{safe_prim}_wilcoxon_min5",
                     hypothesis=f"Within {prim} studies (>= {PRIMARY_MIN_STUDY_N} samples), study-median primary ECM share difference differs from zero.",
                     metric="hodges_lehmann_pseudomedian_diff_proportion",
-                    extra_note=(
-                        f"Primer stratum {prim}: {int(len(grp))} studies with n>={PRIMARY_MIN_STUDY_N} "
-                        f"({int(grp['n_samples'].sum())} samples; {all_prim_n} studies total)."
-                    ),
+                    extra_note=f"Primer stratum {prim}: {int(len(grp))} studies with n>={PRIMARY_MIN_STUDY_N} ({int(grp['n_samples'].sum())} samples; {all_prim_n} studies total).",
                 )
             )
 
-    # Formal heterogeneity: sequencing_platform (all 25 studies; also report per-level study & sample counts)
+    # Study-level heterogeneity: platform
     plat_groups_med = [g["median_diff_ecm_primary_share"].to_numpy() for _, g in study_df.groupby("sequencing_platform", sort=True)]
     plat_groups_logit = [g["mean_logit_diff"].to_numpy() for _, g in study_df.groupby("sequencing_platform", sort=True)]
     plat_names = sorted(study_df["sequencing_platform"].unique().tolist())
     kw_plat = stats.kruskal(*plat_groups_med)
     anova_plat = stats.f_oneway(*plat_groups_logit)
-
     tests.append(
-        {
-            "name": "check_f_heterogeneity_platform_kruskal_wallis",
-            "hypothesis": "Study-median primary ECM share difference (ITS2 minus ITS1) varies across sequencing_platform strata.",
-            "effect_size": float(kw_plat.statistic),
-            "effect_size_metric": "kruskal_wallis_H_statistic",
-            "ci_low": 0.0,
-            "ci_high": float(kw_plat.statistic),
-            "ci_level": CI_LEVEL,
-            "p_value": float(kw_plat.pvalue),
-            "n": n_studies,
-            "alternative": "two-sided",
-            "notes": f"Kruskal-Wallis across platforms [{plat_counts_str}]; df={len(plat_names) - 1}.{plat_low_flag} CI not defined for H.",
-        }
+        omnibus_test_entry(
+            "check_f_heterogeneity_platform_kruskal_wallis",
+            "Study-median primary ECM share difference varies across sequencing_platform strata.",
+            float(kw_plat.statistic),
+            "kruskal_wallis_H_statistic",
+            float(kw_plat.pvalue),
+            n_studies,
+            f"Kruskal-Wallis across platforms [{plat_counts_str}]; df={len(plat_names) - 1}.{plat_low_flag}",
+        )
     )
     tests.append(
-        {
-            "name": "check_f_heterogeneity_platform_anova",
-            "hypothesis": "Study-mean logit primary ECM share difference (ITS2 minus ITS1) varies across sequencing_platform strata.",
-            "effect_size": float(anova_plat.statistic),
-            "effect_size_metric": "one_way_anova_F_statistic",
-            "ci_low": 0.0,
-            "ci_high": float(anova_plat.statistic),
-            "ci_level": CI_LEVEL,
-            "p_value": float(anova_plat.pvalue),
-            "n": n_studies,
-            "alternative": "two-sided",
-            "notes": f"Unweighted one-way ANOVA across platforms [{plat_counts_str}]; df1={len(plat_names) - 1}, df2={n_studies - len(plat_names)}.{plat_low_flag} CI not defined for F.",
-        }
+        omnibus_test_entry(
+            "check_f_heterogeneity_platform_anova",
+            "Study-mean logit primary ECM share difference varies across sequencing_platform strata.",
+            float(anova_plat.statistic),
+            "one_way_anova_F_statistic",
+            float(anova_plat.pvalue),
+            n_studies,
+            f"Unweighted one-way ANOVA across platforms [{plat_counts_str}]; df1={len(plat_names) - 1}, df2={n_studies - len(plat_names)}.{plat_low_flag}",
+        )
     )
 
     lmm_plat = fit_nested_lmm(
@@ -1171,96 +1426,177 @@ def main() -> None:
         lmm_all_fe_rows.append({"model": "lmm_moderator_platform", **r})
     wald_plat = wald_moderator_test(lmm_plat["fit"], "C(sequencing_platform")
     tests.append(
-        {
-            "name": "check_f_heterogeneity_platform_lmm_wald",
-            "hypothesis": "In the nested sample-level LMM, sequencing_platform moderates the within-sample logit ECM share difference.",
-            "effect_size": wald_plat["chi2"],
-            "effect_size_metric": "wald_chi2_statistic",
-            "ci_low": 0.0,
-            "ci_high": wald_plat["chi2"],
-            "ci_level": CI_LEVEL,
-            "p_value": wald_plat["p_value"],
-            "n": lmm_plat["n_obs"],
-            "alternative": "two-sided",
-            "notes": (
-                f"Joint Wald test (df={wald_plat['df']}) in REML MixedLM (converged={lmm_plat['converged']}); "
-                f"per-level counts: [{plat_counts_str}].{plat_low_flag} CI not defined for chi2."
-            ),
-        }
+        omnibus_test_entry(
+            "check_f_heterogeneity_platform_lmm_wald",
+            "In the nested sample-level LMM, sequencing_platform moderates within-sample logit ECM share difference.",
+            wald_plat["chi2"],
+            "wald_chi2_statistic",
+            wald_plat["p_value"],
+            lmm_plat["n_obs"],
+            f"Joint Wald test (df={wald_plat['df']}) in REML MixedLM (converged={lmm_plat['converged']}); [{plat_counts_str}].{plat_low_flag}",
+        )
     )
 
-    # Formal heterogeneity: PCR_primers (multi-study primer groups >= 3 studies, and full LMM flagging 1-2 study levels)
+    # Study-level heterogeneity: primers (interpretable multi-study primer groups >= 2 studies ONLY)
     prim_study_counts = study_df["PCR_primers"].value_counts()
     interp_prims = sorted(prim_study_counts[prim_study_counts >= MIN_INTERPRETABLE_LEVEL_STUDIES].index.tolist())
     study_interp_prim = study_df[study_df["PCR_primers"].isin(interp_prims)]
+    samples_interp_prim = samples[samples["PCR_primers"].isin(interp_prims)].copy()
     kw_prim_interp = stats.kruskal(*[g["median_diff_ecm_primary_share"].to_numpy() for _, g in study_interp_prim.groupby("PCR_primers", sort=True)])
     anova_prim_interp = stats.f_oneway(*[g["mean_logit_diff"].to_numpy() for _, g in study_interp_prim.groupby("PCR_primers", sort=True)])
 
     tests.append(
-        {
-            "name": "check_f_heterogeneity_primers_multistudy_kruskal_wallis",
-            "hypothesis": "Study-median primary ECM share difference varies across interpretable (>=3-study) PCR_primers groups.",
-            "effect_size": float(kw_prim_interp.statistic),
-            "effect_size_metric": "kruskal_wallis_H_statistic",
-            "ci_low": 0.0,
-            "ci_high": float(kw_prim_interp.statistic),
-            "ci_level": CI_LEVEL,
-            "p_value": float(kw_prim_interp.pvalue),
-            "n": int(len(study_interp_prim)),
-            "alternative": "two-sided",
-            "notes": (
-                f"Kruskal-Wallis across interpretable primer groups ({', '.join(interp_prims)}; n={int(len(study_interp_prim))} studies). "
-                f"All primer counts: [{prim_counts_str}].{prim_low_flag} CI not defined for H."
-            ),
-        }
+        omnibus_test_entry(
+            "check_f_heterogeneity_primers_multistudy_kruskal_wallis",
+            "Study-median primary ECM share difference varies across multi-study PCR_primers groups.",
+            float(kw_prim_interp.statistic),
+            "kruskal_wallis_H_statistic",
+            float(kw_prim_interp.pvalue),
+            int(len(study_interp_prim)),
+            f"Kruskal-Wallis across multi-study primer groups ({', '.join(interp_prims)}; n={int(len(study_interp_prim))} studies). All primers: [{prim_counts_str}].{prim_low_flag}",
+        )
     )
     tests.append(
-        {
-            "name": "check_f_heterogeneity_primers_multistudy_anova",
-            "hypothesis": "Study-mean logit primary ECM share difference varies across interpretable (>=3-study) PCR_primers groups.",
-            "effect_size": float(anova_prim_interp.statistic),
-            "effect_size_metric": "one_way_anova_F_statistic",
-            "ci_low": 0.0,
-            "ci_high": float(anova_prim_interp.statistic),
-            "ci_level": CI_LEVEL,
-            "p_value": float(anova_prim_interp.pvalue),
-            "n": int(len(study_interp_prim)),
-            "alternative": "two-sided",
-            "notes": (
-                f"Unweighted one-way ANOVA across interpretable primer groups ({', '.join(interp_prims)}; "
-                f"df1={len(interp_prims) - 1}, df2={int(len(study_interp_prim)) - len(interp_prims)}). "
-                f"All primer counts: [{prim_counts_str}].{prim_low_flag} CI not defined for F."
-            ),
-        }
+        omnibus_test_entry(
+            "check_f_heterogeneity_primers_multistudy_anova",
+            "Study-mean logit primary ECM share difference varies across multi-study PCR_primers groups.",
+            float(anova_prim_interp.statistic),
+            "one_way_anova_F_statistic",
+            float(anova_prim_interp.pvalue),
+            int(len(study_interp_prim)),
+            f"Unweighted one-way ANOVA across multi-study primer groups ({', '.join(interp_prims)}; df1={len(interp_prims) - 1}, df2={int(len(study_interp_prim)) - len(interp_prims)}).{prim_low_flag}",
+        )
     )
 
+    # Restrict LMM primer contrast to interpretable multi-study primer levels (as requested by Gemini)
     lmm_prim = fit_nested_lmm(
-        samples,
+        samples_interp_prim,
         "logit_diff_ecm_primary",
         "paper_ID",
         "coord_001",
         "1 + C(PCR_primers, Treatment(reference='ITS9MUNngs/ITS4ngsUni'))",
     )
     for r in lmm_prim["fe_rows"]:
-        lmm_all_fe_rows.append({"model": "lmm_moderator_primers_all", **r})
+        lmm_all_fe_rows.append({"model": "lmm_moderator_primers_multistudy", **r})
     wald_prim = wald_moderator_test(lmm_prim["fit"], "C(PCR_primers")
     tests.append(
-        {
-            "name": "check_f_heterogeneity_primers_lmm_wald",
-            "hypothesis": "In the nested sample-level LMM, PCR_primers moderates the within-sample logit ECM share difference.",
-            "effect_size": wald_prim["chi2"],
-            "effect_size_metric": "wald_chi2_statistic",
-            "ci_low": 0.0,
-            "ci_high": wald_prim["chi2"],
-            "ci_level": CI_LEVEL,
-            "p_value": wald_prim["p_value"],
-            "n": lmm_prim["n_obs"],
-            "alternative": "two-sided",
-            "notes": (
-                f"Joint Wald test (df={wald_prim['df']}) in REML MixedLM (converged={lmm_prim['converged']}); "
-                f"per-level counts: [{prim_counts_str}].{prim_low_flag} Collinear with sequencing_platform. CI not defined for chi2."
-            ),
-        }
+        omnibus_test_entry(
+            "check_f_heterogeneity_primers_multistudy_lmm_wald",
+            "In the nested LMM restricted to multi-study primer pairs, PCR_primers moderates logit ECM share difference.",
+            wald_prim["chi2"],
+            "wald_chi2_statistic",
+            wald_prim["p_value"],
+            lmm_prim["n_obs"],
+            f"Joint Wald test (df={wald_prim['df']}) in REML MixedLM (converged={lmm_prim['converged']}) restricted to {', '.join(interp_prims)} ({int(len(study_interp_prim))} studies, {lmm_prim['n_obs']} samples).{prim_low_flag}",
+        )
+    )
+
+    # Item 6: Platform & primer heterogeneity on 0.01-degree merged clusters (pure-platform/pure-primer clusters with >1 cluster/level)
+    pure_plat_cl = cl_001_st[~cl_001_st["platform"].str.contains("|", regex=False)].copy()
+    plat_cl_counts = pure_plat_cl["platform"].value_counts()
+    keep_plat_cl = sorted(plat_cl_counts[plat_cl_counts >= 2].index.tolist())
+    pure_plat_cl = pure_plat_cl[pure_plat_cl["platform"].isin(keep_plat_cl)]
+    kw_plat_cl = stats.kruskal(*[g["med"].to_numpy() for _, g in pure_plat_cl.groupby("platform", sort=True)])
+    an_plat_cl = stats.f_oneway(*[g["mean_logit"].to_numpy() for _, g in pure_plat_cl.groupby("platform", sort=True)])
+    mixed_plat_cl = cl_001_st[cl_001_st["platform"].str.contains("|", regex=False)]["study_cluster_001"].tolist()
+    tests.append(
+        omnibus_test_entry(
+            "check_f_heterogeneity_platform_001clusters_kruskal_wallis",
+            "Across independent 0.01-degree merged study clusters, cluster-median ECM share difference varies by sequencing_platform.",
+            float(kw_plat_cl.statistic),
+            "kruskal_wallis_H_statistic",
+            float(kw_plat_cl.pvalue),
+            int(len(pure_plat_cl)),
+            f"Pure-platform 0.01-deg clusters with >1 cluster/level ({dict(plat_cl_counts[keep_plat_cl])}); excluded mixed-platform merged cluster(s): {mixed_plat_cl}.",
+        )
+    )
+    tests.append(
+        omnibus_test_entry(
+            "check_f_heterogeneity_platform_001clusters_anova",
+            "Across independent 0.01-degree merged study clusters, cluster-mean logit ECM share difference varies by sequencing_platform.",
+            float(an_plat_cl.statistic),
+            "one_way_anova_F_statistic",
+            float(an_plat_cl.pvalue),
+            int(len(pure_plat_cl)),
+            f"Unweighted ANOVA across pure-platform 0.01-deg clusters ({dict(plat_cl_counts[keep_plat_cl])}); excluded mixed-platform merged cluster(s): {mixed_plat_cl}.",
+        )
+    )
+
+    # LMM platform & multi-study primer heterogeneity grouped by study_cluster_001
+    lmm_plat_cl = fit_nested_lmm(
+        samples,
+        "logit_diff_ecm_primary",
+        "study_cluster_001",
+        "coord_001",
+        "1 + C(sequencing_platform, Treatment(reference='PacBio'))",
+    )
+    for r in lmm_plat_cl["fe_rows"]:
+        lmm_all_fe_rows.append({"model": "lmm_moderator_platform_001clusters", **r})
+    wald_plat_cl = wald_moderator_test(lmm_plat_cl["fit"], "C(sequencing_platform")
+    tests.append(
+        omnibus_test_entry(
+            "check_f_heterogeneity_platform_001clusters_lmm_wald",
+            "In a nested LMM grouped by 0.01-degree merged study clusters, sequencing_platform moderates logit ECM share difference.",
+            wald_plat_cl["chi2"],
+            "wald_chi2_statistic",
+            wald_plat_cl["p_value"],
+            lmm_plat_cl["n_obs"],
+            f"Joint Wald test (df={wald_plat_cl['df']}) in REML MixedLM grouped by {lmm_plat_cl['n_groups']} 0.01-deg clusters (converged={lmm_plat_cl['converged']}).",
+        )
+    )
+
+    pure_prim_cl = cl_001_st[~cl_001_st["primers"].str.contains("|", regex=False)].copy()
+    prim_cl_counts = pure_prim_cl["primers"].value_counts()
+    keep_prim_cl = sorted(prim_cl_counts[prim_cl_counts >= 2].index.tolist())
+    mixed_prim_cl = cl_001_st[cl_001_st["primers"].str.contains("|", regex=False)]["study_cluster_001"].tolist()
+    prim_cl_identifiable = len(keep_prim_cl) >= 2
+    if prim_cl_identifiable:
+        pure_prim_cl = pure_prim_cl[pure_prim_cl["primers"].isin(keep_prim_cl)]
+        kw_prim_cl = stats.kruskal(*[g["med"].to_numpy() for _, g in pure_prim_cl.groupby("primers", sort=True)])
+        an_prim_cl = stats.f_oneway(*[g["mean_logit"].to_numpy() for _, g in pure_prim_cl.groupby("primers", sort=True)])
+        tests.append(
+            omnibus_test_entry(
+                "check_f_heterogeneity_primers_001clusters_kruskal_wallis",
+                "Across independent 0.01-degree merged clusters (>1 cluster/primer), cluster-median ECM share difference varies by PCR_primers.",
+                float(kw_prim_cl.statistic),
+                "kruskal_wallis_H_statistic",
+                float(kw_prim_cl.pvalue),
+                int(len(pure_prim_cl)),
+                f"Pure-primer 0.01-deg clusters with >1 cluster/level ({dict(prim_cl_counts[keep_prim_cl])}); excluded mixed-primer merged cluster(s): {mixed_prim_cl}.",
+            )
+        )
+        tests.append(
+            omnibus_test_entry(
+                "check_f_heterogeneity_primers_001clusters_anova",
+                "Across independent 0.01-degree merged clusters (>1 cluster/primer), cluster-mean logit ECM share difference varies by PCR_primers.",
+                float(an_prim_cl.statistic),
+                "one_way_anova_F_statistic",
+                float(an_prim_cl.pvalue),
+                int(len(pure_prim_cl)),
+                f"Unweighted ANOVA across pure-primer 0.01-deg clusters ({dict(prim_cl_counts[keep_prim_cl])}); excluded mixed-primer cluster(s): {mixed_prim_cl}.",
+            )
+        )
+
+    lmm_prim_cl = fit_nested_lmm(
+        samples_interp_prim,
+        "logit_diff_ecm_primary",
+        "study_cluster_001",
+        "coord_001",
+        "1 + C(PCR_primers, Treatment(reference='ITS9MUNngs/ITS4ngsUni'))",
+    )
+    for r in lmm_prim_cl["fe_rows"]:
+        lmm_all_fe_rows.append({"model": "lmm_moderator_primers_001clusters", **r})
+    wald_prim_cl = wald_moderator_test(lmm_prim_cl["fit"], "C(PCR_primers")
+    tests.append(
+        omnibus_test_entry(
+            "check_f_heterogeneity_primers_001clusters_lmm_wald",
+            "In a nested LMM grouped by 0.01-degree merged clusters (multi-study primers only), PCR_primers moderates logit ECM share difference.",
+            wald_prim_cl["chi2"],
+            "wald_chi2_statistic",
+            wald_prim_cl["p_value"],
+            lmm_prim_cl["n_obs"],
+            f"Joint Wald test (df={wald_prim_cl['df']}) in REML MixedLM grouped by {lmm_prim_cl['n_groups']} 0.01-deg clusters (converged={lmm_prim_cl['converged']}); primers={interp_prims}.",
+        )
     )
 
     # Disentangle platform within ITS1F/ITS4 (Illumina vs 454Roche)
@@ -1288,41 +1624,26 @@ def main() -> None:
             "p_value": r_454["p_value"],
             "n": lmm_its1f_plat["n_obs"],
             "alternative": "two-sided",
-            "notes": (
-                f"Disentangles platform from primer within ITS1F/ITS4 [{its1f_counts_str}]; "
-                f"converged={lmm_its1f_plat['converged']}."
-            ),
+            "notes": f"Disentangles platform from primer within ITS1F/ITS4 [{its1f_counts_str}]; converged={lmm_its1f_plat['converged']}.",
         }
     )
 
     # =========================================================================
-    # 3(g). ALTERNATIVE ECM DEFINITION (EXPLORATION TYPE OR LINEAGE NON-EMPTY)
+    # 3(g). ALTERNATIVE ECM DEFINITION + GROK UNMATCHED-READ FALSIFICATION TESTS
     # =========================================================================
     ft_rec = input_schema["fungaltraits_reconciliation"]
     alt_note = (
-        f"Alternative ECM ({ft_rec['n_ecm_alt_genera']} genera: non-empty Ectomycorrhiza_exploration_type_template "
-        f"OR Ectomycorrhiza_lineage_template; adds {len(ft_rec['ecm_alt_added_vs_primary'])} and drops "
-        f"{len(ft_rec['ecm_alt_dropped_vs_primary'])} vs {ft_rec['n_ecm_primary_genera']} primary ECM genera; "
-        f"Secondary_lifestyle=='ectomycorrhizal' has {ft_rec['n_ecm_secondary_lifestyle_genera']} rows in FungalTraits 1.2)."
+        f"Alternative ECM ({ft_rec['n_ecm_alt_genera']} genera: non-empty exploration type or lineage; "
+        f"adds {len(ft_rec['ecm_alt_added_vs_primary'])}, drops {len(ft_rec['ecm_alt_dropped_vs_primary'])} vs {ft_rec['n_ecm_primary_genera']} primary)."
     )
     tests.append(
         paired_wilcoxon_test(
             study_min5["median_diff_ecm_alt_share"].to_numpy(),
             seed=next_seed(),
             name="check_g_alt_ecm_exploration_or_lineage_wilcoxon_min5",
-            hypothesis=f"Under the alternative FungalTraits ECM definition (non-empty exploration type or lineage), study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            hypothesis=f"Under the alternative ECM definition (exploration type or lineage non-empty), study-median ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
             metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"Primary >=5-sample scope ({n_studies_min5} studies). {alt_note}",
-        )
-    )
-    tests.append(
-        paired_wilcoxon_test(
-            study_df["median_diff_ecm_alt_share"].to_numpy(),
-            seed=next_seed(),
-            name="check_g_alt_ecm_exploration_or_lineage_wilcoxon_all",
-            hypothesis="Under the alternative FungalTraits ECM definition, study-median ECM share difference differs from zero across all studies.",
-            metric="hodges_lehmann_pseudomedian_diff_proportion",
-            extra_note=f"All {n_studies} studies. {alt_note}",
+            extra_note=alt_note,
         )
     )
     tests.append(
@@ -1336,8 +1657,33 @@ def main() -> None:
         )
     )
 
+    # Grok falsification check: unmatched-read share difference & ECM share over FT-matched reads only
+    tests.append(
+        paired_wilcoxon_test(
+            study_min5["median_diff_unmatched_share"].to_numpy(),
+            seed=next_seed(),
+            name="check_unmatched_read_share_diff_wilcoxon_min5",
+            hypothesis=f"Across studies (>= {PRIMARY_MIN_STUDY_N} samples), the FungalTraits-unmatched fraction of genus-assigned reads differs between ITS2 and ITS1.",
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note=(
+                f"Pooled FT unmatched fraction: ITS1={ft_rec['scope_ft_unmatched_read_fraction_its1']:.4%}, "
+                f"ITS2={ft_rec['scope_ft_unmatched_read_fraction_its2']:.4%}."
+            ),
+        )
+    )
+    tests.append(
+        paired_wilcoxon_test(
+            study_min5["median_diff_ecm_share_of_ft_matched"].to_numpy(),
+            seed=next_seed(),
+            name="check_ecm_share_of_ft_matched_reads_wilcoxon_min5",
+            hypothesis=f"Restricting the denominator to FungalTraits-matched reads only, study-median primary ECM share difference differs from zero (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            metric="hodges_lehmann_pseudomedian_diff_proportion",
+            extra_note="Sensitivity removing unmatched genera (e.g., Podila, Incertae sedis) from the denominator.",
+        )
+    )
+
     # =========================================================================
-    # ADDITIONAL REQUIRED SENSITIVITIES: LOGIT_EPS GRID {1e-5, 1e-4, 1e-3}
+    # LOGIT_EPS SENSITIVITY GRID {1e-5, 1e-4, 1e-3}
     # =========================================================================
     for eps in LOGIT_EPS_GRID:
         if math.isclose(eps, DEFAULT_LOGIT_EPS):
@@ -1365,7 +1711,7 @@ def main() -> None:
         tests.append(
             {
                 "name": f"sensitivity_logit_eps_{eps_tag}_lmm",
-                "hypothesis": f"With logit clipping eps={eps}, the nested LMM intercept for logit ECM share difference differs from zero.",
+                "hypothesis": f"With logit clipping eps={eps}, nested LMM intercept for logit ECM share difference differs from zero.",
                 "effect_size": be["beta"],
                 "effect_size_metric": "lmm_fixed_intercept_logit_diff",
                 "ci_low": be["ci_low"],
@@ -1374,12 +1720,12 @@ def main() -> None:
                 "p_value": be["p_value"],
                 "n": lmm_e["n_obs"],
                 "alternative": "two-sided",
-                "notes": f"LOGIT_EPS sensitivity at eps={eps}; REML MixedLM (converged={lmm_e['converged']}), SE={be['se']:.6f}.",
+                "notes": f"LOGIT_EPS sensitivity at eps={eps}; REML MixedLM (converged={lmm_e['converged']}), SE={be['se']:.6f}, exp(beta)={be['odds_ratio']:.4f} (odds ratio).",
             }
         )
 
     # =========================================================================
-    # 3(h). BENJAMINI-HOCHBERG FDR ACROSS ALL TESTS
+    # BH-FDR ACROSS ALL TESTS
     # =========================================================================
     p_vals = [float(t["p_value"]) for t in tests]
     q_vals = bh_fdr(p_vals)
@@ -1405,7 +1751,7 @@ def main() -> None:
     pd.DataFrame(lmm_all_fe_rows).to_csv(out_dir / "mixed_model_fixed_effects.csv", index=False)
 
     # =========================================================================
-    # DIAGNOSTICS (ALL DYNAMICALLY COMPUTED; NOT IN BH-FDR)
+    # DIAGNOSTICS (ALL DYNAMICALLY COMPUTED; ZERO HARD-CODING; NOT IN BH-FDR)
     # =========================================================================
     max_regions_per_study = int(study_df["n_regions"].max())
     max_platforms_per_study = int(samples.groupby("paper_ID")["sequencing_platform"].nunique().max())
@@ -1419,13 +1765,48 @@ def main() -> None:
     same_conclusion_loso = bool(
         np.all((loso_df["p_value"] < 0.05) == (primary_test["p_value"] < 0.05))
     )
+    raw_sha_detail = "; ".join(f"{k}={v['sha256']}" for k, v in sorted(input_schema["raw_inputs"].items()))
 
-    raw_sha_detail = "; ".join(
-        f"{k}={v['sha256']}" for k, v in sorted(input_schema["raw_inputs"].items())
+    # Item 7: Study contrast descriptives (mean, range, top Illumina outlier, descriptive platform sign split)
+    mean_min5 = float(study_min5["median_diff_ecm_primary_share"].mean())
+    min_row_m5 = study_min5.loc[study_min5["median_diff_ecm_primary_share"].idxmin()]
+    max_row_m5 = study_min5.loc[study_min5["median_diff_ecm_primary_share"].idxmax()]
+    min_row_all = study_df.loc[study_df["median_diff_ecm_primary_share"].idxmin()]
+    max_row_all = study_df.loc[study_df["median_diff_ecm_primary_share"].idxmax()]
+    illum_df = study_min5[study_min5["sequencing_platform"] == "Illumina"]
+    illum_top = illum_df.loc[illum_df["median_diff_ecm_primary_share"].idxmax()]
+    sign_split_parts = []
+    for plat, g in study_min5.groupby("sequencing_platform", sort=True):
+        arr_p = g["median_diff_ecm_primary_share"].to_numpy()
+        sign_split_parts.append(
+            f"{plat}: pos={int((arr_p > 0).sum())}, neg={int((arr_p < 0).sum())}, zero={int((arr_p == 0).sum())} (n={len(arr_p)})"
+        )
+
+    # Item 8: Soil pH coverage, continent & year counts, FT match & unmatched
+    ph_nonnull = int(samples["pH"].notna().sum())
+    ph_meth_counts = samples.loc[samples["pH"].notna(), "pH_method"].replace("", "NA").value_counts().to_dict()
+    cont_counts = samples["continent"].replace("", "NA").value_counts().to_dict()
+    yr_valid = samples[samples["year_of_sampling_from"] > 0]["year_of_sampling_from"]
+    pyr_valid = samples[samples["paper_year"] > 0]["paper_year"]
+    top_unm_str = ", ".join(
+        f"{r['genus']} (ITS1={r['reads_its1']:,}, ITS2={r['reads_its2']:,})"
+        for r in ft_rec["top_unmatched_genera_in_scope"][:5]
     )
 
-    # Cross-node overlap with hyphae-2026-0001 (diagnostic only, not a test)
-    node0001_path = node_dir.parent / "hyphae-2026-0001" / "data" / "input" / "paired_forest_cropland_samples.parquet"
+    # Item 3: Per-study ECM prevalence summary
+    zero_prev_studies = study_df[study_df["n_ecm_bearing_samples"] == 0]["paper_ID"].tolist()
+    low_prev_studies = study_min5[study_min5["ecm_prevalence_either"] < 0.5][["paper_ID", "ecm_prevalence_either"]].to_dict("records")
+    low_prev_str = ", ".join(f"{r['paper_ID']} ({100*r['ecm_prevalence_either']:.1f}%)" for r in low_prev_studies)
+
+    # Item 4: Small-study LOO summary
+    loo_str = "; ".join(
+        f"drop {r['dropped_paper_ID']} (n={r['n_samples_dropped']}): tau2={r['tau2_study']:.4f} "
+        f"(delta={r['delta_tau2_vs_all25']:+.4f}), beta={r['beta']:.4f}, p={r['p_value']:.4g}, kurt={r['resid_excess_kurtosis']:.2f}"
+        for r in small_study_loo
+    )
+
+    # Cross-node overlap with hyphae-2026-0001 (CLI flag)
+    node0001_path = Path(args.node0001_parquet)
     if node0001_path.is_file():
         n1_df = pd.read_parquet(node0001_path, columns=["sample_ID", "paper_ID", "latitude", "longitude"])
         n1_ids = set(n1_df["sample_ID"])
@@ -1436,7 +1817,7 @@ def main() -> None:
         n2_coords = set(zip(samples["latitude"].round(6), samples["longitude"].round(6)))
         ov_coords = len(n1_coords & n2_coords)
         ov_detail = (
-            f"Sample overlap with hyphae-2026-0001: {int(len(ov_df))}/{n_samples} samples across "
+            f"Sample overlap with hyphae-2026-0001 ({node0001_path}): {int(len(ov_df))}/{n_samples} samples across "
             f"{int(len(ov_by_paper))} studies ({ov_parts}); shared exact coordinate pairs={ov_coords}."
         )
         ov_val: int | None = int(len(ov_df))
@@ -1464,18 +1845,50 @@ def main() -> None:
                 "value": len(input_schema["raw_inputs"]),
             },
             {
-                "name": "fungaltraits_reconciliation",
+                "name": "fungaltraits_match_and_unmatched",
                 "passed": True,
                 "detail": (
                     f"cp1252, {ft_rec['total_rows']} rows ({ft_rec['unique_genera']} unique genera); "
-                    f"deduped exact duplicates={ft_rec['exact_duplicates_deduped']}; "
-                    f"excluded conflicting homonyms={ft_rec['conflicting_homonyms_excluded']}; "
-                    f"primary ECM={ft_rec['n_ecm_primary_genera']}, "
-                    f"Secondary_lifestyle=='ectomycorrhizal'={ft_rec['n_ecm_secondary_lifestyle_genera']}, "
-                    f"alternative ECM (exploration_type|lineage)={ft_rec['n_ecm_alt_genera']} "
-                    f"(adds {len(ft_rec['ecm_alt_added_vs_primary'])}, drops {len(ft_rec['ecm_alt_dropped_vs_primary'])})."
+                    f"primary ECM={ft_rec['n_ecm_primary_genera']}, alt ECM={ft_rec['n_ecm_alt_genera']}, "
+                    f"Secondary_lifestyle=='ectomycorrhizal'={ft_rec['n_ecm_secondary_lifestyle_genera']}. "
+                    f"Scope FT match rate: ITS1={100*ft_rec['scope_ft_matched_read_fraction_its1']:.2f}% "
+                    f"(unmatched={100*ft_rec['scope_ft_unmatched_read_fraction_its1']:.2f}%), "
+                    f"ITS2={100*ft_rec['scope_ft_matched_read_fraction_its2']:.2f}% "
+                    f"(unmatched={100*ft_rec['scope_ft_unmatched_read_fraction_its2']:.2f}%). "
+                    f"Top unmatched: {top_unm_str}."
                 ),
-                "value": int(ft_rec["n_ecm_primary_genera"]),
+                "value": round(100.0 * ft_rec["scope_ft_matched_read_fraction_its1"], 2),
+            },
+            {
+                "name": "study_contrast_descriptives",
+                "passed": True,
+                "detail": (
+                    f"Primary >=5 studies (n={n_studies_min5}): mean study-median diff={mean_min5:+.6f}, "
+                    f"range=[{float(min_row_m5['median_diff_ecm_primary_share']):+.6f} ({min_row_m5['paper_ID']}), "
+                    f"{float(max_row_m5['median_diff_ecm_primary_share']):+.6f} ({max_row_m5['paper_ID']})]. "
+                    f"All {n_studies} studies range=[{float(min_row_all['median_diff_ecm_primary_share']):+.6f} ({min_row_all['paper_ID']}), "
+                    f"{float(max_row_all['median_diff_ecm_primary_share']):+.6f} ({max_row_all['paper_ID']})]. "
+                    f"Largest Illumina shift: {illum_top['paper_ID']} (n={int(illum_top['n_samples'])}, {illum_top['PCR_primers']}, "
+                    f"ITS1 med={float(illum_top['median_ecm_share_its1']):.4f}, ITS2 med={float(illum_top['median_ecm_share_its2']):.4f}, "
+                    f"median_diff={float(illum_top['median_diff_ecm_primary_share']):+.4f}, "
+                    f"median reads ITS1={float(illum_top['median_reads_its1']):.0f} vs ITS2={float(illum_top['median_reads_its2']):.0f}). "
+                    f"Descriptive platform sign split (>=5 studies, NOT a test): {'; '.join(sign_split_parts)}."
+                ),
+                "value": round(mean_min5, 6),
+            },
+            {
+                "name": "study_ecm_prevalence_and_zeros",
+                "passed": True,
+                "detail": (
+                    f"Sample-level zero ECM reads: ITS1={zero_its1}/{n_samples} ({100*zero_its1/n_samples:.2f}%), "
+                    f"ITS2={zero_its2}/{n_samples} ({100*zero_its2/n_samples:.2f}%), "
+                    f"both={zero_both} ({100*zero_both/n_samples:.2f}%), "
+                    f"single-marker-only zero={n_single_marker_zero} ({100*n_single_marker_zero/n_samples:.2f}%), "
+                    f"either={zero_either} ({100*zero_either/n_samples:.2f}%). "
+                    f"Studies with 0 ECM-bearing samples: {zero_prev_studies if zero_prev_studies else 'none'}; "
+                    f"primary studies with <50% ECM prevalence: {low_prev_str if low_prev_str else 'none'}."
+                ),
+                "value": n_single_marker_zero,
             },
             {
                 "name": "within_study_protocol_consistency",
@@ -1492,39 +1905,50 @@ def main() -> None:
             {
                 "name": "moderator_level_balance",
                 "passed": True,
-                "detail": (
-                    f"Platform counts: [{plat_counts_str}]. "
-                    f"Primer counts: [{prim_counts_str}].{prim_low_flag}"
-                ),
+                "detail": f"Platform counts: [{plat_counts_str}]. Primer counts: [{prim_counts_str}].{prim_low_flag}",
                 "value": int(samples["PCR_primers"].nunique()),
             },
             {
-                "name": "zero_ecm_share_sample_counts",
+                "name": "soil_ph_and_spatiotemporal_coverage",
                 "passed": True,
                 "detail": (
-                    f"Primary ECM reads == 0: ITS1={zero_its1}/{n_samples} ({100*zero_its1/n_samples:.2f}%), "
-                    f"ITS2={zero_its2}/{n_samples} ({100*zero_its2/n_samples:.2f}%), "
-                    f"both={zero_both}/{n_samples} ({100*zero_both/n_samples:.2f}%), "
-                    f"either={zero_either}/{n_samples} ({100*zero_either/n_samples:.2f}%)."
+                    f"Soil pH available: {ph_nonnull}/{n_samples} ({100*ph_nonnull/n_samples:.2f}%), "
+                    f"methods={ph_meth_counts}. Continents={cont_counts}. "
+                    f"Sampling years (non-missing n={int(len(yr_valid))}): {int(yr_valid.min())}-{int(yr_valid.max())}; "
+                    f"paper publication years: {int(pyr_valid.min())}-{int(pyr_valid.max())}."
                 ),
-                "value": zero_either,
+                "value": ph_nonnull,
             },
             {
-                "name": "cross_study_exact_coordinate_overlap",
+                "name": "cross_study_coordinate_overlap_exact_and_001",
                 "passed": True,
                 "detail": (
-                    f"Shared exact (lat, lon) coordinates across >1 paper_ID: {len(shared_coords)} coords, "
-                    f"{int(len(samples) - len(dedup_samples))} samples; "
-                    f"connected-component independent study clusters={len(comps)}, "
-                    f"multi-study clusters={multi_comps}."
+                    f"Exact coords: {len(shared_exact)} shared coords ({int(len(samples) - len(dedup_exact))} samples), "
+                    f"{len(comps_exact)} independent clusters, multi-study={multi_comps_exact}. "
+                    f"0.01-deg (~1 km) cells: {len(shared_001)} shared cells ({int(len(samples) - len(dedup_001))} samples), "
+                    f"{len(comps_001)} independent clusters, multi-study={multi_comps_001}. "
+                    f"Pure-primer 0.01-deg cluster counts={dict(prim_cl_counts)} (mixed={mixed_prim_cl}; "
+                    f"cluster-level primer KW/ANOVA identifiable={prim_cl_identifiable}; sample-level LMM grouped by 001-clusters still run)."
                 ),
-                "value": len(shared_coords),
+                "value": len(shared_001),
             },
             {
                 "name": "overlap_with_node_hyphae_2026_0001",
                 "passed": ov_ok,
                 "detail": ov_detail,
                 "value": ov_val,
+            },
+            {
+                "name": "lmm_small_study_influence_and_kurtosis",
+                "passed": bool(lmm_unadj["converged"] and lmm_min5["converged"]),
+                "detail": (
+                    f"All-25 LMM: tau2_study={lmm_unadj['tau2_group']:.4f}, beta={b0['beta']:.4f}, p={b0['p_value']:.4g}, "
+                    f"resid_excess_kurtosis={lmm_unadj['resid_excess_kurtosis']:.3f}. "
+                    f"Min5 (21-study) LMM: tau2_study={lmm_min5['tau2_group']:.4f}, beta={bm5['beta']:.4f}, p={bm5['p_value']:.4g}, "
+                    f"resid_excess_kurtosis={lmm_min5['resid_excess_kurtosis']:.3f}. "
+                    f"LOO of each n<5 study: {loo_str}."
+                ),
+                "value": round(lmm_unadj["resid_excess_kurtosis"], 3),
             },
             {
                 "name": "loso_influence_stability",
@@ -1540,16 +1964,15 @@ def main() -> None:
                 "value": max_p_val,
             },
             {
-                "name": "lmm_convergence_and_residuals",
-                "passed": bool(lmm_unadj["converged"] and lmm_depth["converged"] and lmm_plat["converged"] and lmm_prim["converged"]),
+                "name": "wilcoxon_p_value_method_policy",
+                "passed": True,
                 "detail": (
-                    f"Unadjusted LMM converged={lmm_unadj['converged']} ({lmm_unadj['optimizer']}, "
-                    f"resid_kurtosis={lmm_unadj['resid_excess_kurtosis']:.3f}, skew={lmm_unadj['resid_skewness']:.3f}); "
-                    f"depth LMM converged={lmm_depth['converged']}; "
-                    f"platform LMM converged={lmm_plat['converged']}; "
-                    f"primers LMM converged={lmm_prim['converged']}."
+                    f"All Wilcoxon signed-rank tests use exact p-values (method='exact') when zero_method='wilcox' "
+                    f"and non-zero |diffs| have no ties, and permutation p-values (PermutationMethod, "
+                    f"n_resamples={PERM_RESAMPLES}, deterministic pinned seeds; exact enumeration when 2^n <= {PERM_RESAMPLES}) "
+                    f"whenever ties occur or zero_method='pratt'."
                 ),
-                "value": round(lmm_unadj["resid_excess_kurtosis"], 4),
+                "value": PERM_RESAMPLES,
             },
             {
                 "name": "two_stage_meta_exclusions",
@@ -1583,7 +2006,7 @@ def main() -> None:
     stats_path = out_dir / "stats.json"
     stats_path.write_text(json.dumps(stats_doc, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {stats_path} with {m_tests} tests ({n_sig_q05} with q<0.05) and {len(diagnostics)} diagnostics.")
-    print(f"Primary test ({primary_name}): HL={primary_test['effect_size']:.6f}, 95% CI=[{primary_test['ci_low']:.6f}, {primary_test['ci_high']:.6f}], p={primary_test['p_value']:.6g}, q={q_vals[0]:.6g}")
+    print(f"Primary ({primary_name}): HL={primary_test['effect_size']:.6f}, 95% CI=[{primary_test['ci_low']:.6f}, {primary_test['ci_high']:.6f}], p={primary_test['p_value']:.6g}, q={q_vals[0]:.6g}")
 
 
 if __name__ == "__main__":

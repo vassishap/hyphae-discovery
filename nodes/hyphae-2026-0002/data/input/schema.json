@@ -31,6 +31,34 @@
       "missing_fraction": 0.0
     },
     {
+      "name": "year_of_sampling_from",
+      "type": "int64",
+      "units": "year",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "year_of_sampling_to",
+      "type": "int64",
+      "units": "year",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pH",
+      "type": "float64",
+      "units": "pH",
+      "missing_count": 4334,
+      "missing_fraction": 0.672564
+    },
+    {
+      "name": "pH_method",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
       "name": "latitude",
       "type": "float64",
       "units": "degrees_north",
@@ -129,6 +157,13 @@
       "missing_fraction": 0.0
     },
     {
+      "name": "log_total_depth_ratio_its2_its1",
+      "type": "float64",
+      "units": "log_ratio",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
       "name": "genus_assigned_reads_its1",
       "type": "int64",
       "units": "reads",
@@ -146,6 +181,97 @@
       "name": "log_depth_ratio_its2_its1",
       "type": "float64",
       "units": "log_ratio",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "non_ecm_genus_reads_its1",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "non_ecm_genus_reads_its2",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "log_non_ecm_depth_ratio_its2_its1",
+      "type": "float64",
+      "units": "log_ratio",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_matched_reads_its1",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_matched_reads_its2",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_unmatched_reads_its1",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_unmatched_reads_its2",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_unmatched_share_its1",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_unmatched_share_its2",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "diff_ft_unmatched_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_share_of_ft_matched_its1",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_share_of_ft_matched_its2",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "diff_ecm_share_of_ft_matched",
+      "type": "float64",
+      "units": "proportion",
       "missing_count": 0,
       "missing_fraction": 0.0
     },
@@ -325,6 +451,27 @@
       "missing_fraction": 0.0
     },
     {
+      "name": "rarefied_10draw_mean_ecm_primary_share_its1",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rarefied_10draw_mean_ecm_primary_share_its2",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "diff_rarefied_10draw_mean_ecm_primary_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
       "name": "rarefied_ecm_alt_share_1000_its1",
       "type": "float64",
       "units": "proportion",
@@ -403,8 +550,8 @@
     }
   ],
   "studies": 25,
-  "bytes": 1248122,
-  "sha256": "caee7b39db092ab3337d374c641cd24663d6404a8c40772310c86dac877d5260",
+  "bytes": 1933755,
+  "sha256": "3be207c0e2c38ff93d544608347fb2152c3ea9e5cb943423de7d1208751e3007",
   "companion_tables": [
     {
       "file": "paired_ecm_genera.parquet",
@@ -449,6 +596,141 @@
       "unique_ecm_genera_observed": 209,
       "bytes": 455744,
       "sha256": "118cf922d5c57b4f9eda1e5b4c1b68f7e4cfbdb343ae8fa124c2d928eed221e9"
+    },
+    {
+      "file": "threshold_sensitivity_samples_min200.parquet",
+      "row_count": 8719,
+      "columns": [
+        {
+          "name": "sample_ID",
+          "type": "str",
+          "units": "id",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "paper_ID",
+          "type": "str",
+          "units": "id",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sequencing_platform",
+          "type": "str",
+          "units": "category",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "PCR_primers",
+          "type": "str",
+          "units": "category",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "barcoding_region",
+          "type": "str",
+          "units": "category",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sample_type",
+          "type": "str",
+          "units": "category",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "coord_001",
+          "type": "str",
+          "units": "id",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "genus_assigned_reads_its1",
+          "type": "int64",
+          "units": "reads",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "genus_assigned_reads_its2",
+          "type": "int64",
+          "units": "reads",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "ecm_primary_reads_its1",
+          "type": "int64",
+          "units": "reads",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "ecm_primary_reads_its2",
+          "type": "int64",
+          "units": "reads",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "ecm_primary_share_its1",
+          "type": "float64",
+          "units": "proportion",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "ecm_primary_share_its2",
+          "type": "float64",
+          "units": "proportion",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "diff_ecm_primary_share",
+          "type": "float64",
+          "units": "proportion",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "pass_200",
+          "type": "bool",
+          "units": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "pass_500",
+          "type": "bool",
+          "units": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "pass_1000",
+          "type": "bool",
+          "units": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "pass_2000",
+          "type": "bool",
+          "units": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        }
+      ],
+      "studies": 31,
+      "bytes": 440533,
+      "sha256": "b8e322056d2fd7e406afaa1d2478c01f93fa5706f72d483496ea34723349dcb8"
     },
     {
       "file": "cohort_filtering_summary.parquet",
@@ -516,7 +798,14 @@
       "topsoil"
     ],
     "min_genus_assigned_reads_per_marker": 1000,
+    "threshold_sensitivity_grid": [
+      200,
+      500,
+      1000,
+      2000
+    ],
     "rarefaction_depth_per_marker": 1000,
+    "rarefaction_n_draws": 10,
     "pseudo_genus_excluded": "all_other_fungal_sequences"
   },
   "raw_inputs": {
@@ -587,6 +876,72 @@
       "Ionosporus",
       "Longistriata",
       "Spongispora"
+    ],
+    "scope_ft_matched_read_fraction_its1": 0.740384911553542,
+    "scope_ft_matched_read_fraction_its2": 0.7498702124491414,
+    "scope_ft_unmatched_read_fraction_its1": 0.259615088446458,
+    "scope_ft_unmatched_read_fraction_its2": 0.2501297875508586,
+    "top_unmatched_genera_in_scope": [
+      {
+        "genus": "Podila",
+        "reads_its1": 620091,
+        "reads_its2": 495993,
+        "reads_both": 1116084
+      },
+      {
+        "genus": "Ascomycota gen Incertae sedis",
+        "reads_its1": 448184,
+        "reads_its2": 331998,
+        "reads_both": 780182
+      },
+      {
+        "genus": "Fungi gen Incertae sedis",
+        "reads_its1": 479613,
+        "reads_its2": 192266,
+        "reads_both": 671879
+      },
+      {
+        "genus": "Helotiales gen Incertae sedis",
+        "reads_its1": 368302,
+        "reads_its2": 294854,
+        "reads_both": 663156
+      },
+      {
+        "genus": "Agaricomycetes gen Incertae sedis",
+        "reads_its1": 359031,
+        "reads_its2": 259152,
+        "reads_both": 618183
+      },
+      {
+        "genus": "Hyaloscyphaceae gen Incertae sedis",
+        "reads_its1": 379936,
+        "reads_its2": 229258,
+        "reads_both": 609194
+      },
+      {
+        "genus": "Rozellomycota gen Incertae sedis",
+        "reads_its1": 240216,
+        "reads_its2": 171841,
+        "reads_both": 412057
+      },
+      {
+        "genus": "Agaricales gen Incertae sedis",
+        "reads_its1": 178219,
+        "reads_its2": 210270,
+        "reads_both": 388489
+      },
+      {
+        "genus": "Linnemannia",
+        "reads_its1": 178030,
+        "reads_its2": 191813,
+        "reads_both": 369843
+      },
+      {
+        "genus": "Sordariales gen Incertae sedis",
+        "reads_its1": 135526,
+        "reads_its2": 147487,
+        "reads_both": 283013
+      }
     ]
   }
 }

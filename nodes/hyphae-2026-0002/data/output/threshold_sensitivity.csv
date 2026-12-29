@@ -1,0 +1,5 @@
+threshold_reads_per_marker,n_samples_all,n_studies_all,n_samples_min5,n_studies_min5,hl_min5,platform_balance_all,platform_balance_min5
+200,8719,31,8712,27,3.234397944469154e-05,454Roche: 12 studies (607 samples); Illumina: 6 studies (464 samples); PacBio: 13 studies (7648 samples),454Roche: 11 studies (606 samples); Illumina: 4 studies (462 samples); PacBio: 12 studies (7644 samples)
+500,7734,27,7726,24,0.0005715911638693932,454Roche: 10 studies (216 samples); Illumina: 4 studies (429 samples); PacBio: 13 studies (7089 samples),454Roche: 8 studies (212 samples); Illumina: 4 studies (429 samples); PacBio: 12 studies (7085 samples)
+1000,6444,25,6435,21,1.244613436020775e-05,454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples),454Roche: 5 studies (58 samples); Illumina: 4 studies (370 samples); PacBio: 12 studies (6007 samples)
+2000,3940,20,3932,17,0.0,454Roche: 3 studies (17 samples); Illumina: 4 studies (271 samples); PacBio: 13 studies (3652 samples),454Roche: 2 studies (16 samples); Illumina: 4 studies (271 samples); PacBio: 11 studies (3645 samples)

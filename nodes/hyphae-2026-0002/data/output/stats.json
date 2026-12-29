@@ -5,33 +5,72 @@
   "tests": [
     {
       "name": "primary_study_paired_wilcoxon_ecm_share_min5",
-      "hypothesis": "Pre-registered primary test: across unmanipulated forest-soil studies with >= 5 paired ITS1/ITS2 samples, the study-median within-sample difference in primary ECM read share (ITS2 minus ITS1) differs from zero.",
+      "hypothesis": "Pre-specified primary test: across unmanipulated forest-soil studies with >= 5 paired ITSboth samples, the study-median within-sample difference in primary ECM read share (ITS2 minus ITS1 subregion) differs from zero.",
       "effect_size": 1.244613436020775e-05,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -1.922966356246805e-05,
       "ci_high": 0.014127742523886717,
       "ci_level": 0.95,
-      "p_value": 0.31089682851661204,
+      "p_value": 0.339599609375,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=31; median_diff=0.000000, mean_diff=0.017405, positive=7/21 (neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260003). Pre-registered primary analysis across 21 studies (6435 samples; excluded n<5: Mani_2026_CYU (n=3), Oja_2015_88D4 (n=1), Schuldt_2015_GR (n=4), Weissbecker_2019_6A75 (n=1)). Median study-median ITS1 ECM share=0.1672, ITS2 ECM share=0.2104. BH-FDR q=0.419711 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=31; median_diff=0.000000, mean_diff=0.017405, nonzero=13/21 (pos=7, neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260003). Pre-specified primary analysis across 21 studies (6435 samples; excluded n<5: Mani_2026_CYU (n=3), Oja_2015_88D4 (n=1), Schuldt_2015_GR (n=4), Weissbecker_2019_6A75 (n=1)). Median study-median ITS1 ECM share=0.1672, ITS2=0.2104. BH-FDR q=0.45721 (across 71 tests)."
+    },
+    {
+      "name": "check_floor_primary_pratt_zeros_wilcoxon_min5",
+      "hypothesis": "With Pratt zero-handling, study-median primary ECM share difference (ITS2 minus ITS1) differs from zero across studies with >= 5 samples.",
+      "effect_size": 1.244613436020775e-05,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -1.922966356246805e-05,
+      "ci_high": 0.014127742523886717,
+      "ci_level": 0.95,
+      "p_value": 0.53156,
+      "n": 21,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=pratt, method=permutation(n_resamples=99999, seed=20360004)) W=79; median_diff=0.000000, mean_diff=0.017405, nonzero=13/21 (pos=7, neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260004). Pratt zero-handling sensitivity retaining zero-median studies in rank assignment. BH-FDR q=0.608722 (across 71 tests)."
+    },
+    {
+      "name": "check_floor_ecm_bearing_samples_wilcoxon_min5",
+      "hypothesis": "Restricted to ECM-bearing samples (ECM reads >0 in at least one marker) and studies with >= 5 such samples, study-median ECM share difference differs from zero.",
+      "effect_size": 0.0005975184906468391,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.00040892299563602126,
+      "ci_high": 0.016398047654851866,
+      "ci_level": 0.95,
+      "p_value": 0.2841644287109375,
+      "n": 17,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=53; median_diff=0.000150, mean_diff=0.022255, nonzero=17/17 (pos=10, neg=7, zero=0); bootstrap 95% CI (10000 resamples, seed=20260005). Retained 6251/6444 ECM-bearing samples across 17/25 studies (excluded 8 studies with <5 ECM-bearing samples). BH-FDR q=0.45721 (across 71 tests)."
+    },
+    {
+      "name": "check_floor_ecm_bearing_samples_wilcoxon_all",
+      "hypothesis": "Restricted to ECM-bearing samples (ECM reads >0 in at least one marker) across all ECM-bearing studies, study-median ECM share difference differs from zero.",
+      "effect_size": 0.0006687884372023906,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.00041144327276464637,
+      "ci_high": 0.03436413394127868,
+      "ci_level": 0.95,
+      "p_value": 0.32088327407836914,
+      "n": 22,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=95; median_diff=0.000078, mean_diff=0.030611, nonzero=22/22 (pos=12, neg=10, zero=0); bootstrap 95% CI (10000 resamples, seed=20260006). Retained 6262/6444 ECM-bearing samples across 22/25 studies. BH-FDR q=0.45721 (across 71 tests)."
     },
     {
       "name": "sensitivity_all_studies_paired_wilcoxon_ecm_share",
       "hypothesis": "Across all qualifying unmanipulated forest-soil studies (including n<5 studies), the study-median within-sample primary ECM read share difference (ITS2 minus ITS1) differs from zero.",
       "effect_size": 0.0001442088320762157,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": -9.205556972093305e-06,
+      "ci_low": -1.922966356246805e-05,
       "ci_high": 0.019891706916172758,
       "ci_level": 0.95,
-      "p_value": 0.17881002646274535,
+      "p_value": 0.19281005859375,
       "n": 25,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=42; median_diff=0.000000, mean_diff=0.026485, positive=9/25 (neg=7, zero=9); bootstrap 95% CI (10000 resamples, seed=20260004). All 25 studies (6444 paired samples). Median study-median ITS1 ECM share=0.1672, ITS2 ECM share=0.2113. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=42; median_diff=0.000000, mean_diff=0.026485, nonzero=16/25 (pos=9, neg=7, zero=9); bootstrap 95% CI (10000 resamples, seed=20260007). All 25 studies (6444 paired samples). BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "secondary_study_paired_logit_ttest_min5",
-      "hypothesis": "Across studies with >= 5 samples, the study-mean within-sample logit difference in primary ECM share (ITS2 minus ITS1, eps=1e-4) differs from zero.",
+      "hypothesis": "Across studies with >= 5 samples, study-mean within-sample logit difference in primary ECM share (ITS2 minus ITS1, eps=1e-4) differs from zero.",
       "effect_size": 0.15912879194654078,
       "effect_size_metric": "mean_study_logit_diff_its2_minus_its1",
       "ci_low": -0.019704220296249325,
@@ -40,11 +79,11 @@
       "p_value": 0.07823083148186777,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided one-sample t-test t=1.8561 (df=20), SE=0.085732, SD=0.392872, exp(mean)=1.1725 (multiplicative change on logit-share scale). Unweighted across 21 studies (6435 samples); eps=0.0001. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided one-sample t-test t=1.8561 (df=20), SE=0.085732, SD=0.392872, exp(mean)=1.1725 (odds ratio on the ECM share scale). Unweighted across 21 studies (6435 samples); eps=0.0001. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "secondary_study_paired_logit_ttest_all",
-      "hypothesis": "Across all qualifying studies, the study-mean within-sample logit difference in primary ECM share (ITS2 minus ITS1, eps=1e-4) differs from zero.",
+      "hypothesis": "Across all qualifying studies, study-mean within-sample logit difference in primary ECM share (ITS2 minus ITS1, eps=1e-4) differs from zero.",
       "effect_size": 0.45101815641790594,
       "effect_size_metric": "mean_study_logit_diff_its2_minus_its1",
       "ci_low": -0.21633166769027795,
@@ -53,11 +92,11 @@
       "p_value": 0.1758364817813716,
       "n": 25,
       "alternative": "two-sided",
-      "notes": "Two-sided one-sample t-test t=1.3949 (df=24), SE=0.323344, SD=1.616721, exp(mean)=1.5699 (multiplicative change on logit-share scale). Unweighted across 25 studies (6444 samples); eps=0.0001. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided one-sample t-test t=1.3949 (df=24), SE=0.323344, SD=1.616721, exp(mean)=1.5699 (odds ratio on the ECM share scale). Unweighted across 25 studies (6444 samples); eps=0.0001. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "secondary_lmm_logit_diff_unadjusted",
-      "hypothesis": "In a sample-level linear mixed model with paper_ID random intercept and nested 0.01-degree coordinate-cluster variance component, the within-sample logit difference in primary ECM share (ITS2 minus ITS1) differs from zero.",
+      "hypothesis": "In a sample-level linear mixed model (all studies) with paper_ID random intercept and nested 0.01-degree coordinate-cluster variance component, logit ECM share difference differs from zero.",
       "effect_size": 0.39592483465746914,
       "effect_size_metric": "lmm_fixed_intercept_logit_diff",
       "ci_low": -0.14935728152530364,
@@ -66,7 +105,20 @@
       "p_value": 0.15470321524144653,
       "n": 6444,
       "alternative": "two-sided",
-      "notes": "REML MixedLM (lbfgs, converged=True); SE=0.278210, exp(beta)=1.4858 (multiplicative change on logit-share scale); groups=25 studies, nested_0.01deg_clusters=5548; tau2_study=1.8723 (tau=1.3683), tau2_coord001=0.0321, sigma2_resid=0.3832, 95% PI=[-2.4926, 3.2844], resid_excess_kurtosis=30.076. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "REML MixedLM (lbfgs, converged=True); SE=0.278210, exp(beta)=1.4858 (odds ratio on the ECM share scale); groups=25 studies, nested_0.01deg_clusters=5548; tau2_study=1.8723 (tau=1.3683), tau2_coord001=0.0321, sigma2_resid=0.3832, 95% PI=[-2.4926, 3.2844], resid_excess_kurtosis=30.076. BH-FDR q=0.366936 (across 71 tests)."
+    },
+    {
+      "name": "secondary_lmm_logit_diff_min5",
+      "hypothesis": "Restricted to studies with >= 5 samples, the nested LMM intercept for logit ECM share difference (ITS2 minus ITS1) differs from zero.",
+      "effect_size": 0.1582365030312546,
+      "effect_size_metric": "lmm_fixed_intercept_logit_diff",
+      "ci_low": -0.01774818949673143,
+      "ci_high": 0.3342211955592407,
+      "ci_level": 0.95,
+      "p_value": 0.07801860149875404,
+      "n": 6435,
+      "alternative": "two-sided",
+      "notes": "REML MixedLM (lbfgs, converged=True); SE=0.089790, exp(beta)=1.1714 (odds ratio on the ECM share scale); groups=21 studies, tau2_study=0.1541 (vs 1.8723 across all 25 studies), 95% PI=[-0.6847, 1.0011], resid_excess_kurtosis=29.832. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "secondary_two_stage_meta_dl_logit_diff",
@@ -79,37 +131,50 @@
       "p_value": 0.007113363819045938,
       "n": 20,
       "alternative": "two-sided",
-      "notes": "DerSimonian-Laird RE meta-analysis across k=20 studies (excluded 5: Mani_2026_CYU (n=3, zero within-study SD (all paired logit diffs identical)); McGee_2019_ADF4 (n=15, zero within-study SD (all paired logit diffs identical)); Oja_2015_88D4 (n=1, n<2); Peay_2013_74BB (n=7, zero within-study SD (all paired logit diffs identical)); Weissbecker_2019_6A75 (n=1, n<2)); SE=0.026085, z=2.6915, tau2=0.0070 (tau=0.0836), I2=91.3%, Cochran Q=218.07 (df=19, p=8.385e-36), 95% PI=[-0.1139, 0.2543]. BH-FDR q=0.128041 (across 54 tests)."
+      "notes": "DerSimonian-Laird RE meta-analysis across k=20 studies (excluded 5: Mani_2026_CYU (n=3, zero within-study SD (all paired logit diffs identical)); McGee_2019_ADF4 (n=15, zero within-study SD (all paired logit diffs identical)); Oja_2015_88D4 (n=1, n<2); Peay_2013_74BB (n=7, zero within-study SD (all paired logit diffs identical)); Weissbecker_2019_6A75 (n=1, n<2)); SE=0.026085, z=2.6915, exp(beta)=1.0727 (odds ratio on ECM share scale), tau2=0.0070 (tau=0.0836), I2=91.3%, Cochran Q=218.07 (df=19, p=8.385e-36), 95% PI=[-0.1139, 0.2543]. BH-FDR q=0.0841748 (across 71 tests)."
     },
     {
       "name": "check_a_rarefied_1000_ecm_share_wilcoxon_min5",
-      "hypothesis": "After equal-depth hypergeometric rarefaction to 1,000 reads per marker, study-median primary ECM share difference differs from zero (studies with >= 5 samples).",
+      "hypothesis": "After equal-depth 1,000-read rarefaction per marker, study-median primary ECM share difference differs from zero (>= 5 samples/study).",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": 0.0,
-      "ci_high": 0.014500000000000013,
+      "ci_high": 0.012250000000000011,
       "ci_level": 0.95,
-      "p_value": 0.20144683554695764,
+      "p_value": 0.23414,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=15; median_diff=0.000000, mean_diff=0.017500, positive=6/21 (neg=4, zero=11); bootstrap 95% CI (10000 resamples, seed=20260005). Rarefied 1,000 reads/marker (seed=20260002); 0 samples dropped (21 studies, 6435 samples). BH-FDR q=0.339942 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=permutation(n_resamples=99999, seed=20360008)) W=15; median_diff=0.000000, mean_diff=0.017500, nonzero=10/21 (pos=6, neg=4, zero=11); bootstrap 95% CI (10000 resamples, seed=20260008). Single draw to 1,000 reads/marker (seed=20260002); 0 samples dropped. BH-FDR q=0.426255 (across 71 tests)."
     },
     {
       "name": "check_a_rarefied_1000_ecm_share_wilcoxon_all",
-      "hypothesis": "After equal-depth 1,000-read rarefaction per marker, study-median primary ECM share difference differs from zero across all qualifying studies.",
+      "hypothesis": "After equal-depth 1,000-read rarefaction per marker, study-median primary ECM share difference differs from zero across all studies.",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": 0.0,
       "ci_high": 0.020999999999999998,
       "ci_level": 0.95,
-      "p_value": 0.13248366124040706,
+      "p_value": 0.1436,
       "n": 25,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=24; median_diff=0.000000, mean_diff=0.027240, positive=8/25 (neg=5, zero=12); bootstrap 95% CI (10000 resamples, seed=20260006). Rarefied 1,000 reads/marker (seed=20260002); all 25 studies (6444 samples). BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=permutation(n_resamples=99999, seed=20360009)) W=24; median_diff=0.000000, mean_diff=0.027240, nonzero=13/25 (pos=8, neg=5, zero=12); bootstrap 95% CI (10000 resamples, seed=20260009). Single draw to 1,000 reads/marker (seed=20260002); all 25 studies. BH-FDR q=0.366936 (across 71 tests)."
+    },
+    {
+      "name": "check_a_rarefied_10draw_mean_ecm_share_wilcoxon_min5",
+      "hypothesis": "Averaged over 10 independent 1,000-read rarefaction draws per marker, study-median primary ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 0.0,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.0,
+      "ci_high": 0.014649999999999979,
+      "ci_level": 0.95,
+      "p_value": 0.193359375,
+      "n": 21,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=14; median_diff=0.000000, mean_diff=0.017617, nonzero=10/21 (pos=6, neg=4, zero=11); bootstrap 95% CI (10000 resamples, seed=20260010). 10 deterministic hypergeometric draws (seeds 20260002..20260011) averaged per sample. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "check_a_rarefied_1000_ecm_share_logit_ttest_min5",
-      "hypothesis": "After equal-depth 1,000-read rarefaction per marker, study-mean logit primary ECM share difference differs from zero (studies with >= 5 samples).",
+      "hypothesis": "After 1,000-read rarefaction per marker, study-mean logit primary ECM share difference differs from zero (>= 5 samples/study).",
       "effect_size": 0.16387034668974096,
       "effect_size_metric": "mean_study_logit_diff_its2_minus_its1",
       "ci_low": -0.027415574234152,
@@ -118,345 +183,436 @@
       "p_value": 0.08910489291861429,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided one-sample t-test t=1.7870 (df=20), SE=0.091701, SD=0.420229, exp(mean)=1.1781 (multiplicative change on logit-share scale). Rarefied 1,000 reads/marker (seed=20260002), eps=0.0001. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided one-sample t-test t=1.7870 (df=20), SE=0.091701, SD=0.420229, exp(mean)=1.1781 (odds ratio on the ECM share scale). Rarefied 1,000 reads/marker (seed=20260002), eps=0.0001. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
-      "name": "check_b1_coord_dedup_primary_wilcoxon_min5",
-      "hypothesis": "After excluding samples on exact (lat, lon) coordinates shared across >1 paper_ID, study-median primary ECM share difference differs from zero (studies with >= 5 remaining samples).",
+      "name": "check_b1_coord_exact_dedup_wilcoxon_min5",
+      "hypothesis": "After excluding samples on cross-study shared exact (lat, lon) coordinates, study-median ECM share difference differs from zero (>= 5 remaining samples).",
       "effect_size": 1.244613436020775e-05,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -9.614831781234025e-06,
-      "ci_high": 0.01466149010795878,
+      "ci_high": 0.01450833274728458,
       "ci_level": 0.95,
-      "p_value": 0.2787073832496024,
+      "p_value": 0.305419921875,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=30; median_diff=0.000000, mean_diff=0.016330, positive=7/21 (neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260007). Excluded 1155 samples on 491 shared exact coords; retained 5280 samples across 21 studies with n>=5 (all-studies dedup: 25 studies, 5289 samples). BH-FDR q=0.406762 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=30; median_diff=0.000000, mean_diff=0.016330, nonzero=13/21 (pos=7, neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260011). Excluded 1155 samples on 491 shared exact coords; retained 5280 samples across 21 studies. BH-FDR q=0.45721 (across 71 tests)."
     },
     {
-      "name": "check_b1_coord_dedup_primary_wilcoxon_all",
-      "hypothesis": "After excluding samples on cross-study shared exact coordinates, study-median primary ECM share difference differs from zero across all remaining studies.",
-      "effect_size": 0.00019796367544655232,
-      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": -9.614831781234025e-06,
-      "ci_high": 0.019891706916172758,
-      "ci_level": 0.95,
-      "p_value": 0.16267331507194682,
-      "n": 25,
-      "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=41; median_diff=0.000000, mean_diff=0.025582, positive=9/25 (neg=7, zero=9); bootstrap 95% CI (10000 resamples, seed=20260008). Retained 5289 samples across 25 studies. BH-FDR q=0.32704 (across 54 tests)."
-    },
-    {
-      "name": "check_b1_coord_dedup_lmm",
-      "hypothesis": "After excluding samples on cross-study shared exact coordinates, the nested LMM intercept for logit ECM share difference (ITS2 minus ITS1) differs from zero.",
-      "effect_size": 0.3814590320275962,
-      "effect_size_metric": "lmm_fixed_intercept_logit_diff",
-      "ci_low": -0.1444961061463798,
-      "ci_high": 0.9074141702015721,
-      "ci_level": 0.95,
-      "p_value": 0.1551710473594183,
-      "n": 5289,
-      "alternative": "two-sided",
-      "notes": "REML MixedLM (lbfgs, converged=True); SE=0.268349, groups=25 studies, nested_0.01deg_clusters=4598, tau2_study=1.7252. BH-FDR q=0.32704 (across 54 tests)."
-    },
-    {
-      "name": "check_b2_merged_study_clusters_wilcoxon_min5",
-      "hypothesis": "After merging paper_IDs that share exact (lat, lon) coordinates into independent connected-component clusters (with >= 5 samples), cluster-median ECM share difference differs from zero.",
+      "name": "check_b2_merged_exact_clusters_wilcoxon_min5",
+      "hypothesis": "After merging paper_IDs sharing exact coordinates into independent clusters (>= 5 samples), cluster-median ECM share difference differs from zero.",
       "effect_size": 0.0005205879693742643,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -8.90219144257611e-07,
       "ci_high": 0.015724302324803402,
       "ci_level": 0.95,
-      "p_value": 0.1386406338132186,
+      "p_value": 0.1640625,
       "n": 14,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=10; median_diff=0.000000, mean_diff=0.006272, positive=6/14 (neg=3, zero=5); bootstrap 95% CI (10000 resamples, seed=20260009). 14 clusters with n>=5 (6435 samples); all clusters=18, multi-study clusters=[['Bahram_2020_AZ', 'Bissett_AAAA_2016', 'Kupagme_2026_CZF', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']]. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=10; median_diff=0.000000, mean_diff=0.006272, nonzero=9/14 (pos=6, neg=3, zero=5); bootstrap 95% CI (10000 resamples, seed=20260012). 14 clusters with n>=5 (all exact clusters=18); multi-study clusters=[['Bahram_2020_AZ', 'Bissett_AAAA_2016', 'Kupagme_2026_CZF', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']]. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
-      "name": "check_b2_merged_study_clusters_wilcoxon_all",
-      "hypothesis": "After merging overlapping paper_IDs into independent study clusters, cluster-median primary ECM share difference differs from zero across all clusters.",
-      "effect_size": 0.0006737453300484635,
+      "name": "check_b3_coord_001_dedup_wilcoxon_min5",
+      "hypothesis": "After excluding samples on cross-study shared 0.01-degree (~1 km) cells, study-median ECM share difference differs from zero (>= 5 remaining samples).",
+      "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": 0.0,
-      "ci_high": 0.027975489555820632,
+      "ci_low": -8.434134825404875e-05,
+      "ci_high": 0.013987744777910316,
       "ci_level": 0.95,
-      "p_value": 0.09948088075636449,
+      "p_value": 0.51953125,
       "n": 18,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=18; median_diff=0.000000, mean_diff=0.021357, positive=8/18 (neg=4, zero=6); bootstrap 95% CI (10000 resamples, seed=20260010). All 18 independent study clusters (6444 samples); multi-study clusters=[['Bahram_2020_AZ', 'Bissett_AAAA_2016', 'Kupagme_2026_CZF', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']]. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=25; median_diff=0.000000, mean_diff=0.017813, nonzero=11/18 (pos=5, neg=6, zero=7); bootstrap 95% CI (10000 resamples, seed=20260013). Excluded 5038 samples across 1803 shared 0.01-deg cells; retained 1397 samples across 18 studies. BH-FDR q=0.6047 (across 71 tests)."
     },
     {
-      "name": "check_b2_merged_study_clusters_lmm",
-      "hypothesis": "In a nested LMM grouped by independent merged study clusters (connected components by shared exact coordinates), the logit ECM share difference differs from zero.",
-      "effect_size": 0.46174211570527657,
-      "effect_size_metric": "lmm_fixed_intercept_logit_diff",
-      "ci_low": -0.3220189091976595,
-      "ci_high": 1.2455031406082127,
+      "name": "check_b4_merged_001_clusters_wilcoxon_min5",
+      "hypothesis": "After merging paper_IDs sharing 0.01-degree (~1 km) cells into independent clusters (>= 5 samples), cluster-median ECM share difference differs from zero.",
+      "effect_size": 0.0006728551109042059,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -8.90219144257611e-07,
+      "ci_high": 0.0198908166970285,
       "ci_level": 0.95,
-      "p_value": 0.24821901681475989,
+      "p_value": 0.3125,
+      "n": 9,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=3; median_diff=0.000000, mean_diff=0.007661, nonzero=5/9 (pos=3, neg=2, zero=4); bootstrap 95% CI (10000 resamples, seed=20260014). 9 clusters with n>=5 (all 0.01-deg clusters=12); multi-study clusters=[['Ankuda_2024_BVE', 'Bahram_2020_AZ', 'Bissett_AAAA_2016', 'Bowd_2022_SU', 'Kupagme_2026_CZF', 'Labouyrie_2023_BBS', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Oja_2015_88D4', 'Rahn_2024_CAZ', 'Ritter_2020_BI', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']]. BH-FDR q=0.45721 (across 71 tests)."
+    },
+    {
+      "name": "check_b4_merged_001_clusters_lmm",
+      "hypothesis": "In a nested LMM grouped by 0.01-degree (~1 km) connected-component study clusters, logit ECM share difference differs from zero.",
+      "effect_size": 0.6393124577649747,
+      "effect_size_metric": "lmm_fixed_intercept_logit_diff",
+      "ci_low": -0.5904845688755,
+      "ci_high": 1.8691094844054494,
+      "ci_level": 0.95,
+      "p_value": 0.308254612725528,
       "n": 6444,
       "alternative": "two-sided",
-      "notes": "REML MixedLM (lbfgs, converged=True); SE=0.399885, groups=18 independent clusters, nested_0.01deg_clusters=2951, tau2_cluster=2.7255. BH-FDR q=0.385714 (across 54 tests)."
+      "notes": "REML MixedLM (lbfgs, converged=True); SE=0.627459, groups=12 0.01-deg clusters, tau2_cluster=4.5608. BH-FDR q=0.45721 (across 71 tests)."
     },
     {
       "name": "check_c_marker_depth_difference_wilcoxon_min5",
-      "hypothesis": "Within studies with >= 5 samples, genus-assigned sequencing depth differs between ITS2 and ITS1 (study-median log(ITS2/ITS1)).",
+      "hypothesis": "Within studies (>= 5 samples), genus-assigned sequencing depth differs between ITS2 and ITS1.",
       "effect_size": 0.03599154602908278,
       "effect_size_metric": "hodges_lehmann_pseudomedian_log_depth_ratio",
-      "ci_low": -0.2713360200182116,
-      "ci_high": 0.1739247686707825,
+      "ci_low": -0.26398943954909837,
+      "ci_high": 0.17226357494341854,
       "ci_level": 0.95,
       "p_value": 0.1789875030517578,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=76; median_diff=0.038960, mean_diff=-0.133074, positive=16/21 (neg=5, zero=0); bootstrap 95% CI (10000 resamples, seed=20260011). Overall median ITS1 genus reads=2554.5, ITS2=2588.0; exp(HL)=1.0366. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=76; median_diff=0.038960, mean_diff=-0.133074, nonzero=21/21 (pos=16, neg=5, zero=0); bootstrap 95% CI (10000 resamples, seed=20260015). Overall median ITS1 genus reads=2554.5, ITS2=2588.0. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
-      "name": "check_c_lmm_equal_depth_intercept",
-      "hypothesis": "Adjusted for log(ITS2_reads / ITS1_reads), the LMM intercept (logit ECM share difference at equal marker sequencing depth) differs from zero.",
-      "effect_size": 0.41827218897786284,
-      "effect_size_metric": "lmm_intercept_logit_diff_at_equal_depth",
-      "ci_low": -0.1294469406295961,
-      "ci_high": 0.9659913185853217,
+      "name": "check_c_study_level_depth_vs_ecm_spearman_min5",
+      "hypothesis": "Across studies (>= 5 samples), study-median log(ITS2/ITS1 depth) correlates with study-median ECM share contrast.",
+      "effect_size": 0.24175057884504395,
+      "effect_size_metric": "spearman_rho",
+      "ci_low": -0.21206769772636322,
+      "ci_high": 0.6097984677651519,
       "ci_level": 0.95,
-      "p_value": 0.13445840687576252,
-      "n": 6444,
+      "p_value": 0.2910753024888882,
+      "n": 21,
       "alternative": "two-sided",
-      "notes": "REML MixedLM (lbfgs, converged=True); SE=0.279454, tau2_study=1.8913. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Study-level Spearman rho=0.2418 (p=0.2911, Fisher-z 95% CI); companion OLS slope=-0.03137 (SE=0.01309, 95% CI=[-0.05877, -0.00396], p=0.02706, R2=0.2319). BH-FDR q=0.45721 (across 71 tests)."
     },
     {
-      "name": "check_c_lmm_depth_ratio_slope",
-      "hypothesis": "Within-sample log(ITS2_reads / ITS1_reads) is associated with the logit ECM share difference (ITS2 minus ITS1) in the nested LMM.",
-      "effect_size": 0.32876234907855656,
-      "effect_size_metric": "lmm_slope_per_unit_log_depth_ratio",
-      "ci_low": 0.26726086822865086,
-      "ci_high": 0.39026382992846226,
+      "name": "check_c1_depth_total_reads_lmm_within_slope",
+      "hypothesis": "Using total_reads ratio (unconfounded by genus-assignment coupling), within-study log(total_ITS2/total_ITS1) is associated with logit ECM share difference (random-slope LMM).",
+      "effect_size": 0.1094418022828576,
+      "effect_size_metric": "lmm_within_study_random_slope",
+      "ci_low": -0.19179451281133902,
+      "ci_high": 0.41067811737705423,
       "ci_level": 0.95,
-      "p_value": 1.0996885719974746e-25,
+      "p_value": 0.47642009836805754,
       "n": 6444,
       "alternative": "two-sided",
-      "notes": "REML MixedLM covariate slope; SE=0.031379. BH-FDR q=5.93832e-24 (across 54 tests)."
+      "notes": "REML MixedLM (lbfgs, converged=True, re_formula='~x_within', n_obs=6444, dropped_na=0, groups=25); within-study slope=0.1094 (SE=0.1537, p=0.4764); between-study slope=0.7257 (SE=0.2275, p=0.001426); intercept=0.5143 (p=0.08424); tau2_intercept=2.1196, tau2_slope=0.3889 (tau_slope=0.6236), resid_excess_kurtosis=31.241. BH-FDR q=0.591667 (across 71 tests)."
+    },
+    {
+      "name": "check_c2_depth_non_ecm_reads_lmm_within_slope",
+      "hypothesis": "Using non-ECM genus-read ratio (breaking ECM part-whole coupling), within-study log(nonECM_ITS2/nonECM_ITS1) is associated with logit ECM share difference (random-slope LMM).",
+      "effect_size": -0.6208819480628234,
+      "effect_size_metric": "lmm_within_study_random_slope",
+      "ci_low": -0.8836540614155984,
+      "ci_high": -0.3581098347100483,
+      "ci_level": 0.95,
+      "p_value": 3.6384634932302253e-06,
+      "n": 6444,
+      "alternative": "two-sided",
+      "notes": "REML MixedLM (lbfgs, converged=True, re_formula='~x_within', n_obs=6444, dropped_na=0, groups=25); within-study slope=-0.6209 (SE=0.1341, p=3.638e-06); between-study slope=0.0577 (SE=0.3212, p=0.8575); intercept=0.4102 (p=0.1608); tau2_intercept=2.0539, tau2_slope=0.1912 (tau_slope=0.4373), resid_excess_kurtosis=35.887. BH-FDR q=8.61103e-05 (across 71 tests)."
+    },
+    {
+      "name": "check_c3_depth_rarefied_1000_outcome_lmm_within_slope",
+      "hypothesis": "With equal-depth 1,000-read rarefied logit ECM share difference as outcome, within-study log(ITS2/ITS1 assigned depth) is associated with the rarefied contrast (random-slope LMM).",
+      "effect_size": 0.7668243876877789,
+      "effect_size_metric": "lmm_within_study_random_slope",
+      "ci_low": 0.005330759293657006,
+      "ci_high": 1.5283180160819008,
+      "ci_level": 0.95,
+      "p_value": 0.04841762704862761,
+      "n": 6444,
+      "alternative": "two-sided",
+      "notes": "REML MixedLM (lbfgs, converged=True, re_formula='~x_within', n_obs=6444, dropped_na=0, groups=25); within-study slope=0.7668 (SE=0.3885, p=0.04842); between-study slope=-0.1356 (SE=0.2293, p=0.5541); intercept=0.3864 (p=0.1532); tau2_intercept=1.7475, tau2_slope=2.5302 (tau_slope=1.5907), resid_excess_kurtosis=21.456. BH-FDR q=0.341346 (across 71 tests)."
+    },
+    {
+      "name": "check_c4_depth_excl_single_marker_zero_lmm_within_slope",
+      "hypothesis": "Excluding samples with zero ECM reads in only one marker, within-study log(ITS2/ITS1 assigned depth) is associated with logit ECM share difference (random-slope LMM).",
+      "effect_size": 0.35443192238357163,
+      "effect_size_metric": "lmm_within_study_random_slope",
+      "ci_low": -0.11807665626035319,
+      "ci_high": 0.8269405010274964,
+      "ci_level": 0.95,
+      "p_value": 0.14151235627386236,
+      "n": 6354,
+      "alternative": "two-sided",
+      "notes": "REML MixedLM (lbfgs, converged=True, re_formula='~x_within', n_obs=6354, dropped_na=0, groups=24); within-study slope=0.3544 (SE=0.2411, p=0.1415); between-study slope=-0.2586 (SE=0.0850, p=0.002352); intercept=0.1207 (p=0.1355); tau2_intercept=0.1323, tau2_slope=1.0644 (tau_slope=1.0317), resid_excess_kurtosis=28.253. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "check_c_depth_stratum_its2_deeper_wilcoxon",
-      "hypothesis": "Within the depth stratum 'its2_deeper', the study-median primary ECM share difference (ITS2 minus ITS1) differs from zero.",
+      "hypothesis": "Within depth stratum 'its2_deeper', study-median primary ECM share difference differs from zero.",
       "effect_size": 0.0005455158296193141,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -6.360870859359086e-06,
       "ci_high": 0.023268001798669058,
       "ci_level": 0.95,
-      "p_value": 0.1401460614684125,
+      "p_value": 0.153076171875,
       "n": 22,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=29; median_diff=0.000000, mean_diff=0.048987, positive=8/22 (neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260012). Stratum its2_deeper: 22 studies, 3855 samples. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=29; median_diff=0.000000, mean_diff=0.048987, nonzero=14/22 (pos=8, neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260016). Stratum its2_deeper: 22 studies, 3855 samples. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "check_c_depth_stratum_its1_deeper_or_equal_wilcoxon",
-      "hypothesis": "Within the depth stratum 'its1_deeper_or_equal', the study-median primary ECM share difference (ITS2 minus ITS1) differs from zero.",
+      "hypothesis": "Within depth stratum 'its1_deeper_or_equal', study-median primary ECM share difference differs from zero.",
       "effect_size": 0.00022354323633096013,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -5.5985857784657256e-05,
       "ci_high": 0.007685522236625482,
       "ci_level": 0.95,
-      "p_value": 0.17284834913542624,
+      "p_value": 0.1876220703125,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=36; median_diff=0.000000, mean_diff=0.014047, positive=10/21 (neg=5, zero=6); bootstrap 95% CI (10000 resamples, seed=20260013). Stratum its1_deeper_or_equal: 21 studies, 2589 samples. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=36; median_diff=0.000000, mean_diff=0.014047, nonzero=15/21 (pos=10, neg=5, zero=6); bootstrap 95% CI (10000 resamples, seed=20260017). Stratum its1_deeper_or_equal: 21 studies, 2589 samples. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "check_d_raw_ecm_richness_wilcoxon_min5",
-      "hypothesis": "Across studies with >= 5 samples, raw primary ECM genus richness differs between ITS2 and ITS1.",
+      "hypothesis": "Across studies (>= 5 samples), raw primary ECM genus richness differs between ITS2 and ITS1.",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_genera",
       "ci_low": 0.0,
       "ci_high": 0.0,
       "ci_level": 0.95,
-      "p_value": 0.8330288937195214,
+      "p_value": 0.9077,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=9.5; median_diff=0.000000, mean_diff=-0.071429, positive=3/21 (neg=3, zero=15); bootstrap 95% CI (10000 resamples, seed=20260014). Primary scope (21 studies, 6435 samples). BH-FDR q=0.865068 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=permutation(n_resamples=99999, seed=20360018)) W=9.5; median_diff=0.000000, mean_diff=-0.071429, nonzero=6/21 (pos=3, neg=3, zero=15); bootstrap 95% CI (10000 resamples, seed=20260018). BH-FDR q=0.961891 (across 71 tests)."
     },
     {
       "name": "check_d_rarefied_1000_ecm_richness_wilcoxon_min5",
-      "hypothesis": "After 1,000-read rarefaction per marker, primary ECM genus richness differs between ITS2 and ITS1 (>= 5 samples/study).",
+      "hypothesis": "After 1,000-read rarefaction, primary ECM genus richness differs between ITS2 and ITS1 (>= 5 samples/study).",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_genera",
       "ci_low": 0.0,
       "ci_high": 0.0,
       "ci_level": 0.95,
-      "p_value": 0.6802795473344503,
+      "p_value": 0.81476,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=6; median_diff=0.000000, mean_diff=0.071429, positive=3/21 (neg=2, zero=16); bootstrap 95% CI (10000 resamples, seed=20260015). Rarefied 1,000 reads/marker (21 studies, 6435 samples). BH-FDR q=0.729796 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=permutation(n_resamples=99999, seed=20360019)) W=6; median_diff=0.000000, mean_diff=0.071429, nonzero=5/21 (pos=3, neg=2, zero=16); bootstrap 95% CI (10000 resamples, seed=20260019). BH-FDR q=0.876484 (across 71 tests)."
     },
     {
       "name": "check_d_raw_ecm_genus_proportion_wilcoxon_min5",
-      "hypothesis": "Across studies with >= 5 samples, the proportion of detected genera that are ECM differs between ITS2 and ITS1.",
+      "hypothesis": "Across studies (>= 5 samples), ECM proportion of detected genera differs between ITS2 and ITS1.",
       "effect_size": -0.0012976159365987432,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_genus_proportion",
       "ci_low": -0.00326398753583116,
-      "ci_high": 0.0003971843383725436,
+      "ci_high": 0.0005168066801665835,
       "ci_level": 0.95,
-      "p_value": 0.17729327255318428,
+      "p_value": 0.190093994140625,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=48; median_diff=-0.000891, mean_diff=-0.002270, positive=4/21 (neg=13, zero=4); bootstrap 95% CI (10000 resamples, seed=20260016). Raw ECM richness / all-genus richness per sample. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=48; median_diff=-0.000891, mean_diff=-0.002270, nonzero=17/21 (pos=4, neg=13, zero=4); bootstrap 95% CI (10000 resamples, seed=20260020). BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "check_d_rarefied_1000_ecm_genus_proportion_wilcoxon_min5",
-      "hypothesis": "After 1,000-read rarefaction, the proportion of detected genera that are ECM differs between ITS2 and ITS1 (>= 5 samples/study).",
+      "hypothesis": "After 1,000-read rarefaction, ECM proportion of detected genera differs between ITS2 and ITS1 (>= 5 samples/study).",
       "effect_size": -0.0008750029882767865,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_genus_proportion",
-      "ci_low": -0.0029374261691334884,
-      "ci_high": 0.0026561778212548567,
+      "ci_low": -0.0030075187969924866,
+      "ci_high": 0.00251129177958446,
       "ci_level": 0.95,
-      "p_value": 0.46911315243545415,
+      "p_value": 0.49542236328125,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=54; median_diff=-0.000437, mean_diff=-0.000446, positive=5/21 (neg=11, zero=5); bootstrap 95% CI (10000 resamples, seed=20260017). Rarefied 1,000-read ECM richness / all-genus richness per sample. BH-FDR q=0.550698 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=54; median_diff=-0.000437, mean_diff=-0.000446, nonzero=16/21 (pos=5, neg=11, zero=5); bootstrap 95% CI (10000 resamples, seed=20260021). BH-FDR q=0.591667 (across 71 tests)."
     },
     {
       "name": "check_e_genus_Russula_wilcoxon_min5",
-      "hypothesis": "Across studies with >= 5 samples, the relative read share of ECM genus Russula differs between ITS2 and ITS1.",
+      "hypothesis": "Across studies (>= 5 samples), relative read share of ECM genus Russula differs between ITS2 and ITS1.",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": 0.0,
       "ci_high": 0.0002217969192570875,
       "ci_level": 0.95,
-      "p_value": 0.07473549830588248,
+      "p_value": 0.09375,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=2; median_diff=0.000000, mean_diff=0.002695, positive=5/21 (neg=1, zero=15); bootstrap 95% CI (10000 resamples, seed=20260018). Total cohort reads ITS1=1,200,869, ITS2=1,180,335; mean share in >=5-sample studies: ITS1=0.0467, ITS2=0.0528. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=2; median_diff=0.000000, mean_diff=0.002695, nonzero=6/21 (pos=5, neg=1, zero=15); bootstrap 95% CI (10000 resamples, seed=20260043). Total cohort reads ITS1=1,200,869, ITS2=1,180,335; mean share in >=5-sample studies: ITS1=0.0467, ITS2=0.0528. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
-      "name": "check_e_logo_excl_Russula_wilcoxon_min5",
-      "hypothesis": "Excluding Russula from the ECM numerator, study-median ECM share difference differs from zero (>= 5 samples/study).",
+      "name": "check_e_logo_reclosed_excl_Russula_wilcoxon_min5",
+      "hypothesis": "With subcompositional re-closure (ecm-g)/(assigned-g) excluding Russula, study-median ECM share difference differs from zero (>= 5 samples/study).",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": -0.0013684488512231974,
-      "ci_high": 0.0006737453300484635,
+      "ci_low": -0.0005220675076950174,
+      "ci_high": 0.006990102685250798,
       "ci_level": 0.95,
-      "p_value": 0.972125329731665,
+      "p_value": 0.497314453125,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=45; median_diff=0.000000, mean_diff=0.014112, positive=7/21 (neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260019). Leave-one-genus-out excluding Russula across 21 studies. BH-FDR q=0.972125 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=35; median_diff=0.000000, mean_diff=0.016331, nonzero=13/21 (pos=7, neg=6, zero=8); bootstrap 95% CI (10000 resamples, seed=20260044). Subcompositionally re-closed LOGO excluding Russula (dropped 0 samples with zero denominator). BH-FDR q=0.591667 (across 71 tests)."
     },
     {
       "name": "check_e_genus_Inocybe_wilcoxon_min5",
-      "hypothesis": "Across studies with >= 5 samples, the relative read share of ECM genus Inocybe differs between ITS2 and ITS1.",
+      "hypothesis": "Across studies (>= 5 samples), relative read share of ECM genus Inocybe differs between ITS2 and ITS1.",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": 0.0,
-      "ci_high": 0.0006359562803050964,
+      "ci_high": 0.00034650578751822375,
       "ci_level": 0.95,
-      "p_value": 0.043114446783075355,
+      "p_value": 0.0625,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=0; median_diff=0.000000, mean_diff=0.002947, positive=5/21 (neg=0, zero=16); bootstrap 95% CI (10000 resamples, seed=20260020). Total cohort reads ITS1=1,027,573, ITS2=1,249,428; mean share in >=5-sample studies: ITS1=0.0468, ITS2=0.0533. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=0; median_diff=0.000000, mean_diff=0.002947, nonzero=5/21 (pos=5, neg=0, zero=16); bootstrap 95% CI (10000 resamples, seed=20260045). Total cohort reads ITS1=1,027,573, ITS2=1,249,428; mean share in >=5-sample studies: ITS1=0.0468, ITS2=0.0533. BH-FDR q=0.341346 (across 71 tests)."
     },
     {
-      "name": "check_e_logo_excl_Inocybe_wilcoxon_min5",
-      "hypothesis": "Excluding Inocybe from the ECM numerator, study-median ECM share difference differs from zero (>= 5 samples/study).",
-      "effect_size": 2.3826376057343264e-05,
+      "name": "check_e_logo_reclosed_excl_Inocybe_wilcoxon_min5",
+      "hypothesis": "With subcompositional re-closure (ecm-g)/(assigned-g) excluding Inocybe, study-median ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 6.251350092894869e-05,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": -0.0002586354890622104,
-      "ci_high": 0.003906418345153368,
+      "ci_low": -0.00020413217056079454,
+      "ci_high": 0.012314576855802756,
       "ci_level": 0.95,
-      "p_value": 0.46030155637941883,
+      "p_value": 0.2957763671875,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=47; median_diff=0.000000, mean_diff=0.003246, positive=8/21 (neg=7, zero=6); bootstrap 95% CI (10000 resamples, seed=20260021). Leave-one-genus-out excluding Inocybe across 21 studies. BH-FDR q=0.550698 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=35; median_diff=0.000000, mean_diff=0.007516, nonzero=14/21 (pos=8, neg=6, zero=7); bootstrap 95% CI (10000 resamples, seed=20260046). Subcompositionally re-closed LOGO excluding Inocybe (dropped 0 samples with zero denominator). BH-FDR q=0.45721 (across 71 tests)."
     },
     {
       "name": "check_e_genus_Tomentella_wilcoxon_min5",
-      "hypothesis": "Across studies with >= 5 samples, the relative read share of ECM genus Tomentella differs between ITS2 and ITS1.",
+      "hypothesis": "Across studies (>= 5 samples), relative read share of ECM genus Tomentella differs between ITS2 and ITS1.",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -4.354627461620656e-05,
       "ci_high": 0.0,
       "ci_level": 0.95,
-      "p_value": 0.40081416938293446,
+      "p_value": 0.4609375,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=12; median_diff=0.000000, mean_diff=-0.000076, positive=3/21 (neg=5, zero=13); bootstrap 95% CI (10000 resamples, seed=20260022). Total cohort reads ITS1=1,072,881, ITS2=1,018,216; mean share in >=5-sample studies: ITS1=0.0513, ITS2=0.0521. BH-FDR q=0.527902 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=12; median_diff=0.000000, mean_diff=-0.000076, nonzero=8/21 (pos=3, neg=5, zero=13); bootstrap 95% CI (10000 resamples, seed=20260047). Total cohort reads ITS1=1,072,881, ITS2=1,018,216; mean share in >=5-sample studies: ITS1=0.0513, ITS2=0.0521. BH-FDR q=0.587189 (across 71 tests)."
     },
     {
-      "name": "check_e_logo_excl_Tomentella_wilcoxon_min5",
-      "hypothesis": "Excluding Tomentella from the ECM numerator, study-median ECM share difference differs from zero (>= 5 samples/study).",
-      "effect_size": 3.356789720894276e-05,
+      "name": "check_e_logo_reclosed_excl_Tomentella_wilcoxon_min5",
+      "hypothesis": "With subcompositional re-closure (ecm-g)/(assigned-g) excluding Tomentella, study-median ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 0.00017681195895925816,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": -0.00020413217056079454,
-      "ci_high": 0.014533119996060403,
+      "ci_low": -0.00017196013002718225,
+      "ci_high": 0.014164556736869574,
       "ci_level": 0.95,
-      "p_value": 0.42652824883677154,
+      "p_value": 0.267578125,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=46; median_diff=0.000000, mean_diff=0.018574, positive=7/21 (neg=8, zero=6); bootstrap 95% CI (10000 resamples, seed=20260023). Leave-one-genus-out excluding Tomentella across 21 studies. BH-FDR q=0.543298 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=34; median_diff=0.000000, mean_diff=0.018312, nonzero=14/21 (pos=8, neg=6, zero=7); bootstrap 95% CI (10000 resamples, seed=20260048). Subcompositionally re-closed LOGO excluding Tomentella (dropped 0 samples with zero denominator). BH-FDR q=0.45721 (across 71 tests)."
     },
     {
       "name": "check_e_genus_Cortinarius_wilcoxon_min5",
-      "hypothesis": "Across studies with >= 5 samples, the relative read share of ECM genus Cortinarius differs between ITS2 and ITS1.",
+      "hypothesis": "Across studies (>= 5 samples), relative read share of ECM genus Cortinarius differs between ITS2 and ITS1.",
       "effect_size": -0.00026899378963543314,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -0.0010725123117198275,
       "ci_high": 0.0,
       "ci_level": 0.95,
-      "p_value": 0.1688069535565081,
+      "p_value": 0.193359375,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=14; median_diff=0.000000, mean_diff=-0.000643, positive=2/21 (neg=8, zero=11); bootstrap 95% CI (10000 resamples, seed=20260024). Total cohort reads ITS1=889,295, ITS2=549,386; mean share in >=5-sample studies: ITS1=0.0327, ITS2=0.0261. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=14; median_diff=0.000000, mean_diff=-0.000643, nonzero=10/21 (pos=2, neg=8, zero=11); bootstrap 95% CI (10000 resamples, seed=20260049). Total cohort reads ITS1=889,295, ITS2=549,386; mean share in >=5-sample studies: ITS1=0.0327, ITS2=0.0261. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
-      "name": "check_e_logo_excl_Cortinarius_wilcoxon_min5",
-      "hypothesis": "Excluding Cortinarius from the ECM numerator, study-median ECM share difference differs from zero (>= 5 samples/study).",
-      "effect_size": 0.0034059395553375773,
+      "name": "check_e_logo_reclosed_excl_Cortinarius_wilcoxon_min5",
+      "hypothesis": "With subcompositional re-closure (ecm-g)/(assigned-g) excluding Cortinarius, study-median ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 0.001390874872436663,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": 0.0002816136665693969,
-      "ci_high": 0.016414453059796236,
+      "ci_low": 4.5852187028657624e-05,
+      "ci_high": 0.016449263194626255,
       "ci_level": 0.95,
-      "p_value": 0.0012063162374292998,
+      "p_value": 0.00146484375,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=3; median_diff=0.000563, mean_diff=0.011839, positive=14/21 (neg=1, zero=6); bootstrap 95% CI (10000 resamples, seed=20260025). Leave-one-genus-out excluding Cortinarius across 21 studies. BH-FDR q=0.0325705 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=2; median_diff=0.000092, mean_diff=0.015049, nonzero=12/21 (pos=11, neg=1, zero=9); bootstrap 95% CI (10000 resamples, seed=20260050). Subcompositionally re-closed LOGO excluding Cortinarius (dropped 0 samples with zero denominator). BH-FDR q=0.0208008 (across 71 tests)."
     },
     {
       "name": "check_e_genus_Sebacina_wilcoxon_min5",
-      "hypothesis": "Across studies with >= 5 samples, the relative read share of ECM genus Sebacina differs between ITS2 and ITS1.",
+      "hypothesis": "Across studies (>= 5 samples), relative read share of ECM genus Sebacina differs between ITS2 and ITS1.",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": 0.0,
       "ci_high": 0.0,
       "ci_level": 0.95,
-      "p_value": 0.6547208460185769,
+      "p_value": 1.0,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=1; median_diff=0.000000, mean_diff=-0.000016, positive=1/21 (neg=1, zero=19); bootstrap 95% CI (10000 resamples, seed=20260026). Total cohort reads ITS1=435,670, ITS2=361,326; mean share in >=5-sample studies: ITS1=0.0198, ITS2=0.0186. BH-FDR q=0.721529 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=1; median_diff=0.000000, mean_diff=-0.000016, nonzero=2/21 (pos=1, neg=1, zero=19); bootstrap 95% CI (10000 resamples, seed=20260051). Total cohort reads ITS1=435,670, ITS2=361,326; mean share in >=5-sample studies: ITS1=0.0198, ITS2=0.0186. BH-FDR q=1 (across 71 tests)."
     },
     {
-      "name": "check_e_logo_excl_Sebacina_wilcoxon_min5",
-      "hypothesis": "Excluding Sebacina from the ECM numerator, study-median ECM share difference differs from zero (>= 5 samples/study).",
-      "effect_size": 8.671496795053933e-05,
+      "name": "check_e_logo_reclosed_excl_Sebacina_wilcoxon_min5",
+      "hypothesis": "With subcompositional re-closure (ecm-g)/(assigned-g) excluding Sebacina, study-median ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 8.598776973303766e-05,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -5.881072116636796e-05,
-      "ci_high": 0.01461819119833777,
+      "ci_high": 0.014369237900861694,
       "ci_level": 0.95,
-      "p_value": 0.30028987962532416,
+      "p_value": 0.3258056640625,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=36; median_diff=0.000000, mean_diff=0.018294, positive=7/21 (neg=7, zero=7); bootstrap 95% CI (10000 resamples, seed=20260027). Leave-one-genus-out excluding Sebacina across 21 studies. BH-FDR q=0.419711 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=36; median_diff=0.000000, mean_diff=0.018059, nonzero=14/21 (pos=7, neg=7, zero=7); bootstrap 95% CI (10000 resamples, seed=20260052). Subcompositionally re-closed LOGO excluding Sebacina (dropped 0 samples with zero denominator). BH-FDR q=0.45721 (across 71 tests)."
     },
     {
-      "name": "check_e_logo_excl_all_top5_wilcoxon_min5",
-      "hypothesis": "Excluding all top-5 ECM genera simultaneously, study-median ECM share difference differs from zero (>= 5 samples/study).",
-      "effect_size": 5.959844312237581e-05,
+      "name": "check_e_logo_reclosed_excl_Cortinarius_exact_clusters_min5",
+      "hypothesis": "Excluding Cortinarius with re-closure under exact-coordinate merged study clusters (>= 5 samples), cluster-median ECM share difference differs from zero.",
+      "effect_size": 0.008657694480253112,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": -2.0063790313327437e-05,
-      "ci_high": 0.0021654469995393342,
+      "ci_low": 0.0,
+      "ci_high": 0.019774438193300006,
       "ci_level": 0.95,
-      "p_value": 0.13609738111439368,
+      "p_value": 0.0234375,
+      "n": 14,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=2; median_diff=0.000070, mean_diff=0.010351, nonzero=8/14 (pos=7, neg=1, zero=6); bootstrap 95% CI (10000 resamples, seed=20260053). Subcompositionally re-closed Cortinarius exclusion across 14 exact-coordinate merged study clusters (dropped 0 zero-denom samples). BH-FDR q=0.237723 (across 71 tests)."
+    },
+    {
+      "name": "check_e_logo_reclosed_excl_Cortinarius_coord001_clusters_min5",
+      "hypothesis": "Excluding Cortinarius with re-closure under 0.01-degree (~1 km) merged study clusters (>= 5 samples), cluster-median ECM share difference differs from zero.",
+      "effect_size": 0.012259430818167244,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.0,
+      "ci_high": 0.019891706916172758,
+      "ci_level": 0.95,
+      "p_value": 0.1875,
+      "n": 9,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=2; median_diff=0.000000, mean_diff=0.010265, nonzero=5/9 (pos=4, neg=1, zero=4); bootstrap 95% CI (10000 resamples, seed=20260054). Subcompositionally re-closed Cortinarius exclusion across 9 0.01-degree (~1 km) merged study clusters (dropped 0 zero-denom samples). BH-FDR q=0.366936 (across 71 tests)."
+    },
+    {
+      "name": "check_e_logo_reclosed_excl_all_top5_wilcoxon_min5",
+      "hypothesis": "With re-closure excluding all top-5 ECM genera simultaneously, study-median ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 0.0008109832837291457,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": 0.0,
+      "ci_high": 0.009585521369303936,
+      "ci_level": 0.95,
+      "p_value": 0.0341796875,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=20; median_diff=0.000000, mean_diff=0.003645, positive=7/21 (neg=5, zero=9); bootstrap 95% CI (10000 resamples, seed=20260028). Excluded top-5 ECM genera (Russula, Inocybe, Tomentella, Cortinarius, Sebacina) across 21 studies. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=12; median_diff=0.000000, mean_diff=0.004787, nonzero=12/21 (pos=8, neg=4, zero=9); bootstrap 95% CI (10000 resamples, seed=20260055). Excluded Russula, Inocybe, Tomentella, Cortinarius, Sebacina with denominator re-closure (dropped 0 zero-denom samples). BH-FDR q=0.303345 (across 71 tests)."
+    },
+    {
+      "name": "check_threshold_200_reads_primary_wilcoxon_min5",
+      "hypothesis": "At >= 200 genus-assigned reads per marker, study-median primary ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 3.234397944469154e-05,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.0008528555703937,
+      "ci_high": 0.007337525340652391,
+      "ci_level": 0.95,
+      "p_value": 0.682713508605957,
+      "n": 27,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=103; median_diff=0.000000, mean_diff=-0.000867, nonzero=21/27 (pos=11, neg=10, zero=6); bootstrap 95% CI (10000 resamples, seed=20260056). Threshold >= 200 reads/marker: 27 studies (8712 samples) with n>=5 [454Roche: 11 studies (606 samples); Illumina: 4 studies (462 samples); PacBio: 12 studies (7644 samples)]; all qualifying: 31 studies (8719 samples) [454Roche: 12 studies (607 samples); Illumina: 6 studies (464 samples); PacBio: 13 studies (7648 samples)]. BH-FDR q=0.757385 (across 71 tests)."
+    },
+    {
+      "name": "check_threshold_500_reads_primary_wilcoxon_min5",
+      "hypothesis": "At >= 500 genus-assigned reads per marker, study-median primary ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 0.0005715911638693932,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -4.168538026479629e-05,
+      "ci_high": 0.01666639265204271,
+      "ci_level": 0.95,
+      "p_value": 0.19638824462890625,
+      "n": 24,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=55; median_diff=0.000000, mean_diff=0.013246, nonzero=18/24 (pos=11, neg=7, zero=6); bootstrap 95% CI (10000 resamples, seed=20260057). Threshold >= 500 reads/marker: 24 studies (7726 samples) with n>=5 [454Roche: 8 studies (212 samples); Illumina: 4 studies (429 samples); PacBio: 12 studies (7085 samples)]; all qualifying: 27 studies (7734 samples) [454Roche: 10 studies (216 samples); Illumina: 4 studies (429 samples); PacBio: 13 studies (7089 samples)]. BH-FDR q=0.366936 (across 71 tests)."
+    },
+    {
+      "name": "check_threshold_2000_reads_primary_wilcoxon_min5",
+      "hypothesis": "At >= 2000 genus-assigned reads per marker, study-median primary ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 0.0,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.0010252922867679754,
+      "ci_high": 0.0007624011686123444,
+      "ci_level": 0.95,
+      "p_value": 0.946044921875,
+      "n": 17,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=44; median_diff=0.000000, mean_diff=0.023541, nonzero=13/17 (pos=6, neg=7, zero=4); bootstrap 95% CI (10000 resamples, seed=20260058). Threshold >= 2000 reads/marker: 17 studies (3932 samples) with n>=5 [454Roche: 2 studies (16 samples); Illumina: 4 studies (271 samples); PacBio: 11 studies (3645 samples)]; all qualifying: 20 studies (3940 samples) [454Roche: 3 studies (17 samples); Illumina: 4 studies (271 samples); PacBio: 13 studies (3652 samples)]. BH-FDR q=0.965131 (across 71 tests)."
     },
     {
       "name": "check_f_stratum_platform_454Roche_wilcoxon_min5",
@@ -469,7 +625,7 @@
       "p_value": 0.25,
       "n": 5,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=0; median_diff=0.001347, mean_diff=0.013821, positive=3/5 (neg=0, zero=2); bootstrap 95% CI (10000 resamples, seed=20260029). Platform stratum 454Roche: 5 studies with n>=5 (58 samples; 8 studies total). BH-FDR q=0.385714 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=0; median_diff=0.001347, mean_diff=0.013821, nonzero=3/5 (pos=3, neg=0, zero=2); bootstrap 95% CI (10000 resamples, seed=20260059). Platform stratum 454Roche: 5 studies with n>=5 (58 samples; 8 studies total). BH-FDR q=0.44375 (across 71 tests)."
     },
     {
       "name": "check_f_stratum_platform_Illumina_wilcoxon_min5",
@@ -482,7 +638,7 @@
       "p_value": 0.5,
       "n": 4,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=0; median_diff=0.000013, mean_diff=0.070627, positive=2/4 (neg=0, zero=2); bootstrap 95% CI (10000 resamples, seed=20260030). Platform stratum Illumina: 4 studies with n>=5 (370 samples; 4 studies total). BH-FDR q=0.574468 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=0; median_diff=0.000013, mean_diff=0.070627, nonzero=2/4 (pos=2, neg=0, zero=2); bootstrap 95% CI (10000 resamples, seed=20260060). Platform stratum Illumina: 4 studies with n>=5 (370 samples; 4 studies total). BH-FDR q=0.591667 (across 71 tests)."
     },
     {
       "name": "check_f_stratum_platform_PacBio_wilcoxon_min5",
@@ -495,7 +651,7 @@
       "p_value": 0.4609375,
       "n": 12,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=12; median_diff=-0.000001, mean_diff=0.001157, positive=2/12 (neg=6, zero=4); bootstrap 95% CI (10000 resamples, seed=20260031). Platform stratum PacBio: 12 studies with n>=5 (6007 samples; 13 studies total). BH-FDR q=0.550698 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=12; median_diff=-0.000001, mean_diff=0.001157, nonzero=8/12 (pos=2, neg=6, zero=4); bootstrap 95% CI (10000 resamples, seed=20260061). Platform stratum PacBio: 12 studies with n>=5 (6007 samples; 13 studies total). BH-FDR q=0.587189 (across 71 tests)."
     },
     {
       "name": "check_f_stratum_primers_ITS1F_ITS4_wilcoxon_min5",
@@ -508,7 +664,7 @@
       "p_value": 0.0625,
       "n": 9,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=0; median_diff=0.000027, mean_diff=0.039068, positive=5/9 (neg=0, zero=4); bootstrap 95% CI (10000 resamples, seed=20260032). Primer stratum ITS1F/ITS4: 9 studies with n>=5 (428 samples; 11 studies total). BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=0; median_diff=0.000027, mean_diff=0.039068, nonzero=5/9 (pos=5, neg=0, zero=4); bootstrap 95% CI (10000 resamples, seed=20260062). Primer stratum ITS1F/ITS4: 9 studies with n>=5 (428 samples; 11 studies total). BH-FDR q=0.341346 (across 71 tests)."
     },
     {
       "name": "check_f_stratum_primers_ITS9MUNngs_ITS4ngsUni_wilcoxon_min5",
@@ -521,85 +677,137 @@
       "p_value": 0.578125,
       "n": 11,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=10; median_diff=0.000000, mean_diff=0.001262, positive=2/11 (neg=5, zero=4); bootstrap 95% CI (10000 resamples, seed=20260033). Primer stratum ITS9MUNngs/ITS4ngsUni: 11 studies with n>=5 (5931 samples; 11 studies total). BH-FDR q=0.650391 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=10; median_diff=0.000000, mean_diff=0.001262, nonzero=7/11 (pos=2, neg=5, zero=4); bootstrap 95% CI (10000 resamples, seed=20260063). Primer stratum ITS9MUNngs/ITS4ngsUni: 11 studies with n>=5 (5931 samples; 11 studies total). BH-FDR q=0.651538 (across 71 tests)."
     },
     {
       "name": "check_f_heterogeneity_platform_kruskal_wallis",
-      "hypothesis": "Study-median primary ECM share difference (ITS2 minus ITS1) varies across sequencing_platform strata.",
+      "hypothesis": "Study-median primary ECM share difference varies across sequencing_platform strata.",
       "effect_size": 5.73591811414394,
       "effect_size_metric": "kruskal_wallis_H_statistic",
-      "ci_low": 0.0,
+      "ci_low": 5.73591811414394,
       "ci_high": 5.73591811414394,
       "ci_level": 0.95,
       "p_value": 0.05681476402167122,
       "n": 25,
       "alternative": "two-sided",
-      "notes": "Kruskal-Wallis across platforms [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]; df=2. All platform levels have >= 3 studies, though sample counts are highly unbalanced. CI not defined for H. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Kruskal-Wallis across platforms [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]; df=2. All platform levels have >= 3 studies, though sample counts are highly unbalanced. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.341346 (across 71 tests)."
     },
     {
       "name": "check_f_heterogeneity_platform_anova",
-      "hypothesis": "Study-mean logit primary ECM share difference (ITS2 minus ITS1) varies across sequencing_platform strata.",
+      "hypothesis": "Study-mean logit primary ECM share difference varies across sequencing_platform strata.",
       "effect_size": 1.3792208816633944,
       "effect_size_metric": "one_way_anova_F_statistic",
-      "ci_low": 0.0,
+      "ci_low": 1.3792208816633944,
       "ci_high": 1.3792208816633944,
       "ci_level": 0.95,
       "p_value": 0.27270500185573504,
       "n": 25,
       "alternative": "two-sided",
-      "notes": "Unweighted one-way ANOVA across platforms [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]; df1=2, df2=22. All platform levels have >= 3 studies, though sample counts are highly unbalanced. CI not defined for F. BH-FDR q=0.406762 (across 54 tests)."
+      "notes": "Unweighted one-way ANOVA across platforms [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]; df1=2, df2=22. All platform levels have >= 3 studies, though sample counts are highly unbalanced. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.45721 (across 71 tests)."
     },
     {
       "name": "check_f_heterogeneity_platform_lmm_wald",
-      "hypothesis": "In the nested sample-level LMM, sequencing_platform moderates the within-sample logit ECM share difference.",
+      "hypothesis": "In the nested sample-level LMM, sequencing_platform moderates within-sample logit ECM share difference.",
       "effect_size": 3.5480783115859444,
       "effect_size_metric": "wald_chi2_statistic",
-      "ci_low": 0.0,
+      "ci_low": 3.5480783115859444,
       "ci_high": 3.5480783115859444,
       "ci_level": 0.95,
       "p_value": 0.16964637495056198,
       "n": 6444,
       "alternative": "two-sided",
-      "notes": "Joint Wald test (df=2) in REML MixedLM (converged=True); per-level counts: [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]. All platform levels have >= 3 studies, though sample counts are highly unbalanced. CI not defined for chi2. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Joint Wald test (df=2) in REML MixedLM (converged=True); [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]. All platform levels have >= 3 studies, though sample counts are highly unbalanced. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "check_f_heterogeneity_primers_multistudy_kruskal_wallis",
-      "hypothesis": "Study-median primary ECM share difference varies across interpretable (>=3-study) PCR_primers groups.",
+      "hypothesis": "Study-median primary ECM share difference varies across multi-study PCR_primers groups.",
       "effect_size": 3.939268200678986,
       "effect_size_metric": "kruskal_wallis_H_statistic",
-      "ci_low": 0.0,
+      "ci_low": 3.939268200678986,
       "ci_high": 3.939268200678986,
       "ci_level": 0.95,
       "p_value": 0.04717129353066732,
       "n": 22,
       "alternative": "two-sided",
-      "notes": "Kruskal-Wallis across interpretable primer groups (ITS1F/ITS4, ITS9MUNngs/ITS4ngsUni; n=22 studies). All primer counts: [3NDf/21R: 1 studies (76 samples); ITS1F/ITS4: 11 studies (433 samples); ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs: 1 studies (1 samples); ITS9MUN/ITS4ngsUni: 1 studies (3 samples); ITS9MUNngs/ITS4ngsUni: 11 studies (5931 samples)]. Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 study/studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 study/studies, 1 samples), ITS9MUN/ITS4ngsUni (1 study/studies, 3 samples). CI not defined for H. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Kruskal-Wallis across multi-study primer groups (ITS1F/ITS4, ITS9MUNngs/ITS4ngsUni; n=22 studies). All primers: [3NDf/21R: 1 studies (76 samples); ITS1F/ITS4: 11 studies (433 samples); ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs: 1 studies (1 samples); ITS9MUN/ITS4ngsUni: 1 studies (3 samples); ITS9MUNngs/ITS4ngsUni: 11 studies (5931 samples)]. Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 studies, 1 samples), ITS9MUN/ITS4ngsUni (1 studies, 3 samples). CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.341346 (across 71 tests)."
     },
     {
       "name": "check_f_heterogeneity_primers_multistudy_anova",
-      "hypothesis": "Study-mean logit primary ECM share difference varies across interpretable (>=3-study) PCR_primers groups.",
+      "hypothesis": "Study-mean logit primary ECM share difference varies across multi-study PCR_primers groups.",
       "effect_size": 1.8323401154685728,
       "effect_size_metric": "one_way_anova_F_statistic",
-      "ci_low": 0.0,
+      "ci_low": 1.8323401154685728,
       "ci_high": 1.8323401154685728,
       "ci_level": 0.95,
       "p_value": 0.19095260909953743,
       "n": 22,
       "alternative": "two-sided",
-      "notes": "Unweighted one-way ANOVA across interpretable primer groups (ITS1F/ITS4, ITS9MUNngs/ITS4ngsUni; df1=1, df2=20). All primer counts: [3NDf/21R: 1 studies (76 samples); ITS1F/ITS4: 11 studies (433 samples); ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs: 1 studies (1 samples); ITS9MUN/ITS4ngsUni: 1 studies (3 samples); ITS9MUNngs/ITS4ngsUni: 11 studies (5931 samples)]. Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 study/studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 study/studies, 1 samples), ITS9MUN/ITS4ngsUni (1 study/studies, 3 samples). CI not defined for F. BH-FDR q=0.332627 (across 54 tests)."
+      "notes": "Unweighted one-way ANOVA across multi-study primer groups (ITS1F/ITS4, ITS9MUNngs/ITS4ngsUni; df1=1, df2=20). Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 studies, 1 samples), ITS9MUN/ITS4ngsUni (1 studies, 3 samples). CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
-      "name": "check_f_heterogeneity_primers_lmm_wald",
-      "hypothesis": "In the nested sample-level LMM, PCR_primers moderates the within-sample logit ECM share difference.",
-      "effect_size": 2.2534757723428576,
+      "name": "check_f_heterogeneity_primers_multistudy_lmm_wald",
+      "hypothesis": "In the nested LMM restricted to multi-study primer pairs, PCR_primers moderates logit ECM share difference.",
+      "effect_size": 1.9111786413081966,
       "effect_size_metric": "wald_chi2_statistic",
-      "ci_low": 0.0,
-      "ci_high": 2.2534757723428576,
+      "ci_low": 1.9111786413081966,
+      "ci_high": 1.9111786413081966,
       "ci_level": 0.95,
-      "p_value": 0.6892518195052266,
+      "p_value": 0.16683239204440867,
+      "n": 6364,
+      "alternative": "two-sided",
+      "notes": "Joint Wald test (df=1) in REML MixedLM (converged=True) restricted to ITS1F/ITS4, ITS9MUNngs/ITS4ngsUni (22 studies, 6364 samples). Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 studies, 1 samples), ITS9MUN/ITS4ngsUni (1 studies, 3 samples). CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.366936 (across 71 tests)."
+    },
+    {
+      "name": "check_f_heterogeneity_platform_001clusters_kruskal_wallis",
+      "hypothesis": "Across independent 0.01-degree merged study clusters, cluster-median ECM share difference varies by sequencing_platform.",
+      "effect_size": 2.1499999999999986,
+      "effect_size_metric": "kruskal_wallis_H_statistic",
+      "ci_low": 2.1499999999999986,
+      "ci_high": 2.1499999999999986,
+      "ci_level": 0.95,
+      "p_value": 0.341297755300994,
+      "n": 11,
+      "alternative": "two-sided",
+      "notes": "Pure-platform 0.01-deg clusters with >1 cluster/level ({'454Roche': np.int64(7), 'Illumina': np.int64(2), 'PacBio': np.int64(2)}); excluded mixed-platform merged cluster(s): ['CLUSTER_Ankuda_2024_BVE_plus_13']. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.45721 (across 71 tests)."
+    },
+    {
+      "name": "check_f_heterogeneity_platform_001clusters_anova",
+      "hypothesis": "Across independent 0.01-degree merged study clusters, cluster-mean logit ECM share difference varies by sequencing_platform.",
+      "effect_size": 0.37510269909260696,
+      "effect_size_metric": "one_way_anova_F_statistic",
+      "ci_low": 0.37510269909260696,
+      "ci_high": 0.37510269909260696,
+      "ci_level": 0.95,
+      "p_value": 0.6986939097757062,
+      "n": 11,
+      "alternative": "two-sided",
+      "notes": "Unweighted ANOVA across pure-platform 0.01-deg clusters ({'454Roche': np.int64(7), 'Illumina': np.int64(2), 'PacBio': np.int64(2)}); excluded mixed-platform merged cluster(s): ['CLUSTER_Ankuda_2024_BVE_plus_13']. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.763189 (across 71 tests)."
+    },
+    {
+      "name": "check_f_heterogeneity_platform_001clusters_lmm_wald",
+      "hypothesis": "In a nested LMM grouped by 0.01-degree merged study clusters, sequencing_platform moderates logit ECM share difference.",
+      "effect_size": 461.94772266188664,
+      "effect_size_metric": "wald_chi2_statistic",
+      "ci_low": 461.94772266188664,
+      "ci_high": 461.94772266188664,
+      "ci_level": 0.95,
+      "p_value": 4.890199310527703e-101,
       "n": 6444,
       "alternative": "two-sided",
-      "notes": "Joint Wald test (df=4) in REML MixedLM (converged=True); per-level counts: [3NDf/21R: 1 studies (76 samples); ITS1F/ITS4: 11 studies (433 samples); ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs: 1 studies (1 samples); ITS9MUN/ITS4ngsUni: 1 studies (3 samples); ITS9MUNngs/ITS4ngsUni: 11 studies (5931 samples)]. Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 study/studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 study/studies, 1 samples), ITS9MUN/ITS4ngsUni (1 study/studies, 3 samples). Collinear with sequencing_platform. CI not defined for chi2. BH-FDR q=0.729796 (across 54 tests)."
+      "notes": "Joint Wald test (df=2) in REML MixedLM grouped by 12 0.01-deg clusters (converged=True). CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=1.73602e-99 (across 71 tests)."
+    },
+    {
+      "name": "check_f_heterogeneity_primers_001clusters_lmm_wald",
+      "hypothesis": "In a nested LMM grouped by 0.01-degree merged clusters (multi-study primers only), PCR_primers moderates logit ECM share difference.",
+      "effect_size": 498.15273919927665,
+      "effect_size_metric": "wald_chi2_statistic",
+      "ci_low": 498.15273919927665,
+      "ci_high": 498.15273919927665,
+      "ci_level": 0.95,
+      "p_value": 2.39827197822352e-110,
+      "n": 6364,
+      "alternative": "two-sided",
+      "notes": "Joint Wald test (df=1) in REML MixedLM grouped by 10 0.01-deg clusters (converged=True); primers=['ITS1F/ITS4', 'ITS9MUNngs/ITS4ngsUni']. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=1.70277e-108 (across 71 tests)."
     },
     {
       "name": "check_f_within_ITS1F_ITS4_454_vs_Illumina_lmm",
@@ -612,33 +820,20 @@
       "p_value": 0.9450904002508466,
       "n": 433,
       "alternative": "two-sided",
-      "notes": "Disentangles platform from primer within ITS1F/ITS4 [454Roche: 7 studies (63 samples); Illumina: 4 studies (370 samples)]; converged=True. BH-FDR q=0.962922 (across 54 tests)."
+      "notes": "Disentangles platform from primer within ITS1F/ITS4 [454Roche: 7 studies (63 samples); Illumina: 4 studies (370 samples)]; converged=True. BH-FDR q=0.965131 (across 71 tests)."
     },
     {
       "name": "check_g_alt_ecm_exploration_or_lineage_wilcoxon_min5",
-      "hypothesis": "Under the alternative FungalTraits ECM definition (non-empty exploration type or lineage), study-median ECM share difference differs from zero (>= 5 samples/study).",
+      "hypothesis": "Under the alternative ECM definition (exploration type or lineage non-empty), study-median ECM share difference differs from zero (>= 5 samples/study).",
       "effect_size": 0.0,
       "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
       "ci_low": -0.00029398165540341,
-      "ci_high": 0.018988690939530286,
+      "ci_high": 0.015881528453888606,
       "ci_level": 0.95,
-      "p_value": 0.43262594902013973,
+      "p_value": 0.463134765625,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=40; median_diff=0.000000, mean_diff=0.018625, positive=6/21 (neg=8, zero=7); bootstrap 95% CI (10000 resamples, seed=20260034). Primary >=5-sample scope (21 studies). Alternative ECM (332 genera: non-empty Ectomycorrhiza_exploration_type_template OR Ectomycorrhiza_lineage_template; adds 9 and drops 4 vs 327 primary ECM genera; Secondary_lifestyle=='ectomycorrhizal' has 0 rows in FungalTraits 1.2). BH-FDR q=0.543298 (across 54 tests)."
-    },
-    {
-      "name": "check_g_alt_ecm_exploration_or_lineage_wilcoxon_all",
-      "hypothesis": "Under the alternative FungalTraits ECM definition, study-median ECM share difference differs from zero across all studies.",
-      "effect_size": 0.0007055458118943492,
-      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
-      "ci_low": -0.00029080121997373046,
-      "ci_high": 0.031727760555722885,
-      "ci_level": 0.95,
-      "p_value": 0.24613691576742636,
-      "n": 25,
-      "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=52; median_diff=0.000000, mean_diff=0.027510, positive=8/25 (neg=9, zero=8); bootstrap 95% CI (10000 resamples, seed=20260035). All 25 studies. Alternative ECM (332 genera: non-empty Ectomycorrhiza_exploration_type_template OR Ectomycorrhiza_lineage_template; adds 9 and drops 4 vs 327 primary ECM genera; Secondary_lifestyle=='ectomycorrhizal' has 0 rows in FungalTraits 1.2). BH-FDR q=0.385714 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=40; median_diff=0.000000, mean_diff=0.018625, nonzero=14/21 (pos=6, neg=8, zero=7); bootstrap 95% CI (10000 resamples, seed=20260064). Alternative ECM (332 genera: non-empty exploration type or lineage; adds 9, drops 4 vs 327 primary). BH-FDR q=0.587189 (across 71 tests)."
     },
     {
       "name": "check_g_rarefied_1000_alt_ecm_wilcoxon_min5",
@@ -648,10 +843,36 @@
       "ci_low": -0.0005,
       "ci_high": 0.012500000000000011,
       "ci_level": 0.95,
-      "p_value": 0.3063171762810485,
+      "p_value": 0.33258,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank W=21.5; median_diff=0.000000, mean_diff=0.019143, positive=6/21 (neg=5, zero=10); bootstrap 95% CI (10000 resamples, seed=20260036). Rarefied 1,000 reads/marker. Alternative ECM (332 genera: non-empty Ectomycorrhiza_exploration_type_template OR Ectomycorrhiza_lineage_template; adds 9 and drops 4 vs 327 primary ECM genera; Secondary_lifestyle=='ectomycorrhizal' has 0 rows in FungalTraits 1.2). BH-FDR q=0.419711 (across 54 tests)."
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=permutation(n_resamples=99999, seed=20360065)) W=21.5; median_diff=0.000000, mean_diff=0.019143, nonzero=11/21 (pos=6, neg=5, zero=10); bootstrap 95% CI (10000 resamples, seed=20260065). Rarefied 1,000 reads/marker. Alternative ECM (332 genera: non-empty exploration type or lineage; adds 9, drops 4 vs 327 primary). BH-FDR q=0.45721 (across 71 tests)."
+    },
+    {
+      "name": "check_unmatched_read_share_diff_wilcoxon_min5",
+      "hypothesis": "Across studies (>= 5 samples), the FungalTraits-unmatched fraction of genus-assigned reads differs between ITS2 and ITS1.",
+      "effect_size": -0.01592696993290995,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.0292589284214054,
+      "ci_high": -0.007907393109167642,
+      "ci_level": 0.95,
+      "p_value": 0.0005102157592773438,
+      "n": 21,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=22; median_diff=-0.014348, mean_diff=-0.024032, nonzero=21/21 (pos=2, neg=19, zero=0); bootstrap 95% CI (10000 resamples, seed=20260066). Pooled FT unmatched fraction: ITS1=25.9615%, ITS2=25.0130%. BH-FDR q=0.00905633 (across 71 tests)."
+    },
+    {
+      "name": "check_ecm_share_of_ft_matched_reads_wilcoxon_min5",
+      "hypothesis": "Restricting the denominator to FungalTraits-matched reads only, study-median primary ECM share difference differs from zero (>= 5 samples/study).",
+      "effect_size": 0.0,
+      "effect_size_metric": "hodges_lehmann_pseudomedian_diff_proportion",
+      "ci_low": -0.001906061223104595,
+      "ci_high": 0.013411396662377489,
+      "ci_level": 0.95,
+      "p_value": 0.9515380859375,
+      "n": 21,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank (zero_method=wilcox, method=exact) W=51; median_diff=0.000000, mean_diff=0.016636, nonzero=14/21 (pos=5, neg=9, zero=7); bootstrap 95% CI (10000 resamples, seed=20260067). Sensitivity removing unmatched genera (e.g., Podila, Incertae sedis) from the denominator. BH-FDR q=0.965131 (across 71 tests)."
     },
     {
       "name": "sensitivity_logit_eps_1em05_study_ttest_min5",
@@ -664,11 +885,11 @@
       "p_value": 0.10477789844638935,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided one-sample t-test t=1.6992 (df=20), SE=0.087370, SD=0.400379, exp(mean)=1.1600 (multiplicative change on logit-share scale). LOGIT_EPS sensitivity at eps=1e-05 across 21 studies. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided one-sample t-test t=1.6992 (df=20), SE=0.087370, SD=0.400379, exp(mean)=1.1600 (odds ratio on the ECM share scale). LOGIT_EPS sensitivity at eps=1e-05 across 21 studies. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "sensitivity_logit_eps_1em05_lmm",
-      "hypothesis": "With logit clipping eps=1e-05, the nested LMM intercept for logit ECM share difference differs from zero.",
+      "hypothesis": "With logit clipping eps=1e-05, nested LMM intercept for logit ECM share difference differs from zero.",
       "effect_size": 0.47192380586135474,
       "effect_size_metric": "lmm_fixed_intercept_logit_diff",
       "ci_low": -0.22062832112975128,
@@ -677,7 +898,7 @@
       "p_value": 0.18168900239253083,
       "n": 6444,
       "alternative": "two-sided",
-      "notes": "LOGIT_EPS sensitivity at eps=1e-05; REML MixedLM (converged=True), SE=0.353349. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "LOGIT_EPS sensitivity at eps=1e-05; REML MixedLM (converged=True), SE=0.353349, exp(beta)=1.6031 (odds ratio). BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "sensitivity_logit_eps_1em03_study_ttest_min5",
@@ -690,11 +911,11 @@
       "p_value": 0.08704997102230155,
       "n": 21,
       "alternative": "two-sided",
-      "notes": "Two-sided one-sample t-test t=1.7995 (df=20), SE=0.084242, SD=0.386045, exp(mean)=1.1637 (multiplicative change on logit-share scale). LOGIT_EPS sensitivity at eps=0.001 across 21 studies. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "Two-sided one-sample t-test t=1.7995 (df=20), SE=0.084242, SD=0.386045, exp(mean)=1.1637 (odds ratio on the ECM share scale). LOGIT_EPS sensitivity at eps=0.001 across 21 studies. BH-FDR q=0.366936 (across 71 tests)."
     },
     {
       "name": "sensitivity_logit_eps_1em03_lmm",
-      "hypothesis": "With logit clipping eps=0.001, the nested LMM intercept for logit ECM share difference differs from zero.",
+      "hypothesis": "With logit clipping eps=0.001, nested LMM intercept for logit ECM share difference differs from zero.",
       "effect_size": 0.2965205958653783,
       "effect_size_metric": "lmm_fixed_intercept_logit_diff",
       "ci_low": -0.0761700346303365,
@@ -703,7 +924,7 @@
       "p_value": 0.11890432618811882,
       "n": 6444,
       "alternative": "two-sided",
-      "notes": "LOGIT_EPS sensitivity at eps=0.001; REML MixedLM (converged=True), SE=0.190152. BH-FDR q=0.32704 (across 54 tests)."
+      "notes": "LOGIT_EPS sensitivity at eps=0.001; REML MixedLM (converged=True), SE=0.190152, exp(beta)=1.3452 (odds ratio). BH-FDR q=0.366936 (across 71 tests)."
     }
   ],
   "diagnostics": [
@@ -720,10 +941,22 @@
       "value": 4
     },
     {
-      "name": "fungaltraits_reconciliation",
+      "name": "fungaltraits_match_and_unmatched",
       "passed": true,
-      "detail": "cp1252, 10771 rows (10765 unique genera); deduped exact duplicates=['Adelolecia', 'Echinoascotheca', 'Phialophoropsis']; excluded conflicting homonyms=['Campanulospora', 'Caudospora', 'Paranectriella']; primary ECM=327, Secondary_lifestyle=='ectomycorrhizal'=0, alternative ECM (exploration_type|lineage)=332 (adds 9, drops 4).",
-      "value": 327
+      "detail": "cp1252, 10771 rows (10765 unique genera); primary ECM=327, alt ECM=332, Secondary_lifestyle=='ectomycorrhizal'=0. Scope FT match rate: ITS1=74.04% (unmatched=25.96%), ITS2=74.99% (unmatched=25.01%). Top unmatched: Podila (ITS1=620,091, ITS2=495,993), Ascomycota gen Incertae sedis (ITS1=448,184, ITS2=331,998), Fungi gen Incertae sedis (ITS1=479,613, ITS2=192,266), Helotiales gen Incertae sedis (ITS1=368,302, ITS2=294,854), Agaricomycetes gen Incertae sedis (ITS1=359,031, ITS2=259,152).",
+      "value": 74.04
+    },
+    {
+      "name": "study_contrast_descriptives",
+      "passed": true,
+      "detail": "Primary >=5 studies (n=21): mean study-median diff=+0.017405, range=[-0.013561 (Rahn_2024_CAZ), +0.282481 (Bissett_AAAA_2016)]. All 25 studies range=[-0.029239 (Schuldt_2015_GR), +0.282481 (Bissett_AAAA_2016)]. Largest Illumina shift: Bissett_AAAA_2016 (n=186, ITS1F/ITS4, ITS1 med=0.1677, ITS2 med=0.5181, median_diff=+0.2825, median reads ITS1=26005 vs ITS2=2395). Descriptive platform sign split (>=5 studies, NOT a test): 454Roche: pos=3, neg=0, zero=2 (n=5); Illumina: pos=2, neg=0, zero=2 (n=4); PacBio: pos=2, neg=6, zero=4 (n=12).",
+      "value": 0.017405
+    },
+    {
+      "name": "study_ecm_prevalence_and_zeros",
+      "passed": true,
+      "detail": "Sample-level zero ECM reads: ITS1=229/6444 (3.55%), ITS2=225/6444 (3.49%), both=182 (2.82%), single-marker-only zero=90 (1.40%), either=272 (4.22%). Studies with 0 ECM-bearing samples: ['Mani_2026_CYU', 'McGee_2019_ADF4', 'Peay_2013_74BB']; primary studies with <50% ECM prevalence: Gannes_2016_5E98 (6.7%), McGee_2019_ADF4 (0.0%), Peay_2013_74BB (0.0%), Ritter_2020_BI (40.0%).",
+      "value": 90
     },
     {
       "name": "within_study_protocol_consistency",
@@ -734,38 +967,44 @@
     {
       "name": "moderator_level_balance",
       "passed": true,
-      "detail": "Platform counts: [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]. Primer counts: [3NDf/21R: 1 studies (76 samples); ITS1F/ITS4: 11 studies (433 samples); ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs: 1 studies (1 samples); ITS9MUN/ITS4ngsUni: 1 studies (3 samples); ITS9MUNngs/ITS4ngsUni: 11 studies (5931 samples)]. Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 study/studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 study/studies, 1 samples), ITS9MUN/ITS4ngsUni (1 study/studies, 3 samples).",
+      "detail": "Platform counts: [454Roche: 8 studies (64 samples); Illumina: 4 studies (370 samples); PacBio: 13 studies (6010 samples)]. Primer counts: [3NDf/21R: 1 studies (76 samples); ITS1F/ITS4: 11 studies (433 samples); ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs: 1 studies (1 samples); ITS9MUN/ITS4ngsUni: 1 studies (3 samples); ITS9MUNngs/ITS4ngsUni: 11 studies (5931 samples)]. Levels with <3 studies (1-2 studies) are NOT interpretable: 3NDf/21R (1 studies, 76 samples), ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs (1 studies, 1 samples), ITS9MUN/ITS4ngsUni (1 studies, 3 samples).",
       "value": 5
     },
     {
-      "name": "zero_ecm_share_sample_counts",
+      "name": "soil_ph_and_spatiotemporal_coverage",
       "passed": true,
-      "detail": "Primary ECM reads == 0: ITS1=229/6444 (3.55%), ITS2=225/6444 (3.49%), both=182/6444 (2.82%), either=272/6444 (4.22%).",
-      "value": 272
+      "detail": "Soil pH available: 2110/6444 (32.74%), methods={'KCl': 1390, 'H2O': 458, 'CaCl2': 179, 'NA': 83}. Continents={'Europe': 3823, 'Australia': 612, 'Asia': 558, 'North America': 532, 'South America': 497, 'Africa': 422}. Sampling years (non-missing n=6444): 2006-2025; paper publication years: 2013-2026.",
+      "value": 2110
     },
     {
-      "name": "cross_study_exact_coordinate_overlap",
+      "name": "cross_study_coordinate_overlap_exact_and_001",
       "passed": true,
-      "detail": "Shared exact (lat, lon) coordinates across >1 paper_ID: 491 coords, 1155 samples; connected-component independent study clusters=18, multi-study clusters=[['Bahram_2020_AZ', 'Bissett_AAAA_2016', 'Kupagme_2026_CZF', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']].",
-      "value": 491
+      "detail": "Exact coords: 491 shared coords (1155 samples), 18 independent clusters, multi-study=[['Bahram_2020_AZ', 'Bissett_AAAA_2016', 'Kupagme_2026_CZF', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']]. 0.01-deg (~1 km) cells: 1803 shared cells (5038 samples), 12 independent clusters, multi-study=[['Ankuda_2024_BVE', 'Bahram_2020_AZ', 'Bissett_AAAA_2016', 'Bowd_2022_SU', 'Kupagme_2026_CZF', 'Labouyrie_2023_BBS', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Oja_2015_88D4', 'Rahn_2024_CAZ', 'Ritter_2020_BI', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']]. Pure-primer 0.01-deg cluster counts={'ITS1F/ITS4': np.int64(9), 'ITS9MUN/ITS4ngsUni': np.int64(1), '3NDf/21R': np.int64(1)} (mixed=['CLUSTER_Ankuda_2024_BVE_plus_13']; cluster-level primer KW/ANOVA identifiable=False; sample-level LMM grouped by 001-clusters still run).",
+      "value": 1803
     },
     {
       "name": "overlap_with_node_hyphae_2026_0001",
       "passed": true,
-      "detail": "Sample overlap with hyphae-2026-0001: 4970/6444 samples across 8 studies (Bahram_2020_AZ=57, Bissett_AAAA_2016=186, Labouyrie_2023_BBS=242, Mani_2026_CYU=3, Mikryukov_2023_CEG=2071, Mikryukov_2026_CZI=304, Singleton_2026_CYC=76, Tedersoo_2021_TJ=2031); shared exact coordinate pairs=4543.",
+      "detail": "Sample overlap with hyphae-2026-0001 (nodes/hyphae-2026-0001/data/input/paired_forest_cropland_samples.parquet): 4970/6444 samples across 8 studies (Bahram_2020_AZ=57, Bissett_AAAA_2016=186, Labouyrie_2023_BBS=242, Mani_2026_CYU=3, Mikryukov_2023_CEG=2071, Mikryukov_2026_CZI=304, Singleton_2026_CYC=76, Tedersoo_2021_TJ=2031); shared exact coordinate pairs=4543.",
       "value": 4970
+    },
+    {
+      "name": "lmm_small_study_influence_and_kurtosis",
+      "passed": true,
+      "detail": "All-25 LMM: tau2_study=1.8723, beta=0.3959, p=0.1547, resid_excess_kurtosis=30.076. Min5 (21-study) LMM: tau2_study=0.1541, beta=0.1582, p=0.07802, resid_excess_kurtosis=29.832. LOO of each n<5 study: drop Mani_2026_CYU (n=3): tau2=1.9634 (delta=+0.0911), beta=0.4138, p=0.1541, kurt=30.06; drop Oja_2015_88D4 (n=1): tau2=1.9686 (delta=+0.0963), beta=0.3981, p=0.1699, kurt=30.07; drop Schuldt_2015_GR (n=4): tau2=1.9426 (delta=+0.0702), beta=0.4319, p=0.135, kurt=30.11; drop Weissbecker_2019_6A75 (n=1): tau2=0.1507 (delta=-1.7216), beta=0.1397, p=0.1037, kurt=29.82.",
+      "value": 30.076
     },
     {
       "name": "loso_influence_stability",
       "passed": true,
-      "detail": "Primary (21-study, n>=5) LOSO: min_hl=0.000000 (tied: ['Ankuda_2024_BVE', 'Bissett_AAAA_2016', 'Bowd_2022_SU', 'Labouyrie_2023_BBS', 'Nacke_2016_8F49', 'Oh_2016_DEBA', 'RoyBolduc_2016_E50C']), max_hl=0.000013 (tied: ['Bahram_2020_AZ', 'Gannes_2016_5E98', 'Kupagme_2026_CZF', 'Marin_2017_23B5', 'McGee_2019_ADF4', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Peay_2013_74BB', 'Rahn_2024_CAZ', 'Ritter_2020_BI', 'Singleton_2026_CYC', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']), min_p=0.182338 (tied: ['Rahn_2024_CAZ', 'Tedersoo_2024_CBA']), max_p=0.530285 (tied: ['Ankuda_2024_BVE', 'Bissett_AAAA_2016', 'Nacke_2016_8F49', 'Oh_2016_DEBA']), conclusion_invariant_at_alpha_0.05=True.",
-      "value": 0.5302845968336095
+      "detail": "Primary (21-study, n>=5) LOSO: min_hl=0.000000 (tied: ['Ankuda_2024_BVE', 'Bissett_AAAA_2016', 'Bowd_2022_SU', 'Labouyrie_2023_BBS', 'Nacke_2016_8F49', 'Oh_2016_DEBA', 'RoyBolduc_2016_E50C']), max_hl=0.000013 (tied: ['Bahram_2020_AZ', 'Gannes_2016_5E98', 'Kupagme_2026_CZF', 'Marin_2017_23B5', 'McGee_2019_ADF4', 'Mikryukov_2023_CEG', 'Mikryukov_2026_CZI', 'Peay_2013_74BB', 'Rahn_2024_CAZ', 'Ritter_2020_BI', 'Singleton_2026_CYC', 'Tedersoo_2021_TJ', 'Tedersoo_2024_CBA', 'Vasar_2022_WX']), min_p=0.203613 (tied: ['Rahn_2024_CAZ', 'Tedersoo_2024_CBA']), max_p=0.569336 (tied: ['Ankuda_2024_BVE', 'Bissett_AAAA_2016', 'Nacke_2016_8F49', 'Oh_2016_DEBA']), conclusion_invariant_at_alpha_0.05=True.",
+      "value": 0.5693359375
     },
     {
-      "name": "lmm_convergence_and_residuals",
+      "name": "wilcoxon_p_value_method_policy",
       "passed": true,
-      "detail": "Unadjusted LMM converged=True (lbfgs, resid_kurtosis=30.076, skew=0.282); depth LMM converged=True; platform LMM converged=True; primers LMM converged=True.",
-      "value": 30.0764
+      "detail": "All Wilcoxon signed-rank tests use exact p-values (method='exact') when zero_method='wilcox' and non-zero |diffs| have no ties, and permutation p-values (PermutationMethod, n_resamples=99999, deterministic pinned seeds; exact enumeration when 2^n <= 99999) whenever ties occur or zero_method='pratt'.",
+      "value": 99999
     },
     {
       "name": "two_stage_meta_exclusions",
@@ -776,8 +1015,8 @@
     {
       "name": "bh_fdr_summary",
       "passed": true,
-      "detail": "Benjamini-Hochberg FDR applied across all 54 tests in stats.json; 2/54 tests have q < 0.05.",
-      "value": 2
+      "detail": "Benjamini-Hochberg FDR applied across all 71 tests in stats.json; 5/71 tests have q < 0.05.",
+      "value": 5
     }
   ]
 }

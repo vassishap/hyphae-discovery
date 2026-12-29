@@ -1,0 +1,45 @@
+{
+  "rubric_version": "v1",
+  "reviewer_model": "grok-4.7",
+  "criteria": {
+    "hypothesis_grounding": {
+      "rating": "pass",
+      "evidence": "node.json hypothesis.statement is specific and falsifiable: within GlobalFungi 6 unmanipulated forest soil/topsoil studies with n>=10, within-study pH range >=1.5 and >=5 distinct exact coordinates, the study-level Spearman correlation between coordinate-mean pH and coordinate-aggregated log((ECM+0.5)/(sap+0.5)) is negative, tested as Fisher-z Wilcoxon across studies. The knowledge gap distinguishes within-study pH gradients from cross-study protocol/method/region confounding. builds_on cites GlobalFungi (doi:10.1038/s41597-020-0567-7), FungalTraits v1.2 (doi:10.1007/s13225-020-00466-2), Tedersoo et al. 2014, Rousk et al. 2010, and nodes hyphae-2026-0001/0002 with sample-overlap notes. Minor wording mismatch: the hypothesis is directional ('is negative') while stats.json primary_wilcoxon_coord_agg_fisher_z tests two-sided 'differs from 0'; this does not make the hypothesis unfalsifiable.",
+      "required_fix": null
+    },
+    "data_scope_validity": {
+      "rating": "minor",
+      "evidence": "Registered datasets match the claim: GlobalFungi Release 6 metadata plus combined ITS1+ITS2 genus counts, FungalTraits v1.2 guilds (327 ECM, 4,775 saprotroph genera), and CHELSA bio1/bio12 as LMM covariates. schema.json cohort_cascade documents 121,054/1016 -> 10,237/67 with explicit filters (manipulated==NO, forest, soil/topsoil, finite pH, >=1000 genus-assigned reads, n>=10, pH range>=1.5, >=5 coordinates). Stage 5 drops 16,919 of 36,223 forest soil/topsoil samples for missing study-measured pH, a large selection step that is counted but not discussed as a bias. Primary samples are Europe-heavy (5,101/10,237; 32/67 studies) versus Africa (398 samples, 2 studies). FungalTraits match is incomplete (67-study ft_matched_read_fraction 0.73648; incertae_sedis_read_fraction 0.22884; unmatched Podila and Linnemannia). Primary-cohort pH range is [2.09, 10.15]; pH 10.15 in forest soil is not flagged. ITS1+ITS2 pooling and mixed platforms are used but not treated as scope limits. These issues bound generalization; they do not make the registered tables inappropriate for a within-study test on the retained cohort.",
+      "required_fix": "Document the 16,919-sample missing-pH exclusion and the Europe-heavy 67-study composition as selection/scope limits, flag the pH maximum of 10.15, and state that ITS1+ITS2 pooling plus incomplete FungalTraits assignment (including unmatched Podila/Linnemannia and 22.88% incertae sedis reads) limit guild measurement."
+    },
+    "methods_stats_rigor": {
+      "rating": "minor",
+      "evidence": "The pre-specified primary analysis matches the data structure: scripts/analyze/analyze_ph_ecm_sap.py aggregate_to_coords sums reads and averages pH within paper_ID x coord_exact (6,175 study-coordinates), compute_unit_spearman gives per-study rho, and fisher_z_wilcoxon_test runs a two-sided exact Wilcoxon on Fisher-z with Hodges-Lehmann and a 5000-resample bootstrap CI. Study-level inference, coordinate aggregation, BH-FDR across 28 tests, component-share checks, rarefaction, read-threshold, LOSO, and cross-paper overlap sensitivities are appropriate. Residual issues: the Wilcoxon equally weights studies with 5 versus many coordinates; sample-level LMM residual excess kurtosis is 2.1277, so nominal LMM p-values (unadjusted within slope p=0.0503; CHELSA-adjusted p=0.0432) rest on strained normality; 0.01-degree clustering reduces 67 studies to 44 effective units and the merged-cluster Wilcoxon is nominally negative (HL -0.137, p=0.0188) while 0.01-degree dedup is null (p=0.141); 'power floors' in wilcoxon_power_floors.csv only show that p<0.05 is attainable (min attainable p=1.355e-20 for n=67), not power to detect a given correlation. Primary p=0.137 with CI [-0.171, +0.030] is therefore imprecise rather than a demonstrated null.",
+      "required_fix": "Replace or supplement the Wilcoxon attainability 'power floors' with a precision or power statement for the primary test; report a study-size or inverse-variance sensitivity for unequal coordinate counts; and state that LMM p-values are nominal given residual excess kurtosis ~2.13 and that 0.01-degree merged clusters mix papers and pH methods."
+    },
+    "reproducibility_consistency": {
+      "rating": "pass",
+      "evidence": "Abstract, discussion, and stats.json agree on the primary result: HL Fisher-z -0.08471671031508256 reported as -0.085, CI [-0.170823, +0.029915] as [-0.171, +0.030], p=0.136967 as 0.137, q=0.205912 as 0.206, median rho -0.128023, 41/67 negative, n=67, 10,237 samples, 6,175 study-coordinates. Secondary figures also match, including sample-level 80-study HL -0.085 p=0.0486, CHELSA within slope -0.216 p=0.0432, between-study -0.709 p=0.0067, H2O -0.197 p=0.0049, KCl +0.185 p=0.0803, rarefaction -0.074 p=0.1486, LOSO p range 0.08459-0.1917, and BH-FDR 0/28 with minimum q=0.0786702. random_seed 20260003 is declared in schema.json, stats.json, and both Python scripts; rarefaction seeds 20261003-20261012 match processing and analysis notes. Dataset IDs/versions, runtime hyphae-runtime:v1, raw SHA-256s, and package versions (Python 3.12.3, numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, statsmodels 0.15.0, terra 1.9.67) are declared. packages_used omits jsonschema, which the analysis script imports for schema validation; that omission does not change the reported numbers.",
+      "required_fix": null
+    },
+    "claim_calibration": {
+      "rating": "pass",
+      "evidence": "abstract.verdict is inconclusive. The headline and summary restrict the claim to the pre-specified 67-study coordinate-aggregated test (HL -0.085, p=0.137, q=0.206) and state that no equivalence test was run. Nominal p<0.05 secondaries (sample-level p=0.0486, CHELSA LMM p=0.0432, between-study p=0.0067, 0.01-degree cluster p=0.0188, H2O p=0.0049) are labeled nominal only because all 28 tests have q>=0.0787. The H2O versus KCl sign split is called hypothesis-generating. discussion.limitations states that the null is not evidence of no association, that the CI includes negative values to -0.171, that data are observational, and that the between-study slope is confounded. Language is associational rather than causal, and the claim stays inside GlobalFungi 6 forest-soil studies rather than all forests.",
+      "required_fix": null
+    },
+    "context_limitations": {
+      "rating": "minor",
+      "evidence": "Comparisons are mostly fair: hyphae-2026-0001/0002 are marked related_distinct with shared-sample counts (1,318 and 2,019; union 2,619/10,237=25.6%); Tedersoo 2014, van der Linde 2018, and Bahram 2018 are correctly treated as global or cross-site richness/composition studies, not within-study guild-balance tests; Rousk 2010 is correctly limited to an arable liming gradient. Stated limitations cover unharmonised pH methods, FungalTraits match/incertae sedis, the 0.5 pseudocount and 270 zero-ECM samples, missing host data, exclusion of 13 studies with <5 coordinates, Node overlap, depth thresholds, confounded between-study slope, and absence of an equivalence test. Omitted or thin caveats: 47% of forest soil/topsoil samples dropped for missing pH; Europe-heavy sampling; ITS1+ITS2 and platform mixing; pH-method strata possibly confounded by region and protocol; saprotroph definition including dung/nectar/pollen saprotrophs; and primary independence of 67 studies versus 44 units at 0.01 degree.",
+      "required_fix": "Add explicit limitations for missing-pH selection, geographic imbalance, marker/platform pooling, possible confounding of pH-method strata, inclusion of non-soil saprotroph lifestyles, and study non-independence at 0.01-degree overlap."
+    }
+  },
+  "falsification_check": {
+    "alternative_explanation": "Within-study pH gradients may be collinear with host-tree turnover. ECM read share can change because hosts change along the same sites, which could mask or mimic a pH association in log((ECM+0.5)/(sap+0.5)). A second live alternative is cancellation from pooling H2O studies (HL -0.197, p=0.0049, 34 studies) with KCl studies (HL +0.185, p=0.0803, 13 studies), so the pooled primary null need not describe either stratum. Host data are absent, so the host confounder is untested; pH-method strata were computed but remain FDR-null and possibly confounded by region/protocol.",
+    "addressed_by_node": false
+  },
+  "evidence_strength": "solid",
+  "verdict": "accept",
+  "escalate_to_human": false,
+  "escalation_reason": null,
+  "summary": "The pre-specified 67-study coordinate-aggregated Wilcoxon is null and inconclusive (HL Fisher-z -0.085, 95% CI [-0.171, +0.030], p=0.137, q=0.206), the 28-test FDR family has no q<0.05, and the abstract matches stats.json. Remaining issues are minor: missing-pH and geographic selection, unweighted study-level inference, nominal LMM results under heavy-tailed residuals, and untested host confounding. The Node does not claim a detected association or a proven absence of one, so it can be accepted with those clarifications."
+}

@@ -1,0 +1,3 @@
+min_reads,n_studies_all,n_samples_all,n_studies_primary,n_samples_primary,hl_z,median_rho,p_value,platform_balance
+200,84,13310,67,12036,-0.07483618924511973,-0.10457158891681119,0.16178783533349947,454Roche=7st/1397sa; Illumina=46st/6118sa; IonTorrent=4st/161sa; PacBio=10st/4360sa
+5000,69,7352,58,6407,-0.08573166313404662,-0.1134498297374065,0.15840230129759603,454Roche=4st/401sa; Illumina=44st/5166sa; IonTorrent=4st/144sa; PacBio=6st/696sa

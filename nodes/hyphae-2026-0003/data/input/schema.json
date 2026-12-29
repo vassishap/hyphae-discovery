@@ -1,0 +1,762 @@
+{
+  "node_id": "hyphae-2026-0003",
+  "primary_table": "forest_soil_ph_samples.parquet",
+  "row_count": 11287,
+  "columns": [
+    {
+      "name": "sample_ID",
+      "type": "str",
+      "units": "id",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "paper_ID",
+      "type": "str",
+      "units": "id",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "paper_doi",
+      "type": "str",
+      "units": "doi",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "paper_year",
+      "type": "int64",
+      "units": "year",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "year_of_sampling_from",
+      "type": "int64",
+      "units": "year",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "year_of_sampling_to",
+      "type": "int64",
+      "units": "year",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pH",
+      "type": "float64",
+      "units": "pH",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pH_method",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pH_method_clean",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "units": "degrees_north",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "units": "degrees_east",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "coord_exact",
+      "type": "str",
+      "units": "id",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "coord_001",
+      "type": "str",
+      "units": "id",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "continent",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "country",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "sample_type",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "environment_type",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "manipulated",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "barcoding_region",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "sequencing_platform",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "PCR_primers",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "chelsa_bio1_c",
+      "type": "float64",
+      "units": "degrees_celsius",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "chelsa_bio12_mm",
+      "type": "float64",
+      "units": "millimeters_per_year",
+      "missing_count": 4,
+      "missing_fraction": 0.000354
+    },
+    {
+      "name": "total_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "genus_assigned_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "saprotroph_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_matched_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_unmatched_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "incertae_sedis_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_sap_log_ratio",
+      "type": "float64",
+      "units": "log_ratio",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "saprotroph_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_share_ft_matched",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "saprotroph_share_ft_matched",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ft_unmatched_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "incertae_sedis_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "study_n_samples",
+      "type": "int64",
+      "units": "samples",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "study_n_coords_exact",
+      "type": "int64",
+      "units": "coordinates",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "study_ph_range",
+      "type": "float64",
+      "units": "pH",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pass_primary_coord_rule",
+      "type": "bool",
+      "units": "boolean",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d0",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d0",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d1",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d1",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d2",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d2",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d3",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d3",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d4",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d4",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d5",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d5",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d6",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d6",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d7",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d7",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d8",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d8",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_ecm_d9",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rare1000_sap_d9",
+      "type": "int32",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    }
+  ],
+  "random_seed": 20260003,
+  "rarefaction_depth": 1000,
+  "rarefaction_n_draws": 10,
+  "raw_files": {
+    "GlobalFungi_6_sample_metadata.txt.gz": {
+      "path": "/data/globalfungi/GlobalFungi_6_sample_metadata.txt.gz",
+      "bytes": 16326809,
+      "sha256": "d067568c50964973ae60d7de4965535aa29b213aef55d5e0429733ef72f9d3e5"
+    },
+    "GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz": {
+      "path": "/data/globalfungi/GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz",
+      "bytes": 57767935,
+      "sha256": "d485d4a4338407b24635c777d485913d94433803e85a867230ad0c5ad38a365a"
+    },
+    "FungalTraits_1.2.csv": {
+      "path": "/data/fungaltraits/FungalTraits_1.2.csv",
+      "bytes": 2112352,
+      "sha256": "d92d3be5785ee746b7cf639280fabf6fdee034d84ea74c5a3fa232555fc66d99"
+    },
+    "CHELSA_bio1_1981-2010_V.2.1.tif": {
+      "path": "/data/chelsa-v2.1/CHELSA_bio1_1981-2010_V.2.1.tif",
+      "bytes": 115490323,
+      "sha256": "f584314e12be7cd63d0e2292f4655173030e3e547ce36a2a97ecbdabc4f87a53"
+    },
+    "CHELSA_bio12_1981-2010_V.2.1.tif": {
+      "path": "/data/chelsa-v2.1/CHELSA_bio12_1981-2010_V.2.1.tif",
+      "bytes": 655151886,
+      "sha256": "070c2309ead1ae703652e87f1ca51ba390c9ddfd9a236944528ae8b1c53a4e9a"
+    }
+  },
+  "abundance_scan_summary": {
+    "headers_skipped": 6,
+    "diacritic_hits": [
+      "Mycoenterolobium->Myco\u00ebnterolobium"
+    ],
+    "conflicting_homonym_reads_excluded": {}
+  },
+  "ph_parsing_summary": {
+    "field": "pH (GitHub metadata; not API ph)",
+    "non_null_before_numeric_parse_at_stage4": 19304,
+    "non_numeric_dropped": 0,
+    "valid_numeric_retained_stage5": 19304
+  },
+  "fungaltraits_summary": {
+    "total_rows": 10771,
+    "unique_genera": 10765,
+    "exact_duplicates_deduplicated": [
+      "Adelolecia",
+      "Echinoascotheca",
+      "Phialophoropsis"
+    ],
+    "conflicting_homonyms_excluded": [
+      "Campanulospora",
+      "Caudospora",
+      "Paranectriella"
+    ],
+    "n_ecm_genera": 327,
+    "n_sap_genera": 4775,
+    "sap_lifestyles": [
+      "dung_saprotroph",
+      "litter_saprotroph",
+      "nectar/tap_saprotroph",
+      "pollen_saprotroph",
+      "soil_saprotroph",
+      "unspecified_saprotroph",
+      "wood_saprotroph"
+    ],
+    "sap_lifestyle_genus_counts": {
+      "dung_saprotroph": 116,
+      "litter_saprotroph": 1226,
+      "nectar/tap_saprotroph": 74,
+      "pollen_saprotroph": 47,
+      "soil_saprotroph": 612,
+      "unspecified_saprotroph": 592,
+      "wood_saprotroph": 2108
+    },
+    "cohort_80_studies": {
+      "n_samples": 11287,
+      "n_studies": 80,
+      "total_genus_assigned_reads": 245104207,
+      "ft_matched_reads": 180990016,
+      "ft_unmatched_reads": 64114191,
+      "ft_matched_read_fraction": 0.738421,
+      "ft_unmatched_read_fraction": 0.261579,
+      "incertae_sedis_reads": 55756360,
+      "incertae_sedis_read_fraction": 0.22748,
+      "n_observed_genera": 4227,
+      "n_matched_genera": 3329,
+      "n_unmatched_genera": 898,
+      "genus_match_rate": 0.787556,
+      "n_incertae_sedis_labels": 640,
+      "top_unmatched_genera": [
+        {
+          "genus": "Helotiales gen Incertae sedis",
+          "reads": 5681133,
+          "share_of_genus_assigned": 0.023178
+        },
+        {
+          "genus": "Podila",
+          "reads": 4560233,
+          "share_of_genus_assigned": 0.018605
+        },
+        {
+          "genus": "Ascomycota gen Incertae sedis",
+          "reads": 4286093,
+          "share_of_genus_assigned": 0.017487
+        },
+        {
+          "genus": "Hyaloscyphaceae gen Incertae sedis",
+          "reads": 4041325,
+          "share_of_genus_assigned": 0.016488
+        },
+        {
+          "genus": "Fungi gen Incertae sedis",
+          "reads": 3279236,
+          "share_of_genus_assigned": 0.013379
+        },
+        {
+          "genus": "Hypocreales gen Incertae sedis",
+          "reads": 3095151,
+          "share_of_genus_assigned": 0.012628
+        },
+        {
+          "genus": "Saccharomycetales gen Incertae sedis",
+          "reads": 2912500,
+          "share_of_genus_assigned": 0.011883
+        },
+        {
+          "genus": "Agaricomycetes gen Incertae sedis",
+          "reads": 1953190,
+          "share_of_genus_assigned": 0.007969
+        },
+        {
+          "genus": "Leotiomycetes gen Incertae sedis",
+          "reads": 1793327,
+          "share_of_genus_assigned": 0.007317
+        },
+        {
+          "genus": "Linnemannia",
+          "reads": 1642884,
+          "share_of_genus_assigned": 0.006703
+        }
+      ],
+      "saprotroph_lifestyle_reads": {
+        "dung_saprotroph": 1415317,
+        "litter_saprotroph": 8802455,
+        "nectar/tap_saprotroph": 502349,
+        "pollen_saprotroph": 81663,
+        "soil_saprotroph": 51065484,
+        "unspecified_saprotroph": 15870799,
+        "wood_saprotroph": 7375350
+      }
+    },
+    "cohort_67_primary_studies": {
+      "n_samples": 10237,
+      "n_studies": 67,
+      "total_genus_assigned_reads": 218673424,
+      "ft_matched_reads": 161048532,
+      "ft_unmatched_reads": 57624892,
+      "ft_matched_read_fraction": 0.73648,
+      "ft_unmatched_read_fraction": 0.26352,
+      "incertae_sedis_reads": 50041196,
+      "incertae_sedis_read_fraction": 0.22884,
+      "n_observed_genera": 4190,
+      "n_matched_genera": 3294,
+      "n_unmatched_genera": 896,
+      "genus_match_rate": 0.786158,
+      "n_incertae_sedis_labels": 640,
+      "top_unmatched_genera": [
+        {
+          "genus": "Helotiales gen Incertae sedis",
+          "reads": 5449924,
+          "share_of_genus_assigned": 0.024923
+        },
+        {
+          "genus": "Podila",
+          "reads": 4400792,
+          "share_of_genus_assigned": 0.020125
+        },
+        {
+          "genus": "Ascomycota gen Incertae sedis",
+          "reads": 3954017,
+          "share_of_genus_assigned": 0.018082
+        },
+        {
+          "genus": "Hyaloscyphaceae gen Incertae sedis",
+          "reads": 3872135,
+          "share_of_genus_assigned": 0.017707
+        },
+        {
+          "genus": "Fungi gen Incertae sedis",
+          "reads": 3139730,
+          "share_of_genus_assigned": 0.014358
+        },
+        {
+          "genus": "Hypocreales gen Incertae sedis",
+          "reads": 3052876,
+          "share_of_genus_assigned": 0.013961
+        },
+        {
+          "genus": "Saccharomycetales gen Incertae sedis",
+          "reads": 2821466,
+          "share_of_genus_assigned": 0.012903
+        },
+        {
+          "genus": "Agaricomycetes gen Incertae sedis",
+          "reads": 1706109,
+          "share_of_genus_assigned": 0.007802
+        },
+        {
+          "genus": "Leotiomycetes gen Incertae sedis",
+          "reads": 1592101,
+          "share_of_genus_assigned": 0.007281
+        },
+        {
+          "genus": "Linnemannia",
+          "reads": 1515123,
+          "share_of_genus_assigned": 0.006929
+        }
+      ],
+      "saprotroph_lifestyle_reads": {
+        "dung_saprotroph": 1347492,
+        "litter_saprotroph": 7898856,
+        "nectar/tap_saprotroph": 429251,
+        "pollen_saprotroph": 67852,
+        "soil_saprotroph": 45597191,
+        "unspecified_saprotroph": 13018455,
+        "wood_saprotroph": 6665557
+      }
+    }
+  },
+  "cohort_cascade": [
+    {
+      "stage_order": 0,
+      "stage": "raw_globalfungi_v6_metadata",
+      "n_samples": 121054,
+      "n_studies": 1016,
+      "n_excluded_samples": 0,
+      "reason": "All GlobalFungi v6 metadata rows"
+    },
+    {
+      "stage_order": 1,
+      "stage": "unmanipulated_only",
+      "n_samples": 118469,
+      "n_studies": 1009,
+      "n_excluded_samples": 2585,
+      "reason": "Keep manipulated == NO"
+    },
+    {
+      "stage_order": 2,
+      "stage": "forest_environment",
+      "n_samples": 62113,
+      "n_studies": 477,
+      "n_excluded_samples": 56356,
+      "reason": "Keep environment_type == forest"
+    },
+    {
+      "stage_order": 3,
+      "stage": "soil_or_topsoil",
+      "n_samples": 36223,
+      "n_studies": 325,
+      "n_excluded_samples": 25890,
+      "reason": "Keep sample_type in {soil, topsoil}"
+    },
+    {
+      "stage_order": 4,
+      "stage": "valid_coordinates",
+      "n_samples": 36223,
+      "n_studies": 325,
+      "n_excluded_samples": 0,
+      "reason": "Require finite numeric latitude and longitude"
+    },
+    {
+      "stage_order": 5,
+      "stage": "valid_study_measured_ph",
+      "n_samples": 19304,
+      "n_studies": 230,
+      "n_excluded_samples": 16919,
+      "reason": "Require finite numeric study-measured GitHub pH field"
+    },
+    {
+      "stage_order": 6,
+      "stage": "min_200_genus_assigned_reads",
+      "n_samples": 18216,
+      "n_studies": 220,
+      "n_excluded_samples": 1088,
+      "reason": "Require >=200 genus-assigned reads in combined ITS1+ITS2 table (excluding all_other_fungal_sequences and conflicting homonyms)"
+    },
+    {
+      "stage_order": 7,
+      "stage": "min_1000_genus_assigned_reads",
+      "n_samples": 15457,
+      "n_studies": 216,
+      "n_excluded_samples": 2759,
+      "reason": "Require >=1,000 genus-assigned reads (primary depth threshold)"
+    },
+    {
+      "stage_order": 8,
+      "stage": "study_inclusion_n10_phrange15",
+      "n_samples": 11287,
+      "n_studies": 80,
+      "n_excluded_samples": 4170,
+      "reason": "Keep studies with n>=10 samples and within-study pH range >=1.5"
+    },
+    {
+      "stage_order": 9,
+      "stage": "primary_coord_rule_ge5_coords",
+      "n_samples": 10237,
+      "n_studies": 67,
+      "n_excluded_samples": 1050,
+      "reason": "Primary coordinate rule: keep studies with >=5 distinct exact (lat, lon) coordinates"
+    }
+  ],
+  "tables": {
+    "forest_soil_ph_samples.parquet": {
+      "row_count": 11287,
+      "n_studies": 80,
+      "n_primary_studies": 67,
+      "n_primary_samples": 10237
+    },
+    "threshold_sensitivity_samples_min200.parquet": {
+      "row_count": 18216,
+      "n_studies": 220
+    },
+    "cohort_filtering_summary.parquet": {
+      "row_count": 10
+    }
+  }
+}

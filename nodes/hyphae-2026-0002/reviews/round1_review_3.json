@@ -1,0 +1,45 @@
+{
+  "rubric_version": "v1",
+  "reviewer_model": "grok-4.7",
+  "criteria": {
+    "hypothesis_grounding": {
+      "rating": "pass",
+      "evidence": "node.json hypothesis.statement is specific and falsifiable: across GlobalFungi 6 unmanipulated forest-soil ITSboth samples, the study-median within-sample ITS2 minus ITS1 FungalTraits primary ECM share differs from zero for studies with >=5 samples, with secondary tests of depth ratio, ECM genera, platform, and primers. knowledge_gap matches that contrast. builds_on cites GlobalFungi (doi:10.1038/s41597-020-0567-7), FungalTraits v1.2 (doi:10.1007/s13225-020-00466-2), ITS-marker papers, and node:hyphae-2026-0001 as a distinct overlapping cohort.",
+      "required_fix": null
+    },
+    "data_scope_validity": {
+      "rating": "minor",
+      "evidence": "datasets_used and scripts/process/build_platinum_input.py restrict to manipulated=='NO', environment_type=='forest', sample_type in {soil,topsoil}, both ITS tables, >=1000 genus-assigned reads per marker, and valid coordinates, yielding 6,444 samples / 25 studies (stats.json diagnostics.cohort_filtering_summary). schema.json row_count=6444 and missing_count=0 on analysis columns. Scope limits are material: the >=1000-read filter drops 10,506 samples/60 studies to 6,444/25; two studies hold 4,102/6,444 samples (63.7%); Europe contributes 3,823 samples; node.json limitations state FungalTraits matched only 74.04% (ITS1) and 74.99% (ITS2) of genus-assigned reads, with unmatched names left in the ECM-share denominator. Cross-study exact-coordinate overlap (491 coords, 1,155 samples) is diagnosed and later sensitivity-tested.",
+      "required_fix": "Compute and archive, in the processing script, FungalTraits match rates and unmatched-read fractions by marker, and state explicitly that the 25-study cohort is a depth-selected subset of the 60 ITSboth forest-soil studies remaining after the both-marker presence filters."
+    },
+    "methods_stats_rigor": {
+      "rating": "minor",
+      "evidence": "The pre-specified primary analysis in scripts/analyze/analyze_ecm_markers.py is a study-level two-sided Wilcoxon on median_diff_ecm_primary_share for 21 studies with n>=5, with Hodges-Lehmann effect and bootstrap 95% CI (stats.json primary_study_paired_wilcoxon_ecm_share_min5: HL=1.24e-05, CI [-1.92e-05, 0.01413], p=0.311, n=21). Study aggregation, nested LMM (paper_ID + 0.01-degree clusters), coordinate dedup, merged clusters, LOSO, rarefaction, LOGIT_EPS grid, and BH-FDR across 54 tests address non-independence and multiplicity. Residual issues: 8/21 primary study medians are exactly zero; mean_diff=0.017405 while HL is ~0; LMM residual excess kurtosis=30.076; rarefaction is a single multivariate-hypergeometric draw per marker (build_platinum_input.py rarefy_sample); Kruskal-Wallis/ANOVA/Wald tests store dummy CIs (ci_low=0, ci_high=statistic); the FDR-significant depth slope is sample-level only (check_c_lmm_depth_ratio_slope p=1.10e-25) with no study-level depth-ratio vs contrast test.",
+      "required_fix": "Report the mean study contrast alongside the Hodges-Lehmann primary result; add a study-level test of median log depth ratio versus median ECM contrast; average rarefaction over multiple draws; and omit or correctly label undefined CIs for Kruskal-Wallis, ANOVA, and Wald statistics. Discuss LMM kurtosis=30.1 when interpreting mixed-model p-values."
+    },
+    "reproducibility_consistency": {
+      "rating": "minor",
+      "evidence": "Abstract and discussion numbers match stats.json: primary HL +0.000012, CI [-0.000019, +0.014128], W=31, p=0.311, q=0.419711, 7/6/8 positive/negative/zero; all-25 HL +0.000144, p=0.179; LMM +0.396, p=0.155; meta +0.0702, p=0.0071, q=0.128, I2=91.3%; depth slope +0.329, p=1.1e-25, q=5.94e-24; Cortinarius exclusion HL +0.003406, p=0.00121, q=0.0326. random_seed 20260002, runtime hyphae-runtime:v1, dataset SHA-256 hashes, and packages numpy/pandas/pyarrow/scipy/statsmodels are declared. Gaps: abstract and scripts call the primary test pre-registered, but the bundle contains no registration artifact; limitation figures FungalTraits match 74.04%/74.99% and soil pH in 2,110/6,444 samples (32.74%) are not computed by either submitted script, and schema.json has no pH column.",
+      "required_fix": "Either document the pre-registration or remove 'pre-registered' language; add script-computed FungalTraits match rates and pH coverage to stats.json/diagnostics, or delete those limitation numbers."
+    },
+    "claim_calibration": {
+      "rating": "minor",
+      "evidence": "abstract.verdict is 'inconclusive', and the summary states that no equivalence test was run and that the primary CI still allows study-level differences up to about +1.41 percentage points. Depth is described as an association, not a causal effect. The headline still says the 'pre-registered study-level test finds no detectable difference', while stats.json reports mean_diff=0.017405, secondary logit t-test p=0.0782, and a nominally positive two-stage meta-analysis (p=0.0071, q=0.128). Those secondary results are disclosed later, but the headline is stronger than the inconclusive verdict and the unweighted mean contrast.",
+      "required_fix": "Align the headline with verdict 'inconclusive'; drop or substantiate 'pre-registered'; and mention that the mean study-median ITS2-ITS1 contrast is +0.0174 even though the Hodges-Lehmann estimate is near zero."
+    },
+    "context_limitations": {
+      "rating": "minor",
+      "evidence": "discussion.limitations plainly covers observational design, non-equivalence, genus-level FungalTraits assignment, compositional read shares, marker depth asymmetry, exact-coordinate overlap only, platform/primer imbalance, meta-analysis exclusions, LMM kurtosis/I2, missing pH, and 4,970-sample overlap with hyphae-2026-0001. discussion.comparisons treats 0001 as related_distinct rather than independent confirmation. Prior ITS-marker papers (Bazzicalupo 2013, Blaalid 2013, Op De Beeck 2014, Monard 2013, Yang 2018, Mbareche 2020, Tedersoo 2015/2016/2022) are cited as context without stating their findings. The primary mean_diff=0.017405 versus HL~0 is not discussed as a limitation of the rank summary.",
+      "required_fix": "Summarize the relevant findings of the cited ITS-marker papers, and state that the near-zero Hodges-Lehmann primary estimate coexists with a mean study contrast of +0.0174."
+    }
+  },
+  "falsification_check": {
+    "alternative_explanation": "Within-sample ITS1/ITS2 depth imbalance, plus unmatched genus names remaining in the ECM-share denominator, could create or cancel marker differences that the study-median Wilcoxon then averages toward zero. A related alternative is that Cortinarius, with higher mean ITS1 share (0.0327 vs 0.0261), masks a small ITS2 tilt in the remaining ECM genera: excluding Cortinarius yields HL +0.003406, p=0.00121, q=0.0326. Depth was partly addressed by 1,000-read rarefaction (HL 0, p=0.201), depth strata, and a depth-adjusted LMM intercept (p=0.134), but unmatched-read fractions by marker were not tested, and the depth-ratio slope remains FDR-significant.",
+    "addressed_by_node": false
+  },
+  "evidence_strength": "solid",
+  "verdict": "accept",
+  "escalate_to_human": true,
+  "escalation_reason": "The primary study-level null is calibrated as inconclusive, but the Node also reports an unusually strong depth-ratio association (slope +0.329, p=1.1e-25, q=5.94e-24) and an FDR-significant Cortinarius-exclusion flip of the ECM contrast (q=0.0326). Interpreting those secondary results against the primary null is a domain judgment that should be inspected by a human.",
+  "summary": "The Node asks a specific paired ITS1-versus-ITS2 ECM-share question, uses study-level tests that respect study structure, and keeps the primary null calibrated as inconclusive rather than equivalent. Core abstract numbers match stats.json, and the main caveats are stated. Minor fixes remain: unverified limitation numbers, 'pre-registered' language without a registration artifact, under-emphasis of the +0.0174 mean study contrast, and untested unmatched-read confounding."
+}

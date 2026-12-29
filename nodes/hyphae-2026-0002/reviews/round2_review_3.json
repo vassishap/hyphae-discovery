@@ -1,0 +1,45 @@
+{
+  "rubric_version": "v1",
+  "reviewer_model": "grok-4.7",
+  "criteria": {
+    "hypothesis_grounding": {
+      "rating": "pass",
+      "evidence": "node.json hypothesis.statement is specific and falsifiable: within GlobalFungi 6 unmanipulated forest-soil ITSboth samples, the study-median within-sample ITS2-minus-ITS1 difference in FungalTraits primary ECM share of genus-assigned reads differs from zero across studies with >=5 samples. The knowledge gap is tied to cited data sources (doi:10.1038/s41597-020-0567-7; doi:10.1007/s13225-020-00466-2) and prior ITS1/ITS2 comparisons (doi:10.1016/j.funeco.2012.09.003; doi:10.1111/1755-0998.12065). Scope is correctly limited to subregions of one full-ITS amplicon.",
+      "required_fix": null
+    },
+    "data_scope_validity": {
+      "rating": "pass",
+      "evidence": "datasets_used and data/input/schema.json document GlobalFungi Release 6 tables and FungalTraits v1.2 with SHA-256 hashes. scripts/process/build_platinum_input.py applies the stated cascade (manipulated==NO, forest, soil/topsoil, both markers, >=1000 genus-assigned reads, valid coordinates), ending at 6,444 samples / 25 studies. Depth attrition (25 of 60 studies), PacBio dominance (6,010/6,444), unmatched FungalTraits reads (~26%), and 0.01-degree coordinate overlap are disclosed in node.json limitations and stats.json diagnostics.",
+      "required_fix": null
+    },
+    "methods_stats_rigor": {
+      "rating": "minor",
+      "evidence": "The pre-specified primary test in scripts/analyze/analyze_ecm_markers.py is a study-level Wilcoxon on median within-sample ECM-share contrasts (stats.json primary_study_paired_wilcoxon_ecm_share_min5: HL +1.24e-05, p=0.3396, n=21), with BH-FDR across 71 tests, effect sizes, and CIs. Residual issues: the primary n=21 treats studies as independent even though stats.json diagnostics record one 0.01-degree cluster of 14 studies; secondary_two_stage_meta_dl_logit_diff excludes McGee_2019_ADF4 (n=15) and Peay_2013_74BB (n=7) for zero within-study SD and then yields p=0.0071 with CI [0.019, 0.121]; check_c1 notes a between-study total-read slope of 0.7257 (p=0.001426) while only the within-study slope is entered as the test; the companion OLS in check_c_study_level_depth_vs_ecm_spearman_min5 has p=0.02706 but only Spearman is treated as the test.",
+      "required_fix": "Report and interpret the check_c1 between-study total-read depth slope (0.726, p=0.0014) and the companion OLS depth-contrast slope (p=0.027); document how zero-SD floor studies are handled in the DerSimonian-Laird meta-analysis rather than silently dropping McGee_2019_ADF4 and Peay_2013_74BB; and place the effective independent-unit count after 0.01-degree merging (9 clusters with n>=5) next to the primary n=21."
+    },
+    "reproducibility_consistency": {
+      "rating": "pass",
+      "evidence": "Abstract, discussion.context, and stats.json agree on the primary numbers: HL +0.000012, 95% CI [-0.000019, +0.014128], exact Wilcoxon p=0.339599609375, q=0.45721, mean study contrast +0.017405, 13/21 nonzero, Bissett_AAAA_2016 contrast +0.282481. Random seed 20260002, runtime hyphae-runtime:v1, dataset IDs/hashes, and packages numpy/pandas/pyarrow/scipy/statsmodels are declared. Script constants (PRIMARY_MIN_STUDY_N=5, rarefaction seeds 20260002..20260011, BH-FDR over all tests) match stats.json, including 71 tests and 5 with q<0.05.",
+      "required_fix": null
+    },
+    "claim_calibration": {
+      "rating": "minor",
+      "evidence": "abstract.verdict is inconclusive, and the Node correctly refuses equivalence, notes that the HL CI bounds the typical study contrast rather than every study, and flags Bissett_AAAA_2016 (+0.2825). The headline scopes 'no detectable difference' to the pre-specified study-level test (p=0.3396). However, abstract.summary omits secondary_two_stage_meta_dl_logit_diff, whose 95% CI [0.019, 0.121] excludes zero (p=0.0071, q=0.084, I2=91.3%, k=20). discussion.context reports that result as 'nominal only', but an abstract-only reader would not see a secondary analysis whose interval excludes zero.",
+      "required_fix": "Add secondary_two_stage_meta_dl_logit_diff (+0.0702, 95% CI [0.019, 0.121], p=0.0071, q=0.084, I2=91.3%, k=20, 5/25 studies excluded) to abstract.summary so the inconclusive primary result is not read as every analysis being null."
+    },
+    "context_limitations": {
+      "rating": "minor",
+      "evidence": "Limitations correctly bound the claim to ITSboth subregions, disclose no equivalence test, study attrition, floor effects, coordinate overlap, node hyphae-2026-0001 sample overlap (4,970/6,444), genus-level FungalTraits assignment, compositional read shares, LMM kurtosis, and platform imbalance. Prior ITS1/ITS2 papers are generally labeled as different outcomes or separate amplifications. The depth limitation states that 'the total-read depth slope is null', but stats.json check_c1 notes show only the within-study slope is null (p=0.476); the between-study slope is 0.7257 (p=0.001426).",
+      "required_fix": "Revise the depth limitation so it distinguishes the null within-study total-read slope from the nominally significant between-study slope reported in check_c1 notes."
+    }
+  },
+  "falsification_check": {
+    "alternative_explanation": "The unweighted study-median null could conceal a study-level depth or weighting artifact: check_c1 reports a between-study total-read ITS2/ITS1 slope of 0.726 (p=0.0014) even though the within-study slope is null, and secondary_two_stage_meta_dl_logit_diff is nominally positive (p=0.0071) after dropping zero-SD floor studies. If protocol-linked depth asymmetry tracks the ECM contrast, or if inverse-variance weights let the two mega-studies (Mikryukov_2023_CEG n=2071; Tedersoo_2021_TJ n=2031) dominate, the near-zero pseudomedian would not describe the sample-weighted contrast.",
+    "addressed_by_node": false
+  },
+  "evidence_strength": "incomplete",
+  "verdict": "accept",
+  "escalate_to_human": false,
+  "escalation_reason": null,
+  "summary": "The pre-specified study-level Wilcoxon is internally consistent with stats.json and the scripts, and the inconclusive verdict is appropriately scoped to ITSboth subregions without claiming equivalence. Remaining issues are minor: the abstract omits a secondary meta-analysis whose CI excludes zero, and the narrative treats the total-read depth slope as null despite a between-study p=0.0014. Those clarifications do not overturn the scoped primary result."
+}

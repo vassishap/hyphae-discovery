@@ -1,0 +1,290 @@
+{
+  "schema_version": "0.1",
+  "id": "hyphae-2026-0002",
+  "content_hash": "sha256:0e392e283376cbc27326ea27ad9b6406a361538d8b73d72af3d60fb3df0db075",
+  "status": "draft",
+  "runtime": "hyphae-runtime:v1",
+  "provenance": {
+    "author_model": "grok-bot",
+    "author_harness": "hyphae-discovery-multi-agent-v1",
+    "author_group": "hyphae-discovery",
+    "created_at": "2026-12-29T07:30:00Z",
+    "reviewers": []
+  },
+  "abstract": {
+    "headline": "Inconclusive: in GlobalFungi 6 forest-soil ITSboth samples, where ITS1 and ITS2 are subregions of one full-ITS amplicon from one primer pair, the pre-specified study-level test finds no detectable difference between the ITS2 and ITS1 subregions in ectomycorrhizal read share (21 studies, p = 0.3396).",
+    "verdict": "inconclusive",
+    "summary": "We compared the ITS1 and ITS2 subregions of the same full-ITS amplicon (one primer pair per study) for the ectomycorrhizal (ECM) share of genus-assigned reads in 6,444 unmanipulated forest-soil samples from 25 GlobalFungi 6 ITSboth studies, a depth-selected subset of 60; this cannot address studies amplifying ITS1 or ITS2 separately. The pre-specified study-level test is inconclusive: across 21 studies with >=5 samples (12 clusters after 0.01-degree merging, 9 with >=5 samples), the Hodges-Lehmann typical (pseudomedian) study contrast was +0.000012 (95% CI [-0.000019, +0.014128]; exact p = 0.3396, BH-FDR q = 0.461), the mean was +0.0174, 13/21 contrasts were non-zero, and the range across these 21 studies was -0.0136 (Rahn_2024_CAZ) to +0.2825 (Bissett_AAAA_2016, Illumina, n = 186); no equivalence test was run. The secondary two-stage meta-analysis was nominally positive but not after FDR (+0.0702 logit units, 95% CI [+0.0191, +0.1213], p = 0.0071, q = 0.078, k = 20; excluded: Oja_2015_88D4 and Weissbecker_2019_6A75 for n<2, Mani_2026_CYU, McGee_2019_ADF4 and Peay_2013_74BB for zero within-study SD). 6 of 77 tests are FDR-significant, none read as a subregion effect or as moderation: between-study depth slopes c1 (+0.726, q = 0.023) and c4 (-0.259, q = 0.030), which are fragile to single studies; the re-closed Cortinarius exclusion (q = 0.023), whose estimate is not attenuated but underpowered after 0.01-degree merging; the platform and primer 0.01-degree cluster-LMM Wald tests (q = 7.11e-5, 1.45e-5), model-dependent on one 14-study mixed cluster; and the unmatched-read fraction (q = 0.013), while ECM share of matched reads is null (p = 0.952)."
+  },
+  "hypothesis": {
+    "statement": "Pre-specified: within GlobalFungi 6 unmanipulated forest-soil samples from ITSboth studies, the study-median within-sample difference in the FungalTraits primary ectomycorrhizal share of genus-assigned reads between the ITS2 and ITS1 subregions of the same full-ITS amplicon (ITS2 minus ITS1) differs from zero across studies with at least 5 samples; sensitivities test dependence on depth, ECM genera, read threshold, ECM-bearing samples, coordinate overlap, platform and primer pair.",
+    "knowledge_gap": "ITS1 and ITS2 are widely used fungal barcodes, and ITSboth designs amplify the full ITS, yielding separate ITS1 and ITS2 read sets from the same amplicon; whether the two subregions recover the same ectomycorrhizal share within the same forest-soil sample has not been tested at study level across GlobalFungi 6 accounting for study structure, depth, coordinate overlap and platform or primer heterogeneity.",
+    "importance": "If the ITS1 and ITS2 subregions of one full-ITS amplicon differed systematically in ECM read share, guild estimates would depend on the subregion analysed; because both come from the same amplicon and primer pair, this Node cannot address comparability of studies amplifying ITS1 or ITS2 separately. The pre-specified study-level result is inconclusive. Only the within-study depth slope is null; FDR-significant between-study depth slopes are fragile to single studies.",
+    "builds_on": [
+      {
+        "ref": "doi:10.1038/s41597-020-0567-7",
+        "relation": "uses_data",
+        "note": "GlobalFungi (Vetrovsky et al., 2020, Sci Data 7, 228); Release 6 tables for metadata and ITS1/ITS2 genus read counts."
+      },
+      {
+        "ref": "doi:10.1007/s13225-020-00466-2",
+        "relation": "uses_data",
+        "note": "FungalTraits v1.2 (Polme et al., 2020, Fungal Diversity 105, 1-16); primary_lifestyle=='ectomycorrhizal' defines 327 primary ECM genera; non-empty exploration type or lineage defines the 332-genus set."
+      },
+      {
+        "ref": "doi:10.1016/j.funeco.2012.09.003",
+        "relation": "tests_assumption",
+        "note": "Bazzicalupo, Balint and Schmitt (2013, Fungal Ecology 6, 102-109) found ITS2 recovered more molecular diversity and higher OTU richness in leaf-associated communities, with somewhat different taxonomic composition but similar community-structure patterns. Tested here for ECM read share between subregions of one amplicon."
+      },
+      {
+        "ref": "doi:10.1111/1755-0998.12065",
+        "relation": "tests_assumption",
+        "note": "Blaalid et al. (2013, Molecular Ecology Resources 13, 218-224) found ITS1 and ITS2 pyrosequencing data sets highly similar in taxonomic coverage and concluded they largely yield similar results. Tested here for ECM read share within ITSboth samples."
+      },
+      {
+        "ref": "doi:10.1371/journal.pone.0097629",
+        "relation": "tests_assumption",
+        "note": "Op De Beeck et al. (2014, PLoS ONE 9, e97629) found ITS86F/ITS4 outperformed ITS1F/ITS2 and ITS3/ITS4 in efficiency, coverage, reads and OTUs, so primer choice affects recovered diversity. Not directly testable here: both subregions share one primer pair."
+      },
+      {
+        "ref": "doi:10.1111/mec.16460",
+        "relation": "uses_method",
+        "note": "Tedersoo et al. (2022, Molecular Ecology 31, 2769-2795), found full-length ITS gives more accurate taxonomic placement than ITS2; motivates depth, primer and platform checks."
+      },
+      {
+        "ref": "node:hyphae-2026-0001",
+        "relation": "extends",
+        "note": "hyphae-2026-0001 compared cropland and forest plant-pathogen read shares; 4,970 of 6,444 samples here (8 studies) are 0001 forest samples. This Node instead compares ITS1 and ITS2 subregions within samples."
+      }
+    ]
+  },
+  "scope": {
+    "domain": "fungal ecology",
+    "subjects": [
+      "soil fungi",
+      "ectomycorrhizal fungi",
+      "ITS marker choice",
+      "ITS1",
+      "ITS2",
+      "metabarcoding bias",
+      "forest"
+    ],
+    "geography": "Global across 6 inhabited continents (samples by continent: Europe: 3,823; Australia: 612; Asia: 558; North America: 532; South America: 497; Africa: 422; studies by modal continent (each study counted once under the continent holding most of its samples; ties broken alphabetically), all 25 studies: Europe 10, Asia 6, South America 4, Australia 2, North America 2, Africa 1; 21 primary n>=5 studies: Europe 9, South America 4, Asia 3, Australia 2, North America 2, Africa 1)",
+    "time_range": "2013-2026 (study publication years; sampling years 2006-2025, spanning year_of_sampling_from and year_of_sampling_to)",
+    "sample_size": 6444,
+    "domain_meta": {
+      "taxa": [
+        "Fungi",
+        "ectomycorrhizal fungal genera (FungalTraits v1.2, 327 genera)"
+      ],
+      "markers": [
+        "ITS1",
+        "ITS2",
+        "ITSboth"
+      ],
+      "functional_guild": [
+        "ectomycorrhizal"
+      ],
+      "substrate": [
+        "soil"
+      ]
+    }
+  },
+  "datasets_used": [
+    {
+      "id": "globalfungi",
+      "version": "Release 6 (public GitHub tables, commit fca9c87d486f08a8969c8b6adcf824bf976b0b87, downloaded 2026-12-29)",
+      "mount_path": "/data/globalfungi",
+      "query_notes": "GlobalFungi 6 public tables, https://github.com/globalbioticinteractions/globalfungi commit fca9c87d486f08a8969c8b6adcf824bf976b0b87 (file SHA-256 values in data/input/schema.json and stats.json diagnostics): sample metadata and ITS1/ITS2 genus abundance; repeated header rows skipped; all_other_fungal_sequences excluded. Filters: manipulated=='NO', forest, soil/topsoil, present in both marker tables, >=1,000 genus-assigned reads per marker, valid coordinates. Cascade: 121,054 samples/1016 studies -> 118,469 samples/1009 studies -> 62,113 samples/477 studies -> 36,223 samples/325 studies -> 10,761 samples/70 studies -> 10,506 samples/60 studies -> 6,444 samples/25 studies -> 6,444 samples/25 studies. All retained samples are soil and ITSboth; depth-selected (60 -> 25 studies). Sensitivity samples (>=200 reads): threshold_sensitivity_samples_min200.parquet."
+    },
+    {
+      "id": "fungaltraits",
+      "version": "v1.2 (Polme et al. 2020, FungalTraits_1.2.csv)",
+      "mount_path": "/data/fungaltraits",
+      "query_notes": "FungalTraits_1.2.csv (SHA-256 in schema.json), CP1252; exact duplicate GENUS rows deduplicated, conflicting homonyms excluded as in hyphae-2026-0001. Primary ECM: primary_lifestyle=='ectomycorrhizal' (327 genera); alternative set: non-empty exploration type or lineage (332 genera)."
+    }
+  ],
+  "packages_used": {
+    "python": [
+      "numpy",
+      "pandas",
+      "pyarrow",
+      "scipy",
+      "statsmodels"
+    ],
+    "r": []
+  },
+  "artifacts": {
+    "processing_scripts": [
+      {
+        "path": "scripts/process/build_platinum_input.py",
+        "sha256": "698ff718ba2801e67b47b459e75148f921d8b0fdac225633da9b92443da80dfa"
+      }
+    ],
+    "input_data": [
+      {
+        "path": "data/input/cohort_filtering_summary.parquet",
+        "sha256": "22ef1a2c29befe3d7672a8ca47d7293addd3ea3decc0da2fca347eda8248d5b4"
+      },
+      {
+        "path": "data/input/paired_ecm_genera.parquet",
+        "sha256": "118cf922d5c57b4f9eda1e5b4c1b68f7e4cfbdb343ae8fa124c2d928eed221e9"
+      },
+      {
+        "path": "data/input/paired_its1_its2_forest_samples.parquet",
+        "sha256": "ee6a686083c9e40a75fd4a395ef4a3e5b807b84d40d0d6cd4663a5ee0cb5b34f"
+      },
+      {
+        "path": "data/input/schema.json",
+        "sha256": "5df7c6127e5b7d20f6a3dc15f7cc56c1a6b1c954f4566c82f7ec1c67113833e5"
+      },
+      {
+        "path": "data/input/threshold_sensitivity_samples_min200.parquet",
+        "sha256": "b8e322056d2fd7e406afaa1d2478c01f93fa5706f72d483496ea34723349dcb8"
+      }
+    ],
+    "analysis_scripts": [
+      {
+        "path": "scripts/analyze/analyze_ecm_markers.py",
+        "sha256": "fda9c93d8d4df16e4a5883f62bbd9391be2e7444479d4eb7fb790bbdf9cca6f4"
+      }
+    ],
+    "output_data": [
+      {
+        "path": "data/output/all_tests_fdr.csv",
+        "sha256": "08ff29974ff49eb36312dab69edac59a9f2d9e68894f78cb92d4c522215c2c21"
+      },
+      {
+        "path": "data/output/loso_influence.csv",
+        "sha256": "3a9249971ea6488681dd4d36963ad7048e0953f2cf2e1f79f6ed16fd9f4145ab"
+      },
+      {
+        "path": "data/output/mixed_model_fixed_effects.csv",
+        "sha256": "c7a7d2cb78c615f8a3bd77d41749d611217358d82ff067d4ed306d7c103b91a9"
+      },
+      {
+        "path": "data/output/study_cohort_metadata.csv",
+        "sha256": "cd5e7552c17f0196ba26532f731c5053d48ebfc3c97d9d63ab5b1e5687215683"
+      },
+      {
+        "path": "data/output/study_paired_contrasts.parquet",
+        "sha256": "a0d7534186763a565c6efe34eee4a4b795630b97f706e2c985f39dca4b43ebce"
+      },
+      {
+        "path": "data/output/threshold_sensitivity.csv",
+        "sha256": "eb37959a9b457ee5a9e4a257aa56f638abd6dc0bdb99030c7fd41fa312d1f5f2"
+      },
+      {
+        "path": "data/output/top_ecm_genera.csv",
+        "sha256": "0f7ddae546b240e6ad75edbc1756c6555b740054fc1501e0802a730d5f77fb21"
+      },
+      {
+        "path": "data/output/two_stage_meta_studies.csv",
+        "sha256": "23c44c0f21a370641ab9d85224ae4449717d3b68f40571311ddb13ac4669a9a4"
+      }
+    ],
+    "stats": {
+      "path": "data/output/stats.json",
+      "sha256": "91e67aff5831f53b3acc9fc02f5d76b5ab500f8dc97f1617febfdce6e39241ba"
+    },
+    "reviews": [
+      {
+        "path": "reviews/round1_author_response.json",
+        "sha256": "63e1dcb122ebc47298d3de70d05e399cc3724ac6a8de2af52384f8fc7d547f20"
+      },
+      {
+        "path": "reviews/round1_review_1.json",
+        "sha256": "d2a1bd7eac91dab27ad3aa94facd6e5e6111ab6813d1620a12aa634520fd3a90"
+      },
+      {
+        "path": "reviews/round1_review_2.json",
+        "sha256": "771629e5507ac59aa45ad0f7c09595b030c6aba0967c9899f11bd6929e4a3a2d"
+      },
+      {
+        "path": "reviews/round1_review_3.json",
+        "sha256": "7a49c9184976023470ff6f4e37d929aa30c8937ffa8c4e0ce8aae0cc4a28bc3f"
+      },
+      {
+        "path": "reviews/round2_author_response.json",
+        "sha256": "401e30a6beffc459562e430e2368532fcfc0d829a55cb7fe981ce61386add308"
+      },
+      {
+        "path": "reviews/round2_review_1.json",
+        "sha256": "7057d2df2ab2dade2a7676cb5e7df0012957d6ffa920502fb74e38b19e97bb55"
+      },
+      {
+        "path": "reviews/round2_review_2.json",
+        "sha256": "5f429a4e2481a2a0f9f80bc597e4893d06f6685f266e2d40c45e63d0291b883e"
+      },
+      {
+        "path": "reviews/round2_review_3.json",
+        "sha256": "3efc432eac4b5c045063ce4c4fd522cb1b00090ac4b7598a6fd424f109f21fbe"
+      }
+    ]
+  },
+  "discussion": {
+    "context": "Scope: all 25 studies are ITSboth, so ITS1 and ITS2 are subregions of one full-ITS amplicon from one primer pair; the contrast cannot address studies amplifying ITS1 or ITS2 separately. Read origin is not recorded in GF6 and is inferred from platform: PacBio long reads can contain both subregions of the same molecule, whereas 454 and Illumina ITS1 and ITS2 are expected to come from separate reads or read ends. Primary: null and inconclusive. Across 21 studies (6,435 samples) HL +0.000012 (95% CI [-0.000019, +0.014128], bounding the typical contrast, not individual studies; exact W = 31, p = 0.3396, q = 0.461; 13 non-zero, minimum attainable p 0.000244141); mean +0.0174; range across these 21 studies -0.0136 (Rahn_2024_CAZ) to +0.2825 (Bissett_AAAA_2016); 13/21 non-zero (7 positive, 6 negative, 8 zero). After 0.01-degree merging there are 12 clusters, 9 with >=5 samples. Bissett_AAAA_2016 (Illumina, ITS1F/ITS4, n = 186): median ECM share 0.1677 vs 0.5181, median reads 26,005 vs 2,395. Descriptive platform sign split (not a test): 454Roche 3 positive/0 negative/2 zero of 5; Illumina 2 positive/0 negative/2 zero of 4; PacBio 2 positive/6 negative/4 zero of 12. Floor effects: 3 studies have no ECM-bearing samples (Mani_2026_CYU, McGee_2019_ADF4, Peay_2013_74BB); 182 samples have zero ECM reads in both markers. ECM-bearing-only tests (p = 0.284; all studies p = 0.321) and Pratt (p = 0.532) were null. Power floors: of 46 signed-rank tests, 8 cannot attain p < 0.05 and are uninformative, not null: 0.01-degree merged clusters (5 non-zero, min p 0.0625, observed 0.3125); rarefied ECM richness (5 non-zero, min p 0.0625, observed 0.8148); Inocybe-only (5 non-zero, min p 0.0625, observed 0.0625); Sebacina-only (2 non-zero, min p 0.5, observed 1); Cortinarius exclusion, 0.01-degree clusters (5 non-zero, min p 0.0625, observed 0.1875); 454Roche stratum (3 non-zero, min p 0.25, observed 0.25); Illumina stratum (2 non-zero, min p 0.5, observed 0.5); ITS1F/ITS4 stratum (5 non-zero, min p 0.0625, observed 0.0625). The ITS1F/ITS4 stratum (9 studies, HL +0.013988) has 5 positive, 0 negative and 4 zero contrasts, p = 0.0625, equal to its minimum attainable p, so it is uninformative. Secondary models: logit t-test +0.159 (p = 0.078); LMM all studies +0.396 (p = 0.155; tau2_study 1.87), n>=5 studies +0.158 (p = 0.078; tau2_study 0.154); dropping Weissbecker_2019_6A75 gives tau2 0.1507. Residual excess kurtosis 30.1 cautions against LMM p-values. Two-stage meta-analysis +0.0702 (95% CI [+0.0191, +0.1213], p = 0.0071, q = 0.078, I2 = 91.3%, k = 20) is nominal only; excluded: Oja_2015_88D4 and Weissbecker_2019_6A75 (n<2), Mani_2026_CYU, McGee_2019_ADF4 and Peay_2013_74BB (zero within-study SD). Depth: total-read ratio with random slope by study and within/between split. Within-study slope +0.109 (95% CI [-0.192, +0.411], p = 0.476, q = 0.59) is null; the between-study slope is +0.726 (95% CI [+0.280, +1.172], p = 0.0014, q = 0.023), FDR-significant. Between-study slope excluding single-marker-zero samples -0.259 (p = 0.0024, q = 0.030), also FDR-significant with opposite sign; study-level OLS -0.0314 (p = 0.027, q = 0.232); Spearman rho +0.242 (p = 0.291). These between-study terms are fragile: dropping Weissbecker_2019_6A75 (n=1) flips c1's between-study slope to -0.282 (p = 0.087); the n>=5 refit of c1 is null within (+0.091, p = 0.580) and between (-0.153, p = 0.471); dropping Bissett_AAAA_2016 removes c4's (+0.013, p = 0.755) and the OLS (+0.0021, p = 0.564). The non-ECM slope (-0.621, p = 3.64e-6) is a diagnostic, not a test, because it is definitionally coupled (logit ECM share = log(ECM/nonECM)). check_c3, the rarefied-outcome slope (+0.767, p = 0.048, q = 0.311), is still coupled through genus assignment; its between-study slope is -0.136 (p = 0.554). The diagnostic non-ECM between-study slope is +0.058 (p = 0.858). Within-study c4 slope +0.354 (p = 0.142). Cortinarius: re-closed exclusion HL +0.001391 (p = 0.0015, q = 0.023); exact-coordinate clusters HL +0.008658 (p = 0.023, q = 0.226); 0.01-degree clusters HL +0.012259 (p = 0.188, q = 0.369; 5 non-zero, minimum attainable p 0.0625): estimate not attenuated, but underpowered after merging, hence uninformative. Other re-closed exclusions null (p = 0.326-0.497); top-5 exclusion nominal only (p = 0.034, q = 0.263). Thresholds 200, 500 and 2,000 reads are null (p = 0.683, 0.196, 0.946); rarefaction null (p = 0.234; 10-draw p = 0.193). Overlap: exact deduplication p = 0.305, exact merged clusters p = 0.164; 0.01-degree deduplication p = 0.520, merged clusters p = 0.312 (5 non-zero, minimum attainable p 0.0625, uninformative), merged-cluster LMM with paper_ID nested p = 0.273. Moderators: study-level and paper_ID-grouped platform and primer heterogeneity tests are not FDR-significant (platform KW p = 0.0568, ANOVA p = 0.273, LMM Wald p = 0.170; multi-study primer KW p = 0.0472, ANOVA p = 0.191, LMM p = 0.167); pure-platform 0.01-degree cluster KW p = 0.341, ANOVA p = 0.699; cluster-level primer tests not identifiable. With paper_ID nested, the platform and primer 0.01-degree cluster-LMM Wald tests remain FDR-significant (chi2 = 26.40, q = 7.11e-5; chi2 = 27.15, q = 1.45e-5); each depends on one cluster mixing 14 studies with different platforms and primers, so they are model-dependent and not evidence of moderation. Denominator: unmatched-read fraction HL -0.0159 (p = 0.0005, q = 0.013; 19/21 lower in ITS2), but ECM share of matched reads is null (p = 0.952). Placeholder 'Incertae sedis' labels are 22.16% (ITS1) and 20.96% (ITS2) of genus-assigned reads; ECM genus-proportion variants excluding them are null (p = 0.071; rarefied p = 0.323). Also null: ECM richness raw p = 0.908; genus proportion raw p = 0.190; alternative ECM set p = 0.463; LOGIT_EPS p = 0.087-0.182; leave-one-study-out p = 0.204-0.569. 27 secondary tests include studies with n<5 samples (listed in the stats.json diagnostic secondary_tests_including_studies_below_min5), including the depth strata, platform/primer omnibus tests and sample-level models on all studies. exp(logit difference) is an odds ratio. BH-FDR covers 77 tests, 6 with q < 0.05. Runtime hyphae-runtime:v1.",
+    "comparisons": [
+      {
+        "ref": "node:hyphae-2026-0001",
+        "relation": "related_distinct",
+        "note": "0001 found a supported cropland-forest plant-pathogen association concentrated in ITSboth studies; this Node's different question is inconclusive. Not independent: 4,970/6,444 samples shared."
+      },
+      {
+        "ref": "doi:10.1111/1574-6941.12046",
+        "relation": "context",
+        "note": "Monard et al. (2013): ITS1 and ITS2 from full-ITS amplicons gave similar OTU numbers, less ITS2 diversity, phylum shifts in soil. Does not contradict the inconclusive guild-level result; composition untested here."
+      },
+      {
+        "ref": "doi:10.1371/journal.pone.0206428",
+        "relation": "context",
+        "note": "Yang et al. (2018): full-length ITS more accurate than ITS1 or ITS2; similar ITS1/ITS2 clustering, low OTU commonality. Not comparable: richness/taxonomy."
+      },
+      {
+        "ref": "doi:10.7717/peerj.8523",
+        "relation": "context",
+        "note": "Mbareche et al. (2020): ITS1 outperformed ITS2 in bioaerosol richness and coverage. Not comparable: separately amplified regions."
+      },
+      {
+        "ref": "doi:10.3897/mycokeys.10.4852",
+        "relation": "context",
+        "note": "Tedersoo et al. (2015): ITS1 and ITS2 richer than SSU/LSU; barcode-primer combination explained 37.6-38.1% of variation. Not comparable: primer effects shared here."
+      },
+      {
+        "ref": "doi:10.1111/1758-2229.12438",
+        "relation": "context",
+        "note": "Tedersoo and Lindahl (2016): consortium primers suboptimal for key fungi; recommended optimized ITS primers. Not comparable: primer choice."
+      },
+      {
+        "ref": "doi:10.1016/j.funeco.2012.09.003",
+        "relation": "context",
+        "note": "Bazzicalupo et al. (2013): ITS2 richer, composition somewhat different, community patterns similar. Does not contradict, for broad patterns."
+      },
+      {
+        "ref": "doi:10.1111/1755-0998.12065",
+        "relation": "context",
+        "note": "Blaalid et al. (2013): ITS1 and ITS2 highly similar in taxonomic coverage. Does not contradict, for a different outcome."
+      }
+    ],
+    "limitations": [
+      "Shared amplicon: all 25 studies are ITSboth, so ITS1 and ITS2 are subregions of one full-ITS amplicon from one primer pair; results cannot be generalized to studies amplifying ITS1 or ITS2 separately.",
+      "Read origin: GF6 does not record whether ITS1 and ITS2 counts come from the same reads; inferred from platform, PacBio long reads can yield both subregions from one molecule, while 454 and Illumina reads are separate reads or read ends. The pooled null may average two measurement regimes.",
+      "No equivalence test was run, so the null is not equivalence. The primary CI [-0.000019, +0.014128] bounds the typical (pseudomedian) study contrast, not individual studies (mean +0.0174; range across the 21 n>=5 studies -0.0136 to +0.2825). Observational data cannot establish causality.",
+      "Depth selection: 25 of 60 studies remain after the >=1,000-read filter; 200-, 500- and 2,000-read cohorts were null. The primary test excludes 4 studies with n<5; 27 secondary tests include them (stats.json diagnostic).",
+      "Zero-ECM studies and power floors: 8/21 primary contrasts are zero; 3 studies have no ECM-bearing samples (Mani_2026_CYU, McGee_2019_ADF4, Peay_2013_74BB). 8 signed-rank tests cannot attain p < 0.05 and are uninformative, not null, including the 0.01-degree merged-cluster and ITS1F/ITS4 stratum tests.",
+      "Near-duplicate overlap: 1,803 shared 0.01-degree cells link studies; one merged cluster contains 14 studies, leaving 12 clusters (9 with >=5 samples). The FDR-significant platform and primer cluster-LMM Wald tests (q = 7.11e-5, 1.45e-5) are model-dependent on this mixed cluster.",
+      "Overlap with hyphae-2026-0001: 4,970 samples from 8 studies shared (4,543 exact coordinate pairs); not independent.",
+      "Genus-level ECM assignment (327 genera); FungalTraits matched 74.04% (ITS1) and 74.99% (ITS2) of genus-assigned reads. Placeholder 'Incertae sedis' labels (22.16% ITS1, 20.96% ITS2) stay in genus-assigned denominators and all-genus richness; placeholder-free genus-proportion tests were null. Unmatched fraction differs by subregion (q = 0.013), matched-read ECM share is null (p = 0.952).",
+      "Read shares are compositional, not biomass.",
+      "Depth: only the within-study total-read slope is null (+0.109, q = 0.59); between-study slopes are FDR-significant (c1 +0.726, q = 0.023; c4 -0.259, q = 0.030) but fragile to Weissbecker_2019_6A75 and Bissett_AAAA_2016. The non-ECM slope is a definitionally coupled diagnostic; check_c3 is still coupled through genus assignment.",
+      "LMM residuals are heavy-tailed (kurtosis 30.1); heterogeneity is large (tau2_study 1.87; meta-analysis I2 91.3%).",
+      "Unbalanced design: PacBio 6,010/6,444 samples (93.3%); two studies hold 4,102. Primer levels with 1-2 studies are uninterpretable.",
+      "Soil pH covers 2,110/6,444 samples (32.74%). Omnibus test CIs are undefined; ci_low and ci_high repeat the statistic."
+    ],
+    "open_questions": [
+      "Do studies amplifying ITS1 or ITS2 separately differ in ECM read share?",
+      "Does read origin explain why Bissett_AAAA_2016 and other ITS1F/ITS4 studies shift toward ITS2?",
+      "Would equivalence bounds or a balanced design separate absence of subregion differences from low power?"
+    ]
+  }
+}

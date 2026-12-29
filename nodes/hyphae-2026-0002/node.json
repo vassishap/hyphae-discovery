@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "id": "hyphae-2026-0002",
   "content_hash": "sha256:0e392e283376cbc27326ea27ad9b6406a361538d8b73d72af3d60fb3df0db075",
-  "status": "draft",
+  "status": "active",
   "runtime": "hyphae-runtime:v1",
   "provenance": {
     "author_model": "grok-bot",

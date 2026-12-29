@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "id": "hyphae-2026-0003",
-  "content_hash": "sha256:0db25dc04384619b8d30a7cd58a3a33dec1babf4059527ad741585620d8200de",
+  "content_hash": "sha256:1fc2f919f916f9680a4795c41827e104dddfe8ad2e7bd1c12cb937517cd484b5",
   "status": "active",
   "runtime": "hyphae-runtime:v1",
   "provenance": {
@@ -12,34 +12,54 @@
     "reviewers": []
   },
   "abstract": {
-    "headline": "Inconclusive: within GlobalFungi 6 forest-soil studies, the pre-specified coordinate-aggregated study-level test finds no detectable association between study-measured soil pH and the ECM:saprotroph log-ratio of genus-assigned reads (67 studies, HL Fisher-z -0.085, p = 0.137).",
+    "headline": "Inconclusive: within GlobalFungi 6 forest-soil studies, the declared two-sided study-level test finds no detectable association between soil pH and the ECM:saprotroph log-ratio (67 studies, HL Fisher-z -0.085, p = 0.137); 0 of 38 tests have full-family q < 0.05.",
     "verdict": "inconclusive",
-    "summary": "We tested whether, within forest-soil studies, study-measured pH is associated with log((ECM+0.5)/(saprotroph+0.5)) of genus-assigned reads, using 10,237 unmanipulated GlobalFungi 6 samples from 67 studies with >=5 distinct coordinates (6,175 study-coordinates), aggregated to coordinates within studies. The pre-specified primary test is null and inconclusive: the Hodges-Lehmann Fisher-z of the per-study Spearman correlations was -0.085 (95% CI [-0.171, +0.030]; exact Wilcoxon p = 0.137, BH-FDR q = 0.206), median rho -0.128, negative in 41 of 67 studies; no equivalence test was run. None of the 28 tests survives FDR (minimum q = 0.0787); nominally negative (p < 0.05) but nominal only: the sample-level test across 80 studies (-0.085, 95% CI [-0.163, -0.002], p = 0.0486), the CHELSA-adjusted within-study LMM slope (-0.216 per pH unit, 95% CI [-0.426, -0.007], p = 0.0432; the unadjusted slope -0.213 (95% CI [-0.4270, +0.0003]) is at p = 0.0503, just above 0.05); the between-study slope (-0.709, 95% CI [-1.222, -0.196], p = 0.0067), the 0.01-degree merged-cluster test (-0.137, 95% CI [-0.242, -0.027], p = 0.0188) and its LMM (-0.339, 95% CI [-0.612, -0.066], p = 0.0150), and the H2O stratum (-0.197, 95% CI [-0.289, -0.086], p = 0.0049). The pH-method strata split in sign, H2O negative (-0.197, 95% CI [-0.289, -0.086]) and KCl positive (+0.185, 95% CI [-0.001, +0.357], p = 0.0803), with only nominal heterogeneity (Kruskal-Wallis p = 0.0251), which is suggestive and hypothesis-generating, not a finding. Component-share sensitivities (ECM share -0.072, p = 0.129; saprotroph share +0.030, p = 0.508), rarefaction (-0.074, p = 0.149), cross-paper duplicate-coordinate checks (exact and 0.01-degree; 60 and 44 effective units), read thresholds, leave-one-study-out and power floors (all 20 signed-rank tests can attain p < 0.05) do not change the null primary conclusion."
+    "summary": "We tested whether, within forest-soil studies, study-measured pH is associated with log((ECM+0.5)/(saprotroph+0.5)) of genus-assigned reads, using 10,237 samples from 67 studies (6,175 study-coordinates). The declared two-sided primary test is null and inconclusive: HL Fisher-z -0.085 (95% CI [-0.171, +0.030]; exact p = 0.137, full-family q = 0.212), negative in 41 of 67 studies; 95% CI half-width 0.1004, approximate 80%-power minimum detectable |rho| 0.1345; no equivalence test was run. Across the full family, 0 of 38 tests have BH q < 0.05 (minimum q = 0.0534); within-family q values, from a family split introduced at review, flag heterogeneity and modelling signals only; nominally significant are the 0.01-degree merged-cluster test (-0.140, p = 0.0215) and nested LMM (-0.341, p = 0.0146), the quadratic pH term (-0.056, p = 0.0079), pH-method heterogeneity (Kruskal-Wallis p = 0.0251; KCl-H2O difference +0.327, p = 0.0027), the H2O stratum (-0.197, p = 0.0049), and DerSimonian-Laird heterogeneity (I2 = 86.15%, 95% prediction interval [-0.581, +0.508]). The pH-method signal may be confounded: 9 of 13 KCl studies lie in multi-paper 0.01-degree clusters, and KCl studies have lower mean pH (4.64 vs 5.31 for H2O). Null sensitivities: taxonomic remaps S1 (-0.090, p = 0.105) and S2 (-0.091, p = 0.0802), coordinate pH range >=1.5 (58 studies, p = 0.513), implausible-pH exclusion (p = 0.159), soil-only (p = 0.182), DL pooled (-0.036, p = 0.365), and leave-one-study-out (p = 0.0846-0.192)."
   },
   "hypothesis": {
-    "statement": "Pre-specified (design frozen in the stats.json diagnostic pre_specified_design): within GlobalFungi 6 unmanipulated forest soil and topsoil studies with n>=10 samples, within-study pH range >=1.5 and >=5 distinct exact coordinates, the study-level Spearman correlation between coordinate-mean study-measured pH and coordinate-aggregated log((ECM reads+0.5)/(saprotroph reads+0.5)) of genus-assigned reads is negative; tested as per-study rho, Fisher-z transformed, by a two-sided exact Wilcoxon signed-rank test against zero across 67 studies.",
-    "knowledge_gap": "Soil pH is a major correlate of fungal community composition, but whether the balance of ectomycorrhizal and saprotrophic fungi shifts along pH gradients within forest-soil studies, rather than across studies that differ in protocol, pH method and region, has not been tested at study level across GlobalFungi 6 with coordinate aggregation, compositional component checks and cross-paper coordinate-overlap checks.",
-    "importance": "If the ECM:saprotroph balance tracked pH within studies, guild composition in forest soils would be associated with local soil acidity. The pre-specified study-level result is null and inconclusive, and no test survives FDR. The opposite signs of the H2O and KCl pH-method strata are hypothesis-generating only.",
+    "statement": "Declared in the analysis script, two-sided: within GlobalFungi 6 unmanipulated forest soil and topsoil studies with n>=10 samples, within-study pH range >=1.5 and >=5 distinct exact coordinates, the study-level Spearman correlation between coordinate-mean study-measured pH and coordinate-aggregated log((ECM reads+0.5)/(saprotroph reads+0.5)) of genus-assigned reads differs from zero; tested as per-study rho, Fisher-z transformed, by a two-sided exact Wilcoxon signed-rank test. No directional prediction is made, and no external record predating outcome evaluation exists.",
+    "knowledge_gap": "Soil pH is a major correlate of fungal community composition, but whether the balance of ectomycorrhizal and saprotrophic fungi is associated with pH gradients within forest-soil studies, rather than across studies that differ in protocol, pH method and region, has not been tested at study level across GlobalFungi 6 with coordinate aggregation, compositional component checks and cross-paper coordinate-overlap checks.",
+    "importance": "An association between the ECM:saprotroph balance and pH within studies would link guild composition in forest soils to local soil acidity. The declared study-level association is not supported: the primary result is null and inconclusive, and 0 of 38 tests have full-family q < 0.05. Nominal heterogeneity by pH method and the large between-study heterogeneity are hypothesis-generating only.",
     "builds_on": [
       {
         "ref": "doi:10.1038/s41597-020-0567-7",
         "relation": "uses_data",
-        "note": "GlobalFungi (Vetrovsky et al., 2020, Sci Data 7, 228); Release 6 sample metadata, including study-measured pH, and combined ITS1+ITS2 genus read counts."
+        "note": "GlobalFungi (Vetrovsky et al., 2020, Sci Data); Release 6 sample metadata, including study-measured pH, and combined ITS1+ITS2 genus read counts."
       },
       {
         "ref": "doi:10.1007/s13225-020-00466-2",
         "relation": "uses_data",
-        "note": "FungalTraits v1.2 (Polme et al., 2020, Fungal Diversity 105, 1-16); primary_lifestyle=='ectomycorrhizal' defines 327 ECM genera; lifestyles ending in '_saprotroph' define 4,775 saprotroph genera."
+        "note": "FungalTraits v1.2 (Polme et al., 2020, Fungal Diversity); primary_lifestyle=='ectomycorrhizal' defines ECM genera; lifestyles ending in '_saprotroph' define saprotroph genera."
       },
       {
         "ref": "doi:10.1126/science.1256688",
         "relation": "extends",
-        "note": "Tedersoo et al. (2014, Science 346, 1256688) found climatic factors, followed by edaphic and spatial variables, the best global predictors of soil fungal richness and composition. Extended here to the within-study ECM:saprotroph balance along study-measured pH."
+        "note": "Tedersoo et al. (Science) found climatic factors, followed by edaphic and spatial variables, the best global predictors of soil fungal richness and composition. Extended here to the within-study ECM:saprotroph balance along study-measured pH."
       },
       {
         "ref": "doi:10.1038/ismej.2010.58",
         "relation": "tests_assumption",
-        "note": "Rousk et al. (2010, ISME J 4, 1340-1351) found bacterial abundance, diversity and composition strongly related to pH across an arable liming gradient, while fungal relative abundance was unaffected and fungal composition less strongly affected by pH."
+        "note": "Rousk et al. (2010, ISME J) found bacterial communities strongly related to pH across an arable liming gradient, while fungal relative abundance was unaffected and fungal composition less strongly affected by pH."
+      },
+      {
+        "ref": "doi:10.1007/s13225-020-00455-5",
+        "relation": "uses_method",
+        "note": "Vandepol et al. (2020, Fungal Diversity) resolved Mortierellaceae phylogeny and segregated Mortierella sensu lato into new genera, including Podila and Linnemannia; basis of the S1 and S2 saprotroph remaps."
+      },
+      {
+        "ref": "doi:10.1080/00275514.2019.1668906",
+        "relation": "uses_method",
+        "note": "Matheny et al. (2020, Mycologia) revised Inocybaceae genera, segregating Inosperma and Pseudosperma from Inocybe; basis of the S2 ECM remap."
+      },
+      {
+        "ref": "doi:10.1007/s13225-022-00499-9",
+        "relation": "uses_method",
+        "note": "Liimatainen et al. (2022, Fungal Diversity) revised Cortinariaceae, segregating genera including Aureonarius and Phlegmacium from Cortinarius; basis of the S2 ECM remap."
+      },
+      {
+        "ref": "doi:10.3114/fuse.2020.05.03",
+        "relation": "uses_method",
+        "note": "Guevara-Suarez et al. (2020, Fungal Systematics and Evolution) proposed penicillium-like genera including Penicillago; basis of the S2 saprotroph remap."
       },
       {
         "ref": "node:hyphae-2026-0001",
@@ -63,8 +83,8 @@
       "forest",
       "metabarcoding"
     ],
-    "geography": "Global across 6 inhabited continents (primary cohort samples by continent: Europe: 5,101; North America: 2,003; Asia: 1,665; Australia: 700; Africa: 398; South America: 370; studies by modal continent, each study counted once under the continent holding most of its samples, ties broken alphabetically, 67 primary studies: Europe 32, Asia 16, North America 7, South America 6, Australia 4, Africa 2)",
-    "time_range": "2014-2026 (study publication years; sampling years 2003-2025, spanning year_of_sampling_from and year_of_sampling_to)",
+    "geography": "Global across 6 inhabited continents (primary studies by modal continent, each study counted once under the continent holding most of its samples, ties broken alphabetically, 67 primary studies: Europe 32, Asia 16, North America 7, South America 6, Australia 4, Africa 2; Europe 47.8% of studies)",
+    "time_range": "Sampling years 2003-2025, spanning year_of_sampling_from and year_of_sampling_to",
     "sample_size": 10237,
     "domain_meta": {
       "taxa": [
@@ -92,13 +112,13 @@
       "id": "globalfungi",
       "version": "Release 6 (public GitHub tables, commit fca9c87d486f08a8969c8b6adcf824bf976b0b87, downloaded 2026-12-29)",
       "mount_path": "/data/globalfungi",
-      "query_notes": "GlobalFungi 6 public tables at commit fca9c87d486f08a8969c8b6adcf824bf976b0b87 (SHA-256 in data/input/schema.json): sample metadata with study-measured pH and combined ITS1+ITS2 genus abundance. Cascade (samples/studies): 121,054/1016 -> 118,469/1009 -> 62,113/477 -> 36,223/325 -> 36,223/325 -> 19,304/230 -> 18,216/220 -> 15,457/216 -> 11,287/80 -> 10,237/67. Study inclusion: n>=10 and pH range >=1.5; primary coordinate rule: >=5 distinct exact coordinates. Sensitivity samples (>=200 reads): threshold_sensitivity_samples_min200.parquet."
+      "query_notes": "GlobalFungi 6 public tables at commit fca9c87d486f08a8969c8b6adcf824bf976b0b87 (SHA-256 in data/input/schema.json): sample metadata with study-measured pH and combined ITS1+ITS2 genus abundance. Cascade: 36,223 forest soil/topsoil samples with valid coordinates -> 19,304 samples in 230 studies with valid study-measured pH -> study inclusion 11,287 samples in 80 studies -> primary coordinate rule 10,237 samples in 67 studies. 16,919/36,223 (46.71%) forest soil/topsoil samples with valid coordinates lacked study-measured pH. Study inclusion: n>=10 and sample-level pH range >=1.5; primary coordinate rule: >=5 distinct exact coordinates."
     },
     {
       "id": "fungaltraits",
       "version": "v1.2 (Polme et al. 2020, FungalTraits_1.2.csv)",
       "mount_path": "/data/fungaltraits",
-      "query_notes": "FungalTraits_1.2.csv, CP1252; exact duplicate GENUS rows deduplicated, conflicting homonyms excluded as in hyphae-2026-0001. ECM: primary_lifestyle=='ectomycorrhizal' (327 genera); saprotrophs: primary_lifestyle ending in '_saprotroph' (4,775 genera)."
+      "query_notes": "FungalTraits_1.2.csv, CP1252; exact duplicate GENUS rows deduplicated, conflicting homonyms excluded as in hyphae-2026-0001. ECM: primary_lifestyle=='ectomycorrhizal'; saprotrophs: primary_lifestyle ending in '_saprotroph'. Sensitivity remaps of later-described segregate genera: data/input/taxonomic_remap_scenarios.json."
     },
     {
       "id": "chelsa-v2.1",
@@ -109,6 +129,7 @@
   ],
   "packages_used": {
     "python": [
+      "jsonschema",
       "numpy",
       "pandas",
       "pyarrow",
@@ -123,7 +144,7 @@
     "processing_scripts": [
       {
         "path": "scripts/process/build_platinum_input.py",
-        "sha256": "34a9db9ebbb94c355d192241832764420d5f88c55d5e8880a64c705b4eb0e2f5"
+        "sha256": "247e1c1ba1e3823fa650117359f1c311d8a59ccd45d583ebbbe23e33c84cd492"
       },
       {
         "path": "scripts/process/extract_chelsa.R",
@@ -133,47 +154,59 @@
     "input_data": [
       {
         "path": "data/input/cohort_filtering_summary.parquet",
-        "sha256": "6d43f8e7286d38a28e95f99957c71b7e43f42cc80bbc74c6bcced85e048c58ae"
+        "sha256": "c38f8db9e63248b117ec99da6408f407f25e03aac9d3e694021699fc17dab5b5"
       },
       {
         "path": "data/input/forest_soil_ph_samples.parquet",
-        "sha256": "b3c6da7f47e5d268aa73281d6399db87fdc71ce7992f197ae39562a8da920d34"
+        "sha256": "04b7e1216b218a6b4c0d7c7851a419e586bf1fcaa7450d34e694a4f185f2bcf2"
       },
       {
         "path": "data/input/schema.json",
-        "sha256": "1c3f21761c7b220c9043adfa0e1b1bff060de92875b0506c3bb83f491558e102"
+        "sha256": "4088b6363a1d60e7be3f441a1100d350042753daba7804cc3a0b4396f2e5ca9f"
+      },
+      {
+        "path": "data/input/taxonomic_remap_scenarios.json",
+        "sha256": "fd98cac2a994736f26d58b3925f7f222d4d4da9b3c57de2383a2964753a211b9"
       },
       {
         "path": "data/input/threshold_sensitivity_samples_min200.parquet",
-        "sha256": "46bf100cc15efce3b2dcd43bda9ca8104e8ff4f602c7f9ca3cb8177285353f32"
+        "sha256": "29357430cae4aaed5c5c8587709f97f96d4884c3fc153b2e021673f5529b5010"
       }
     ],
     "analysis_scripts": [
       {
         "path": "scripts/analyze/analyze_ph_ecm_sap.py",
-        "sha256": "51a782de7d2a820b4e5d89bcb99f8bd4688261b0e43258604758a876b46b81ad"
+        "sha256": "19bfdf9f11283671735853f0747de66ae2b658ab8658524c4bacccd9d3f3302a"
       }
     ],
     "output_data": [
       {
         "path": "data/output/bh_fdr_summary.csv",
-        "sha256": "1deeb48d7c9d2e12b0f5512c54ade159b9ab09ec6d189eed34133cf96e1675ad"
+        "sha256": "d50fc3713775316f5991fa504f048d156b1e6a592aa822476e88f6afd4289e2e"
       },
       {
         "path": "data/output/coord_overlap_clusters.csv",
-        "sha256": "2f848ff2641cf5f3cb6b20c217cc4f9974d3ec911b0b95459642354a5f786847"
+        "sha256": "29639a082a59d357d2fd14b4866d91f8fd9a604060d7b8db6fcf3a04abb6bc6e"
       },
       {
         "path": "data/output/lmm_summary.csv",
-        "sha256": "f6b76102edb145c823d651cf5f961ee160baf5647b2087ee66ed4658a9411035"
+        "sha256": "49afad0cc7beda2da103b5daf9d70b05bc6e91d547e87c2779042b260fde8385"
       },
       {
         "path": "data/output/loso_primary.csv",
         "sha256": "e0feb7af591dd2281b47106d6a1a53f3cc82c389af50d0acb4142186c8f2d9f6"
       },
       {
+        "path": "data/output/meta_analysis_summary.csv",
+        "sha256": "a7303861fe13f68f065ab0aa81394e5cc6747aee605e00b35a1f396c60962e42"
+      },
+      {
         "path": "data/output/overlap_0001_0002_summary.csv",
         "sha256": "6896b78fa5b2bbc903573491a8fdefccd358e6dc5a4f5e285875f8a1ceee3bf5"
+      },
+      {
+        "path": "data/output/ph_method_confounding.csv",
+        "sha256": "c6b8b86cbac17dc0f4c724d13819720c3bf097bddeb89d803d3ea8d5a4453dd1"
       },
       {
         "path": "data/output/ph_method_strata.csv",
@@ -181,25 +214,42 @@
       },
       {
         "path": "data/output/primary_study_correlations.csv",
-        "sha256": "63b22f3d86338d2cb31047c2de6d53291626d470aeeae60f4007aec957a8597e"
+        "sha256": "a4e87b17b8c9cfb8064c645aa2e25168c2581f7cb643c186c1980951ca2e0c57"
       },
       {
         "path": "data/output/threshold_sensitivity.csv",
         "sha256": "07dc15560052a2f0a53a07e39f069341f7582d4e8226379bc4678005a1a6da18"
       },
       {
-        "path": "data/output/wilcoxon_power_floors.csv",
-        "sha256": "18cd829c4f4b2e443c8e1655b80e74797a19ca76d960c8c92f178bcfc07246f8"
+        "path": "data/output/wilcoxon_min_attainable_p.csv",
+        "sha256": "e2af84bc795fdfa9e567044e4a30f222280ad87a5d8dd8313d7cd05e5958ed02"
       }
     ],
     "stats": {
       "path": "data/output/stats.json",
-      "sha256": "0dbeafb558029ebb25f4873292180cae0f14bef66a0c0b25875ddd9cf71eb823"
+      "sha256": "95fbd091c669587836f14bd8b0af48d6aaa5423acd1f2db99d78b4ed992d1849"
     },
-    "reviews": []
+    "reviews": [
+      {
+        "path": "reviews/round1_author_response.json",
+        "sha256": "26fa99e6f7c5d02b4b1c182aa445ba503cdcab7f6353e9e1ff54cb45177fe283"
+      },
+      {
+        "path": "reviews/round1_review_1.json",
+        "sha256": "745aff89b9e736ba325a50248fd41a0a962f4ddce5e93bcef3aba491edabeb34"
+      },
+      {
+        "path": "reviews/round1_review_2.json",
+        "sha256": "c4d95ffd24ee850d7ef826a66a039f44c4f4f93abb7da4f32ce30cc115de4382"
+      },
+      {
+        "path": "reviews/round1_review_3.json",
+        "sha256": "cd73b4ca711202d6aa779e77544411b4add1e6447c5c4447eddf2e36f09914c7"
+      }
+    ]
   },
   "discussion": {
-    "context": "Design: pre-specified and frozen in stats.json. Within each study, samples were aggregated to unique exact coordinates (reads summed, pH averaged), giving 6,175 study-coordinates from 10,237 samples; per-study Spearman rho between coordinate pH and coordinate log-ratio was Fisher-z transformed and tested against zero by exact Wilcoxon across 67 studies. Primary: HL Fisher-z -0.085 (95% CI [-0.171, +0.030], p = 0.137, q = 0.206); median rho -0.128; 41 negative and 26 positive studies. The CI includes zero and negative values down to -0.171, so a modest negative association is not excluded. Nominal results: sample-level across 80 studies, including the 13 studies with <5 coordinates, HL -0.085 (95% CI [-0.163, -0.002], p = 0.0486, q = 0.128); within-study LMM slope unadjusted -0.213 per pH unit (95% CI [-0.4270, +0.0003], p = 0.0503, not below 0.05) and CHELSA-adjusted -0.216 (95% CI [-0.426, -0.007], p = 0.0432); between-study slope -0.709 (p = 0.0067), CHELSA-adjusted -0.644 (p = 0.0084); 0.01-degree merged clusters -0.137 (95% CI [-0.242, -0.027], p = 0.0188, 44 clusters) and cluster LMM -0.339 (p = 0.0150); H2O stratum -0.197 (p = 0.0049). All have q >= 0.0787 and are nominal only. The between-study slope compares studies that differ in pH method, protocol and region and is confounded. pH method: H2O 34 studies, HL -0.197 (95% CI [-0.289, -0.086], p = 0.0049); KCl 13 studies, HL +0.185 (95% CI [-0.001, +0.357], p = 0.0803); CaCl2 8, HL -0.067 (p = 0.844); method NA 12, HL -0.060 (p = 0.791). Heterogeneity: Kruskal-Wallis H = 9.34 (p = 0.0251), ANOVA F = 3.40 (p = 0.0229), LMM interaction chi2 = 7.86 (p = 0.0490); nominal only. Suggestive and hypothesis-generating, not a finding. Composition: ECM share HL -0.072 (p = 0.129) and saprotroph share +0.030 (p = 0.508); FungalTraits-matched denominators: ECM share -0.081 (p = 0.137), saprotroph share +0.012 (p = 0.826); dropping 270 zero-ECM samples (2.64%): -0.068 (p = 0.203). The log-ratio is a balance of the two guilds; neither component shows a detectable association. Rarefaction to 1,000 reads, 10 draws: -0.074 (p = 0.149). Cross-paper overlap: exact-coordinate deduplication (221 shared coordinates, 532 samples) -0.094 (p = 0.0787, 65 studies); exact merged clusters -0.106 (p = 0.0765, 60 effective units); 0.01-degree deduplication (291 shared cells, 1,228 samples) -0.080 (p = 0.141, 63 studies); 0.01-degree merged clusters -0.137 (p = 0.0188, 44 effective units, largest cluster 16 papers). Read thresholds: >=200 reads -0.075 (p = 0.162); >=5,000 reads -0.086 (p = 0.158, 58 studies). LOSO: HL -0.092 to -0.073, p = 0.0846-0.192. Power floors: all 20 signed-rank tests can attain p < 0.05 (0 uninformative). BH-FDR covers 28 tests, 0 with q < 0.05. Runtime hyphae-runtime:v1.",
+    "context": "Design: declared in the analysis script (stats.json diagnostic declared_design_and_screening_disclosure); no external pre-registration exists, and candidate screening inspected cohort counts and exploratory sample-level correlations before the script was finalised. Within each study, samples were aggregated to exact coordinates, giving 6,175 study-coordinates from 10,237 samples; per-study Spearman rho was Fisher-z transformed and tested against zero by two-sided exact Wilcoxon across 67 studies. Primary: HL Fisher-z -0.085 (95% CI [-0.171, +0.030], p = 0.137, full-family q = 0.212); median rho -0.128; 41 negative and 26 positive studies. Precision: CI half-width 0.1004 Fisher-z; approximate 80%-power minimum detectable effect |z| >= 0.1354 (|rho| >= 0.1345). Multiplicity: BH-FDR across all 38 tests gives 0 with q < 0.05 (minimum 0.0534). The split into four families was introduced at review: within-family q < 0.05 for primary_robustness 0/18, lmm 4/7, components 0/4, strata_heterogeneity 5/9; within-family q is read only as a heterogeneity or modelling signal. Leave-one-study-out extremes are excluded from the family; LOSO HL -0.092 to -0.073, p = 0.0846-0.192. Nominal results (p < 0.05, full-family q >= 0.0534): sample-level across 80 studies -0.085 (p = 0.0486); CHELSA-adjusted within-study LMM -0.216 (p = 0.0432); unadjusted within-study LMM -0.213 (p = 0.0503, not below 0.05); between-study slopes -0.709 (p = 0.0067) and -0.644 (p = 0.0084), confounded; 0.01-degree merged clusters, combining within-paper Fisher-z within clusters, -0.140 (95% CI [-0.243, -0.026], p = 0.0215, 44 units); nested cluster LMM with pH centred within paper_ID -0.341 (p = 0.0146); quadratic within-study pH term -0.056 (95% CI [-0.097, -0.015], p = 0.0079), suggesting curvature; within-by-between interaction p = 0.159. LMM p-values are nominal (residual excess kurtosis about 2.1). pH method: H2O 34 studies, HL -0.197 (95% CI [-0.289, -0.086], p = 0.0049); KCl 13, HL +0.185 (95% CI [-0.001, +0.357], p = 0.0803); CaCl2 8, HL -0.067 (p = 0.844); NA 12, HL -0.060 (p = 0.791). Omnibus Kruskal-Wallis p = 0.0251, ANOVA p = 0.0229, LMM interaction p = 0.0490. Meta-regression adjusted for continent and study mean pH: method omnibus p = 0.0064; KCl minus H2O +0.327 (95% CI [+0.118, +0.535], p = 0.0027). Confounding check: studies in multi-paper 0.01-degree clusters KCl 9/13, H2O 9/34; mean study pH KCl 4.64, H2O 5.31. Suggestive and hypothesis-generating, possibly confounded, not a finding. Heterogeneity: DerSimonian-Laird meta-analysis of per-study Fisher-z, pooled -0.036 (95% CI [-0.115, +0.042], p = 0.365); tau2 = 0.0728, I2 = 86.15%, 95% prediction interval [-0.581, +0.508], so study-specific associations could be negative or positive. Capped weights: -0.036 (p = 0.351, I2 = 75.15%); unweighted t-test -0.069 (p = 0.149). Null sensitivities: S1 Mortierellaceae remap (5,983,143 reads, 7.9749% of saprotroph reads) -0.090 (p = 0.105); S2 symmetric remap, adding Penicillago and Inocybe/Cortinarius segregates, -0.091 (p = 0.0802); coordinate-level pH range >=1.5 (9 studies below) -0.038 (p = 0.513, 58 studies); excluding pH < 3 or > 9 (249 and 14 samples) -0.071 (p = 0.159, 65 studies); soil-only (63 studies) -0.077 (p = 0.182); dropping zero-ECM samples -0.068 (p = 0.203); ECM share -0.072 (p = 0.129), saprotroph share +0.030 (p = 0.508); rarefaction -0.074 (p = 0.149); exact deduplication -0.094 (p = 0.0787), exact merged clusters -0.103 (p = 0.0791, 60 units); 0.01-degree deduplication -0.080 (p = 0.141); thresholds 200 and 5,000 reads p = 0.162, 0.158. Minimum attainable p: 0 of 23 Wilcoxon tests cannot attain p < 0.05. Runtime hyphae-runtime:v1.",
     "comparisons": [
       {
         "ref": "node:hyphae-2026-0001",
@@ -214,40 +264,48 @@
       {
         "ref": "doi:10.1126/science.1256688",
         "relation": "context",
-        "note": "Tedersoo et al. (2014): climatic factors, then edaphic and spatial variables, best predicted global soil fungal richness and composition; fungal richness decoupled from plant diversity. Not comparable: global between-site richness and composition, not within-study guild balance."
+        "note": "Tedersoo et al.: climatic factors, then edaphic and spatial variables, best predicted global soil fungal richness and composition. Not comparable: global between-site richness and composition."
       },
       {
         "ref": "doi:10.1038/ismej.2010.58",
         "relation": "context",
-        "note": "Rousk et al. (2010): across an arable liming gradient, bacterial communities were strongly structured by pH, while fungal relative abundance was unaffected and fungal composition less strongly affected. Does not contradict the null within-study guild-balance result; different outcome and arable soil."
+        "note": "Rousk et al. (2010): across an arable liming gradient, bacteria were strongly structured by pH, while fungal relative abundance was unaffected and fungal composition less strongly affected. Does not contradict the null within-study guild-balance result; different outcome and arable soil."
       },
       {
         "ref": "doi:10.1038/s41586-018-0189-9",
         "relation": "context",
-        "note": "van der Linde et al. (2018): environmental and host factors explained most variation in ectomycorrhizal diversity across European forests. Not comparable: ECM diversity across sites, with host data unavailable here."
+        "note": "van der Linde et al.: environmental and host factors explained most variation in ectomycorrhizal diversity across European forests. Not comparable: ECM diversity across sites."
       },
       {
         "ref": "doi:10.1038/s41586-018-0386-6",
         "relation": "context",
-        "note": "Bahram et al. (2018): fungi and bacteria showed global niche differentiation with contrasting diversity responses to precipitation and soil pH. Not comparable: global diversity patterns, not within-study guild balance."
+        "note": "Bahram et al.: fungi and bacteria showed global niche differentiation with contrasting diversity responses to precipitation and soil pH. Not comparable: global diversity patterns."
+      },
+      {
+        "ref": "doi:10.1007/s13225-020-00455-5",
+        "relation": "context",
+        "note": "Vandepol et al. (2020): Mortierella sensu lato was split into new genera including Podila and Linnemannia, absent from FungalTraits v1.2. Not comparable as an ecological result; motivates S1 and S2."
       }
     ],
     "limitations": [
-      "pH is study-measured with different methods (H2O, KCl, CaCl2, or unreported); values are not harmonised across methods, so associations are interpreted within studies only.",
-      "Genus-level FungalTraits assignment: 73.65% of genus-assigned reads matched FungalTraits; placeholder 'Incertae sedis' labels (640 labels) are 22.88% of genus-assigned reads and remain in the denominator.",
-      "Pseudocount: the outcome uses a 0.5 pseudocount; 270 of 10,237 primary-cohort samples (2.64%) have zero ECM reads, so their log-ratio depends on it. Dropping them left the result null (p = 0.203). Read shares are compositional, not biomass.",
-      "Climate and host covariation: pH covaries with climate and host trees. CHELSA bio1 and bio12 adjustment is included (within-study slope -0.216, p = 0.0432), but host data are lacking, so within-study host changes cannot be separated from pH.",
-      "Coordinate aggregation: samples were aggregated to exact coordinates within studies, and 13 studies (1,050 samples) with fewer than 5 distinct coordinates were excluded from the primary test; the sample-level test across all 80 studies was nominal only (p = 0.0486).",
+      "pH is study-measured with different methods (H2O, KCl, CaCl2, or unreported) and not harmonised, so associations are interpreted within studies only.",
+      "Missing pH: 16,919 of 36,223 (46.71%) unmanipulated forest soil/topsoil samples with valid coordinates lacked study-measured pH and were excluded; the cohort may be selected.",
+      "Genus-level FungalTraits v1.2 assignment: 73.65% of genus-assigned reads matched; 'Incertae sedis' placeholders are 22.88%. Later-described segregates such as Podila and Linnemannia are unmatched, a one-sided omission from the saprotroph guild; the S1 remap adds them and S2 also remaps unmatched ECM segregates, and both are null (p = 0.105, 0.0802). Non-soil saprotroph lifestyles are 0.663% of saprotroph reads. ITS1 and ITS2 reads are pooled.",
+      "Pseudocount: the outcome uses a 0.5 pseudocount; 270 of 10,237 samples (2.64%) have zero ECM reads. Read shares are compositional, not biomass.",
+      "Climate, host, horizon: pH covaries with climate and host trees; CHELSA adjustment is included, but host data are lacking (dominant plant species recorded for 52.1% of samples). Sampling depth is recorded for 90.9%; samples from different horizons at one coordinate are summed. No study mixes soil and topsoil (63 soil, 4 topsoil studies), and none mixes marker, platform or primers.",
+      "pH range and extremes: pH spans 2.09-10.15; after coordinate aggregation 9 studies have pH range < 1.5. Sensitivities on coordinate range and on excluding pH < 3 or > 9 were null.",
+      "Coordinate aggregation: 13 studies (1,050 samples) with fewer than 5 distinct coordinates were excluded; the sample-level test across all 80 studies was nominal only (p = 0.0486).",
       "Overlap with prior Nodes: 2,619 primary-cohort samples (25.6%) in 13 studies are shared with hyphae-2026-0001 (1,318) or hyphae-2026-0002 (2,019); not independent.",
-      "Overlap detection: exact-coordinate matching finds 221 coordinates shared across papers (60 effective units), whereas 0.01-degree (~1 km) matching finds 291 shared cells (44 effective units); the 0.01-degree merged-cluster result was nominal only.",
+      "Study non-independence: 67 studies form 60 effective units at exact coordinates and 44 at 0.01 degrees (largest cluster 16 papers; 3 multi-paper clusters mix pH methods).",
+      "Geography: Europe accounts for 47.8% of primary studies.",
       "Depth selection: the cohort requires >=1,000 genus-assigned reads and study n>=10 with pH range >=1.5; thresholds of 200 and 5,000 reads were null.",
-      "Between-study slope: the between-study pH slope (-0.709, p = 0.0067) is confounded by differences between studies in pH method, protocol, platform and region, and is not evidence of a within-study association.",
-      "No equivalence test was run, so the null primary result is not evidence of no association. Observational data cannot establish causality. Omnibus test CIs are undefined; ci_low and ci_high repeat the statistic."
+      "Heterogeneity and confounding: between-study heterogeneity is large (I2 = 86.15%, prediction interval [-0.581, +0.508]), so a near-zero average may hide associations of opposite sign in different forest types. The pH-method signal may be confounded by clustering and mean pH. The between-study slope (-0.709) is confounded.",
+      "LMM p-values are nominal given residual excess kurtosis about 2.1. No equivalence test was run, so the null is not evidence of no association. Observational data cannot establish causality. Omnibus CIs repeat the statistic."
     ],
     "open_questions": [
-      "Does the association between pH and the ECM:saprotroph balance differ between studies measuring pH in H2O and in KCl, in a design that records pH method consistently?",
-      "Would host-tree data separate within-study host changes from pH gradients?",
-      "Would equivalence bounds distinguish absence of association from limited precision?"
+      "Does the association between pH and the ECM:saprotroph balance differ by pH method, forest type or soil horizon?",
+      "Is the nominal curvature in within-study pH replicated in studies with wider pH ranges?",
+      "Would host-tree data separate within-study host changes from pH gradients?"
     ]
   }
 }

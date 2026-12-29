@@ -130,6 +130,20 @@
       "missing_fraction": 0.0
     },
     {
+      "name": "dominant_plant_species",
+      "type": "str",
+      "units": "text",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "sample_depth",
+      "type": "str",
+      "units": "text",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
       "name": "barcoding_region",
       "type": "str",
       "units": "category",
@@ -193,6 +207,48 @@
       "missing_fraction": 0.0
     },
     {
+      "name": "s1_added_sap_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "s1_saprotroph_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "s2_added_sap_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "s2_added_ecm_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "s2_saprotroph_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "s2_ecm_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
       "name": "ft_matched_reads",
       "type": "int64",
       "units": "reads",
@@ -215,6 +271,20 @@
     },
     {
       "name": "ecm_sap_log_ratio",
+      "type": "float64",
+      "units": "log_ratio",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "s1_ecm_sap_log_ratio",
+      "type": "float64",
+      "units": "log_ratio",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "s2_ecm_sap_log_ratio",
       "type": "float64",
       "units": "log_ratio",
       "missing_count": 0,
@@ -461,6 +531,63 @@
       "sha256": "070c2309ead1ae703652e87f1ca51ba390c9ddfd9a236944528ae8b1c53a4e9a"
     }
   },
+  "taxonomic_remap": {
+    "enabled": true,
+    "path": "nodes/hyphae-2026-0003/data/input/taxonomic_remap_scenarios.json",
+    "sha256": "fd98cac2a994736f26d58b3925f7f222d4d4da9b3c57de2383a2964753a211b9",
+    "status": "verified_by_literature_and_data",
+    "source_document": "MORTIERELLACEAE_SENSITIVITY.md (Hyphae Literature & Data, 2026-12-29)",
+    "excluded_genera_explicitly": [
+      "Keithomyces",
+      "Marquandomyces"
+    ],
+    "reference_lifestyles_verified_from_ft12": {
+      "Mortierella": "soil_saprotroph",
+      "Penicillium": "unspecified_saprotroph",
+      "Inocybe": "ectomycorrhizal",
+      "Cortinarius": "ectomycorrhizal"
+    },
+    "penicillago_included_in_s2": true,
+    "s1_sap_genera": [
+      "Actinomortierella",
+      "Entomortierella",
+      "Gryganskiella",
+      "Linnemannia",
+      "Lunasporangiospora",
+      "Necromortierella",
+      "Podila"
+    ],
+    "s1_dois": [
+      "10.1007/s13225-020-00455-5"
+    ],
+    "s2_sap_genera": [
+      "Actinomortierella",
+      "Entomortierella",
+      "Gryganskiella",
+      "Linnemannia",
+      "Lunasporangiospora",
+      "Necromortierella",
+      "Penicillago",
+      "Podila"
+    ],
+    "s2_ecm_genera": [
+      "Aureonarius",
+      "Calonarius",
+      "Inosperma",
+      "Mystinarius",
+      "Phlegmacium",
+      "Pseudosperma",
+      "Volvanarius"
+    ],
+    "s2_sap_dois": [
+      "10.1007/s13225-020-00455-5",
+      "10.3114/fuse.2020.05.03"
+    ],
+    "s2_ecm_dois": [
+      "10.1080/00275514.2019.1668906",
+      "10.1007/s13225-022-00499-9"
+    ]
+  },
   "abundance_scan_summary": {
     "headers_skipped": 6,
     "diacritic_hits": [
@@ -507,10 +634,18 @@
       "unspecified_saprotroph": 592,
       "wood_saprotroph": 2108
     },
+    "reference_lifestyles": {
+      "Mortierella": "soil_saprotroph",
+      "Penicillium": "unspecified_saprotroph",
+      "Inocybe": "ectomycorrhizal",
+      "Cortinarius": "ectomycorrhizal"
+    },
     "cohort_80_studies": {
       "n_samples": 11287,
       "n_studies": 80,
       "total_genus_assigned_reads": 245104207,
+      "baseline_sap_reads": 85113417,
+      "baseline_ecm_reads": 77985942,
       "ft_matched_reads": 180990016,
       "ft_unmatched_reads": 64114191,
       "ft_matched_read_fraction": 0.738421,
@@ -582,12 +717,61 @@
         "soil_saprotroph": 51065484,
         "unspecified_saprotroph": 15870799,
         "wood_saprotroph": 7375350
+      },
+      "s1_summary": {
+        "sap_reads_added": 6274300,
+        "pct_of_baseline_sap": 7.3717,
+        "samples_affected": 9976,
+        "median_rel_sap_increase_pct": 2.9496,
+        "median_outcome_shift_all": -0.029059450864150183,
+        "median_outcome_shift_affected": -0.039788943170446706,
+        "by_genus": {
+          "Podila": 4560233,
+          "Linnemannia": 1642884,
+          "Gryganskiella": 66641,
+          "Entomortierella": 2742,
+          "Necromortierella": 1059,
+          "Actinomortierella": 712,
+          "Lunasporangiospora": 29
+        }
+      },
+      "s2_summary": {
+        "sap_reads_added": 6731266,
+        "pct_of_baseline_sap": 7.9086,
+        "ecm_reads_added": 1041894,
+        "pct_of_baseline_ecm": 1.336,
+        "samples_affected_sap": 10100,
+        "samples_affected_ecm": 3105,
+        "samples_affected_either": 10177,
+        "median_outcome_shift_all": -0.026076045564645822,
+        "median_outcome_shift_affected": -0.0345745065154186,
+        "sap_by_genus": {
+          "Podila": 4560233,
+          "Linnemannia": 1642884,
+          "Penicillago": 456966,
+          "Gryganskiella": 66641,
+          "Entomortierella": 2742,
+          "Necromortierella": 1059,
+          "Actinomortierella": 712,
+          "Lunasporangiospora": 29
+        },
+        "ecm_by_genus": {
+          "Inosperma": 616059,
+          "Pseudosperma": 289123,
+          "Aureonarius": 62907,
+          "Phlegmacium": 53171,
+          "Calonarius": 12511,
+          "Volvanarius": 4840,
+          "Mystinarius": 3283
+        }
       }
     },
     "cohort_67_primary_studies": {
       "n_samples": 10237,
       "n_studies": 67,
       "total_genus_assigned_reads": 218673424,
+      "baseline_sap_reads": 75024654,
+      "baseline_ecm_reads": 69522947,
       "ft_matched_reads": 161048532,
       "ft_unmatched_reads": 57624892,
       "ft_matched_read_fraction": 0.73648,
@@ -659,6 +843,53 @@
         "soil_saprotroph": 45597191,
         "unspecified_saprotroph": 13018455,
         "wood_saprotroph": 6665557
+      },
+      "s1_summary": {
+        "sap_reads_added": 5983143,
+        "pct_of_baseline_sap": 7.9749,
+        "samples_affected": 9039,
+        "median_rel_sap_increase_pct": 3.2842,
+        "median_outcome_shift_all": -0.03229062833099228,
+        "median_outcome_shift_affected": -0.04377318448591254,
+        "by_genus": {
+          "Podila": 4400792,
+          "Linnemannia": 1515123,
+          "Gryganskiella": 62719,
+          "Entomortierella": 2709,
+          "Necromortierella": 1059,
+          "Actinomortierella": 712,
+          "Lunasporangiospora": 29
+        }
+      },
+      "s2_summary": {
+        "sap_reads_added": 6194383,
+        "pct_of_baseline_sap": 8.2565,
+        "ecm_reads_added": 843847,
+        "pct_of_baseline_ecm": 1.2138,
+        "samples_affected_sap": 9159,
+        "samples_affected_ecm": 2750,
+        "samples_affected_either": 9231,
+        "median_outcome_shift_all": -0.025398190605610438,
+        "median_outcome_shift_affected": -0.03390067427450827,
+        "sap_by_genus": {
+          "Podila": 4400792,
+          "Linnemannia": 1515123,
+          "Penicillago": 211240,
+          "Gryganskiella": 62719,
+          "Entomortierella": 2709,
+          "Necromortierella": 1059,
+          "Actinomortierella": 712,
+          "Lunasporangiospora": 29
+        },
+        "ecm_by_genus": {
+          "Inosperma": 605352,
+          "Pseudosperma": 131087,
+          "Aureonarius": 62729,
+          "Phlegmacium": 24898,
+          "Calonarius": 11658,
+          "Volvanarius": 4840,
+          "Mystinarius": 3283
+        }
       }
     }
   },
@@ -717,7 +948,7 @@
       "n_samples": 18216,
       "n_studies": 220,
       "n_excluded_samples": 1088,
-      "reason": "Require >=200 genus-assigned reads in combined ITS1+ITS2 table (excluding all_other_fungal_sequences and conflicting homonyms)"
+      "reason": "Require >=200 genus-assigned reads in combined ITS1+ITS2 table"
     },
     {
       "stage_order": 7,
@@ -725,7 +956,7 @@
       "n_samples": 15457,
       "n_studies": 216,
       "n_excluded_samples": 2759,
-      "reason": "Require >=1,000 genus-assigned reads (primary depth threshold)"
+      "reason": "Require >=1,000 genus-assigned reads"
     },
     {
       "stage_order": 8,
@@ -733,7 +964,7 @@
       "n_samples": 11287,
       "n_studies": 80,
       "n_excluded_samples": 4170,
-      "reason": "Keep studies with n>=10 samples and within-study pH range >=1.5"
+      "reason": "Keep studies with n>=10 and pH range >=1.5"
     },
     {
       "stage_order": 9,
@@ -741,7 +972,7 @@
       "n_samples": 10237,
       "n_studies": 67,
       "n_excluded_samples": 1050,
-      "reason": "Primary coordinate rule: keep studies with >=5 distinct exact (lat, lon) coordinates"
+      "reason": "Keep studies with >=5 distinct exact coords"
     }
   ],
   "tables": {

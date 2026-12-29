@@ -5,7 +5,7 @@
   "tests": [
     {
       "name": "primary_wilcoxon_coord_agg_fisher_z",
-      "hypothesis": "Pre-specified primary test: among unmanipulated forest soil/topsoil studies with n>=10, pH range>=1.5, and >=5 distinct exact coordinates, the study-level Spearman correlation (Fisher-z transformed) between coordinate-mean pH and coordinate-aggregated log((ECM+0.5)/(sap+0.5)) differs from 0.",
+      "hypothesis": "Primary two-sided test: among unmanipulated forest soil/topsoil studies with n>=10, pH range>=1.5, and >=5 distinct exact coordinates, the study-level Spearman correlation (Fisher-z transformed) between coordinate-mean pH and coordinate-aggregated log((ECM+0.5)/(sap+0.5)) differs from 0.",
       "effect_size": -0.08471671031508256,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.17082307321223666,
@@ -14,7 +14,7 @@
       "p_value": 0.13696742407498003,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=900; median_rho=-0.128023 (IQR [-0.268195, 0.185349], mean_rho=-0.062081); median_z=-0.128729, mean_z=-0.069004; sign_split neg=41, pos=26, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260004). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Cohort: 67/67 primary studies (6175 study-coordinates, 10237 samples; dropped_constant_after_coord_agg=0: []). BH-FDR q=0.205912 (rank 17/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=900; median_rho=-0.128023 (IQR [-0.268195, 0.185349], mean_rho=-0.062081); median_z=-0.128729, mean_z=-0.069004, sd_z=0.386485; sign_split neg=41, pos=26, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260004). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Cohort: 67/67 primary studies (6175 study-coordinates, 10237 samples; dropped_constant=0). Precision/MDE: 95% CI half-width=0.1004 (Fisher-z); approx 80%-power two-sided Wilcoxon MDE (Pitman ARE=3/pi, sd_z=0.3865) is |z|>=0.1354 (|rho|>=0.1345). BH-FDR full_family q=0.211998 (rank 21/38); within_family[primary_robustness] q=0.224014 (rank 7/18)."
     },
     {
       "name": "sec_1_sample_level_all_80_studies",
@@ -27,7 +27,7 @@
       "p_value": 0.0485890779453373,
       "n": 80,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=1209; median_rho=-0.108298 (IQR [-0.287402, 0.155868], mean_rho=-0.070903); median_z=-0.108727, mean_z=-0.076309; sign_split neg=47, pos=33, zero=0 (nonzero=80/80, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260013). Power floor: n_nonzero_units=80; min_attainable_two_sided_p=1.65436e-24; p<0.05 attainable=yes. INCLUDES SMALL-COORDINATE STUDIES FLAG: includes 13 studies with <5 distinct exact coordinates (1050 samples; 11287 total samples across 80 studies). BH-FDR q=0.128117 (rank 9/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=1209; median_rho=-0.108298 (IQR [-0.287402, 0.155868], mean_rho=-0.070903); median_z=-0.108727, mean_z=-0.076309, sd_z=0.361618; sign_split neg=47, pos=33, zero=0 (nonzero=80/80, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260013). Minimum attainable p: n_nonzero_units=80; min_attainable_two_sided_p=1.65436e-24; p<0.05 attainable=yes. INCLUDES SMALL-COORDINATE STUDIES FLAG: includes 13 studies with <5 distinct exact coordinates (1050 samples; 11287 total samples across 80 studies). BH-FDR full_family q=0.136615 (rank 12/38); within_family[primary_robustness] q=0.224014 (rank 2/18)."
     },
     {
       "name": "sec_1b_coord_agg_drop_zero_ecm",
@@ -40,63 +40,167 @@
       "p_value": 0.20284541812263673,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=934; median_rho=-0.107786 (IQR [-0.269314, 0.185349], mean_rho=-0.053568); median_z=-0.108207, mean_z=-0.061138; sign_split neg=40, pos=27, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260014). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Dropped 270 zero-ECM samples from primary 67-study cohort; 67 studies retain >=5 coords (9967 samples). BH-FDR q=0.236653 (rank 24/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=934; median_rho=-0.107786 (IQR [-0.269314, 0.185349], mean_rho=-0.053568); median_z=-0.108207, mean_z=-0.061138, sd_z=0.395178; sign_split neg=40, pos=27, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260014). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Dropped 270 zero-ECM samples from primary 67-study cohort; 67 studies retain >=5 coords (9967 samples). BH-FDR full_family q=0.248649 (rank 31/38); within_family[primary_robustness] q=0.243415 (rank 15/18)."
+    },
+    {
+      "name": "sec_3_ph_coord_range_ge15",
+      "hypothesis": "Sensitivity requiring within-study pH range >=1.5 after exact-coordinate aggregation.",
+      "effect_size": -0.038408811164657025,
+      "effect_size_metric": "hodges_lehmann_fisher_z",
+      "ci_low": -0.1292610998868005,
+      "ci_high": 0.06297988922945211,
+      "ci_level": 0.95,
+      "p_value": 0.5132831581596774,
+      "n": 58,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=770; median_rho=-0.066066 (IQR [-0.255497, 0.231375], mean_rho=-0.023232); median_z=-0.066167, mean_z=-0.024199, sd_z=0.368846; sign_split neg=33, pos=25, zero=0 (nonzero=58/58, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260015). Minimum attainable p: n_nonzero_units=58; min_attainable_two_sided_p=6.93889e-18; p<0.05 attainable=yes. Excluded 9 studies whose coordinate-mean pH range fell below 1.5 (['He_2024_BSH', 'Likulunga_2021_UN', 'MerinoMartin_2022_b647', 'Nakayama_2019_3780', 'Nelson_2022_ALV', 'Samonil_2020_GB', 'UOBC_2016_5CA6', 'Yang_2020_addH', 'Zeng_2024_CHK']); retained 58 studies. BH-FDR full_family q=0.557279 (rank 35/38); within_family[primary_robustness] q=0.513283 (rank 18/18)."
+    },
+    {
+      "name": "sec_3_ph_plausible_3_to_9",
+      "hypothesis": "Sensitivity excluding extreme/implausible soil pH (<3.0 or >9.0) and re-applying study inclusion rules.",
+      "effect_size": -0.071104271689026,
+      "effect_size_metric": "hodges_lehmann_fisher_z",
+      "ci_low": -0.15978875620231028,
+      "ci_high": 0.0334934258997818,
+      "ci_level": 0.95,
+      "p_value": 0.15906662962172732,
+      "n": 65,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=856; median_rho=-0.114431 (IQR [-0.267661, 0.205196], mean_rho=-0.058588); median_z=-0.114934, mean_z=-0.066458, sd_z=0.383171; sign_split neg=40, pos=25, zero=0 (nonzero=65/65, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260016). Minimum attainable p: n_nonzero_units=65; min_attainable_two_sided_p=5.42101e-20; p<0.05 attainable=yes. Flagged 249 samples (<3.0 across 11 studies) and 14 samples (>9.0 across 3 studies); retained 65 studies (9738 samples). BH-FDR full_family q=0.211998 (rank 28/38); within_family[primary_robustness] q=0.224014 (rank 12/18)."
+    },
+    {
+      "name": "sec_4_soil_only_coord_agg",
+      "hypothesis": "Horizon sensitivity restricting primary test to sample_type=='soil' studies (excluding 'topsoil' studies).",
+      "effect_size": -0.07737843225014335,
+      "effect_size_metric": "hodges_lehmann_fisher_z",
+      "ci_low": -0.1633576546000372,
+      "ci_high": 0.03286420816772276,
+      "ci_level": 0.95,
+      "p_value": 0.18203547177788684,
+      "n": 63,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=812; median_rho=-0.128023 (IQR [-0.264768, 0.185349], mean_rho=-0.052660); median_z=-0.128729, mean_z=-0.056767, sd_z=0.375015; sign_split neg=39, pos=24, zero=0 (nonzero=63/63, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260017). Minimum attainable p: n_nonzero_units=63; min_attainable_two_sided_p=2.1684e-19; p<0.05 attainable=yes. Retained 63 pure-soil studies (9924 samples); excluded 4 pure-topsoil studies (0 studies mixed soil and topsoil). BH-FDR full_family q=0.230578 (rank 30/38); within_family[primary_robustness] q=0.234046 (rank 14/18)."
+    },
+    {
+      "name": "sec_5_meta_dl_fisher_z",
+      "hypothesis": "Precision-weighted DerSimonian-Laird random-effects meta-analysis on per-study Fisher-z (v_i = 1/(n_coord - 3)).",
+      "effect_size": -0.036307674036943134,
+      "effect_size_metric": "dl_pooled_fisher_z",
+      "ci_low": -0.11489387350631491,
+      "ci_high": 0.04227852543242864,
+      "ci_level": 0.95,
+      "p_value": 0.36518755614453,
+      "n": 67,
+      "alternative": "two-sided",
+      "notes": "DerSimonian-Laird RE meta-analysis (k=67, v_i=1/(n_coord-3)): pooled_z=-0.036308 (tanh=-0.036292), SE=0.040096, z_stat=-0.9055, Q=476.41 (df=66, p_Q=1.795e-63), tau2=0.072758 (tau=0.2697), I2=86.15%, 95% PI=[-0.580927, 0.508312] (rho PI=[-0.5233, 0.4686]). BH-FDR full_family q=0.420519 (rank 33/38); within_family[primary_robustness] q=0.386669 (rank 17/18)."
+    },
+    {
+      "name": "sec_5_meta_dl_capped_w",
+      "hypothesis": "Unequal coordinate-count sensitivity: DL random-effects meta-analysis capping n_coord at 100.",
+      "effect_size": -0.03630414867759061,
+      "effect_size_metric": "dl_pooled_fisher_z_capped",
+      "ci_low": -0.11256898033194412,
+      "ci_high": 0.03996068297676291,
+      "ci_level": 0.95,
+      "p_value": 0.3508217558900262,
+      "n": 67,
+      "alternative": "two-sided",
+      "notes": "DL RE meta-analysis with n_coord capped at 100 (k=67): pooled_z=-0.036304 (tanh=-0.036288), SE=0.038911, tau2=0.065000, I2=75.15%, 95% PI=[-0.551373, 0.478764]. BH-FDR full_family q=0.416601 (rank 32/38); within_family[primary_robustness] q=0.386669 (rank 16/18)."
+    },
+    {
+      "name": "sec_5_meta_unweighted_ttest",
+      "hypothesis": "Equal-weight study-level sensitivity: two-sided one-sample t-test on per-study Fisher-z.",
+      "effect_size": -0.06900409015709304,
+      "effect_size_metric": "unweighted_mean_fisher_z",
+      "ci_low": -0.16327521713807067,
+      "ci_high": 0.025267036823884592,
+      "ci_level": 0.95,
+      "p_value": 0.14864110596604055,
+      "n": 67,
+      "alternative": "two-sided",
+      "notes": "Unweighted one-sample t-test across k=67 studies: t=-1.4614 (df=66), mean_z=-0.069004 (tanh=-0.068895), SE=0.047217, sd_z=0.386485. BH-FDR full_family q=0.211998 (rank 25/38); within_family[primary_robustness] q=0.224014 (rank 10/18)."
     },
     {
       "name": "sec_2a_lmm_within_ph_unadj",
-      "hypothesis": "Sample-level LMM (unadjusted): within-study-centred pH slope on ECM:saprotroph log-ratio.",
+      "hypothesis": "Sample-level LMM (unadjusted): within-study-centred pH slope.",
       "effect_size": -0.2133327918072737,
-      "effect_size_metric": "lmm_beta_log_ratio_per_ph_unit",
+      "effect_size_metric": "lmm_beta_log_ratio",
       "ci_low": -0.42697418425306255,
       "ci_high": 0.00030860063851520514,
       "ci_level": 0.95,
       "p_value": 0.0503318503616377,
       "n": 10237,
       "alternative": "two-sided",
-      "notes": "REML MixedLM (optimizer=lbfgs, converged=True), groups=paper_ID (67 studies), re=1+ph_within, nested coord_exact VC (6175 clusters); SE=0.109003, tau2_intercept=4.528622, tau2_slope=0.607743, tau2_coord=1.862682, sigma2_resid=2.294657, resid_excess_kurtosis=2.1277. BH-FDR q=0.128117 (rank 11/28)."
+      "notes": "REML MixedLM (optimizer=lbfgs, converged=True, warnings=0), groups=67, nested_paper_vc=False, vcomp_names=['coord'], SE=0.109003, tau2_intercept=4.528622, tau2_slope=0.607743, tau2_paper_vc=nan, tau2_coord_vc=1.862682, sigma2_resid=2.294657, resid_excess_kurtosis=2.1277 (LMM p-values are nominal given heavy-tailed residuals). BH-FDR full_family q=0.136615 (rank 14/38); within_family[lmm] q=0.0587205 (rank 6/7)."
     },
     {
       "name": "sec_2a_lmm_between_ph_unadj",
-      "hypothesis": "Sample-level LMM (unadjusted): between-study mean pH slope on ECM:saprotroph log-ratio.",
+      "hypothesis": "Sample-level LMM (unadjusted): between-study mean pH slope.",
       "effect_size": -0.7088025566135532,
-      "effect_size_metric": "lmm_beta_log_ratio_per_ph_unit",
+      "effect_size_metric": "lmm_beta_log_ratio",
       "ci_low": -1.221600957732194,
       "ci_high": -0.19600415549491224,
       "ci_level": 0.95,
       "p_value": 0.00674638863797913,
       "n": 10237,
       "alternative": "two-sided",
-      "notes": "REML MixedLM (optimizer=lbfgs, converged=True), groups=paper_ID (67 studies), re=1+ph_within, nested coord_exact VC (6175 clusters); SE=0.261637, tau2_intercept=4.528622, tau2_slope=0.607743, tau2_coord=1.862682, sigma2_resid=2.294657, resid_excess_kurtosis=2.1277. BH-FDR q=0.0786702 (rank 2/28)."
+      "notes": "REML MixedLM (optimizer=lbfgs, converged=True, warnings=0), groups=67, nested_paper_vc=False, vcomp_names=['coord'], SE=0.261637, tau2_intercept=4.528622, tau2_slope=0.607743, tau2_paper_vc=nan, tau2_coord_vc=1.862682, sigma2_resid=2.294657, resid_excess_kurtosis=2.1277 (LMM p-values are nominal given heavy-tailed residuals). BH-FDR full_family q=0.0533833 (rank 4/38); within_family[lmm] q=0.0196675 (rank 1/7)."
     },
     {
       "name": "sec_2b_lmm_within_ph_chelsa_adj",
-      "hypothesis": "Sample-level LMM (CHELSA bio1/bio12 adjusted): within-study-centred pH slope on ECM:saprotroph log-ratio.",
+      "hypothesis": "Sample-level LMM (CHELSA bio1/bio12 adjusted): within-study-centred pH slope.",
       "effect_size": -0.21646326812314476,
-      "effect_size_metric": "lmm_beta_log_ratio_per_ph_unit",
+      "effect_size_metric": "lmm_beta_log_ratio",
       "ci_low": -0.42626150449053785,
       "ci_high": -0.006665031755751671,
       "ci_level": 0.95,
       "p_value": 0.04315263478261101,
       "n": 10233,
       "alternative": "two-sided",
-      "notes": "REML MixedLM adjusted for standardized CHELSA bio1 (beta=-0.6221, p=8.712e-37) and bio12 (beta=-0.1578, p=0.0001299); dropped 4 samples missing CHELSA; optimizer=lbfgs, converged=True, groups=paper_ID (67 studies), re=1+ph_within, nested coord_exact VC (6171 clusters); SE=0.107042, tau2_intercept=3.937451, tau2_slope=0.584075, tau2_coord=1.724348, sigma2_resid=2.281152, resid_excess_kurtosis=2.1077. BH-FDR q=0.128117 (rank 8/28)."
+      "notes": "REML MixedLM (optimizer=lbfgs, converged=True, warnings=0), groups=67, nested_paper_vc=False, vcomp_names=['coord'], SE=0.107042, tau2_intercept=3.937451, tau2_slope=0.584075, tau2_paper_vc=nan, tau2_coord_vc=1.724348, sigma2_resid=2.281152, resid_excess_kurtosis=2.1077 (LMM p-values are nominal given heavy-tailed residuals). Adjusted for bio1_z (beta=-0.6221, p=8.712e-37) and bio12_z (beta=-0.1578, p=0.0001299); dropped 4 samples missing CHELSA. BH-FDR full_family q=0.136615 (rank 11/38); within_family[lmm] q=0.0587205 (rank 5/7)."
     },
     {
       "name": "sec_2b_lmm_between_ph_chelsa_adj",
-      "hypothesis": "Sample-level LMM (CHELSA bio1/bio12 adjusted): between-study mean pH slope on ECM:saprotroph log-ratio.",
+      "hypothesis": "Sample-level LMM (CHELSA bio1/bio12 adjusted): between-study mean pH slope.",
       "effect_size": -0.6436811513700648,
-      "effect_size_metric": "lmm_beta_log_ratio_per_ph_unit",
+      "effect_size_metric": "lmm_beta_log_ratio",
       "ci_low": -1.122575148000322,
       "ci_high": -0.16478715473980737,
       "ci_level": 0.95,
       "p_value": 0.00842894820773227,
       "n": 10233,
       "alternative": "two-sided",
-      "notes": "REML MixedLM adjusted for standardized CHELSA bio1 (beta=-0.6221, p=8.712e-37) and bio12 (beta=-0.1578, p=0.0001299); dropped 4 samples missing CHELSA; optimizer=lbfgs, converged=True, groups=paper_ID (67 studies), re=1+ph_within, nested coord_exact VC (6171 clusters); SE=0.244338, tau2_intercept=3.937451, tau2_slope=0.584075, tau2_coord=1.724348, sigma2_resid=2.281152, resid_excess_kurtosis=2.1077. BH-FDR q=0.0786702 (rank 3/28)."
+      "notes": "REML MixedLM (optimizer=lbfgs, converged=True, warnings=0), groups=67, nested_paper_vc=False, vcomp_names=['coord'], SE=0.244338, tau2_intercept=3.937451, tau2_slope=0.584075, tau2_paper_vc=nan, tau2_coord_vc=1.724348, sigma2_resid=2.281152, resid_excess_kurtosis=2.1077 (LMM p-values are nominal given heavy-tailed residuals). Adjusted for bio1_z (beta=-0.6221, p=8.712e-37) and bio12_z (beta=-0.1578, p=0.0001299); dropped 4 samples missing CHELSA. BH-FDR full_family q=0.0533833 (rank 6/38); within_family[lmm] q=0.0196675 (rank 3/7)."
+    },
+    {
+      "name": "sec_6a_lmm_quad_ph_within2",
+      "hypothesis": "Non-linearity sensitivity LMM: quadratic within-study pH term (ph_within^2).",
+      "effect_size": -0.055575356675339894,
+      "effect_size_metric": "lmm_beta_log_ratio",
+      "ci_low": -0.09655514952261765,
+      "ci_high": -0.014595563828062146,
+      "ci_level": 0.95,
+      "p_value": 0.007859787895476433,
+      "n": 10237,
+      "alternative": "two-sided",
+      "notes": "REML MixedLM (optimizer=lbfgs, converged=True, warnings=0), groups=67, nested_paper_vc=False, vcomp_names=['coord'], SE=0.020908, tau2_intercept=4.538788, tau2_slope=0.595159, tau2_paper_vc=nan, tau2_coord_vc=1.861540, sigma2_resid=2.293390, resid_excess_kurtosis=2.1294 (LMM p-values are nominal given heavy-tailed residuals). BH-FDR full_family q=0.0533833 (rank 5/38); within_family[lmm] q=0.0196675 (rank 2/7)."
+    },
+    {
+      "name": "sec_6b_lmm_inter_ph_within_between",
+      "hypothesis": "Non-linearity sensitivity LMM: within-study x between-study pH interaction (slope dependence on study mean pH).",
+      "effect_size": -0.1647527605829604,
+      "effect_size_metric": "lmm_beta_log_ratio",
+      "ci_low": -0.3937998022690137,
+      "ci_high": 0.06429428110309288,
+      "ci_level": 0.95,
+      "p_value": 0.15860009066951175,
+      "n": 10237,
+      "alternative": "two-sided",
+      "notes": "REML MixedLM (optimizer=lbfgs, converged=True, warnings=0), groups=67, nested_paper_vc=False, vcomp_names=['coord'], SE=0.116863, tau2_intercept=4.538788, tau2_slope=0.595159, tau2_paper_vc=nan, tau2_coord_vc=1.861540, sigma2_resid=2.293390, resid_excess_kurtosis=2.1294 (LMM p-values are nominal given heavy-tailed residuals). BH-FDR full_family q=0.211998 (rank 27/38); within_family[lmm] q=0.1586 (rank 7/7)."
     },
     {
       "name": "sec_3a_ecm_share_coord_agg",
-      "hypothesis": "Component sensitivity addressing compositional coupling: within-study pH vs ECM share of genus-assigned reads (primary coordinate-aggregated design).",
+      "hypothesis": "Component sensitivity (compositional coupling): pH vs ECM share of genus-assigned reads.",
       "effect_size": -0.07248832439274866,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.15743561843481943,
@@ -105,11 +209,11 @@
       "p_value": 0.12884309197760402,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=895; median_rho=-0.103630 (IQR [-0.251692, 0.150132], mean_rho=-0.063675); median_z=-0.104003, mean_z=-0.075892; sign_split neg=40, pos=27, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260033). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Component sensitivity (not independent of the ECM:saprotroph log-ratio; addresses whether ECM numerator drives the log-ratio). BH-FDR q=0.205912 (rank 16/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=895; median_rho=-0.103630 (IQR [-0.251692, 0.150132], mean_rho=-0.063675); median_z=-0.104003, mean_z=-0.075892, sd_z=0.388264; sign_split neg=40, pos=27, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260033). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Component sensitivity (not independent of log-ratio; tests ECM numerator). BH-FDR full_family q=0.211998 (rank 20/38); within_family[components] q=0.273935 (rank 1/4)."
     },
     {
       "name": "sec_3b_saprotroph_share_coord_agg",
-      "hypothesis": "Component sensitivity addressing compositional coupling: within-study pH vs saprotroph share of genus-assigned reads (primary coordinate-aggregated design).",
+      "hypothesis": "Component sensitivity (compositional coupling): pH vs saprotroph share of genus-assigned reads.",
       "effect_size": 0.02994863702648711,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.06083063882935255,
@@ -118,11 +222,37 @@
       "p_value": 0.5083168854608802,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=1032; median_rho=0.080502 (IQR [-0.200715, 0.226279], mean_rho=0.029681); median_z=0.080676, mean_z=0.134791; sign_split neg=28, pos=39, zero=0 (nonzero=67/67, clipped_at_1-1e-6=1); bootstrap 95% CI (5000 resamples, seed=20260034). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Component sensitivity (not independent of the ECM:saprotroph log-ratio; addresses whether saprotroph denominator drives the log-ratio). BH-FDR q=0.569315 (rank 25/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=1032; median_rho=0.080502 (IQR [-0.200715, 0.226279], mean_rho=0.029681); median_z=0.080676, mean_z=0.134791, sd_z=0.980348; sign_split neg=28, pos=39, zero=0 (nonzero=67/67, clipped_at_1-1e-6=1); bootstrap 95% CI (5000 resamples, seed=20260034). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Component sensitivity (not independent of log-ratio; tests saprotroph denominator). BH-FDR full_family q=0.557279 (rank 34/38); within_family[components] q=0.677756 (rank 3/4)."
+    },
+    {
+      "name": "sec_9a_ft_matched_ecm_share_coord_agg",
+      "hypothesis": "FungalTraits-matched-only denominator sensitivity: pH vs ECM / ft_matched_reads.",
+      "effect_size": -0.0811349574314078,
+      "effect_size_metric": "hodges_lehmann_fisher_z",
+      "ci_low": -0.16969982724068533,
+      "ci_high": 0.026593488559053066,
+      "ci_level": 0.95,
+      "p_value": 0.13696742407498003,
+      "n": 67,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=900; median_rho=-0.107786 (IQR [-0.274507, 0.141838], mean_rho=-0.064379); median_z=-0.108207, mean_z=-0.073121, sd_z=0.375032; sign_split neg=42, pos=25, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260093). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Total denominator cancels identically in log((ECM+0.5)/(sap+0.5)); tests denominator sensitivity on ECM share. BH-FDR full_family q=0.211998 (rank 22/38); within_family[components] q=0.273935 (rank 2/4)."
+    },
+    {
+      "name": "sec_9b_ft_matched_sap_share_coord_agg",
+      "hypothesis": "FungalTraits-matched-only denominator sensitivity: pH vs saprotroph / ft_matched_reads.",
+      "effect_size": 0.012335425092240558,
+      "effect_size_metric": "hodges_lehmann_fisher_z",
+      "ci_low": -0.081690113334952,
+      "ci_high": 0.10499480352359278,
+      "ci_level": 0.95,
+      "p_value": 0.8256401833413745,
+      "n": 67,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=1103; median_rho=0.056533 (IQR [-0.241139, 0.228839], mean_rho=0.012300); median_z=0.056594, mean_z=0.106243, sd_z=0.973583; sign_split neg=28, pos=39, zero=0 (nonzero=67/67, clipped_at_1-1e-6=1); bootstrap 95% CI (5000 resamples, seed=20260094). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Total denominator cancels identically in log((ECM+0.5)/(sap+0.5)); tests denominator sensitivity on saprotroph share. BH-FDR full_family q=0.84375 (rank 37/38); within_family[components] q=0.82564 (rank 4/4)."
     },
     {
       "name": "sec_4_rarefied_1000_10draw_coord_agg",
-      "hypothesis": "Equal-depth 1,000-read rarefaction sensitivity on primary coordinate-aggregated outcome, averaged over 10 seeded draws.",
+      "hypothesis": "Equal-depth 1,000-read rarefaction sensitivity on primary outcome, averaged over 10 seeded draws.",
       "effect_size": -0.07399920021749952,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.16547726558904874,
@@ -131,11 +261,11 @@
       "p_value": 0.1486,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=permutation(n_resamples=9999, seed=20360043)) W=908.5; median_rho=-0.134858 (IQR [-0.268019, 0.183511], mean_rho=-0.059637); median_z=-0.135689, mean_z=-0.069605; sign_split neg=40, pos=27, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260043). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Averaged Fisher-z across 10 multivariate-hypergeometric draws (seeds 20261003..20261012) at depth=1000 reads. BH-FDR q=0.205912 (rank 20/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=permutation(n_resamples=9999, seed=20360043)) W=908.5; median_rho=-0.134858 (IQR [-0.268019, 0.183511], mean_rho=-0.059637); median_z=-0.135689, mean_z=-0.069605, sd_z=0.387447; sign_split neg=40, pos=27, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260043). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Averaged Fisher-z across 10 draws at depth=1000 reads. BH-FDR full_family q=0.211998 (rank 24/38); within_family[primary_robustness] q=0.224014 (rank 9/18)."
     },
     {
       "name": "sec_5a_cross_paper_exact_dedup",
-      "hypothesis": "Cross-paper exact-coordinate deduplication: exclude exact coordinates shared by >1 paper and rerun primary test.",
+      "hypothesis": "Cross-paper exact-coordinate deduplication: exclude shared exact coordinates and rerun primary test.",
       "effect_size": -0.09433604891072361,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.17793442561514802,
@@ -144,20 +274,20 @@
       "p_value": 0.07870288170170298,
       "n": 65,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=803; median_rho=-0.114431 (IQR [-0.268728, 0.157723], mean_rho=-0.071065); median_z=-0.114934, mean_z=-0.078845; sign_split neg=42, pos=23, zero=0 (nonzero=65/65, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260053). Power floor: n_nonzero_units=65; min_attainable_two_sided_p=5.42101e-20; p<0.05 attainable=yes. Excluded 221 shared exact coords (532 samples); 65 studies retain >=5 coords. BH-FDR q=0.160645 (rank 13/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=803; median_rho=-0.114431 (IQR [-0.268728, 0.157723], mean_rho=-0.071065); median_z=-0.114934, mean_z=-0.078845, sd_z=0.386800; sign_split neg=42, pos=23, zero=0 (nonzero=65/65, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260053). Minimum attainable p: n_nonzero_units=65; min_attainable_two_sided_p=5.42101e-20; p<0.05 attainable=yes. Excluded 221 shared exact coords (532 samples); 65 studies retained. BH-FDR full_family q=0.169569 (rank 15/38); within_family[primary_robustness] q=0.224014 (rank 3/18)."
     },
     {
       "name": "sec_5b_cross_paper_exact_merged_clusters",
-      "hypothesis": "Cross-paper exact-coordinate connected-component merging: merge overlapping papers into clusters and rerun primary test.",
-      "effect_size": -0.10605492875946643,
+      "hypothesis": "Cross-paper exact-coordinate cluster sensitivity: combine within-paper Fisher-z inside connected clusters via (n_coord-3) inverse-variance weights (no raw coordinate pooling).",
+      "effect_size": -0.10299642256258969,
       "effect_size_metric": "hodges_lehmann_fisher_z",
-      "ci_low": -0.19653989401633845,
-      "ci_high": 0.012337489668165086,
+      "ci_low": -0.19130316294938227,
+      "ci_high": 0.015165800100299266,
       "ci_level": 0.95,
-      "p_value": 0.07654997594170959,
+      "p_value": 0.07907085838742449,
       "n": 60,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=674; median_rho=-0.145106 (IQR [-0.269129, 0.171536], mean_rho=-0.077311); median_z=-0.146140, mean_z=-0.085580; sign_split neg=39, pos=21, zero=0 (nonzero=60/60, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260054). Power floor: n_nonzero_units=60; min_attainable_two_sided_p=1.73472e-18; p<0.05 attainable=yes. Effective independent units=60 (3 multi-paper clusters, max size=6 papers); 60 clusters tested. BH-FDR q=0.160645 (rank 12/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=676; median_rho=-0.134403 (IQR [-0.269129, 0.171536], mean_rho=-0.075020); median_z=-0.135226, mean_z=-0.083209, sd_z=0.393520; sign_split neg=39, pos=21, zero=0 (nonzero=60/60, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260054). Minimum attainable p: n_nonzero_units=60; min_attainable_two_sided_p=1.73472e-18; p<0.05 attainable=yes. Effective units=60 (3 multi-paper clusters, max=6 papers). Unweighted cluster-mean Fisher-z sensitivity: HL=-0.106389, p=0.06599. BH-FDR full_family q=0.169569 (rank 16/38); within_family[primary_robustness] q=0.224014 (rank 4/18)."
     },
     {
       "name": "sec_5c_cross_paper_001_dedup",
@@ -170,33 +300,33 @@
       "p_value": 0.14091437041034574,
       "n": 63,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=792; median_rho=-0.121038 (IQR [-0.276802, 0.200747], mean_rho=-0.062581); median_z=-0.121634, mean_z=-0.070045; sign_split neg=38, pos=25, zero=0 (nonzero=63/63, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260055). Power floor: n_nonzero_units=63; min_attainable_two_sided_p=2.1684e-19; p<0.05 attainable=yes. Excluded 291 shared 0.01-deg cells (1228 samples); 63 studies retain >=5 exact coords. BH-FDR q=0.205912 (rank 19/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=792; median_rho=-0.121038 (IQR [-0.276802, 0.200747], mean_rho=-0.062581); median_z=-0.121634, mean_z=-0.070045, sd_z=0.391772; sign_split neg=38, pos=25, zero=0 (nonzero=63/63, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260055). Minimum attainable p: n_nonzero_units=63; min_attainable_two_sided_p=2.1684e-19; p<0.05 attainable=yes. Excluded 291 shared 0.01-deg cells (1228 samples); 63 studies retained. BH-FDR full_family q=0.211998 (rank 23/38); within_family[primary_robustness] q=0.224014 (rank 8/18)."
     },
     {
       "name": "sec_5d_cross_paper_001_merged_clusters",
-      "hypothesis": "Cross-paper 0.01-degree (~1 km) connected-component merging: merge overlapping papers into clusters and rerun primary test.",
-      "effect_size": -0.1365977956510434,
+      "hypothesis": "Cross-paper 0.01-degree (~1 km) cluster sensitivity: combine within-paper Fisher-z inside connected clusters via (n_coord-3) inverse-variance weights (no raw coordinate pooling).",
+      "effect_size": -0.13975362277745068,
       "effect_size_metric": "hodges_lehmann_fisher_z",
-      "ci_low": -0.24171686045508572,
-      "ci_high": -0.027084068351923413,
+      "ci_low": -0.24271326349738134,
+      "ci_high": -0.02611987100934704,
       "ci_level": 0.95,
-      "p_value": 0.018841584270489875,
+      "p_value": 0.021464015791025304,
       "n": 44,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=295; median_rho=-0.161889 (IQR [-0.285053, 0.061632], mean_rho=-0.124515); median_z=-0.163353, mean_z=-0.142753; sign_split neg=29, pos=15, zero=0 (nonzero=44/44, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260056). Power floor: n_nonzero_units=44; min_attainable_two_sided_p=1.13687e-13; p<0.05 attainable=yes. Effective independent units=44 (6 multi-paper clusters, max size=16 papers); 44 clusters tested. BH-FDR q=0.100589 (rank 5/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=299; median_rho=-0.161889 (IQR [-0.285053, 0.083964], mean_rho=-0.122799); median_z=-0.163353, mean_z=-0.140954, sd_z=0.378871; sign_split neg=29, pos=15, zero=0 (nonzero=44/44, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260056). Minimum attainable p: n_nonzero_units=44; min_attainable_two_sided_p=1.13687e-13; p<0.05 attainable=yes. Effective units=44 (6 multi-paper clusters, max=16 papers; 3 multi-paper clusters mix pH methods). Unweighted cluster-mean Fisher-z sensitivity: HL=-0.135537, p=0.02078. BH-FDR full_family q=0.0955595 (rank 8/38); within_family[primary_robustness] q=0.224014 (rank 1/18)."
     },
     {
       "name": "sec_5e_lmm_001_clusters_within_ph",
-      "hypothesis": "Nested LMM on 0.01-degree merged clusters (paper_ID nested inside study_cluster_001): within-cluster pH slope.",
-      "effect_size": -0.33921758661144036,
-      "effect_size_metric": "lmm_beta_log_ratio_per_ph_unit",
-      "ci_low": -0.6124753310082061,
-      "ci_high": -0.06595984221467471,
+      "hypothesis": "Nested LMM on 0.01-degree merged clusters with paper-mean-centred pH and paper_ID nested inside study_cluster_001.",
+      "effect_size": -0.34068963933944185,
+      "effect_size_metric": "lmm_beta_log_ratio",
+      "ci_low": -0.6140318162297906,
+      "ci_high": -0.06734746244909312,
       "ci_level": 0.95,
-      "p_value": 0.014971552611052878,
+      "p_value": 0.014570982057937956,
       "n": 10237,
       "alternative": "two-sided",
-      "notes": "REML MixedLM with group=study_cluster_001 (44 clusters), re=1+ph_within_cl, nested paper_ID VC (tau2_paper=1.948241, 67 studies) and coord_exact VC (tau2_coord=3.566608, 6175 clusters); optimizer=lbfgs, converged=True, SE=0.139420, tau2_intercept=1.168663, tau2_slope=0.662013, sigma2_resid=2.306493, resid_excess_kurtosis=2.1263. BH-FDR q=0.100589 (rank 4/28)."
+      "notes": "REML MixedLM (optimizer=lbfgs, converged=True, warnings=0), groups=44, nested_paper_vc=True, vcomp_names=['coord', 'paper_ID'], SE=0.139463, tau2_intercept=1.026849, tau2_slope=0.662202, tau2_paper_vc=3.772746, tau2_coord_vc=1.948323, sigma2_resid=2.306479, resid_excess_kurtosis=2.1263 (LMM p-values are nominal given heavy-tailed residuals). pH centred strictly on paper_ID mean (not cluster mean) to eliminate between-study contrast; paper_ID nested inside study_cluster_001. BH-FDR full_family q=0.0790996 (rank 7/38); within_family[lmm] q=0.0254992 (rank 4/7)."
     },
     {
       "name": "sec_6a_threshold_200_coord_agg",
@@ -209,7 +339,7 @@
       "p_value": 0.16178783533349947,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=914; median_rho=-0.104572 (IQR [-0.268195, 0.185349], mean_rho=-0.056887); median_z=-0.104955, mean_z=-0.063839; sign_split neg=42, pos=25, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260063). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Threshold >=200 reads: 84 studies (13310 samples) meet n>=10 & pH range>=1.5; 67 studies (12036 samples) meet >=5 exact coords. Platform balance: [454Roche=7st/1397sa; Illumina=46st/6118sa; IonTorrent=4st/161sa; PacBio=10st/4360sa]. BH-FDR q=0.205912 (rank 22/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=914; median_rho=-0.104572 (IQR [-0.268195, 0.185349], mean_rho=-0.056887); median_z=-0.104955, mean_z=-0.063839, sd_z=0.381410; sign_split neg=42, pos=25, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260063). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Threshold >=200: 84 studies (13310 samples) all; 67 studies (12036 samples) primary. Platforms: [454Roche=7st/1397sa; Illumina=46st/6118sa; IonTorrent=4st/161sa; PacBio=10st/4360sa]. BH-FDR full_family q=0.211998 (rank 29/38); within_family[primary_robustness] q=0.224014 (rank 13/18)."
     },
     {
       "name": "sec_6b_threshold_5000_coord_agg",
@@ -222,11 +352,37 @@
       "p_value": 0.15840230129759603,
       "n": 58,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=648; median_rho=-0.113450 (IQR [-0.285679, 0.211021], mean_rho=-0.067832); median_z=-0.113952, mean_z=-0.079521; sign_split neg=35, pos=22, zero=1 (nonzero=57/58, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260064). Power floor: n_nonzero_units=57; min_attainable_two_sided_p=1.38778e-17; p<0.05 attainable=yes. Threshold >=5000 reads: 69 studies (7352 samples) meet n>=10 & pH range>=1.5; 58 studies (6407 samples) meet >=5 exact coords. Platform balance: [454Roche=4st/401sa; Illumina=44st/5166sa; IonTorrent=4st/144sa; PacBio=6st/696sa]. BH-FDR q=0.205912 (rank 21/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=648; median_rho=-0.113450 (IQR [-0.285679, 0.211021], mean_rho=-0.067832); median_z=-0.113952, mean_z=-0.079521, sd_z=0.420788; sign_split neg=35, pos=22, zero=1 (nonzero=57/58, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260064). Minimum attainable p: n_nonzero_units=57; min_attainable_two_sided_p=1.38778e-17; p<0.05 attainable=yes. Threshold >=5000: 69 studies (7352 samples) all; 58 studies (6407 samples) primary. Platforms: [454Roche=4st/401sa; Illumina=44st/5166sa; IonTorrent=4st/144sa; PacBio=6st/696sa]. BH-FDR full_family q=0.211998 (rank 26/38); within_family[primary_robustness] q=0.224014 (rank 11/18)."
+    },
+    {
+      "name": "sec_10a_taxonomic_remap_s1_mortierellaceae",
+      "hypothesis": "Verified sensitivity S1: remap Mortierellaceae segregates to Mortierella primary_lifestyle (soil_saprotroph) and rerun primary coordinate-aggregated test.",
+      "effect_size": -0.09047187999120883,
+      "effect_size_metric": "hodges_lehmann_fisher_z",
+      "ci_low": -0.17403050976544676,
+      "ci_high": 0.021883223960809228,
+      "ci_level": 0.95,
+      "p_value": 0.1052,
+      "n": 67,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=permutation(n_resamples=9999, seed=20360103)) W=878.5; median_rho=-0.122995 (IQR [-0.266300, 0.100340], mean_rho=-0.066744); median_z=-0.123621, mean_z=-0.075199, sd_z=0.391961; sign_split neg=42, pos=25, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260103). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Verified S1 genera (7): ['Actinomortierella', 'Entomortierella', 'Gryganskiella', 'Linnemannia', 'Lunasporangiospora', 'Necromortierella', 'Podila']; DOIs: ['10.1007/s13225-020-00455-5']. Reads moved (67-study): saprotroph +5983143 (+7.9749% of baseline sap, median +3.2842%), ECM +0; samples affected=9039/10237; per-sample median outcome shift=-0.032291 (all samples), -0.043773 (affected samples). Primary FungalTraits 1.2 definition unchanged. BH-FDR full_family q=0.2104 (rank 19/38); within_family[primary_robustness] q=0.224014 (rank 6/18)."
+    },
+    {
+      "name": "sec_10b_taxonomic_remap_s2_symmetric",
+      "hypothesis": "Verified sensitivity S2 (symmetric): S1 + Penicillago -> unspecified_saprotroph (Penicillium) + Inocybe/Cortinarius segregates -> ectomycorrhizal.",
+      "effect_size": -0.09109112006430804,
+      "effect_size_metric": "hodges_lehmann_fisher_z",
+      "ci_low": -0.17419674527456425,
+      "ci_high": 0.011152864630389461,
+      "ci_level": 0.95,
+      "p_value": 0.0802,
+      "n": 67,
+      "alternative": "two-sided",
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=permutation(n_resamples=9999, seed=20360104)) W=859.5; median_rho=-0.111466 (IQR [-0.258360, 0.100340], mean_rho=-0.072299); median_z=-0.111931, mean_z=-0.172199, sd_z=0.963012; sign_split neg=42, pos=25, zero=0 (nonzero=67/67, clipped_at_1-1e-6=1); bootstrap 95% CI (5000 resamples, seed=20260104). Minimum attainable p: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. Verified S2 sap genera (8): ['Actinomortierella', 'Entomortierella', 'Gryganskiella', 'Linnemannia', 'Lunasporangiospora', 'Necromortierella', 'Penicillago', 'Podila'] (DOIs ['10.1007/s13225-020-00455-5', '10.3114/fuse.2020.05.03']; Penicillium FT1.2 primary_lifestyle=unspecified_saprotroph); S2 ECM genera (7): ['Aureonarius', 'Calonarius', 'Inosperma', 'Mystinarius', 'Phlegmacium', 'Pseudosperma', 'Volvanarius'] (DOIs ['10.1080/00275514.2019.1668906', '10.1007/s13225-022-00499-9']); excluded: ['Keithomyces', 'Marquandomyces']. Reads moved (67-study): saprotroph +6194383 (+8.2565%), ECM +843847 (+1.2138%); samples affected: sap=9159, ECM=2750, either=9231/10237; per-sample median outcome shift=-0.025398 (all samples), -0.033901 (affected samples). Primary FungalTraits 1.2 definition unchanged. BH-FDR full_family q=0.169569 (rank 17/38); within_family[primary_robustness] q=0.224014 (rank 5/18)."
     },
     {
       "name": "sec_7_ph_method_cacl2",
-      "hypothesis": "pH-method stratum (CaCl2): within-study pH vs ECM:saprotroph log-ratio (primary coordinate-aggregated design).",
+      "hypothesis": "pH-method stratum (CaCl2): within-study pH vs ECM:saprotroph log-ratio.",
       "effect_size": -0.0674032102970742,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.23075209929309878,
@@ -235,11 +391,11 @@
       "p_value": 0.84375,
       "n": 8,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=16; median_rho=-0.111109 (IQR [-0.219661, 0.121520], mean_rho=-0.021543); median_z=-0.111570, mean_z=-0.018265; sign_split neg=5, pos=3, zero=0 (nonzero=8/8, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260073). Power floor: n_nonzero_units=8; min_attainable_two_sided_p=0.0078125; p<0.05 attainable=yes. Stratum CaCl2: 8 studies (875 samples). BH-FDR q=0.84375 (rank 28/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=16; median_rho=-0.111109 (IQR [-0.219661, 0.121520], mean_rho=-0.021543); median_z=-0.111570, mean_z=-0.018265, sd_z=0.297921; sign_split neg=5, pos=3, zero=0 (nonzero=8/8, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260073). Minimum attainable p: n_nonzero_units=8; min_attainable_two_sided_p=0.0078125; p<0.05 attainable=yes. Stratum CaCl2: 8 studies (875 samples). BH-FDR full_family q=0.84375 (rank 38/38); within_family[strata_heterogeneity] q=0.84375 (rank 9/9)."
     },
     {
       "name": "sec_7_ph_method_h2o",
-      "hypothesis": "pH-method stratum (H2O): within-study pH vs ECM:saprotroph log-ratio (primary coordinate-aggregated design).",
+      "hypothesis": "pH-method stratum (H2O): within-study pH vs ECM:saprotroph log-ratio.",
       "effect_size": -0.19663404519288008,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.2887076897736732,
@@ -248,11 +404,11 @@
       "p_value": 0.004870165605098009,
       "n": 34,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=136; median_rho=-0.187171 (IQR [-0.287378, -0.027611], mean_rho=-0.171487); median_z=-0.189435, mean_z=-0.194277; sign_split neg=26, pos=8, zero=0 (nonzero=34/34, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260074). Power floor: n_nonzero_units=34; min_attainable_two_sided_p=1.16415e-10; p<0.05 attainable=yes. Stratum H2O: 34 studies (4053 samples). BH-FDR q=0.0786702 (rank 1/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=136; median_rho=-0.187171 (IQR [-0.287378, -0.027611], mean_rho=-0.171487); median_z=-0.189435, mean_z=-0.194277, sd_z=0.361951; sign_split neg=26, pos=8, zero=0 (nonzero=34/34, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260074). Minimum attainable p: n_nonzero_units=34; min_attainable_two_sided_p=1.16415e-10; p<0.05 attainable=yes. Stratum H2O: 34 studies (4053 samples). BH-FDR full_family q=0.0533833 (rank 2/38); within_family[strata_heterogeneity] q=0.0190942 (rank 2/9)."
     },
     {
       "name": "sec_7_ph_method_kcl",
-      "hypothesis": "pH-method stratum (KCl): within-study pH vs ECM:saprotroph log-ratio (primary coordinate-aggregated design).",
+      "hypothesis": "pH-method stratum (KCl): within-study pH vs ECM:saprotroph log-ratio.",
       "effect_size": 0.18472342069598574,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.0012573825847370934,
@@ -261,11 +417,11 @@
       "p_value": 0.080322265625,
       "n": 13,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=20; median_rho=0.212975 (IQR [0.000761, 0.367843], mean_rho=0.162913); median_z=0.216286, mean_z=0.176672; sign_split neg=3, pos=10, zero=0 (nonzero=13/13, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260075). Power floor: n_nonzero_units=13; min_attainable_two_sided_p=0.000244141; p<0.05 attainable=yes. Stratum KCl: 13 studies (3089 samples). BH-FDR q=0.160645 (rank 14/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=20; median_rho=0.212975 (IQR [0.000761, 0.367843], mean_rho=0.162913); median_z=0.216286, mean_z=0.176672, sd_z=0.307236; sign_split neg=3, pos=10, zero=0 (nonzero=13/13, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260075). Minimum attainable p: n_nonzero_units=13; min_attainable_two_sided_p=0.000244141; p<0.05 attainable=yes. Stratum KCl: 13 studies (3089 samples). BH-FDR full_family q=0.169569 (rank 18/38); within_family[strata_heterogeneity] q=0.103271 (rank 7/9)."
     },
     {
       "name": "sec_7_ph_method_na",
-      "hypothesis": "pH-method stratum (NA): within-study pH vs ECM:saprotroph log-ratio (primary coordinate-aggregated design).",
+      "hypothesis": "pH-method stratum (NA): within-study pH vs ECM:saprotroph log-ratio.",
       "effect_size": -0.06024287026784933,
       "effect_size_metric": "hodges_lehmann_fisher_z",
       "ci_low": -0.27434275664237867,
@@ -274,7 +430,7 @@
       "p_value": 0.791015625,
       "n": 12,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=35; median_rho=-0.085528 (IQR [-0.268328, 0.137904], mean_rho=-0.022864); median_z=-0.086093, mean_z=-0.014041; sign_split neg=7, pos=5, zero=0 (nonzero=12/12, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260076). Power floor: n_nonzero_units=12; min_attainable_two_sided_p=0.000488281; p<0.05 attainable=yes. Stratum NA: 12 studies (2220 samples). BH-FDR q=0.84375 (rank 26/28)."
+      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=35; median_rho=-0.085528 (IQR [-0.268328, 0.137904], mean_rho=-0.022864); median_z=-0.086093, mean_z=-0.014041, sd_z=0.467693; sign_split neg=7, pos=5, zero=0 (nonzero=12/12, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260076). Minimum attainable p: n_nonzero_units=12; min_attainable_two_sided_p=0.000488281; p<0.05 attainable=yes. Stratum NA: 12 studies (2220 samples). BH-FDR full_family q=0.834961 (rank 36/38); within_family[strata_heterogeneity] q=0.84375 (rank 8/9)."
     },
     {
       "name": "sec_7_ph_method_kruskal",
@@ -287,7 +443,7 @@
       "p_value": 0.02514723914831529,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Kruskal-Wallis across [CaCl2: 8 studies; H2O: 34 studies; KCl: 13 studies; NA: 12 studies], df=3. All levels had >=3 studies. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.100589 (rank 7/28)."
+      "notes": "Kruskal-Wallis across [CaCl2: 8 studies; H2O: 34 studies; KCl: 13 studies; NA: 12 studies], df=3. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR full_family q=0.0955595 (rank 10/38); within_family[strata_heterogeneity] q=0.045265 (rank 5/9)."
     },
     {
       "name": "sec_7_ph_method_anova",
@@ -300,7 +456,7 @@
       "p_value": 0.022936393254123076,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "One-way ANOVA across [CaCl2: 8 studies; H2O: 34 studies; KCl: 13 studies; NA: 12 studies], df1=3, df2=63. All levels had >=3 studies. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.100589 (rank 6/28)."
+      "notes": "One-way ANOVA across [CaCl2: 8 studies; H2O: 34 studies; KCl: 13 studies; NA: 12 studies], df1=3, df2=63. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR full_family q=0.0955595 (rank 9/38); within_family[strata_heterogeneity] q=0.045265 (rank 4/9)."
     },
     {
       "name": "sec_7_ph_method_lmm_interaction",
@@ -313,138 +469,148 @@
       "p_value": 0.04899430593958808,
       "n": 10237,
       "alternative": "two-sided",
-      "notes": "Joint Wald chi2 (df=3) on ph_within:C(pH_method_clean) interaction across [CaCl2: 8 studies; H2O: 34 studies; KCl: 13 studies; NA: 12 studies] (67 studies, 10237 samples; optimizer=lbfgs, converged=True). All levels had >=3 studies. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR q=0.128117 (rank 10/28)."
+      "notes": "Joint Wald chi2 (df=3) on ph_within:C(pH_method_clean) across [CaCl2: 8 studies; H2O: 34 studies; KCl: 13 studies; NA: 12 studies] (optimizer=lbfgs, converged=True, warnings=0; nominal p given kurtosis=2.1227). CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR full_family q=0.136615 (rank 13/38); within_family[strata_heterogeneity] q=0.0734915 (rank 6/9)."
     },
     {
-      "name": "sec_8a_loso_most_negative_hl",
-      "hypothesis": "Leave-one-study-out extreme (most negative HL Fisher-z across all 67 drops).",
-      "effect_size": -0.09224072165500503,
-      "effect_size_metric": "hodges_lehmann_fisher_z",
-      "ci_low": -0.17614798518982036,
-      "ci_high": 0.01956825153392262,
+      "name": "sec_6c_metareg_ph_method_adj",
+      "hypothesis": "Confounding check: RE meta-regression omnibus Wald test of pH_method on Fisher-z adjusted for continent and study mean pH.",
+      "effect_size": 12.319621417904044,
+      "effect_size_metric": "wald_chi2_statistic",
+      "ci_low": 12.319621417904044,
+      "ci_high": 12.319621417904044,
       "ci_level": 0.95,
-      "p_value": 0.08936111499491302,
-      "n": 66,
-      "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=839; median_rho=-0.134403 (IQR [-0.268462, 0.136693], mean_rho=-0.071732); median_z=-0.135226, mean_z=-0.079972; sign_split neg=41, pos=25, zero=0 (nonzero=66/66, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260083). Power floor: n_nonzero_units=66; min_attainable_two_sided_p=2.71051e-20; p<0.05 attainable=yes. Tied min-HL dropped studies (3): ['Boeraeve_2019_1AJ', 'Netherway_2024_BUB', 'Saona_2025_CPM']; LOSO p-value range across all 67 drops: [0.08459, 0.1917]. BH-FDR q=0.166807 (rank 15/28)."
-    },
-    {
-      "name": "sec_8b_loso_least_negative_hl",
-      "hypothesis": "Leave-one-study-out extreme (least negative / highest HL Fisher-z across all 67 drops).",
-      "effect_size": -0.07255384019680165,
-      "effect_size_metric": "hodges_lehmann_fisher_z",
-      "ci_low": -0.15893976931167614,
-      "ci_high": 0.037992905159185054,
-      "ci_level": 0.95,
-      "p_value": 0.19165815320363783,
-      "n": 66,
-      "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=900; median_rho=-0.121227 (IQR [-0.266215, 0.199162], mean_rho=-0.051333); median_z=-0.121832, mean_z=-0.054537; sign_split neg=40, pos=26, zero=0 (nonzero=66/66, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260084). Power floor: n_nonzero_units=66; min_attainable_two_sided_p=2.71051e-20; p<0.05 attainable=yes. Tied max-HL dropped studies (1): ['Tu_2020_LA']; LOSO p-value range across all 67 drops: [0.08459, 0.1917]. BH-FDR q=0.233323 (rank 23/28)."
-    },
-    {
-      "name": "sec_9a_ft_matched_ecm_share_coord_agg",
-      "hypothesis": "FungalTraits-matched-only denominator sensitivity: pH vs ECM / ft_matched_reads (primary coordinate-aggregated design).",
-      "effect_size": -0.0811349574314078,
-      "effect_size_metric": "hodges_lehmann_fisher_z",
-      "ci_low": -0.16969982724068533,
-      "ci_high": 0.026593488559053066,
-      "ci_level": 0.95,
-      "p_value": 0.13696742407498003,
+      "p_value": 0.006364749843638725,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=900; median_rho=-0.107786 (IQR [-0.274507, 0.141838], mean_rho=-0.064379); median_z=-0.108207, mean_z=-0.073121; sign_split neg=42, pos=25, zero=0 (nonzero=67/67, clipped_at_1-1e-6=0); bootstrap 95% CI (5000 resamples, seed=20260093). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. In the primary log-ratio log((ECM+0.5)/(sap+0.5)), any total denominator cancels identically; this variant tests denominator sensitivity on ECM share. BH-FDR q=0.205912 (rank 18/28)."
+      "notes": "DL-weighted WLS meta-regression (weights=1/(v_i+tau2_DL), R2=0.2128, df=3): omnibus pH_method adjusted for modal_continent and study mean pH. CI undefined for omnibus test statistic; schema/stats.schema.json requires numeric ci_low/ci_high so point statistic is repeated. BH-FDR full_family q=0.0533833 (rank 3/38); within_family[strata_heterogeneity] q=0.0190942 (rank 3/9)."
     },
     {
-      "name": "sec_9b_ft_matched_sap_share_coord_agg",
-      "hypothesis": "FungalTraits-matched-only denominator sensitivity: pH vs saprotroph / ft_matched_reads (primary coordinate-aggregated design).",
-      "effect_size": 0.012335425092240558,
-      "effect_size_metric": "hodges_lehmann_fisher_z",
-      "ci_low": -0.081690113334952,
-      "ci_high": 0.10499480352359278,
+      "name": "sec_6d_metareg_kcl_vs_h2o_adj",
+      "hypothesis": "Confounding check: RE meta-regression KCl vs H2O Fisher-z contrast adjusted for continent and study mean pH.",
+      "effect_size": 0.3266925017341144,
+      "effect_size_metric": "metareg_delta_fisher_z_kcl_vs_h2o",
+      "ci_low": 0.11810203664564944,
+      "ci_high": 0.5352829668225794,
       "ci_level": 0.95,
-      "p_value": 0.8256401833413745,
+      "p_value": 0.0027061641288538925,
       "n": 67,
       "alternative": "two-sided",
-      "notes": "Two-sided Wilcoxon signed-rank on Fisher-z(Spearman rho) (method=exact) W=1103; median_rho=0.056533 (IQR [-0.241139, 0.228839], mean_rho=0.012300); median_z=0.056594, mean_z=0.106243; sign_split neg=28, pos=39, zero=0 (nonzero=67/67, clipped_at_1-1e-6=1); bootstrap 95% CI (5000 resamples, seed=20260094). Power floor: n_nonzero_units=67; min_attainable_two_sided_p=1.35525e-20; p<0.05 attainable=yes. In the primary log-ratio log((ECM+0.5)/(sap+0.5)), any total denominator cancels identically; this variant tests denominator sensitivity on saprotroph share. BH-FDR q=0.84375 (rank 27/28)."
+      "notes": "Adjusted KCl minus H2O contrast from DL-weighted meta-regression controlling for modal_continent and study mean pH (SE=0.104167, t=3.1362). Study mean pH term: beta=0.0154, p=0.7558. BH-FDR full_family q=0.0533833 (rank 1/38); within_family[strata_heterogeneity] q=0.0190942 (rank 1/9)."
     }
   ],
   "diagnostics": [
     {
-      "name": "pre_specified_design",
+      "name": "declared_design_and_screening_disclosure",
       "passed": true,
-      "detail": "Pre-specified design (frozen prior to outcome evaluation; random_seed=20260003): GlobalFungi v6 (commit fca9c87d) combined ITS1+ITS2 genus long table; unmanipulated (manipulated==NO) forest soil/topsoil; >=1000 genus-assigned reads (excluding all_other_fungal_sequences and 3 conflicting homonyms); FungalTraits_1.2 (cp1252) ECM=primary_lifestyle=='ectomycorrhizal' (327 genera), saprotrophs=all primary_lifestyle ending in '_saprotroph' (7 lifestyles, 4775 genera); outcome=log((ECM+0.5)/(sap+0.5)); predictor=GitHub metadata pH; study inclusion n>=10 and pH range>=1.5; primary coordinate rule: aggregate to unique exact (lat,lon) (sum reads, mean pH) within study and keep studies with >=5 distinct coords; primary test: per-study Spearman rho -> Fisher-z (clipped at 1-1e-6) -> two-sided exact/permutation Wilcoxon signed-rank vs 0 with Hodges-Lehmann estimate and 5000-resample bootstrap 95% CI; BH-FDR across full test family.",
+      "detail": "Design declared in analysis script (random_seed=20260003, two-sided primary test): GlobalFungi v6 (commit fca9c87d) combined ITS1+ITS2 genus long table; unmanipulated (manipulated==NO) forest soil/topsoil; >=1000 genus-assigned reads; FungalTraits_1.2 (cp1252) ECM=primary_lifestyle=='ectomycorrhizal' (327 genera), saprotrophs=all primary_lifestyle ending in '_saprotroph' (7 lifestyles, 4775 genera); outcome=log((ECM+0.5)/(sap+0.5)); predictor=GitHub metadata pH; study inclusion n>=10 and sample-level pH range>=1.5; primary coordinate rule: aggregate to unique exact (lat,lon) (sum reads, mean pH) within study and keep studies with >=5 distinct coords; primary test: per-study Spearman rho -> Fisher-z (clipped at 1-1e-6) -> two-sided exact/permutation Wilcoxon signed-rank vs 0 with Hodges-Lehmann estimate and 5000-resample bootstrap 95% CI; BH-FDR reported across full family and within 4 coherent sub-families. CANDIDATES.md not present at --candidates-md path; no external pre-registration artifact exists.",
       "value": 20260003
     },
     {
       "name": "cohort_cascade_reconciliation",
-      "passed": true,
-      "detail": "Sample-level cohort (n>=10, pH range>=1.5, >=1,000 genus-assigned reads): 80 studies, 11287 samples (exact match to CANDIDATES.md 80 / 11,287). Primary coordinate rule (>=5 distinct exact coords): 67 studies, 10237 samples (exact match to 67 / 10,237). Studies with <5 coords: 13 studies, 1050 samples (Angst_2024_CAR, Bhople_2022_ZA, Fischer_2023_BLL, Frey_2021_QQ, Kerfahi_2016_19C8, Kluting_2019_AAH, Marin_2017_23B5, Packard_2023_BCA, Rzehak_2024_BUD, Saltonstall_2025_CPS, Siles_2017_6F2C, Veen_2021_PQ, Wang_2021_RZ). Zero-ECM samples: 305/11287 (2.70%) in 80-study cohort, 270/10237 (2.64%) in 67-study primary cohort; zero-saprotroph samples: 0.",
+      "passed": false,
+      "detail": "80-study cohort: 80 studies, 11287 samples; primary >=5-coord cohort: 67 studies, 10237 samples; <5-coord studies: 13 studies, 1050 samples. Zero-ECM samples: 305/11287 (2.70%) in 80-study, 270/10237 (2.64%) in 67-study; zero-saprotroph: 0. Automated check vs /data/nodes/hyphae-2026-0003/CANDIDATES.md: matched=False.",
       "value": 67
+    },
+    {
+      "name": "missing_ph_selection_bias",
+      "passed": true,
+      "detail": "Selection limitation: 16919/36223 (46.71%) unmanipulated forest soil/topsoil samples with valid coordinates were excluded for missing study-measured pH (19304 retained across 230 studies).",
+      "value": 16919
+    },
+    {
+      "name": "within_study_mixing_audit",
+      "passed": true,
+      "detail": "Within-study mixing in 67-study primary cohort (studies with >1 level): {'sample_type': 0, 'barcoding_region': 0, 'sequencing_platform': 0, 'PCR_primers': 0} (sample_type: 63 pure soil, 4 pure topsoil). In 80-study cohort: {'sample_type': 0, 'barcoding_region': 0, 'sequencing_platform': 0, 'PCR_primers': 0}. Host/depth metadata coverage in 67-study cohort: dominant_plant_species non-empty=5330/10237 (52.1%), sample_depth non-empty=9308/10237 (90.9%). Across studies, markers/platforms are pooled: markers={'ITS1': 1908, 'ITS2': 5196, 'ITSboth': 3133}, platforms={'454Roche': 1366, 'Illumina': 5990, 'IonTorrent': 154, 'PacBio': 2727}.",
+      "value": 0
+    },
+    {
+      "name": "ph_range_and_plausibility_screen",
+      "passed": false,
+      "detail": "Coordinate-aggregated pH range <1.5 in 9/67 studies (min coord range=0.646, median=2.330): ['He_2024_BSH', 'Likulunga_2021_UN', 'MerinoMartin_2022_b647', 'Nakayama_2019_3780', 'Nelson_2022_ALV', 'Samonil_2020_GB', 'UOBC_2016_5CA6', 'Yang_2020_addH', 'Zeng_2024_CHK']. Extreme pH in 67-study cohort (overall [2.09, 10.15]): pH<3.0 in 249 samples across 11 studies (min=2.09); pH>9.0 in 14 samples across 3 studies ({'Egidi_AD_2019': 'n=1,max=9.21', 'He_2024_BSH': 'n=12,max=9.44', 'Odriozola_2024_BPV': 'n=1,max=10.15'}). passed=False flags that sensitivity tests sec_3_ph_coord_range_ge15 and sec_3_ph_plausible_3_to_9 are required.",
+      "value": 263
+    },
+    {
+      "name": "taxonomic_remap_s1_s2_summary",
+      "passed": true,
+      "detail": "Status=verified_by_literature_and_data (MORTIERELLACEAE_SENSITIVITY.md (Hyphae Literature & Data, 2026-12-29); file=nodes/hyphae-2026-0003/data/input/taxonomic_remap_scenarios.json, sha256=fd98cac2a994736f26d58b3925f7f222d4d4da9b3c57de2383a2964753a211b9). Verified FT1.2 reference lifestyles: {'Mortierella': 'soil_saprotroph', 'Penicillium': 'unspecified_saprotroph', 'Inocybe': 'ectomycorrhizal', 'Cortinarius': 'ectomycorrhizal'} (Penicillago included in S2=True; excluded=['Keithomyces', 'Marquandomyces']). S1 (67-study): sap +5983143 reads (+7.9749%, median +3.2842%) across 9039 samples, median shift=-0.032291 [80-study: +6274300 reads, 9976 samples]; S2 (67-study): sap +6194383 reads (+8.2565%), ECM +843847 reads (+1.2138%) across 9231 samples, median shift=-0.025398 [80-study: sap +6731266, ECM +1041894].",
+      "value": 5983143
+    },
+    {
+      "name": "ph_method_confounding_check",
+      "passed": true,
+      "detail": "Cross-tab of pH_method x continent/cluster/mean_pH (67-study): CaCl2(n=8, mean_pH=4.59, multi001=6, Australia=2; Europe=5; South America=1); H2O(n=34, mean_pH=5.31, multi001=9, Africa=1; Asia=11; Australia=2; Europe=18; North America=2); KCl(n=13, mean_pH=4.64, multi001=9, Africa=1; Asia=4; Europe=7; South America=1); NA(n=12, mean_pH=5.44, multi001=5, Asia=1; Europe=2; North America=5; South America=4).",
+      "value": 4
+    },
+    {
+      "name": "primary_precision_and_mde",
+      "passed": true,
+      "detail": "Primary test (n=67): HL_z=-0.084717, 95% CI=[-0.170823, 0.029915], CI half-width=0.1004 (Fisher-z), sd_z=0.3865; 80%-power two-sided Wilcoxon MDE (Pitman ARE=3/pi) = |z|>=0.1354 (|rho|>=0.1345).",
+      "value": 0.134546
+    },
+    {
+      "name": "loso_sensitivity_summary",
+      "passed": true,
+      "detail": "Leave-one-study-out across all 67 primary studies (excluded from formal BH-FDR family): HL_z range=[-0.092241, -0.072554], exact two-sided p range=[0.08459, 0.1917]; tied min-HL drops (3): ['Boeraeve_2019_1AJ', 'Netherway_2024_BUB', 'Saona_2025_CPM']; tied max-HL drops (1): ['Tu_2020_LA'].",
+      "value": 0.084586
+    },
+    {
+      "name": "lmm_convergence_and_warnings",
+      "passed": true,
+      "detail": "All LMMs converged=True; total unique warnings=0; per-model warnings={'unadj_67': [], 'chelsa_adj_67': [], 'nonlinear_67': [], 'cluster_001_nested_paper_centered': [], 'ph_method_interaction': []}. All LMM p-values are nominal given residual excess kurtosis ~2.1.",
+      "value": 0
+    },
+    {
+      "name": "min_attainable_p_and_small_study_flags",
+      "passed": true,
+      "detail": "Evaluated minimum attainable two-sided exact p across 23 Wilcoxon tests. Tests with p<0.05 unattainable (uninformative): 0 ([]). Tests including <5-coord studies: ['sec_1_sample_level_all_80_studies'] (13 studies).",
+      "value": 0
+    },
+    {
+      "name": "effective_independent_units_coord_clustering",
+      "passed": true,
+      "detail": "Primary 67 studies -> exact clusters: 60 effective units (3 multi-paper, max=6); 0.01-deg (~1 km) clusters: 44 effective units (6 multi-paper, max=16; 3 multi-paper clusters mix pH methods).",
+      "value": 44
     },
     {
       "name": "raw_input_sha256s",
       "passed": true,
-      "detail": "Raw input file checksums: GlobalFungi_6_sample_metadata.txt.gz: sha256=d067568c50964973ae60d7de4965535aa29b213aef55d5e0429733ef72f9d3e5 (16326809 bytes); GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz: sha256=d485d4a4338407b24635c777d485913d94433803e85a867230ad0c5ad38a365a (57767935 bytes); FungalTraits_1.2.csv: sha256=d92d3be5785ee746b7cf639280fabf6fdee034d84ea74c5a3fa232555fc66d99 (2112352 bytes); CHELSA_bio1_1981-2010_V.2.1.tif: sha256=f584314e12be7cd63d0e2292f4655173030e3e547ce36a2a97ecbdabc4f87a53 (115490323 bytes); CHELSA_bio12_1981-2010_V.2.1.tif: sha256=070c2309ead1ae703652e87f1ca51ba390c9ddfd9a236944528ae8b1c53a4e9a (655151886 bytes). Abundance scan skipped 6 header lines (1 initial + 5 repeated).",
+      "detail": "Raw input checksums: GlobalFungi_6_sample_metadata.txt.gz: sha256=d067568c50964973ae60d7de4965535aa29b213aef55d5e0429733ef72f9d3e5 (16326809 B); GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz: sha256=d485d4a4338407b24635c777d485913d94433803e85a867230ad0c5ad38a365a (57767935 B); FungalTraits_1.2.csv: sha256=d92d3be5785ee746b7cf639280fabf6fdee034d84ea74c5a3fa232555fc66d99 (2112352 B); CHELSA_bio1_1981-2010_V.2.1.tif: sha256=f584314e12be7cd63d0e2292f4655173030e3e547ce36a2a97ecbdabc4f87a53 (115490323 B); CHELSA_bio12_1981-2010_V.2.1.tif: sha256=070c2309ead1ae703652e87f1ca51ba390c9ddfd9a236944528ae8b1c53a4e9a (655151886 B). Abundance scan skipped 6 header lines (1 initial + 5 repeated).",
       "value": 5
     },
     {
       "name": "saprotroph_lifestyles",
       "passed": true,
-      "detail": "All 7 FungalTraits primary_lifestyle values ending in '_saprotroph' (4775 total FT genera; ECM=327 genera): dung_saprotroph (116 FT genera, 1347492 reads = 1.796%); litter_saprotroph (1226 FT genera, 7898856 reads = 10.528%); nectar/tap_saprotroph (74 FT genera, 429251 reads = 0.572%); pollen_saprotroph (47 FT genera, 67852 reads = 0.090%); soil_saprotroph (612 FT genera, 45597191 reads = 60.776%); unspecified_saprotroph (592 FT genera, 13018455 reads = 17.352%); wood_saprotroph (2108 FT genera, 6665557 reads = 8.884%).",
+      "detail": "7 '_saprotroph' lifestyles (4775 FT genera; ECM=327): dung_saprotroph (116 gen, 1.796%); litter_saprotroph (1226 gen, 10.528%); nectar/tap_saprotroph (74 gen, 0.572%); pollen_saprotroph (47 gen, 0.090%); soil_saprotroph (612 gen, 60.776%); unspecified_saprotroph (592 gen, 17.352%); wood_saprotroph (2108 gen, 8.884%). Non-soil saprotrophs (nectar/tap + pollen) = 0.663% of sap reads.",
       "value": 7
     },
     {
       "name": "fungaltraits_match_and_incertae_sedis",
       "passed": true,
-      "detail": "Primary 67-study cohort: genus match rate=3294/4190 (78.62%), read match rate=73.65% (unmatched=26.35%). Incertae sedis placeholders: 640 labels, 50041196 reads (22.88% of genus-assigned reads; 80-study cohort: 22.75%). Top unmatched genera (67-study): Helotiales gen Incertae sedis=5449924 (2.49%); Podila=4400792 (2.01%); Ascomycota gen Incertae sedis=3954017 (1.81%); Hyaloscyphaceae gen Incertae sedis=3872135 (1.77%); Fungi gen Incertae sedis=3139730 (1.44%); Hypocreales gen Incertae sedis=3052876 (1.40%); Saccharomycetales gen Incertae sedis=2821466 (1.29%); Agaricomycetes gen Incertae sedis=1706109 (0.78%); Leotiomycetes gen Incertae sedis=1592101 (0.73%); Linnemannia=1515123 (0.69%).",
+      "detail": "67-study: genus match=3294/4190 (78.62%), read match=73.65%; Incertae sedis=640 labels, 22.88% of genus-assigned reads.",
       "value": 0.22884
-    },
-    {
-      "name": "ph_parsing_and_methods",
-      "passed": true,
-      "detail": "GitHub metadata pH field: 0 non-numeric values dropped out of 19304 non-null entries. pH range in 80-study cohort: [2.09, 10.15]; in 67-study primary cohort: [2.09, 10.15]. Studies with mixed pH_method in 67-study cohort: 0. pH_method study counts (67-study): {'CaCl2': 8, 'H2O': 34, 'KCl': 13, 'NA': 12}; sample counts (67-study): {'CaCl2': 875, 'H2O': 4053, 'KCl': 3089, 'NA': 2220}; study counts (80-study): {'CaCl2': 11, 'H2O': 41, 'KCl': 14, 'NA': 14}.",
-      "value": 0
     },
     {
       "name": "continent_counts",
       "passed": true,
-      "detail": "Rule: modal continent per study (ties broken alphabetically). 67-study primary cohort studies: {'Africa': 2, 'Asia': 16, 'Australia': 4, 'Europe': 32, 'North America': 7, 'South America': 6}; samples: {'Africa': 398, 'Asia': 1665, 'Australia': 700, 'Europe': 5101, 'North America': 2003, 'South America': 370}. 80-study cohort studies: {'Africa': 2, 'Asia': 18, 'Australia': 4, 'Europe': 39, 'North America': 10, 'South America': 7}.",
+      "detail": "Modal continent per study (alphabetical tie-break), 67-study: {'Africa': 2, 'Asia': 16, 'Australia': 4, 'Europe': 32, 'North America': 7, 'South America': 6} (Europe-heavy: 47.8% of studies).",
       "value": 6
     },
     {
       "name": "sampling_year_span",
       "passed": true,
-      "detail": "Computed across both year_of_sampling_from and year_of_sampling_to (excluding missing=-1): 67-study primary cohort 2003-2025 (10237/10237 samples, 67/67 studies); 80-study cohort 2003-2025 (11287/11287 samples, 80/80 studies).",
+      "detail": "67-study sampling years (from + to): 2003-2025 (10237/10237 samples).",
       "value": "2003-2025"
-    },
-    {
-      "name": "effective_independent_units_coord_clustering",
-      "passed": true,
-      "detail": "Primary 67 studies -> exact coordinate connected-component clusters: 60 effective units (3 multi-paper clusters, max=6 papers, 221 shared exact coords); 0.01-degree (~1 km) connected-component clusters: 44 effective units (6 multi-paper clusters, max=16 papers, 291 shared 0.01-deg cells).",
-      "value": 44
-    },
-    {
-      "name": "power_floors_and_small_study_flags",
-      "passed": true,
-      "detail": "Evaluated exact/permutation Wilcoxon power floors across 20 signed-rank tests. Tests with p<0.05 unattainable (uninformative): 0 ([]). Tests including <5-coord studies: ['sec_1_sample_level_all_80_studies'] (13 studies with 1-4 coords). pH-method levels with <3 studies: [].",
-      "value": 0
     },
     {
       "name": "overlap_with_nodes_0001_and_0002",
       "passed": true,
-      "detail": "Descriptive overlap only (not a test). cohort_80: samples(0001=1333, 0002=2036, union=2651/11287=23.5%); studies(0001=8, 0002=11, union=15); exact_coords(0001=1613, 0002=1916, union=2388); primary_67: samples(0001=1318, 0002=2019, union=2619/10237=25.6%); studies(0001=7, 0002=10, union=13); exact_coords(0001=1610, 0002=1915, union=2384).",
+      "detail": "Descriptive overlap only (0001_present=True, 0002_present=True). cohort_80: samples(0001=1333, 0002=2036, union=2651/11287=23.5%); primary_67: samples(0001=1318, 0002=2019, union=2619/10237=25.6%).",
       "value": 2619
-    },
-    {
-      "name": "chelsa_climate_coverage",
-      "passed": true,
-      "detail": "Primary 67-study cohort: CHELSA bio1 non-missing=10237/10237, CHELSA bio12 non-missing=10233/10237 (dropped 4 samples in CHELSA-adjusted LMM).",
-      "value": 10233
     },
     {
       "name": "bh_fdr_family_summary",
       "passed": true,
-      "detail": "BH-FDR applied across all 28 tests in stats.json: 0/28 pass q<0.05. Significant tests: [].",
+      "detail": "Dual BH-FDR across 38 tests (LOSO extremes excluded from formal family): full-family q<0.05 = 0/38 ([]); within-family q<0.05 = 9/38 (['sec_2a_lmm_between_ph_unadj', 'sec_2b_lmm_between_ph_chelsa_adj', 'sec_6a_lmm_quad_ph_within2', 'sec_5e_lmm_001_clusters_within_ph', 'sec_7_ph_method_h2o', 'sec_7_ph_method_kruskal', 'sec_7_ph_method_anova', 'sec_6c_metareg_ph_method_adj', 'sec_6d_metareg_kcl_vs_h2o_adj']); by family: [components: 0/4 q_fam<0.05; lmm: 4/7 q_fam<0.05; primary_robustness: 0/18 q_fam<0.05; strata_heterogeneity: 5/9 q_fam<0.05].",
       "value": 0
     },
     {

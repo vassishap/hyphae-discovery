@@ -1,0 +1,5 @@
+pH_method,n_studies,mean_study_ph,sd_study_ph,n_in_multi_001_cluster,n_europe,n_asia,n_other_continents,continent_breakdown
+CaCl2,8,4.587150147603598,0.9049908468470964,6,5,0,3,Australia=2; Europe=5; South America=1
+H2O,34,5.3080106434325245,1.0776640394713122,9,18,11,5,Africa=1; Asia=11; Australia=2; Europe=18; North America=2
+KCl,13,4.641061554455909,0.7611824921227643,9,7,4,2,Africa=1; Asia=4; Europe=7; South America=1
+NA,12,5.438166146468049,0.6529383324762772,5,2,1,9,Asia=1; Europe=2; North America=5; South America=4

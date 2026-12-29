@@ -1,0 +1,45 @@
+{
+  "rubric_version": "v1",
+  "reviewer_model": "claude-opus-5-6",
+  "criteria": {
+    "hypothesis_grounding": {
+      "rating": "minor",
+      "evidence": "The hypothesis in node.json is specific and falsifiable. It names the cohort rules (n>=10, pH range >=1.5, >=5 exact coordinates), the outcome log((ECM+0.5)/(sap+0.5)), the test (two-sided exact Wilcoxon on Fisher-z) and an expected negative direction. Two weaknesses remain. (1) No cited source motivates the negative direction. Tedersoo 2014 and Rousk 2010 concern overall richness/composition and arable bacterial/fungal responses, not the ECM:saprotroph balance, and the claim that this 'has not been tested' is uncited. (2) 'Pre-specified' and 'frozen' cannot be verified. The pre_specified_design diagnostic is a string with passed=True, written by the same script that computes the results. The script also cites CANDIDATES.md for the cohort counts and the 305 zero-ECM samples, so some cohort and outcome-component data were seen before this script was finalised.",
+      "required_fix": "Add a one-sentence rationale or citation for the expected negative direction. Either point to a timestamped record that predates outcome evaluation or soften 'pre-specified (frozen)' to 'declared in the analysis script', and disclose what was inspected during candidate screening."
+    },
+    "data_scope_validity": {
+      "rating": "minor",
+      "evidence": "The datasets suit the question. The cascade is fully reported (121,054 -> 10,237 samples; 1,016 -> 67 studies) and the continent and pH-method counts sum to 10,237 samples and 67 studies. Remaining gaps: (1) Study-measured pH spans 2.09-10.15 with no plausibility check, and the >=1.5 range rule uses sample-level max minus min, so one outlier can qualify a study. The range is not re-checked after pH is averaged to coordinates. (2) Podila (4,400,792 reads) and Linnemannia (1,515,123 reads) are among the top unmatched genera. These are segregates of Mortierella sensu lato, so they are probably saprotrophs missed through outdated FungalTraits names. Together they equal about 7.9% of the 75.0M reads classed as saprotroph, and the omission is not named as a limitation or tested. (3) Soil horizon and sampling depth are not considered, although samples from different layers at one coordinate would be summed and their pH averaged. (4) Within-study mixing of marker, primer or platform is not checked.",
+      "required_fix": "Report the coordinate-level pH range per study and a sensitivity test that applies the >=1.5 rule after aggregation and screens implausible pH. Rerun the primary test with Podila, Linnemannia and other Mortierella segregates mapped to the saprotroph guild. State soil horizon/depth and within-study marker or primer mixing as limitations."
+    },
+    "methods_stats_rigor": {
+      "rating": "minor",
+      "evidence": "The core design is sound. The study is the unit of inference, samples are aggregated to coordinates, the signed-rank test is exact, and effect sizes with CIs are reported. Component shares, rarefaction, read thresholds, deduplication and leave-one-study-out are all tested. Weaknesses that do not overturn 'inconclusive': (1) The signed-rank/HL analysis weights a 5-coordinate study the same as a very large one, with no precision-weighted random-effects meta-analysis. (2) Between-study heterogeneity is large but not interpreted: tau2_slope=0.608 implies a slope SD of about 0.78 per pH unit against a mean of -0.213. (3) In sec_5b, sec_5d and sec_5e, aggregate_to_coords(group_col=cluster) and cluster-mean centring pool up to 16 papers into one correlation or slope. This mixes between-study differences into a supposedly within-study effect and may partly explain the stronger -0.137 and -0.339 estimates, given the between-study slope of -0.709. (4) The 28-test BH family mixes the primary test, near-duplicate sensitivities, two LOSO extremes and three overlapping heterogeneity tests, so q-values depend heavily on family choice. For example, H2O p=0.00487 would give q of about 0.019 within the four strata alone. (5) The 'power floors' are minimum attainable p-values, not power.",
+      "required_fix": "Add a random-effects meta-analysis of Fisher-z with tau2, I2 and a prediction interval. Replace or supplement the merged-cluster tests with one that keeps correlations within study and then combines or resamples them by cluster, and state that the current versions include between-study contrast. Report FDR by coherent family alongside the 28-test version. Rename 'power floors' and give a minimum detectable effect."
+    },
+    "reproducibility_consistency": {
+      "rating": "minor",
+      "evidence": "Numbers agree across the abstract, discussion and stats.json: primary HL -0.0847, CI [-0.1708, +0.0299], p=0.13697, q=0.2059, 41 negative/26 positive; minimum q=0.0787; LOSO p 0.0846-0.192. Normal approximations from the reported W and n are consistent with the exact p-values I checked (primary W=900, n=67; H2O W=136, n=34; 0.01-degree clusters W=295, n=44). Seeds, dataset commit, raw-file SHA-256s, runtime tag and package versions are declared. Minor defects: every diagnostic has a hard-coded passed=True, and 'exact match to CANDIDATES.md 80 / 11,287' and '67 / 10,237' are literal text with no comparison, despite the code comment 'zero hard-coding'. jsonschema is imported but missing from packages_used. MixedLM warnings are suppressed. The parquet and CSV contents were not in the bundle, so per-study values could not be checked directly.",
+      "required_fix": "Compute the 'passed' flags and the CANDIDATES.md reconciliation with real assertions, add jsonschema to packages_used, and record any MixedLM warnings in the stats notes."
+    },
+    "claim_calibration": {
+      "rating": "pass",
+      "evidence": "The verdict 'inconclusive' matches a primary p of 0.137 with a CI of [-0.171, +0.030]. The Node says no equivalence test was run, that a modest negative association is not excluded, and that the null result is not evidence of no association. Nominal results are disclosed with p, CI and FDR status, including the unadjusted LMM at p=0.0503 described as just above 0.05. The H2O/KCl sign split is called hypothesis-generating, and no causal claim is made. One wording point: the abstract says the duplicate-coordinate checks 'do not change the null primary conclusion', although the 0.01-degree merged test has p=0.0188. That nominal result is disclosed earlier in the same abstract.",
+      "required_fix": null
+    },
+    "context_limitations": {
+      "rating": "minor",
+      "evidence": "Prior work is described cautiously and marked not comparable where appropriate. Sample overlap with hyphae-2026-0001 and hyphae-2026-0002 is quantified (2,619 samples, 25.6%). Limitations cover unharmonised pH methods, 22.88% Incertae sedis reads, the pseudocount, missing host data, between-study confounding and the lack of an equivalence test. Not stated: soil horizon/depth confounding, the large variation in study slopes, the between-study contrast inside the merged-cluster tests, and the pooling of ECM-dominated forests with forests where ECM hosts may be scarce.",
+      "required_fix": "Add these four caveats to the limitations, and say explicitly that a near-zero average may hide real associations of opposite sign in different forest types."
+    }
+  },
+  "falsification_check": {
+    "alternative_explanation": "The weak average may come from cancellation of real, opposite-signed within-study associations rather than a weak pH relationship. Study slopes vary widely (tau2_slope=0.608, SD about 0.78 versus a mean of -0.213) and 26 of 67 correlations are positive. Host type (ECM- versus AM-dominated stands) and soil horizon could each drive both pH and the ECM:saprotroph ratio in different directions across studies. A random-effects meta-regression on forest type or biome and soil layer, with a prediction interval, would test this. The Node examines heterogeneity only by pH method and acknowledges missing host data, but does not test forest type or mention horizon.",
+    "addressed_by_node": false
+  },
+  "evidence_strength": "solid",
+  "verdict": "accept",
+  "escalate_to_human": false,
+  "escalation_reason": null,
+  "summary": "This is a competently executed and honestly calibrated inconclusive result: the study-level primary test matches the code and reported statistics, nominal findings are disclosed, and absence of an association is not claimed. The merged-cluster tests mix in between-study contrast, the 28-test FDR family is poorly structured, slope heterogeneity is under-reported, and some Mortierella-segregate reads are probably missing from the saprotroph guild. These need clarification or added sensitivity tests, but none undermines the narrow 'inconclusive' verdict."
+}

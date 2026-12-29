@@ -1,0 +1,339 @@
+{
+  "table": "paired_forest_cropland_samples.parquet",
+  "row_count": 7879,
+  "columns": [
+    {
+      "name": "sample_ID",
+      "type": "str",
+      "units": "id",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "paper_ID",
+      "type": "str",
+      "units": "id",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "paper_year",
+      "type": "Int64",
+      "units": "year",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "paper_doi",
+      "type": "str",
+      "units": "doi",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "continent",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "country",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "latitude",
+      "type": "float64",
+      "units": "degrees_north",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "longitude",
+      "type": "float64",
+      "units": "degrees_east",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "coord_cluster_id",
+      "type": "str",
+      "units": "id",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "sample_type",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "environment_type",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "barcoding_region",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "sequencing_platform",
+      "type": "str",
+      "units": "category",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "genus_assigned_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "other_fungal_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "total_fungal_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_primary_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_broad_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "genus_assigned_non_ecm_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "saprotroph_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "fusarium_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "alternaria_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "gibellulopsis_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "dactylonectria_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ilyonectria_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "caudospora_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "campanulospora_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "paranectriella_reads",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "n_genera_detected",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "n_pp_primary_genera",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "n_pp_broad_genera",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rarefied_genus_richness_1000",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rarefied_pp_primary_richness_1000",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rarefied_pp_primary_share_1000",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_primary_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_broad_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_primary_share_all_fungal",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_primary_plus_caudospora_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_primary_non_ecm_share",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_to_saprotroph_log_ratio",
+      "type": "float64",
+      "units": "log_ratio",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "pp_primary_genus_prop",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "gf_ph",
+      "type": "float64",
+      "units": "pH",
+      "missing_count": 5711,
+      "missing_fraction": 0.724838
+    },
+    {
+      "name": "chelsa_bio1_c",
+      "type": "float64",
+      "units": "degC",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "chelsa_bio12_mm",
+      "type": "float64",
+      "units": "mm/yr",
+      "missing_count": 12,
+      "missing_fraction": 0.001523
+    },
+    {
+      "name": "soilgrids_ph_0_5cm",
+      "type": "float64",
+      "units": "pH",
+      "missing_count": 361,
+      "missing_fraction": 0.045818
+    }
+  ],
+  "companion_tables": [
+    {
+      "file": "paired_pathogen_genera.parquet",
+      "row_count": 585
+    },
+    {
+      "file": "cohort_filtering_summary.parquet",
+      "row_count": 13
+    }
+  ],
+  "source_note": "Generated by scripts/process/build_platinum_input.py from GlobalFungi 6 (GlobalFungi_6_sample_metadata.txt.gz + GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz), official FungalTraits_1.2.csv (CP1252, sha256=d92d3be5785ee746b7cf639280fabf6fdee034d84ea74c5a3fa232555fc66d99, NFKD ASCII folding for 13 diacritic genera; ECM primary_lifestyle=='ectomycorrhizal' [327 genera]; saprotroph primary_lifestyle in ['dung_saprotroph', 'litter_saprotroph', 'nectar/tap_saprotroph', 'pollen_saprotroph', 'soil_saprotroph', 'unspecified_saprotroph', 'wood_saprotroph'] [4775 genera]), CHELSA v2.1 (bio1, bio12 1981-2010 COGs), SoilGrids v2.0 (phh2o_0-5cm_mean.vrt), and deterministic hypergeometric rarefaction to 1000 reads (seed=20260001; rarefied_pp_primary_share_1000 = rarefied primary plant_pathogen reads / 1000 from the same draw as rarefied_pp_primary_richness_1000; samples with < 1000 genus-assigned reads are NaN in all rarefied columns: 0 such samples)."
+}

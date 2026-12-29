@@ -290,6 +290,69 @@
       "missing_fraction": 0.0
     },
     {
+      "name": "incertae_sedis_reads_its1",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "incertae_sedis_reads_its2",
+      "type": "int64",
+      "units": "reads",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "incertae_sedis_share_its1",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "incertae_sedis_share_its2",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "all_genus_richness_excl_incertae_its1",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "all_genus_richness_excl_incertae_its2",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_primary_genus_prop_excl_incertae_its1",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "ecm_primary_genus_prop_excl_incertae_its2",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "diff_ecm_primary_genus_prop_excl_incertae",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
       "name": "ecm_primary_reads_its1",
       "type": "int64",
       "units": "reads",
@@ -547,11 +610,32 @@
       "units": "proportion",
       "missing_count": 0,
       "missing_fraction": 0.0
+    },
+    {
+      "name": "rarefied_all_genus_richness_1000_excl_incertae_its1",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "rarefied_all_genus_richness_1000_excl_incertae_its2",
+      "type": "int64",
+      "units": "genera",
+      "missing_count": 0,
+      "missing_fraction": 0.0
+    },
+    {
+      "name": "diff_rarefied_ecm_primary_genus_prop_1000_excl_incertae",
+      "type": "float64",
+      "units": "proportion",
+      "missing_count": 0,
+      "missing_fraction": 0.0
     }
   ],
   "studies": 25,
-  "bytes": 1933755,
-  "sha256": "3be207c0e2c38ff93d544608347fb2152c3ea9e5cb943423de7d1208751e3007",
+  "bytes": 2266401,
+  "sha256": "ee6a686083c9e40a75fd4a395ef4a3e5b807b84d40d0d6cd4663a5ee0cb5b34f",
   "companion_tables": [
     {
       "file": "paired_ecm_genera.parquet",

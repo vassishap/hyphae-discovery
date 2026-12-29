@@ -45,6 +45,8 @@ RAREFACTION_DEPTH = 1000
 RAREFACTION_N_DRAWS = 10
 RANDOM_SEED = 20260002
 PSEUDO_GENUS = "all_other_fungal_sequences"
+# Placeholder labels (e.g. "Agaricostilbomycetes gen Incertae sedis") counted in genus-assigned reads
+INCERTAE_SEDIS_TOKEN = "incertae sedis"
 TOP_K_UNMATCHED = 10
 
 
@@ -445,6 +447,13 @@ def main() -> None:
 
     # Deterministic equal-depth hypergeometric rarefaction (10 draws; draw 0 = primary single-draw seed)
     rng_draws = [np.random.default_rng(RANDOM_SEED + k) for k in range(RAREFACTION_N_DRAWS)]
+    rng_replay = [np.random.default_rng(RANDOM_SEED + k) for k in range(RAREFACTION_N_DRAWS)]
+
+    def rarefy_all_richness_excluding_incertae(counts_dict: dict[str, int], rng: np.random.Generator) -> int:
+        genera_sorted = sorted(counts_dict.keys())
+        arr = np.array([counts_dict[g] for g in genera_sorted], dtype=np.int64)
+        d0 = rng.multivariate_hypergeometric(arr, RAREFACTION_DEPTH)
+        return int(sum(1 for g, v in zip(genera_sorted, d0) if v > 0 and INCERTAE_SEDIS_TOKEN not in g.lower()))
 
     rows: list[dict[str, Any]] = []
     genus_long_rows: list[dict[str, Any]] = []
@@ -487,6 +496,12 @@ def main() -> None:
 
         all_rich1 = len(c1)
         all_rich2 = len(c2)
+        inc1 = {g: v for g, v in c1.items() if INCERTAE_SEDIS_TOKEN in g.lower()}
+        inc2 = {g: v for g, v in c2.items() if INCERTAE_SEDIS_TOKEN in g.lower()}
+        inc_reads1 = int(sum(inc1.values()))
+        inc_reads2 = int(sum(inc2.values()))
+        all_rich_noinc1 = all_rich1 - len(inc1)
+        all_rich_noinc2 = all_rich2 - len(inc2)
         ecm_pri_rich1 = sum(1 for g in c1 if g in ecm_pri)
         ecm_pri_rich2 = sum(1 for g in c2 if g in ecm_pri)
         ecm_alt_rich1 = sum(1 for g in c1 if g in ecm_alt)
@@ -514,6 +529,9 @@ def main() -> None:
 
         r_pri1, r_alt1, r_pri_rich1, r_all_rich1, r10_s1 = rarefy_sample_multi(c1)
         r_pri2, r_alt2, r_pri_rich2, r_all_rich2, r10_s2 = rarefy_sample_multi(c2)
+        # Replay draw 0 from an identically seeded generator so the primary RNG stream is untouched
+        r_all_rich_noinc1 = rarefy_all_richness_excluding_incertae(c1, rng_replay[0])
+        r_all_rich_noinc2 = rarefy_all_richness_excluding_incertae(c2, rng_replay[0])
 
         s_pri1 = ecm_pri_r1 / g1
         s_pri2 = ecm_pri_r2 / g2
@@ -526,6 +544,10 @@ def main() -> None:
 
         gp_pri1 = ecm_pri_rich1 / all_rich1
         gp_pri2 = ecm_pri_rich2 / all_rich2
+        gp_noinc1 = ecm_pri_rich1 / all_rich_noinc1
+        gp_noinc2 = ecm_pri_rich2 / all_rich_noinc2
+        rgp_noinc1 = r_pri_rich1 / r_all_rich_noinc1
+        rgp_noinc2 = r_pri_rich2 / r_all_rich_noinc2
         rgp_pri1 = r_pri_rich1 / r_all_rich1
         rgp_pri2 = r_pri_rich2 / r_all_rich2
 
@@ -587,6 +609,15 @@ def main() -> None:
                 "diff_ecm_share_of_ft_matched": float(s_ft2 - s_ft1),
                 "all_genus_richness_its1": int(all_rich1),
                 "all_genus_richness_its2": int(all_rich2),
+                "incertae_sedis_reads_its1": inc_reads1,
+                "incertae_sedis_reads_its2": inc_reads2,
+                "incertae_sedis_share_its1": float(inc_reads1 / g1),
+                "incertae_sedis_share_its2": float(inc_reads2 / g2),
+                "all_genus_richness_excl_incertae_its1": int(all_rich_noinc1),
+                "all_genus_richness_excl_incertae_its2": int(all_rich_noinc2),
+                "ecm_primary_genus_prop_excl_incertae_its1": float(gp_noinc1),
+                "ecm_primary_genus_prop_excl_incertae_its2": float(gp_noinc2),
+                "diff_ecm_primary_genus_prop_excl_incertae": float(gp_noinc2 - gp_noinc1),
                 "ecm_primary_reads_its1": int(ecm_pri_r1),
                 "ecm_primary_reads_its2": int(ecm_pri_r2),
                 "ecm_primary_share_its1": float(s_pri1),
@@ -624,6 +655,9 @@ def main() -> None:
                 "rarefied_ecm_primary_genus_prop_1000_its1": float(rgp_pri1),
                 "rarefied_ecm_primary_genus_prop_1000_its2": float(rgp_pri2),
                 "diff_rarefied_ecm_primary_genus_prop_1000": float(rgp_pri2 - rgp_pri1),
+                "rarefied_all_genus_richness_1000_excl_incertae_its1": int(r_all_rich_noinc1),
+                "rarefied_all_genus_richness_1000_excl_incertae_its2": int(r_all_rich_noinc2),
+                "diff_rarefied_ecm_primary_genus_prop_1000_excl_incertae": float(rgp_noinc2 - rgp_noinc1),
             }
         )
 

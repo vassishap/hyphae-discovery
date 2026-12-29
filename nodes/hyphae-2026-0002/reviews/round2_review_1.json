@@ -1,0 +1,45 @@
+{
+  "rubric_version": "v1",
+  "reviewer_model": "claude-opus-5-6",
+  "criteria": {
+    "hypothesis_grounding": {
+      "rating": "pass",
+      "evidence": "The hypothesis is specific and falsifiable: the study-median within-sample ITS2 minus ITS1 difference in FungalTraits primary ECM share, across studies with n>=5. It follows from the stated knowledge gap and from the cited ITS1/ITS2 comparisons (Bazzicalupo 2013, Blaalid 2013). node.json states that ITSboth subregions come from one amplicon and cannot speak to studies amplifying ITS1 or ITS2 separately. The 'pre-specified' label cannot be verified from the bundle: analyze_ecm_markers.py is headed 'Round 1 revision' and no dated analysis plan is cited.",
+      "required_fix": null
+    },
+    "data_scope_validity": {
+      "rating": "minor",
+      "evidence": "The filter cascade is explicit and matches between node.json, stats.json and build_platinum_input.py (121,054 samples to 6,444 samples/25 studies). Attrition from 60 to 25 studies at >=1,000 reads is disclosed and tested at 200/500/2,000 reads. The remaining weakness is that the pooled contrast mixes measurement regimes. PacBio supplies 12 of 21 primary studies and 6,007 of 6,435 samples; there, long reads can yield both subregions from the same molecule, so near-zero contrasts are partly expected. In 454/Illumina ITS1F/ITS4 data, ITS1 and ITS2 may come from different reads or read ends with different quality loss. Bissett_AAAA_2016 fits this concern: median genus-assigned reads are 26,005 (ITS1) vs 2,395 (ITS2) and its contrast is +0.2825. The Node says sample, study and PCR are held constant but never says whether the two read sets derive from the same reads.",
+      "required_fix": "State, per platform or study, whether ITS1 and ITS2 counts derive from the same reads or from separate reads/read ends, or say that this is unknown. Add this as a limitation on interpreting the pooled near-zero pseudomedian."
+    },
+    "methods_stats_rigor": {
+      "rating": "major",
+      "evidence": "The study-level primary test is appropriate and avoids sample-level pseudoreplication; effect sizes, CIs and BH-FDR are reported. However, several exact Wilcoxon tests used as robustness evidence cannot reach p<0.05 whatever the data show, because zero contrasts are dropped. With 5 non-zero units the minimum two-sided exact p is 2/2^5 = 0.0625. This applies to check_b4_merged_001_clusters_wilcoxon_min5 (5/9 non-zero, p=0.3125) and to the 0.01-degree Cortinarius check (5/9 non-zero, p=0.1875). It also applies to the 454Roche stratum (3 non-zero, floor 0.25, observed 0.25) and the Illumina stratum (2 non-zero, floor 0.5, observed 0.5). The ITS1F/ITS4 stratum (5 positive, 0 negative, 4 zero; HL +0.0140, CI [0, 0.141]) and the Inocybe-only test both sit exactly at their floor of p=0.0625. The Cortinarius-exclusion effect is called 'not robust' to overlap, yet its HL estimate rises from +0.0014 (21 studies) to +0.0087 (14 exact clusters) and +0.0123 (9 clusters). That pattern indicates lost power, not attenuation. Separately, the 0.01-degree cluster LMM moderator models drop the study random intercept, so the q=1.74e-99 and 1.70e-108 results are pseudoreplicated; the 'artifact' explanation is plausible but was not checked by refitting with study nested in cluster.",
+      "required_fix": "Report the number of non-zero units and the minimum attainable p for every small-n Wilcoxon test, and label tests that cannot reach 0.05 as uninformative rather than null. Reword the Cortinarius result as 'estimate not attenuated, but underpowered after merging'. Refit the platform and primer cluster LMMs with a study-level random intercept nested in cluster, or remove them."
+    },
+    "reproducibility_consistency": {
+      "rating": "minor",
+      "evidence": "Seeds, dataset commit, SHA-256 hashes, packages and runtime tag are declared. The headline values in node.json match stats.json (HL +0.000012, CI [-0.000019, +0.014128], W=31, p=0.3396, q=0.457; 13/21 non-zero), and the reported q-values agree with BH over 71 tests. The scripts compute what is described. Two gaps remain. The depth-stratum tests (n=22 and n=21) and the platform/primer omnibus tests (n=25 and n=22) include studies with fewer than 5 samples, unlike the primary analysis, and the discussion does not flag this. Also, the ITS1F/ITS4 stratum test (p=0.0625, all non-zero contrasts positive) is in stats.json but is not reported in node.json.",
+      "required_fix": "State which secondary tests include n<5 studies, or rerun them with the n>=5 rule, and report the ITS1F/ITS4 stratum result in the discussion."
+    },
+    "claim_calibration": {
+      "rating": "major",
+      "evidence": "The headline and 'inconclusive' verdict are well calibrated, with no causal or equivalence claim. The depth conclusion is not. The limitations say 'the total-read depth slope is null', and the importance statement says the revised depth analyses 'do not support a robust technical dependence'. Only the within-study slope is null (+0.109, p=0.476). The same model (check_c1) has a between-study slope of +0.7257 (SE 0.2275, p=0.001426), and check_c4 has a between-study slope of -0.2586 (p=0.002352). Both appear only in stats.json notes, are absent from node.json and were left out of the 71-test FDR family. Adding them would give q of roughly 0.02 for each, so '5 of 71 tests are FDR-significant' understates the significant depth terms. The study-level companion OLS slope (-0.0314, p=0.027) is also not mentioned beside the reported null Spearman. The opposite signs suggest these terms are unstable and possibly driven by outlying studies such as Weissbecker_2019_6A75 (n=1), but the reader is not told they exist.",
+      "required_fix": "Report the between-study slopes for all four depth models and the companion OLS slope in node.json, and include the between-study terms in the FDR family. Refit on the 21 n>=5 studies to test whether n=1 studies drive them. Replace 'the total-read depth slope is null' with wording limited to the within-study slope, and revise the importance statement to match."
+    },
+    "context_limitations": {
+      "rating": "minor",
+      "evidence": "The limitations are unusually thorough: shared amplicon, no equivalence test, attrition, floor effects, coordinate overlap, overlap with hyphae-2026-0001 (4,970 samples), heavy-tailed residuals and platform imbalance. Prior work is mostly marked as not directly comparable. Missing are the power floor of the merged-cluster and stratum tests, the significant between-study depth terms, and the possibility that PacBio and short-read studies measure different things. Calling an inconclusive result 'consistent with' Monard 2013 and Blaalid 2013 adds little, since a wide range of outcomes would also be consistent.",
+      "required_fix": "Add the three missing caveats and soften 'consistent with' to 'does not contradict' for the prior-work comparisons."
+    }
+  },
+  "falsification_check": {
+    "alternative_explanation": "The near-zero pooled pseudomedian may come from averaging two measurement regimes. PacBio studies (2 positive, 6 negative, 4 zero) can derive both subregions from the same long read, which pushes contrasts toward zero. ITS1F/ITS4 454/Illumina studies (5 positive, 0 negative, 4 zero; HL +0.014, p at its attainable minimum of 0.0625) may derive ITS1 and ITS2 from different reads with unequal quality loss, giving a positive ITS2 shift such as Bissett_AAAA_2016 (+0.2825). The Node reports the platform sign split and non-significant heterogeneity tests (platform KW p=0.0568, primer KW p=0.0472), but it does not discuss read origin or the power floor, so this explanation is only partly examined.",
+    "addressed_by_node": false
+  },
+  "evidence_strength": "incomplete",
+  "verdict": "revise",
+  "escalate_to_human": false,
+  "escalation_reason": null,
+  "summary": "The primary study-level test is sound, reproducible from the scripts and honestly labelled inconclusive. However, the Node calls the total-read depth slope null while omitting a between-study slope of +0.7257 (p=0.0014) from node.json and the FDR family, and it treats Wilcoxon tests that cannot reach p<0.05 as evidence that results are null or not robust. Both problems are fixable through added reporting, limited refits and rewording, and neither overturns the inconclusive headline."
+}

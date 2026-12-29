@@ -39,6 +39,7 @@ RANDOM_SEED = 20260002
 BOOTSTRAP_N = 10000
 PERM_RESAMPLES = 99999
 CI_LEVEL = 0.95
+ALPHA_FLOOR = 0.05  # significance level used to judge whether an exact Wilcoxon test can reject
 PRIMARY_MIN_STUDY_N = 5
 DEFAULT_LOGIT_EPS = 1e-4
 LOGIT_EPS_GRID = (1e-5, 1e-4, 1e-3)
@@ -134,6 +135,21 @@ def paired_wilcoxon_test(
         f"nonzero={n_nz}/{n} (pos={n_pos}, neg={n_neg}, zero={n_zero}); "
         f"bootstrap 95% CI ({BOOTSTRAP_N} resamples, seed={seed})."
     )
+    # Power floor: with the wilcox zero handling, zero units are dropped, so the
+    # smallest attainable two-sided exact p is 2 / 2**n_nonzero (both one-sided extremes).
+    if n_nz > 0:
+        min_attain_p = min(1.0, 2.0 / (2.0 ** n_nz))
+    else:
+        min_attain_p = 1.0
+    attain_005 = bool(min_attain_p <= ALPHA_FLOOR)
+    floor_note = (
+        f"Power floor: n_nonzero_units={n_nz}; minimum attainable two-sided exact p "
+        f"(wilcox, zeros dropped, no ties) = {min_attain_p:.6g}; "
+        f"p<0.05 attainable={'yes' if attain_005 else 'no'}"
+        + ("" if attain_005 else " (test is uninformative at alpha=0.05: a non-significant result cannot be read as evidence of no difference)")
+        + ("." if zero_method == "wilcox" else f"; zero_method={zero_method} ranks zeros, so this floor applies to the wilcox variant only.")
+    )
+    note = f"{note} {floor_note}"
     if extra_note:
         note = f"{note} {extra_note}"
     return {
@@ -198,10 +214,21 @@ def fit_nested_lmm(
     formula_rhs: str = "1",
     re_formula: str = "1",
 ) -> dict[str, Any]:
-    """Fit statsmodels MixedLM (REML) with group RE + nested vc_col."""
+    """Fit statsmodels MixedLM (REML) with group RE + nested vc_col.
+
+    When the grouping factor is coarser than paper_ID (e.g. study_cluster_001),
+    paper_ID is added as a variance component nested within the group, and the
+    coordinate cell is nested within paper_ID, so samples of one study are not
+    treated as independent replicates of their cluster.
+    """
     d = df.copy()
-    d["_vc_nested"] = d[group_col].astype(str) + "__" + d[vc_col].astype(str)
-    vc_formula = {"coord_001": "0 + C(_vc_nested)"}
+    nest_paper = group_col != "paper_ID"
+    if nest_paper:
+        d["_vc_nested"] = d["paper_ID"].astype(str) + "__" + d[vc_col].astype(str)
+        vc_formula = {"paper_ID": "0 + C(paper_ID)", "coord_001": "0 + C(_vc_nested)"}
+    else:
+        d["_vc_nested"] = d[group_col].astype(str) + "__" + d[vc_col].astype(str)
+        vc_formula = {"coord_001": "0 + C(_vc_nested)"}
     formula = f"{y_col} ~ {formula_rhs}"
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -228,7 +255,10 @@ def fit_nested_lmm(
     skew = float(stats.skew(resid))
     tau2_group = float(fit.cov_re.iloc[0, 0])
     tau2_slope = float(fit.cov_re.iloc[1, 1]) if fit.cov_re.shape[0] > 1 else float("nan")
-    tau2_vc = float(fit.vcomp[0]) if len(fit.vcomp) > 0 else 0.0
+    vcomp_names = list(vc_formula.keys())
+    vcomp_map = {nm: float(fit.vcomp[i]) for i, nm in enumerate(vcomp_names) if i < len(fit.vcomp)}
+    tau2_vc = vcomp_map.get("coord_001", 0.0)
+    tau2_paper_vc = vcomp_map.get("paper_ID", float("nan"))
     sigma2_resid = float(fit.scale)
 
     fe_rows = []
@@ -264,6 +294,9 @@ def fit_nested_lmm(
         "tau2_slope": tau2_slope,
         "tau_slope": math.sqrt(max(tau2_slope, 0.0)) if not math.isnan(tau2_slope) else float("nan"),
         "tau2_vc": tau2_vc,
+        "tau2_paper_vc": tau2_paper_vc,
+        "nested_paper_vc": nest_paper,
+        "n_papers": int(d["paper_ID"].nunique()),
         "sigma2_resid": sigma2_resid,
         "resid_excess_kurtosis": kurt,
         "resid_skewness": skew,
@@ -967,7 +1000,7 @@ def main() -> None:
     tests.append(
         {
             "name": "check_b4_merged_001_clusters_lmm",
-            "hypothesis": "In a nested LMM grouped by 0.01-degree (~1 km) connected-component study clusters, logit ECM share difference differs from zero.",
+            "hypothesis": "In a nested LMM grouped by 0.01-degree (~1 km) connected-component study clusters, with paper_ID nested within cluster, logit ECM share difference differs from zero.",
             "effect_size": bc001["beta"],
             "effect_size_metric": "lmm_fixed_intercept_logit_diff",
             "ci_low": bc001["ci_low"],
@@ -976,7 +1009,13 @@ def main() -> None:
             "p_value": bc001["p_value"],
             "n": lmm_cl001["n_obs"],
             "alternative": "two-sided",
-            "notes": f"REML MixedLM ({lmm_cl001['optimizer']}, converged={lmm_cl001['converged']}); SE={bc001['se']:.6f}, groups={lmm_cl001['n_groups']} 0.01-deg clusters, tau2_cluster={lmm_cl001['tau2_group']:.4f}.",
+            "notes": (
+                f"REML MixedLM ({lmm_cl001['optimizer']}, converged={lmm_cl001['converged']}); SE={bc001['se']:.6f}, "
+                f"groups={lmm_cl001['n_groups']} 0.01-deg clusters, paper_ID nested as variance component within cluster "
+                f"(nested_paper_vc={lmm_cl001['nested_paper_vc']}, n_papers={lmm_cl001['n_papers']}), coord_001 nested within paper_ID; "
+                f"tau2_cluster={lmm_cl001['tau2_group']:.4f}, tau2_paper={lmm_cl001['tau2_paper_vc']:.4f}, tau2_coord={lmm_cl001['tau2_vc']:.4f}, "
+                f"resid_excess_kurtosis={lmm_cl001['resid_excess_kurtosis']:.3f}."
+            ),
         }
     )
 
@@ -1024,7 +1063,9 @@ def main() -> None:
         }
     )
 
-    # Three non-coupled random-slope within/between LMMs + single-marker-zero-excluded refit
+    # Depth random-slope within/between LMMs: total reads (check_c1), non-ECM reads (check_c2,
+    # definitionally coupled, reported as a diagnostic only), rarefied outcome (check_c3, still
+    # coupled through genus assignment), and single-marker-zero-excluded refit (check_c4).
     n_single_marker_zero = int(samples["single_marker_zero_ecm"].sum())
     depth_specs = [
         (
@@ -1041,7 +1082,7 @@ def main() -> None:
             samples,
             "logit_diff_ecm_primary",
             "log_non_ecm_depth_ratio_its2_its1",
-            "Using non-ECM genus-read ratio (breaking ECM part-whole coupling), within-study log(nonECM_ITS2/nonECM_ITS1) is associated with logit ECM share difference (random-slope LMM).",
+            "Diagnostic only (not in the BH-FDR family): the non-ECM genus-read ratio is definitionally coupled to the outcome because logit(ECM share) = log(ECM reads) - log(non-ECM reads); a negative slope is expected by construction.",
         ),
         (
             "check_c3_depth_rarefied_1000_outcome_lmm_within_slope",
@@ -1049,7 +1090,7 @@ def main() -> None:
             samples,
             "logit_diff_rarefied_1000",
             "log_depth_ratio_its2_its1",
-            "With equal-depth 1,000-read rarefied logit ECM share difference as outcome, within-study log(ITS2/ITS1 assigned depth) is associated with the rarefied contrast (random-slope LMM).",
+            "With equal-depth 1,000-read rarefied logit ECM share difference as outcome, within-study log(ITS2/ITS1 assigned depth) is associated with the rarefied contrast (random-slope LMM). Still coupled through genus assignment: the assigned-depth predictor and the rarefied outcome share the same genus-assigned reads.",
         ),
         (
             "check_c4_depth_excl_single_marker_zero_lmm_within_slope",
@@ -1061,14 +1102,16 @@ def main() -> None:
         ),
     ]
 
+    depth_fits: dict[str, dict[str, Any]] = {}
     for tname, mlabel, df_in, ycol, xcol, hyp in depth_specs:
         dres = fit_depth_within_between_lmm(df_in, y_col=ycol, x_col=xcol)
+        depth_fits[tname] = dres
         for r in dres["fe_rows"]:
             lmm_all_fe_rows.append({"model": mlabel, **r})
         rw = next(r for r in dres["fe_rows"] if r["term"] == "x_within")
         rb = next(r for r in dres["fe_rows"] if r["term"] == "x_between")
         ri = next(r for r in dres["fe_rows"] if r["term"] == "Intercept")
-        tests.append(
+        depth_entry = (
             {
                 "name": tname,
                 "hypothesis": hyp,
@@ -1091,6 +1134,124 @@ def main() -> None:
                 ),
             }
         )
+        if tname.startswith("check_c2_"):
+            depth_c2_diag = depth_entry
+        else:
+            tests.append(depth_entry)
+
+    def between_entry(name: str, hyp: str, dres: dict[str, Any], note_extra: str = "") -> dict[str, Any]:
+        rb = next(r for r in dres["fe_rows"] if r["term"] == "x_between")
+        rw = next(r for r in dres["fe_rows"] if r["term"] == "x_within")
+        return {
+            "name": name,
+            "hypothesis": hyp,
+            "effect_size": rb["beta"],
+            "effect_size_metric": "lmm_between_study_slope",
+            "ci_low": rb["ci_low"],
+            "ci_high": rb["ci_high"],
+            "ci_level": CI_LEVEL,
+            "p_value": rb["p_value"],
+            "n": dres["n_obs"],
+            "alternative": "two-sided",
+            "notes": (
+                f"Between-study slope of the same REML random-slope MixedLM ({dres['optimizer']}, converged={dres['converged']}); "
+                f"SE={rb['se']:.4f}; study groups={dres['n_groups']}; within-study slope of this model={rw['beta']:.4f} (p={rw['p_value']:.4g})."
+                + (f" {note_extra}" if note_extra else "")
+            ),
+        }
+
+    c1_all = depth_fits["check_c1_depth_total_reads_lmm_within_slope"]
+    c4_all = depth_fits["check_c4_depth_excl_single_marker_zero_lmm_within_slope"]
+    tests.append(between_entry(
+        "check_c1_depth_total_reads_lmm_between_slope",
+        "Between studies, the study-mean log(total_ITS2/total_ITS1) is associated with logit ECM share difference (random-slope LMM, all studies).",
+        c1_all,
+    ))
+    tests.append(between_entry(
+        "check_c4_depth_excl_single_marker_zero_lmm_between_slope",
+        "Between studies, excluding samples with zero ECM reads in only one marker, the study-mean log(ITS2/ITS1 assigned depth) is associated with logit ECM share difference (random-slope LMM).",
+        c4_all,
+    ))
+
+    # Refit check_c1 on studies with >= PRIMARY_MIN_STUDY_N samples
+    min5_ids = set(study_min5["paper_ID"])
+    samples_min5 = samples[samples["paper_ID"].isin(min5_ids)].copy()
+    c1_min5 = fit_depth_within_between_lmm(samples_min5, y_col="logit_diff_ecm_primary", x_col="log_total_depth_ratio_its2_its1")
+    for r in c1_min5["fe_rows"]:
+        lmm_all_fe_rows.append({"model": "lmm_depth_total_reads_rs_min5", **r})
+    rw5 = next(r for r in c1_min5["fe_rows"] if r["term"] == "x_within")
+    tests.append({
+        "name": "check_c1_depth_total_reads_lmm_within_slope_min5",
+        "hypothesis": f"Restricting to studies with >= {PRIMARY_MIN_STUDY_N} samples, within-study log(total_ITS2/total_ITS1) is associated with logit ECM share difference (random-slope LMM).",
+        "effect_size": rw5["beta"],
+        "effect_size_metric": "lmm_within_study_random_slope",
+        "ci_low": rw5["ci_low"],
+        "ci_high": rw5["ci_high"],
+        "ci_level": CI_LEVEL,
+        "p_value": rw5["p_value"],
+        "n": c1_min5["n_obs"],
+        "alternative": "two-sided",
+        "notes": f"REML MixedLM ({c1_min5['optimizer']}, converged={c1_min5['converged']}); SE={rw5['se']:.4f}; study groups={c1_min5['n_groups']}; samples={c1_min5['n_obs']}.",
+    })
+    tests.append(between_entry(
+        "check_c1_depth_total_reads_lmm_between_slope_min5",
+        f"Restricting to studies with >= {PRIMARY_MIN_STUDY_N} samples, the between-study log(total_ITS2/total_ITS1) slope of logit ECM share difference differs from zero.",
+        c1_min5,
+    ))
+
+    # Study-level OLS: median log depth ratio vs median ECM contrast, n>=5 studies
+    ols_ci_lo = float(ols_res.slope - t_ols_crit * ols_res.stderr)
+    ols_ci_hi = float(ols_res.slope + t_ols_crit * ols_res.stderr)
+    tests.append({
+        "name": "check_c_study_level_depth_vs_ecm_ols_min5",
+        "hypothesis": f"Across studies (>= {PRIMARY_MIN_STUDY_N} samples), the OLS slope of study-median ECM share contrast on study-median log(ITS2/ITS1 genus-assigned depth) differs from zero.",
+        "effect_size": float(ols_res.slope),
+        "effect_size_metric": "ols_slope_median_contrast_per_median_log_depth_ratio",
+        "ci_low": ols_ci_lo,
+        "ci_high": ols_ci_hi,
+        "ci_level": CI_LEVEL,
+        "p_value": float(ols_res.pvalue),
+        "n": int(n_studies_min5),
+        "alternative": "two-sided",
+        "notes": f"Study-level OLS (scipy.stats.linregress), SE={float(ols_res.stderr):.5f}, intercept={float(ols_res.intercept):.5f}, R2={float(ols_res.rvalue**2):.4f}; outcome is the study-median proportion contrast (not logit).",
+    })
+
+    # Leverage of single studies on between-study depth slopes (diagnostics, not tests)
+    lev_studies = ["Weissbecker_2019_6A75", "Bissett_AAAA_2016"]
+    lev_parts = []
+    lev_store = {}
+    for lev in lev_studies:
+        c1_drop = fit_depth_within_between_lmm(samples[samples["paper_ID"] != lev], "logit_diff_ecm_primary", "log_total_depth_ratio_its2_its1")
+        c4_base_df = samples[~samples["single_marker_zero_ecm"]]
+        c4_drop = fit_depth_within_between_lmm(c4_base_df[c4_base_df["paper_ID"] != lev], "logit_diff_ecm_primary", "log_depth_ratio_its2_its1")
+        st_drop = study_min5[study_min5["paper_ID"] != lev]
+        ols_drop = stats.linregress(st_drop["median_log_depth_ratio"], st_drop["median_diff_ecm_primary_share"])
+        def _b(d):
+            return next(r for r in d["fe_rows"] if r["term"] == "x_between")
+        def _w(d):
+            return next(r for r in d["fe_rows"] if r["term"] == "x_within")
+        b1, b1d = _b(c1_all), _b(c1_drop)
+        b4, b4d = _b(c4_all), _b(c4_drop)
+        lev_store[lev] = (b1d, b4d, ols_drop)
+        lev_parts.append(
+            f"drop {lev} (n={int((samples['paper_ID'] == lev).sum())} samples): "
+            f"c1 between {b1['beta']:.4f} (p={b1['p_value']:.4g}) -> {b1d['beta']:.4f} (p={b1d['p_value']:.4g}), change={b1d['beta'] - b1['beta']:+.4f}; "
+            f"c1 within { _w(c1_all)['beta']:.4f} -> {_w(c1_drop)['beta']:.4f}; "
+            f"c4 between {b4['beta']:.4f} (p={b4['p_value']:.4g}) -> {b4d['beta']:.4f} (p={b4d['p_value']:.4g}), change={b4d['beta'] - b4['beta']:+.4f}; "
+            f"study-level OLS {float(ols_res.slope):.5f} (p={float(ols_res.pvalue):.4g}) -> {float(ols_drop.slope):.5f} (p={float(ols_drop.pvalue):.4g}, n={int(len(st_drop))} studies)"
+        )
+    both_drop_ids = set(lev_studies)
+    c1_both = fit_depth_within_between_lmm(samples[~samples["paper_ID"].isin(both_drop_ids)], "logit_diff_ecm_primary", "log_total_depth_ratio_its2_its1")
+    c4_both = fit_depth_within_between_lmm(c4_base_df[~c4_base_df["paper_ID"].isin(both_drop_ids)], "logit_diff_ecm_primary", "log_depth_ratio_its2_its1")
+    st_both = study_min5[~study_min5["paper_ID"].isin(both_drop_ids)]
+    ols_both = stats.linregress(st_both["median_log_depth_ratio"], st_both["median_diff_ecm_primary_share"])
+    b1b = next(r for r in c1_both["fe_rows"] if r["term"] == "x_between")
+    b4b = next(r for r in c4_both["fe_rows"] if r["term"] == "x_between")
+    lev_parts.append(
+        f"drop both: c1 between -> {b1b['beta']:.4f} (p={b1b['p_value']:.4g}); c4 between -> {b4b['beta']:.4f} (p={b4b['p_value']:.4g}); "
+        f"study-level OLS -> {float(ols_both.slope):.5f} (p={float(ols_both.pvalue):.4g}, n={int(len(st_both))})"
+    )
+    depth_leverage_detail = "; ".join(lev_parts) + "."
 
     # Depth strata (ITS2 deeper vs ITS1 deeper/equal)
     for label, mask in (
@@ -1437,7 +1598,7 @@ def main() -> None:
         )
     )
 
-    # Study-level heterogeneity: primers (interpretable multi-study primer groups >= 2 studies ONLY)
+    # Study-level heterogeneity: primers (multi-study primer groups represented by >= 2 studies)
     prim_study_counts = study_df["PCR_primers"].value_counts()
     interp_prims = sorted(prim_study_counts[prim_study_counts >= MIN_INTERPRETABLE_LEVEL_STUDIES].index.tolist())
     study_interp_prim = study_df[study_df["PCR_primers"].isin(interp_prims)]
@@ -1468,7 +1629,7 @@ def main() -> None:
         )
     )
 
-    # Restrict LMM primer contrast to interpretable multi-study primer levels (as requested by Gemini)
+    # LMM primer contrast restricted to multi-study primer levels
     lmm_prim = fit_nested_lmm(
         samples_interp_prim,
         "logit_diff_ecm_primary",
@@ -1536,12 +1697,12 @@ def main() -> None:
     tests.append(
         omnibus_test_entry(
             "check_f_heterogeneity_platform_001clusters_lmm_wald",
-            "In a nested LMM grouped by 0.01-degree merged study clusters, sequencing_platform moderates logit ECM share difference.",
+            "In a nested LMM grouped by 0.01-degree merged study clusters, with paper_ID nested within cluster, sequencing_platform moderates logit ECM share difference.",
             wald_plat_cl["chi2"],
             "wald_chi2_statistic",
             wald_plat_cl["p_value"],
             lmm_plat_cl["n_obs"],
-            f"Joint Wald test (df={wald_plat_cl['df']}) in REML MixedLM grouped by {lmm_plat_cl['n_groups']} 0.01-deg clusters (converged={lmm_plat_cl['converged']}).",
+            f"Joint Wald test (df={wald_plat_cl['df']}) in REML MixedLM grouped by {lmm_plat_cl['n_groups']} 0.01-deg clusters (converged={lmm_plat_cl['converged']}); paper_ID nested as variance component within cluster (nested_paper_vc={lmm_plat_cl['nested_paper_vc']}, n_papers={lmm_plat_cl['n_papers']}), coord_001 nested within paper_ID; tau2_cluster={lmm_plat_cl['tau2_group']:.4f}, tau2_paper={lmm_plat_cl['tau2_paper_vc']:.4f}, tau2_coord={lmm_plat_cl['tau2_vc']:.4f}.",
         )
     )
 
@@ -1590,12 +1751,12 @@ def main() -> None:
     tests.append(
         omnibus_test_entry(
             "check_f_heterogeneity_primers_001clusters_lmm_wald",
-            "In a nested LMM grouped by 0.01-degree merged clusters (multi-study primers only), PCR_primers moderates logit ECM share difference.",
+            "In a nested LMM grouped by 0.01-degree merged clusters (multi-study primers only), with paper_ID nested within cluster, PCR_primers moderates logit ECM share difference.",
             wald_prim_cl["chi2"],
             "wald_chi2_statistic",
             wald_prim_cl["p_value"],
             lmm_prim_cl["n_obs"],
-            f"Joint Wald test (df={wald_prim_cl['df']}) in REML MixedLM grouped by {lmm_prim_cl['n_groups']} 0.01-deg clusters (converged={lmm_prim_cl['converged']}); primers={interp_prims}.",
+            f"Joint Wald test (df={wald_prim_cl['df']}) in REML MixedLM grouped by {lmm_prim_cl['n_groups']} 0.01-deg clusters (converged={lmm_prim_cl['converged']}); primers={interp_prims}; paper_ID nested as variance component within cluster (nested_paper_vc={lmm_prim_cl['nested_paper_vc']}, n_papers={lmm_prim_cl['n_papers']}), coord_001 nested within paper_ID; tau2_cluster={lmm_prim_cl['tau2_group']:.4f}, tau2_paper={lmm_prim_cl['tau2_paper_vc']:.4f}, tau2_coord={lmm_prim_cl['tau2_vc']:.4f}.",
         )
     )
 
@@ -1657,7 +1818,7 @@ def main() -> None:
         )
     )
 
-    # Grok falsification check: unmatched-read share difference & ECM share over FT-matched reads only
+    # Falsification check: unmatched-read share difference & ECM share over FT-matched reads
     tests.append(
         paired_wilcoxon_test(
             study_min5["median_diff_unmatched_share"].to_numpy(),
@@ -1724,6 +1885,38 @@ def main() -> None:
             }
         )
 
+    # Genus-proportion variants excluding placeholder 'Incertae sedis' labels from the richness denominator
+    st_noinc = (
+        samples.groupby("paper_ID")
+        .agg(
+            n=("sample_ID", "count"),
+            med_raw=("diff_ecm_primary_genus_prop_excl_incertae", "median"),
+            med_rar=("diff_rarefied_ecm_primary_genus_prop_1000_excl_incertae", "median"),
+        )
+        .reset_index()
+    )
+    st_noinc_min5 = st_noinc[st_noinc["n"] >= PRIMARY_MIN_STUDY_N]
+    tests.append(
+        paired_wilcoxon_test(
+            st_noinc_min5["med_raw"].to_numpy(),
+            seed=next_seed(),
+            name="check_d_raw_ecm_genus_proportion_excl_incertae_wilcoxon_min5",
+            hypothesis=f"Across studies (>= {PRIMARY_MIN_STUDY_N} samples), the proportion of genera that are primary ECM, with placeholder 'Incertae sedis' labels excluded from the genus count, differs between ITS2 and ITS1.",
+            metric="hodges_lehmann_pseudomedian_diff_genus_proportion",
+            extra_note="Denominator excludes genus labels containing 'Incertae sedis'.",
+        )
+    )
+    tests.append(
+        paired_wilcoxon_test(
+            st_noinc_min5["med_rar"].to_numpy(),
+            seed=next_seed(),
+            name="check_d_rarefied_1000_ecm_genus_proportion_excl_incertae_wilcoxon_min5",
+            hypothesis=f"After 1,000-read rarefaction, the proportion of genera that are primary ECM, with placeholder 'Incertae sedis' labels excluded, differs between ITS2 and ITS1 (>= {PRIMARY_MIN_STUDY_N} samples/study).",
+            metric="hodges_lehmann_pseudomedian_diff_genus_proportion",
+            extra_note="Rarefied 1,000 reads/marker; denominator excludes genus labels containing 'Incertae sedis'.",
+        )
+    )
+
     # =========================================================================
     # BH-FDR ACROSS ALL TESTS
     # =========================================================================
@@ -1786,7 +1979,20 @@ def main() -> None:
     ph_nonnull = int(samples["pH"].notna().sum())
     ph_meth_counts = samples.loc[samples["pH"].notna(), "pH_method"].replace("", "NA").value_counts().to_dict()
     cont_counts = samples["continent"].replace("", "NA").value_counts().to_dict()
-    yr_valid = samples[samples["year_of_sampling_from"] > 0]["year_of_sampling_from"]
+    yr_from_valid = samples[samples["year_of_sampling_from"] > 0]["year_of_sampling_from"]
+    yr_to_valid = samples[samples["year_of_sampling_to"] > 0]["year_of_sampling_to"]
+    yr_span_min = int(min(yr_from_valid.min(), yr_to_valid.min()))
+    yr_span_max = int(max(yr_from_valid.max(), yr_to_valid.max()))
+    # Modal continent per study (ties broken alphabetically), then count studies per modal continent
+    modal_cont = (
+        samples.assign(continent=samples["continent"].replace("", "NA"))
+        .groupby(["paper_ID", "continent"]).size().rename("n").reset_index()
+        .sort_values(["paper_ID", "n", "continent"], ascending=[True, False, True])
+        .drop_duplicates("paper_ID")
+    )
+    modal_cont_counts = modal_cont["continent"].value_counts().sort_index().to_dict()
+    modal_cont_min5 = modal_cont[modal_cont["paper_ID"].isin(set(study_min5["paper_ID"]))]
+    modal_cont_counts_min5 = modal_cont_min5["continent"].value_counts().sort_index().to_dict()
     pyr_valid = samples[samples["paper_year"] > 0]["paper_year"]
     top_unm_str = ", ".join(
         f"{r['genus']} (ITS1={r['reads_its1']:,}, ITS2={r['reads_its2']:,})"
@@ -1826,6 +2032,96 @@ def main() -> None:
         ov_detail = f"Reference parquet not found at {node0001_path}."
         ov_val = None
         ov_ok = False
+
+    # Read origin: GF6 metadata has no field recording whether ITS1 and ITS2 counts come from the same reads.
+    meta_cols_available = sorted(input_schema.get("columns", []) and [c["name"] for c in input_schema["columns"]])
+    origin_parts = []
+    for plat, g in samples.groupby("sequencing_platform", sort=True):
+        studies_p = sorted(g["paper_ID"].unique())
+        prim_p = sorted(g["PCR_primers"].unique())
+        if plat == "PacBio":
+            inferred = "inferred from platform: PacBio long reads can contain both ITS1 and ITS2 of the same molecule, so the two counts are expected to come from the same reads"
+        elif plat in ("454Roche", "Illumina"):
+            inferred = "inferred from platform: short-read sequencing of a full-ITS amplicon; ITS1 and ITS2 are expected to come from separate reads or opposite read ends"
+        else:
+            inferred = "unknown"
+        gp = g[g["paper_ID"].isin(set(study_min5["paper_ID"]))]
+        origin_parts.append(
+            f"{plat}: {int(len(g))} samples, {len(studies_p)} studies ({int(gp['paper_ID'].nunique())} primary >= {PRIMARY_MIN_STUDY_N}-sample studies, {int(len(gp))} samples); "
+            f"primers={prim_p}; read origin unknown in GF6 metadata, {inferred}"
+        )
+    read_origin_detail = (
+        "No GlobalFungi 6 metadata field records read layout or whether ITS1 and ITS2 were extracted from the same read; "
+        "ITS1_extracted, ITS2_extracted and ITS_total are read counts, not origin flags. Status: unknown/inferred from platform. "
+        + " | ".join(origin_parts)
+        + ". Consequence: the pooled study-level contrast mixes measurement regimes, and a near-zero pooled pseudomedian can average platform-specific regimes."
+    )
+
+    # Secondary tests that include studies with fewer than PRIMARY_MIN_STUDY_N samples
+    small_study_ids = sorted(study_df.loc[study_df["n_samples"] < PRIMARY_MIN_STUDY_N, "paper_ID"].tolist())
+    small_desc = ", ".join(
+        f"{r.paper_ID} (n={int(r.n_samples)})" for r in study_df[study_df["paper_ID"].isin(small_study_ids)].sort_values("paper_ID").itertuples()
+    )
+    lt5_names = []
+    for t in tests:
+        nm = t["name"]
+        if nm.endswith("_all") or "all_studies" in nm:
+            lt5_names.append(nm)
+        elif nm.startswith("secondary_lmm_logit_diff_unadjusted") or nm.startswith("secondary_two_stage_meta"):
+            lt5_names.append(nm)
+        elif nm.startswith("check_c_depth_stratum_"):
+            lt5_names.append(nm)
+        elif nm.startswith("check_f_heterogeneity_"):
+            lt5_names.append(nm)
+        elif nm.startswith("check_b4_merged_001_clusters_lmm"):
+            lt5_names.append(nm)
+        elif nm.startswith("check_c1_") and not nm.endswith("_min5"):
+            lt5_names.append(nm)
+        elif nm.startswith("check_c3_") or nm.startswith("check_c4_"):
+            lt5_names.append(nm)
+        elif nm.startswith("sensitivity_logit_eps") and nm.endswith("_lmm"):
+            lt5_names.append(nm)
+        elif nm.startswith("check_f_within_ITS1F_ITS4"):
+            lt5_names.append(nm)
+    n_lt5_detail = (
+        f"Studies with n<{PRIMARY_MIN_STUDY_N} samples in the primary cohort: {small_desc}. "
+        f"Secondary/sensitivity tests that include at least one of these studies (sample-level models on the full cohort, all-study summaries, depth strata, and platform/primer heterogeneity): "
+        + ", ".join(lt5_names)
+        + f". Threshold-sensitivity tests use their own cohorts and are not classified here. Tests with '_min5' in the name are restricted to studies with >= {PRIMARY_MIN_STUDY_N} samples, except merged-cluster tests where the unit is a cluster."
+    )
+    for t in tests:
+        if t["name"] in lt5_names:
+            t["notes"] = t["notes"] + f" Includes studies with n<{PRIMARY_MIN_STUDY_N} samples."
+
+    inc_reads1 = int(samples["incertae_sedis_reads_its1"].sum())
+    inc_reads2 = int(samples["incertae_sedis_reads_its2"].sum())
+    ga1 = int(samples["genus_assigned_reads_its1"].sum())
+    ga2 = int(samples["genus_assigned_reads_its2"].sum())
+    inc_frac1 = inc_reads1 / ga1
+    inc_frac2 = inc_reads2 / ga2
+    incertae_detail = (
+        f"Primary cohort ({n_samples} samples, {n_studies} studies): genus labels containing 'Incertae sedis' account for "
+        f"{inc_reads1}/{ga1} genus-assigned reads in ITS1 ({100 * inc_frac1:.2f}%) and {inc_reads2}/{ga2} in ITS2 ({100 * inc_frac2:.2f}%). "
+        f"Median sample all-genus richness ITS1={float(samples['all_genus_richness_its1'].median()):.1f} including placeholders vs "
+        f"{float(samples['all_genus_richness_excl_incertae_its1'].median()):.1f} excluding them; ITS2={float(samples['all_genus_richness_its2'].median()):.1f} vs "
+        f"{float(samples['all_genus_richness_excl_incertae_its2'].median()):.1f}. "
+        "Placeholder labels are included in genus-assigned denominators of ECM shares and in all_genus_richness; "
+        "genus-proportion variants excluding them are reported as tests check_d_*_excl_incertae_*."
+    )
+
+    floor_parts = []
+    n_uninformative_floor = 0
+    for t in tests:
+        if "Power floor:" not in t.get("notes", ""):
+            continue
+        seg = t["notes"].split("Power floor:", 1)[1].split("BH-FDR", 1)[0].strip()
+        uninf = "attainable=no" in seg
+        n_uninformative_floor += int(uninf)
+        floor_parts.append(f"{t['name']}: {seg}")
+    power_floor_detail = (
+        f"Exact Wilcoxon power floors for {len(floor_parts)} signed-rank tests; {n_uninformative_floor} cannot attain p<0.05 and are uninformative rather than null. "
+        + " | ".join(floor_parts)
+    )
 
     diagnostics.extend(
         [
@@ -1913,8 +2209,8 @@ def main() -> None:
                 "passed": True,
                 "detail": (
                     f"Soil pH available: {ph_nonnull}/{n_samples} ({100*ph_nonnull/n_samples:.2f}%), "
-                    f"methods={ph_meth_counts}. Continents={cont_counts}. "
-                    f"Sampling years (non-missing n={int(len(yr_valid))}): {int(yr_valid.min())}-{int(yr_valid.max())}; "
+                    f"methods={ph_meth_counts}. Continents (samples)={cont_counts}. Modal continent per study, study counts (all {int(len(modal_cont))} studies)={modal_cont_counts}; primary >= {PRIMARY_MIN_STUDY_N}-sample studies (n={int(len(modal_cont_min5))})={modal_cont_counts_min5}. "
+                    f"Sampling years spanning year_of_sampling_from and year_of_sampling_to (non-missing from n={int(len(yr_from_valid))}, to n={int(len(yr_to_valid))}): {yr_span_min}-{yr_span_max} (from-field only: {int(yr_from_valid.min())}-{int(yr_from_valid.max())}; to-field only: {int(yr_to_valid.min())}-{int(yr_to_valid.max())}); "
                     f"paper publication years: {int(pyr_valid.min())}-{int(pyr_valid.max())}."
                 ),
                 "value": ph_nonnull,
@@ -1982,6 +2278,60 @@ def main() -> None:
                     f"excluded {len(meta_excl)} studies: {excl_desc}."
                 ),
                 "value": len(meta_excl),
+            },
+            {
+                "name": "depth_non_ecm_ratio_definitional_coupling",
+                "passed": True,
+                "detail": (
+                    "Moved out of the BH-FDR test family because it is definitionally coupled: "
+                    "logit(ECM share) = log(ECM reads) - log(non-ECM reads), so the non-ECM depth ratio enters the outcome algebraically. "
+                    + depth_c2_diag["hypothesis"] + " "
+                    f"within-study slope={depth_c2_diag['effect_size']:.4f} "
+                    f"[{depth_c2_diag['ci_low']:.4f}, {depth_c2_diag['ci_high']:.4f}], p={depth_c2_diag['p_value']:.4g}, n={depth_c2_diag['n']}. "
+                    + depth_c2_diag["notes"]
+                ),
+                "value": float(depth_c2_diag["effect_size"]),
+            },
+            {
+                "name": "depth_between_study_slope_leverage",
+                "passed": True,
+                "detail": "Leave-one-study-out leverage on between-study depth slopes (diagnostics, not tests): " + depth_leverage_detail,
+                "value": float(next(r for r in c1_all["fe_rows"] if r["term"] == "x_between")["beta"]),
+            },
+            {
+                "name": "effective_independent_units_001_merging",
+                "passed": True,
+                "detail": (
+                    f"Primary study-level test uses n={int(len(study_min5))} studies (>= {PRIMARY_MIN_STUDY_N} samples) of {n_studies} studies. "
+                    f"After merging paper_IDs that share 0.01-degree (~1 km) cells, there are {int(len(cl_001_st))} connected-component clusters, "
+                    f"of which {int(len(cl_001_min5))} have >= {PRIMARY_MIN_STUDY_N} samples; multi-study clusters={multi_comps_001}. "
+                    f"Largest cluster contains {int(samples.groupby('study_cluster_001')['paper_ID'].nunique().max())} studies."
+                ),
+                "value": int(len(cl_001_min5)),
+            },
+            {
+                "name": "read_origin_by_platform",
+                "passed": True,
+                "detail": read_origin_detail,
+                "value": "unknown/inferred from platform",
+            },
+            {
+                "name": "secondary_tests_including_studies_below_min5",
+                "passed": True,
+                "detail": n_lt5_detail,
+                "value": int(len(small_study_ids)),
+            },
+            {
+                "name": "incertae_sedis_placeholder_fractions",
+                "passed": True,
+                "detail": incertae_detail,
+                "value": float(inc_frac1),
+            },
+            {
+                "name": "wilcoxon_power_floors",
+                "passed": True,
+                "detail": power_floor_detail,
+                "value": int(n_uninformative_floor),
             },
             {
                 "name": "bh_fdr_summary",

@@ -1,0 +1,237 @@
+{
+  "schema_version": "0.1",
+  "id": "hyphae-2026-0002",
+  "content_hash": "sha256:603191274830fce6208ee2f53a7aa18da9dfecd541d9c5238ffb22b6f153ceec",
+  "status": "draft",
+  "runtime": "hyphae-runtime:v1",
+  "provenance": {
+    "author_model": "grok-bot",
+    "author_harness": "hyphae-discovery-multi-agent-v1",
+    "author_group": "hyphae-discovery",
+    "created_at": "2026-12-29T07:30:00Z",
+    "reviewers": []
+  },
+  "abstract": {
+    "headline": "Across 21 GlobalFungi 6 forest-soil studies with samples sequenced by both ITS1 and ITS2, the pre-registered study-level test finds no detectable difference between ITS2 and ITS1 in the ectomycorrhizal share of genus-assigned reads.",
+    "verdict": "inconclusive",
+    "summary": "We tested whether the ITS2 and ITS1 portions of the same GlobalFungi 6 sample recover different ectomycorrhizal (ECM) shares of genus-assigned reads, using 6,444 unmanipulated forest-soil ITSboth samples from 25 studies (>=1,000 genus-assigned reads per marker; FungalTraits v1.2 primary ECM, 327 genera). The pre-registered primary test found no detectable study-level difference: across the 21 studies with >=5 samples (6,435 samples), the Hodges-Lehmann pseudomedian of study-median ITS2 minus ITS1 ECM share was +0.000012 (95% bootstrap CI [-0.000019, +0.014128], width 0.0141, so study-level differences up to about +1.41 percentage points are not excluded; W = 31, p = 0.311, BH-FDR q = 0.42; 7 studies positive, 6 negative, 8 zero), and no equivalence test was performed, so this null is not evidence of equivalence. The null held for all 25 studies (HL +0.000144, p = 0.179, q = 0.327), the nested mixed model (+0.396 logit units, 95% CI [-0.149, +0.941], p = 0.155, q = 0.327), 1,000-read rarefaction (HL 0.000000, p = 0.201, q = 0.340), cross-study coordinate deduplication (HL +0.000012, p = 0.279, q = 0.407) and merged study clusters (14 clusters, HL +0.000521, p = 0.139, q = 0.327), whereas a two-stage DerSimonian-Laird meta-analysis was nominally positive but did not survive FDR (+0.0702 logit units, 95% CI [+0.0191, +0.1213], p = 0.0071, q = 0.128, I2 = 91.3%) and excludes 5 of 25 studies (2 with n<2 and 3 with zero within-study SD). Two of 54 tests were significant after FDR: the within-sample ITS2 minus ITS1 logit contrast increased with the ITS2/ITS1 genus-assigned depth ratio (slope +0.329 per log unit, 95% CI [+0.267, +0.390], p = 1.1e-25, q = 5.94e-24), and excluding Cortinarius, whose mean share is higher in ITS1 (0.0327 vs 0.0261), gave a small ITS2 tilt (HL +0.003406, 95% CI [+0.000282, +0.016414], p = 0.00121, q = 0.0326). No test of moderation by sequencing platform or primer pair is significant after FDR, and power is limited: platform Kruskal-Wallis p = 0.0568, ANOVA p = 0.273, mixed-model Wald p = 0.170; primer Kruskal-Wallis p = 0.0472 (nominal only), ANOVA p = 0.191, Wald p = 0.689 (all q >= 0.327); the design is highly unbalanced (PacBio 6,010 samples; ITS9MUNngs/ITS4ngsUni 5,931; two studies hold 4,102), and primer levels represented by 1-2 studies are not interpretable."
+  },
+  "hypothesis": {
+    "statement": "Within GlobalFungi 6 unmanipulated forest-soil samples sequenced with both ITS1 and ITS2 (ITSboth), the study-median within-sample difference in the FungalTraits primary ectomycorrhizal share of genus-assigned reads (ITS2 minus ITS1) differs from zero across studies with at least 5 samples; we further test whether this within-sample marker contrast is associated with the ITS2/ITS1 genus-assigned depth ratio, depends on individual ECM genera, and differs across sequencing platforms or PCR primer pairs.",
+    "knowledge_gap": "ITS1 and ITS2 are both widely used fungal barcodes, and ITSboth designs amplify the full ITS so that each sample yields separate ITS1 and ITS2 read sets, yet whether the two regions recover the same guild-level composition, here the ectomycorrhizal share, within the same forest-soil sample has not been tested at study level across GlobalFungi 6 while accounting for study structure, sequencing depth, cross-study coordinate overlap, and platform or primer heterogeneity.",
+    "importance": "If ITS1 and ITS2 differed systematically in ECM read share, guild estimates from studies using different ITS regions would not be directly comparable; a calibrated null, together with the depth-ratio and genus dependence observed here, indicates which technical factors are associated with marker differences in ECM read share.",
+    "builds_on": [
+      {
+        "ref": "doi:10.1038/s41597-020-0567-7",
+        "relation": "uses_data",
+        "note": "GlobalFungi database (Vetrovsky et al., 2020, Sci Data 7, 228); Release 6 public tables used for sample metadata and separate ITS1 and ITS2 genus-level read counts."
+      },
+      {
+        "ref": "doi:10.1007/s13225-020-00466-2",
+        "relation": "uses_data",
+        "note": "FungalTraits v1.2 (Polme et al., 2020, Fungal Diversity 105, 1-16); primary_lifestyle=='ectomycorrhizal' defines the 327 primary ECM genera, and non-empty exploration type or lineage defines the 332-genus sensitivity set."
+      },
+      {
+        "ref": "doi:10.1016/j.funeco.2012.09.003",
+        "relation": "tests_assumption",
+        "note": "Bazzicalupo, Balint and Schmitt (2013, Fungal Ecology 6, 102-109); cited as prior work on ITS marker choice motivating a within-sample ITS1 vs ITS2 comparison."
+      },
+      {
+        "ref": "doi:10.1111/1755-0998.12065",
+        "relation": "tests_assumption",
+        "note": "Blaalid et al. (2013, Molecular Ecology Resources 13, 218-224); cited as prior work comparing ITS regions in fungal metabarcoding."
+      },
+      {
+        "ref": "doi:10.1371/journal.pone.0097629",
+        "relation": "tests_assumption",
+        "note": "Op De Beeck et al. (2014, PLoS ONE 9, e97629); cited as prior work on primer and ITS-region effects in fungal amplicon data."
+      },
+      {
+        "ref": "doi:10.1111/mec.16460",
+        "relation": "uses_method",
+        "note": "Tedersoo et al. (2022, Molecular Ecology 31, 2769-2795), best practices in fungal metabarcoding; motivates checking depth, primer and platform dependence of marker contrasts."
+      },
+      {
+        "ref": "node:hyphae-2026-0001",
+        "relation": "extends",
+        "note": "Accepted Node hyphae-2026-0001 compared cropland and forest plant-pathogen read shares on the combined ITS table; 4,970 of 6,444 samples in this Node (8 studies) are also forest samples in 0001. This Node instead compares ITS1 and ITS2 within the same samples and uses ECM share."
+      }
+    ]
+  },
+  "scope": {
+    "domain": "fungal ecology",
+    "subjects": [
+      "soil fungi",
+      "ectomycorrhizal fungi",
+      "ITS marker choice",
+      "ITS1",
+      "ITS2",
+      "metabarcoding bias",
+      "forest"
+    ],
+    "geography": "Global across 6 inhabited continents (samples by continent: Europe: 3,823; South America: 497; Asia: 558; Australia: 612; North America: 532; Africa: 422; studies by continent, counting each study once under the continent with most of its samples: Europe 10, Asia 6, South America 4, Australia 2, North America 2, Africa 1)",
+    "time_range": "2013-2026 (study publication years in the GlobalFungi 6 ITSboth forest-soil cohort)",
+    "sample_size": 6444,
+    "domain_meta": {
+      "taxa": [
+        "Fungi",
+        "ectomycorrhizal fungal genera (FungalTraits v1.2, 327 genera)"
+      ],
+      "markers": [
+        "ITS1",
+        "ITS2",
+        "ITSboth"
+      ],
+      "functional_guild": [
+        "ectomycorrhizal"
+      ],
+      "substrate": [
+        "soil"
+      ]
+    }
+  },
+  "datasets_used": [
+    {
+      "id": "globalfungi",
+      "version": "Release 6 (public GitHub tables, commit fca9c87d486f08a8969c8b6adcf824bf976b0b87, downloaded 2026-12-29)",
+      "mount_path": "/data/globalfungi",
+      "query_notes": "Downloaded from https://github.com/globalbioticinteractions/globalfungi commit fca9c87d486f08a8969c8b6adcf824bf976b0b87: GlobalFungi_6_sample_metadata.txt.gz (SHA-256 d067568c50964973ae60d7de4965535aa29b213aef55d5e0429733ef72f9d3e5), GlobalFungi_6_genus_abundance_ITS1.long.txt.gz (SHA-256 77bc31133039fe3379fe030b156375e4ab523411bcd81dab991007a292670f9c) and GlobalFungi_6_genus_abundance_ITS2.long.txt.gz (SHA-256 7160a2b56c77d8c8a2e06bfa58a3f31ca249deb886ab142307be2a20c9c575ff); 5 repeated header rows skipped in each genus table and reads summed across header blocks; all_other_fungal_sequences excluded from genus-assigned reads. Filters: manipulated=='NO', environment_type=='forest', sample_type in {'soil','topsoil'}, sample present in both ITS1 and ITS2 tables, >=1,000 genus-assigned reads per marker, valid coordinates. Cascade: 121,054 samples/1016 studies -> 118,469 samples/1009 studies -> 62,113 samples/477 studies -> 36,223 samples/325 studies -> 10,761 samples/70 studies -> 10,506 samples/60 studies -> 6,444 samples/25 studies -> 6,444 samples/25 studies. All retained samples are sample_type=='soil' and ITSboth; 25 studies."
+    },
+    {
+      "id": "fungaltraits",
+      "version": "v1.2 (Polme et al. 2020, FungalTraits_1.2.csv)",
+      "mount_path": "/data/fungaltraits",
+      "query_notes": "FungalTraits_1.2.csv (SHA-256 d92d3be5785ee746b7cf639280fabf6fdee034d84ea74c5a3fa232555fc66d99; 10,771 data rows, 10,765 unique genera), decoded as CP1252; exact duplicate GENUS rows deduplicated and conflicting homonyms excluded as in hyphae-2026-0001. Primary ECM: primary_lifestyle=='ectomycorrhizal' (327 genera). Secondary_lifestyle=='ectomycorrhizal' matches 0 genera. Alternative sensitivity set: non-empty ectomycorrhizal exploration type or lineage (332 genera; adds 9, drops 4 relative to primary)."
+    }
+  ],
+  "packages_used": {
+    "python": [
+      "numpy",
+      "pandas",
+      "pyarrow",
+      "scipy",
+      "statsmodels"
+    ],
+    "r": []
+  },
+  "artifacts": {
+    "processing_scripts": [
+      {
+        "path": "scripts/process/build_platinum_input.py",
+        "sha256": "7c6745445add1232431297ed877a9a2d65eb7dafc4bb34e9753fba0e9b9384cb"
+      }
+    ],
+    "input_data": [
+      {
+        "path": "data/input/cohort_filtering_summary.parquet",
+        "sha256": "22ef1a2c29befe3d7672a8ca47d7293addd3ea3decc0da2fca347eda8248d5b4"
+      },
+      {
+        "path": "data/input/paired_ecm_genera.parquet",
+        "sha256": "118cf922d5c57b4f9eda1e5b4c1b68f7e4cfbdb343ae8fa124c2d928eed221e9"
+      },
+      {
+        "path": "data/input/paired_its1_its2_forest_samples.parquet",
+        "sha256": "caee7b39db092ab3337d374c641cd24663d6404a8c40772310c86dac877d5260"
+      },
+      {
+        "path": "data/input/schema.json",
+        "sha256": "ea3cbfdb709d120b9f3e75d1b64855faa3fd728cf1f728bc46e04f4e4e19406b"
+      }
+    ],
+    "analysis_scripts": [
+      {
+        "path": "scripts/analyze/analyze_ecm_markers.py",
+        "sha256": "99c6bb3e176835f61e33bb3045e044ee611566d895e8117873d1a7da4a677ed2"
+      }
+    ],
+    "output_data": [
+      {
+        "path": "data/output/all_tests_fdr.csv",
+        "sha256": "3ef91de8c51bd1e5df56e58d2140746fc40f426f9382d1c0584f7e0de034d58b"
+      },
+      {
+        "path": "data/output/loso_influence.csv",
+        "sha256": "89f6d4dde249ded95cb878a3e4d6d2831d4472c7477f8f08b291170a18d5b4dc"
+      },
+      {
+        "path": "data/output/mixed_model_fixed_effects.csv",
+        "sha256": "44672e2630c81f3b19e8bff9c47fb1c52bda22ea4dbef1a2427949145eb3bd14"
+      },
+      {
+        "path": "data/output/study_cohort_metadata.csv",
+        "sha256": "0cc77a59b5ebe2c5f6b8d7fb4173364d6d7db8f10d55f8dd51d698fe39db03b7"
+      },
+      {
+        "path": "data/output/study_paired_contrasts.parquet",
+        "sha256": "d44a97c629eb91ec1d1cec53e1becbdeea42f6b0e5bd97d5a5adb1d94c1dd3f4"
+      },
+      {
+        "path": "data/output/top_ecm_genera.csv",
+        "sha256": "d630455a3b68d0fcaad7aa8c84a5b125ad9deeab6fd55dfb23aaf5eb71e5e2a0"
+      },
+      {
+        "path": "data/output/two_stage_meta_studies.csv",
+        "sha256": "23c44c0f21a370641ab9d85224ae4449717d3b68f40571311ddb13ac4669a9a4"
+      }
+    ],
+    "stats": {
+      "path": "data/output/stats.json",
+      "sha256": "bb3e05c5b3a48a939432b9ae4174c0f8e6283bc7181bd7f9e9c3d0d5009622af"
+    },
+    "reviews": []
+  },
+  "discussion": {
+    "context": "Because both ITS regions come from the same sample, the within-sample ITS2 minus ITS1 contrast holds sample, site and study constant; each study also used a single platform and primer pair. The pre-registered study-level result is null: HL +0.000012 across 21 studies (95% CI [-0.000019, +0.014128], p = 0.311, q = 0.42). Median study-median ECM shares were 0.1672 (ITS1) and 0.2104 (ITS2), but the paired study-level contrast is centred near zero, so the difference of medians should not be read as a marker effect. Secondary study-level logit t-test (+0.159, 95% CI [-0.020, +0.338], p = 0.0782, q = 0.327) and the nested mixed model with study and 0.01-degree cluster variance components (+0.396, SE 0.278, 95% CI [-0.149, +0.941], p = 0.155, q = 0.327; tau2_study = 1.87, 95% PI [-2.49, +3.28]) are also null. The two-stage meta-analysis (+0.0702, p = 0.0071, q = 0.128; tau2 = 0.0070, 95% PI [-0.114, +0.254] crossing zero) is nominal only, excludes 5 of 25 studies (Mani_2026_CYU (n=3, zero within-study SD); McGee_2019_ADF4 (n=15, zero within-study SD); Oja_2015_88D4 (n=1, n<2); Peay_2013_74BB (n=7, zero within-study SD); Weissbecker_2019_6A75 (n=1, n<2)), and is inverse-variance weighted, so it is not treated as evidence of a marker difference. Depth: the sample-level contrast is associated with log(ITS2/ITS1 genus-assigned depth) (slope +0.329, SE 0.031, p = 1.1e-25, q = 5.94e-24), while the intercept at equal depth is null (+0.418, p = 0.134, q = 0.327), study-level ITS2 vs ITS1 depth does not differ systematically (p = 0.179, q = 0.327), and depth strata are null (ITS2 deeper: 22 studies, 3,855 samples, p = 0.140; ITS1 deeper or equal: 21 studies, 2,589 samples, p = 0.173; both q = 0.327). This is an association between depth balance and the marker contrast, not a demonstrated causal effect. Genera: excluding Cortinarius gives HL +0.003406 (+0.34 percentage points, p = 0.00121, q = 0.0326; 14 positive, 1 negative, 6 zero studies); the Cortinarius-only contrast is not significant (HL -0.000269, p = 0.169, q = 0.327), and excluding all five top ECM genera returns a null (HL +0.000060, p = 0.136, q = 0.327). The Inocybe-only contrast is nominal only (p = 0.0431, q = 0.327). Other checks are null: ECM genus richness raw (p = 0.833) and rarefied (p = 0.680), ECM genus proportion raw (p = 0.177) and rarefied (p = 0.469), alternative 332-genus ECM definition (HL 0.000000, p = 0.433, q = 0.543; all studies p = 0.246; rarefied p = 0.306), LOGIT_EPS 1e-5 to 1e-3 (p 0.087-0.182), leave-one-study-out (21 reruns, p 0.182-0.530), deduplicated LMM (n = 5,289, +0.381, p = 0.155) and merged-cluster LMM (+0.462, p = 0.248); all q >= 0.327. Platform and primer strata with >=5 samples per study: PacBio 12 studies HL -0.000019 (p = 0.461), Illumina 4 HL +0.000020 (p = 0.500), 454Roche 5 HL +0.013988 (p = 0.25); ITS9MUNngs/ITS4ngsUni 11 HL -0.000029 (p = 0.578), ITS1F/ITS4 9 HL +0.013988 (p = 0.0625); within ITS1F/ITS4, 454Roche vs Illumina +0.054 logit units (95% CI [-1.48, +1.59], p = 0.945, q = 0.963, n = 433 samples). All code and outputs were produced inside hyphae-runtime:v1 (random_seed 20260002); Python packages used: numpy, pandas, pyarrow, scipy, statsmodels. BH-FDR was applied across all 54 tests, of which 2 have q < 0.05.",
+    "comparisons": [
+      {
+        "ref": "node:hyphae-2026-0001",
+        "relation": "related_distinct",
+        "note": "hyphae-2026-0001 tested cropland vs forest plant-pathogen share within studies on the combined ITS table and reported a supported association concentrated in ITSboth studies. This Node asks a different question (ITS2 vs ITS1 ECM share within the same samples) and finds no detectable study-level difference. The cohorts overlap: 4,970 of 6,444 samples (77.1%) from 8 studies are 0001 forest samples, with 4,543 shared exact coordinate pairs according to the stats.json diagnostic."
+      },
+      {
+        "ref": "doi:10.1111/1574-6941.12046",
+        "relation": "context",
+        "note": "Monard, Gantner and Stenlid (2013, FEMS Microbiology Ecology 84, 165-175); prior work on ITS primer choice in fungal community profiling, cited for context only."
+      },
+      {
+        "ref": "doi:10.1371/journal.pone.0206428",
+        "relation": "context",
+        "note": "Yang et al. (2018, PLOS ONE 13, e0206428); prior work on ITS marker choice, cited for context only."
+      },
+      {
+        "ref": "doi:10.7717/peerj.8523",
+        "relation": "context",
+        "note": "Mbareche et al. (2020, PeerJ 8, e8523); prior work on ITS region choice, cited for context only."
+      },
+      {
+        "ref": "doi:10.3897/mycokeys.10.4852",
+        "relation": "context",
+        "note": "Tedersoo et al. (2015, MycoKeys 10, 1-43); prior work on fungal metabarcoding primers, cited for context only."
+      },
+      {
+        "ref": "doi:10.1111/1758-2229.12438",
+        "relation": "context",
+        "note": "Tedersoo and Lindahl (2016, Environmental Microbiology Reports 8, 774-779); prior work on fungal ITS metabarcoding, cited for context only."
+      }
+    ],
+    "limitations": [
+      "Observational database records cannot establish causality; the null primary result means no detectable study-level difference, not equivalence, because no equivalence or non-inferiority test was run, and the primary 95% CI spans 0.0141 (1.41 percentage points), up to +1.41 percentage points on the positive side.",
+      "ECM assignment is genus-level in FungalTraits v1.2 (327 primary genera), which mixes ECM and non-ECM species within genera; FungalTraits matched only 74.04% (ITS1) and 74.99% (ITS2) of genus-assigned reads in scope, and unmatched names (e.g. Podila, Linnemannia, Incertae sedis bins) remain in the denominator.",
+      "Read shares are compositional and reflect rDNA copy-number variation, primer bias and bioinformatic assignment, not biomass; a marker difference in read share would not equal a difference in abundance.",
+      "Sequencing depth is asymmetric between markers in some studies: median genus-assigned reads ITS1 vs ITS2 are 26,005 vs 2,395 (Bissett_AAAA_2016), 41,099 vs 2,942 (Gannes_2016_5E98) and 3,610 vs 16,592 (McGee_2019_ADF4); the depth-ratio slope is significant (q = 5.94e-24), and 272 of 6,444 samples have zero ECM reads in at least one marker.",
+      "Cross-study overlap detection uses exact coordinate matches only (491 coordinates, 1,155 samples within this cohort), so near-duplicate sites with rounded or jittered coordinates are not detected; merged clusters collapse 8 studies into one cluster, leaving 18 clusters.",
+      "The design is highly unbalanced: PacBio 6,010 of 6,444 samples (93.3%; 13 studies), Illumina 370 (4 studies), 454Roche 64 (8 studies); ITS9MUNngs/ITS4ngsUni 5,931 samples; two studies (Mikryukov_2023_CEG 2,071 and Tedersoo_2021_TJ 2,031) hold 4,102 samples (63.7%). Primer levels with 1-2 studies (3NDf/21R, ITS9MUN/ITS4ngsUni, ITS1ngs/ITS4ngs or ITS1Fngs/ITS4ngs) are not interpretable, and primers are collinear with platform.",
+      "The two-stage meta-analysis excludes 5 of 25 studies (Mani_2026_CYU (n=3, zero within-study SD); McGee_2019_ADF4 (n=15, zero within-study SD); Oja_2015_88D4 (n=1, n<2); Peay_2013_74BB (n=7, zero within-study SD); Weissbecker_2019_6A75 (n=1, n<2)), and the primary test excludes 4 studies with fewer than 5 samples (Mani_2026_CYU n=3, Oja_2015_88D4 n=1, Schuldt_2015_GR n=4, Weissbecker_2019_6A75 n=1).",
+      "Mixed-model residuals are heavy-tailed (excess kurtosis 30.1), and between-study heterogeneity is large (tau2_study = 1.87; meta-analysis I2 = 91.3%).",
+      "Study-measured soil pH is available for only 2,110 of 6,444 samples (32.74%), so pH moderation of the marker contrast was not tested; modelled pH was not used.",
+      "Overlap with Node hyphae-2026-0001: 4,970 samples from 8 studies are shared, so the two Nodes are not independent evidence bases; the two cohorts share 4,543 exact coordinate pairs (the intersection of exact latitude-longitude pairs)."
+    ],
+    "open_questions": [
+      "Does the association between the ITS2/ITS1 depth ratio and the ECM marker contrast reflect detection of rare ECM genera at higher depth, compositional effects, or bioinformatic assignment differences?",
+      "Why does Cortinarius contribute relatively more reads in ITS1 than ITS2, and does this hold at species-hypothesis resolution?",
+      "Would a balanced design with more Illumina and 454 studies, or explicit equivalence bounds, distinguish a true absence of marker differences from low power?",
+      "Does the within-sample ITS1 vs ITS2 ECM contrast differ in non-forest or rhizosphere samples excluded from this cohort?"
+    ]
+  }
+}

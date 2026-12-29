@@ -703,7 +703,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--candidates-md",
-        default="/workspace/hyphae-data/nodes/hyphae-2026-0003/CANDIDATES.md",
+        default="nodes/hyphae-2026-0003/data/input/CANDIDATES.md",
         help="Required path to CANDIDATES.md for automated cohort reconciliation and screening disclosure.",
     )
     args = parser.parse_args()
@@ -712,6 +712,13 @@ def main() -> None:
     in_dir = node_dir / "data" / "input"
     out_dir = node_dir / "data" / "output"
     cand_info = parse_candidates_screening_disclosure(Path(args.candidates_md) if args.candidates_md else None)
+    # Record a repository-relative path in diagnostics when the file is inside the repository.
+    repo_root = Path(__file__).resolve().parents[4]
+    recorded = Path(cand_info["path"]).resolve()
+    for base in ((node_dir.resolve().parents[1] if len(node_dir.resolve().parents) > 1 else None), repo_root):
+        if base is not None and recorded.is_relative_to(base):
+            cand_info["path"] = recorded.relative_to(base).as_posix()
+            break
     df_early = pd.read_parquet(in_dir / "forest_soil_ph_samples.parquet")
     early_67 = df_early[df_early["pass_primary_coord_rule"]]
     early_13 = df_early[~df_early["pass_primary_coord_rule"]]

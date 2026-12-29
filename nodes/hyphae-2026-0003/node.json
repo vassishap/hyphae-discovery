@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "id": "hyphae-2026-0003",
-  "content_hash": "sha256:688fb801828b05382ba0cead95a1ea6f8df6e31567e567a80f255d9d39d41271",
+  "content_hash": "sha256:985f181cc730b0a584b1130813429172878e1e21e188a69ef1d3e6de607e68c2",
   "status": "active",
   "runtime": "hyphae-runtime:v1",
   "provenance": {
@@ -153,6 +153,10 @@
     ],
     "input_data": [
       {
+        "path": "data/input/CANDIDATES.md",
+        "sha256": "a413b9315aaadcbdbfbd31239c47f7e7f952e748af224b92dcf6f2e6114a09ae"
+      },
+      {
         "path": "data/input/cohort_filtering_summary.parquet",
         "sha256": "c38f8db9e63248b117ec99da6408f407f25e03aac9d3e694021699fc17dab5b5"
       },
@@ -176,7 +180,7 @@
     "analysis_scripts": [
       {
         "path": "scripts/analyze/analyze_ph_ecm_sap.py",
-        "sha256": "72257d887e7561fa4c80596e565f5f3c9108d8f19341bb8f3ea653efbb0cbf06"
+        "sha256": "2c19c28b78912b5c0eab72b27c2dc77e6f9933d62d93a3c3e92278afb93c2c88"
       }
     ],
     "output_data": [
@@ -227,12 +231,12 @@
     ],
     "stats": {
       "path": "data/output/stats.json",
-      "sha256": "cedafc0e22b96ea666dc79782754295580e2388c947c35f33ae44c27358370f1"
+      "sha256": "b76a004a29fa08752d0b263f38bb750f0ed28160b9de18bfa54a444f858d5bbf"
     },
     "reviews": [
       {
         "path": "reviews/round1_author_response.json",
-        "sha256": "27af9e5e2f55b5f75c8c00eacecf5f8bfaf8351e26d6d76522b487ce4b568909"
+        "sha256": "c82d8f5abd90c56c06729b846aa87adaf8f7017e56d9c820b6f9e9db22c9eae2"
       },
       {
         "path": "reviews/round1_review_1.json",

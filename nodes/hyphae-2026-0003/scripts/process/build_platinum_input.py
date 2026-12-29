@@ -79,7 +79,7 @@ def resolve_data_dir(arg: str | None) -> Path:
         return Path(env)
     if Path("/data/globalfungi").is_dir():
         return Path("/data")
-    return Path("/workspace/hyphae-data")
+    raise SystemExit("ERROR: data directory not found; pass --data-dir, set HYPHAE_DATA_DIR, or mount the datasets at /data.")
 
 
 def load_fungaltraits(ft_path: Path) -> dict[str, Any]:

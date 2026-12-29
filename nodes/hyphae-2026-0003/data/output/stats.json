@@ -556,7 +556,7 @@
     {
       "name": "lmm_convergence_and_warnings",
       "passed": true,
-      "detail": "All LMMs converged=True; total unique warnings=0; per-model warnings={'unadj_67': [], 'chelsa_adj_67': [], 'nonlinear_67': [], 'cluster_001_nested_paper_centered': [], 'ph_method_interaction': []}. All LMM p-values are nominal given residual excess kurtosis ~2.1.",
+      "detail": "All LMMs converged=True; total unique warnings=0; per-model warnings={'unadj_67': [], 'chelsa_adj_67': [], 'nonlinear_67': [], 'cluster_001_nested_paper_centered': [], 'ph_method_interaction': []}. All LMM p-values are nominal given residual excess kurtosis 2.1277 (unadjusted model unadj_67).",
       "value": 0
     },
     {

@@ -778,7 +778,7 @@ def main() -> None:
     diagnostics.append(
         {
             "name": "declared_design_and_screening_disclosure",
-            "passed": True,
+            "passed": bool(cand_info["found"] and reconciled and cand_info["exploratory_studies"] == n_studies_80 and cand_info["exploratory_median_rho"] is not None),
             "detail": (
                 f"Design declared in analysis script (random_seed={RANDOM_SEED}, two-sided primary test): "
                 f"GlobalFungi v6 (commit fca9c87d) combined ITS1+ITS2 genus long table; "
@@ -1702,7 +1702,7 @@ def main() -> None:
     diagnostics.append(
         {
             "name": "ph_method_confounding_check",
-            "passed": True,
+            "passed": bool(sum(r["n_studies"] for r in conf_rows) == n_studies_67 and all(math.isfinite(r["mean_study_ph"]) and 0 <= r["n_in_multi_001_cluster"] <= r["n_studies"] and r["n_europe"] + r["n_asia"] + r["n_other_continents"] == r["n_studies"] for r in conf_rows)),
             "detail": f"Cross-tab of pH_method x continent/cluster/mean_pH (67-study): {conf_str}.",
             "value": int(len(conf_rows)),
         }
@@ -1712,7 +1712,7 @@ def main() -> None:
     diagnostics.append(
         {
             "name": "primary_precision_and_mde",
-            "passed": True,
+            "passed": bool(all(math.isfinite(float(v)) for v in (pri_meta["ci_low"], pri_meta["ci_high"], ci_half_pri, pri_sd_z, mde_z_80, mde_rho_80)) and pri_meta["ci_low"] <= pri_meta["ci_high"] and ci_half_pri >= 0 and mde_z_80 > 0 and 0 < mde_rho_80 < 1),
             "detail": (
                 f"Primary test (n={len(pri_z_arr)}): HL_z={pri_meta['hl_z']:.6f}, 95% CI=[{pri_meta['ci_low']:.6f}, {pri_meta['ci_high']:.6f}], "
                 f"CI half-width={ci_half_pri:.4f} (Fisher-z), sd_z={pri_sd_z:.4f}; "
@@ -1736,13 +1736,15 @@ def main() -> None:
 
     # 8. LMM convergence & warnings (item 8)
     n_tot_warn = sum(len(v) for v in all_lmm_warnings.values())
+    unadj_kurt_values = [float(r["resid_excess_kurtosis"]) for r in lmm_summary_rows if r["model"] == "unadj_67"]
+    unadj_excess_kurtosis = unadj_kurt_values[0]
     diagnostics.append(
         {
             "name": "lmm_convergence_and_warnings",
             "passed": bool(all_lmm_converged and n_tot_warn == 0),
             "detail": (
                 f"All LMMs converged={all_lmm_converged}; total unique warnings={n_tot_warn}; "
-                f"per-model warnings={all_lmm_warnings}. All LMM p-values are nominal given residual excess kurtosis ~2.1."
+                f"per-model warnings={all_lmm_warnings}. All LMM p-values are nominal given residual excess kurtosis {unadj_excess_kurtosis:.4f} (unadjusted model unadj_67)."
             ),
             "value": n_tot_warn,
         }
@@ -1768,7 +1770,7 @@ def main() -> None:
     diagnostics.append(
         {
             "name": "effective_independent_units_coord_clustering",
-            "passed": True,
+            "passed": bool(all(sorted(paper for comp in comps for paper in comp) == sorted(df_67["paper_ID"].unique().tolist()) for comps in (comps_exact, comps_001))),
             "detail": (
                 f"Primary 67 studies -> exact clusters: {len(comps_exact)} effective units ({n_multi_exact} multi-paper, max={max_comp_exact}); "
                 f"0.01-deg (~1 km) clusters: {len(comps_001)} effective units ({n_multi_001} multi-paper, max={max_comp_001}; "
@@ -1805,7 +1807,7 @@ def main() -> None:
     diagnostics.append(
         {
             "name": "fungaltraits_match_and_incertae_sedis",
-            "passed": True,
+            "passed": bool(ft67["n_samples"] == n_samples_67 and ft67["n_studies"] == n_studies_67 and ft67["ft_matched_reads"] + ft67["ft_unmatched_reads"] == ft67["total_genus_assigned_reads"] and ft67["n_matched_genera"] + ft67["n_unmatched_genera"] == ft67["n_observed_genera"] and math.isclose(float(ft67["ft_matched_read_fraction"]), ft67["ft_matched_reads"] / ft67["total_genus_assigned_reads"], abs_tol=1e-6) and math.isclose(float(ft67["incertae_sedis_read_fraction"]), ft67["incertae_sedis_reads"] / ft67["total_genus_assigned_reads"], abs_tol=1e-6)),
             "detail": (
                 f"67-study: genus match={ft67['n_matched_genera']}/{ft67['n_observed_genera']} ({100.0 * ft67['genus_match_rate']:.2f}%), "
                 f"read match={100.0 * ft67['ft_matched_read_fraction']:.2f}%; "
@@ -1864,9 +1866,13 @@ def main() -> None:
             ov_rows.append(r_ov)
             ov_parts.append(f"{label}: samples(0001={r_ov['overlap_0001_samples']}, 0002={r_ov['overlap_0002_samples']}, union={r_ov['overlap_either_samples']}/{r_ov['n_samples']}={100.0*r_ov['overlap_either_samples']/r_ov['n_samples']:.1f}%)")
         pd.DataFrame(ov_rows).to_csv(out_dir / "overlap_0001_0002_summary.csv", index=False)
-        diagnostics.append({"name": "overlap_with_nodes_0001_and_0002", "passed": True, "detail": f"Descriptive overlap only (0001_present={ov01_ok}, 0002_present={ov02_ok}). {'; '.join(ov_parts)}.", "value": ov_rows[1]["overlap_either_samples"]})
+        diagnostics.append({"name": "overlap_with_nodes_0001_and_0002", "passed": bool(len(ov_rows) == 2 and all(
+                    max(r["overlap_0001_samples"], r["overlap_0002_samples"]) <= r["overlap_either_samples"] <= min(r["n_samples"], r["overlap_0001_samples"] + r["overlap_0002_samples"])
+                    and r["overlap_either_samples"] == r["overlap_0001_samples"] + r["overlap_0002_samples"] - len(set(sub["sample_ID"]) & s01 & s02)
+                    for r, sub in zip(ov_rows, (df_80, df_67))
+                )), "detail": f"Descriptive overlap only (0001_present={ov01_ok}, 0002_present={ov02_ok}). {'; '.join(ov_parts)}.", "value": ov_rows[1]["overlap_either_samples"]})
     else:
-        diagnostics.append({"name": "overlap_with_nodes_0001_and_0002", "passed": True, "detail": "Sibling node parquets not present at --overlap-0001 / --overlap-0002; overlap diagnostic skipped cleanly.", "value": None})
+        diagnostics.append({"name": "overlap_with_nodes_0001_and_0002", "passed": bool(not ov01_ok and not ov02_ok), "detail": "Sibling node parquets not present at --overlap-0001 / --overlap-0002; overlap diagnostic skipped cleanly.", "value": None})
 
     fam_summary = "; ".join(
         f"{fam}: {int(g['sig_q_family_005'].sum())}/{int(len(g))} q_fam<0.05"
@@ -1875,7 +1881,7 @@ def main() -> None:
     diagnostics.append(
         {
             "name": "bh_fdr_family_summary",
-            "passed": True,
+            "passed": bool(list(fdr_df["name"]) == [t["name"] for t in tests] and fdr_df[["bh_q_full", "bh_q_family"]].apply(lambda col: col.between(0, 1).all()).all() and (fdr_df["bh_q_full"] + 1e-12 >= fdr_df["p_value"]).all() and (fdr_df["bh_q_family"] + 1e-12 >= fdr_df["p_value"]).all()),
             "detail": (
                 f"Dual BH-FDR across {len(tests)} tests (LOSO extremes excluded from formal family): "
                 f"full-family q<0.05 = {n_sig_full}/{len(tests)} ({fdr_df.loc[fdr_df['sig_q_full_005'], 'name'].tolist()}); "
@@ -1892,7 +1898,7 @@ def main() -> None:
         f"pyarrow={pyarrow.__version__}, scipy={scipy.__version__}, statsmodels={statsmodels.__version__}, "
         f"jsonschema={importlib.metadata.version('jsonschema')}, R={r_vers['R']}, terra={r_vers['terra']}"
     )
-    diagnostics.append({"name": "runtime_package_versions", "passed": True, "detail": pkg_str, "value": platform.python_version()})
+    diagnostics.append({"name": "runtime_package_versions", "passed": bool(all(r_vers.get(k) not in (None, "", "unknown") for k in ("R", "terra")) and all(v not in (None, "", "unknown") for v in (platform.python_version(), np.__version__, pd.__version__, pyarrow.__version__, scipy.__version__, statsmodels.__version__))), "detail": pkg_str, "value": platform.python_version()})
 
     stats_obj = {
         "schema_version": "0.1",

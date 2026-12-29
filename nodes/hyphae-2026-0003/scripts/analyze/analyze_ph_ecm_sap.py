@@ -610,30 +610,82 @@ def get_r_terra_versions() -> dict[str, str]:
         return {"R": "unknown", "terra": "unknown"}
 
 
+CANDIDATE_PATTERNS = {
+    "cohort_80": r"Forest only:\s*(\d+)\s*studies,\s*([\d,]+)\s*samples",
+    "cohort_67": r"at least 5 distinct coordinates:\s*(\d+)\s*studies,\s*([\d,]+)\s*samples",
+    "cohort_13": r"The other\s+(\d+)\s+studies have 1 to 4 coordinates",
+    "exploratory": r"Within-study Spearman pH vs log\(\(ECM \+ 0\.5\)/\(saprotroph \+ 0\.5\)\), forest:\s*(\d+)\s*studies,\s*(\d+)\s*negative,\s*median rho\s*([+-]?[0-9]+(?:\.[0-9]+)?)",
+    "zero_ecm": r"ECM reads = 0 in\s*(\d+)\s*samples",
+}
+
+
+def fail_candidates(message: str) -> None:
+    raise SystemExit(f"ERROR: CANDIDATES.md check failed: {message}")
+
+
 def parse_candidates_screening_disclosure(cand_path: Path | None) -> dict[str, Any]:
-    """Read expected cohort counts and exploratory screening rho from CANDIDATES.md (guarded)."""
+    """Read the required expected cohort counts and exploratory screening rho from CANDIDATES.md."""
     if cand_path is None or not cand_path.is_file():
-        return {"found": False, "path": str(cand_path) if cand_path else ""}
-    txt = cand_path.read_text(encoding="utf-8", errors="replace")
-    m_80 = re.search(r"Forest only:s*(d+)s*studies,s*([d,]+)s*samples", txt)
-    m_67 = re.search(r"at least 5 distinct coordinates:s*(d+)s*studies,s*([d,]+)s*samples", txt)
-    m_exp = re.search(
-        r"Within-study Spearman pH vs log((ECM + 0.5)/(saprotroph + 0.5)), forest:s*(d+)s*studies,s*(d+)s*negative,s*median rhos*([+-]?[0-9.]+)",
-        txt,
-    )
-    m_zero = re.search(r"ECM reads = 0 ins*(d+)s*samples", txt)
+        fail_candidates(f"file not found at --candidates-md path: {cand_path!s}")
+    try:
+        txt = cand_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        fail_candidates(f"cannot read {cand_path}: {exc}")
+    matches = {}
+    missing = []
+    for key, pattern in CANDIDATE_PATTERNS.items():
+        m = re.search(pattern, txt)
+        if m is None:
+            missing.append(key)
+        else:
+            matches[key] = m
+    if missing:
+        fail_candidates(f"could not parse required fields from {cand_path}: {', '.join(missing)}")
+    m_80 = matches["cohort_80"]
+    m_67 = matches["cohort_67"]
+    m_exp = matches["exploratory"]
     return {
         "found": True,
         "path": str(cand_path),
-        "expected_80_studies": int(m_80.group(1)) if m_80 else None,
-        "expected_80_samples": int(m_80.group(2).replace(",", "")) if m_80 else None,
-        "expected_67_studies": int(m_67.group(1)) if m_67 else None,
-        "expected_67_samples": int(m_67.group(2).replace(",", "")) if m_67 else None,
-        "expected_zero_ecm": int(m_zero.group(1)) if m_zero else None,
-        "exploratory_studies": int(m_exp.group(1)) if m_exp else None,
-        "exploratory_neg": int(m_exp.group(2)) if m_exp else None,
-        "exploratory_median_rho": float(m_exp.group(3)) if m_exp else None,
+        "expected_80_studies": int(m_80.group(1)),
+        "expected_80_samples": int(m_80.group(2).replace(",", "")),
+        "expected_67_studies": int(m_67.group(1)),
+        "expected_67_samples": int(m_67.group(2).replace(",", "")),
+        "expected_13_studies": int(matches["cohort_13"].group(1)),
+        "expected_zero_ecm": int(matches["zero_ecm"].group(1)),
+        "exploratory_studies": int(m_exp.group(1)),
+        "exploratory_neg": int(m_exp.group(2)),
+        "exploratory_median_rho": float(m_exp.group(3)),
     }
+
+
+def reconcile_candidates(cand_info: dict[str, Any], actual: dict[str, int]) -> bool:
+    """Assert cohort counts and screening disclosure against values parsed from CANDIDATES.md."""
+    checks = {
+        "80/67/13 study cohorts": (actual["n80"], actual["n67"], actual["n13"]) == (
+            cand_info["expected_80_studies"], cand_info["expected_67_studies"], cand_info["expected_13_studies"]
+        ),
+        "80-study samples": actual["samples80"] == cand_info["expected_80_samples"],
+        "67-study samples": actual["samples67"] == cand_info["expected_67_samples"],
+        "partition of studies and samples": (
+            actual["n67"] + actual["n13"] == actual["n80"]
+            and cand_info["expected_67_studies"] + cand_info["expected_13_studies"] == cand_info["expected_80_studies"]
+            and actual["samples67"] + actual["samples13"] == actual["samples80"]
+        ),
+        "zero-ECM samples": actual["zero_ecm"] == cand_info["expected_zero_ecm"],
+        "screening disclosure": (
+            cand_info["exploratory_studies"] == actual["n80"]
+            and 0 <= cand_info["exploratory_neg"] <= cand_info["exploratory_studies"]
+            and -1.0 <= cand_info["exploratory_median_rho"] <= 1.0
+        ),
+    }
+    failed = [name for name, ok in checks.items() if not ok]
+    if failed:
+        fail_candidates(
+            f"reconciliation with {cand_info['path']} failed for {failed}; "
+            f"actual={actual}; expected={cand_info}"
+        )
+    return True
 
 
 def main() -> None:
@@ -651,21 +703,35 @@ def main() -> None:
     )
     parser.add_argument(
         "--candidates-md",
-        default="/data/nodes/hyphae-2026-0003/CANDIDATES.md",
-        help="Optional path to CANDIDATES.md for automated cohort reconciliation and screening disclosure.",
+        default="/workspace/hyphae-data/nodes/hyphae-2026-0003/CANDIDATES.md",
+        help="Required path to CANDIDATES.md for automated cohort reconciliation and screening disclosure.",
     )
     args = parser.parse_args()
 
     node_dir = Path(args.node_dir)
     in_dir = node_dir / "data" / "input"
     out_dir = node_dir / "data" / "output"
+    cand_info = parse_candidates_screening_disclosure(Path(args.candidates_md) if args.candidates_md else None)
+    df_early = pd.read_parquet(in_dir / "forest_soil_ph_samples.parquet")
+    early_67 = df_early[df_early["pass_primary_coord_rule"]]
+    early_13 = df_early[~df_early["pass_primary_coord_rule"]]
+    reconciled = reconcile_candidates(
+        cand_info,
+        {
+            "n80": int(df_early["paper_ID"].nunique()),
+            "n67": int(early_67["paper_ID"].nunique()),
+            "n13": int(early_13["paper_ID"].nunique()),
+            "samples80": int(len(df_early)),
+            "samples67": int(len(early_67)),
+            "samples13": int(len(early_13)),
+            "zero_ecm": int((df_early["ecm_reads"] == 0).sum()),
+        },
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
 
     df_80 = pd.read_parquet(in_dir / "forest_soil_ph_samples.parquet")
     df_200 = pd.read_parquet(in_dir / "threshold_sensitivity_samples_min200.parquet")
     schema_in = json.loads((in_dir / "schema.json").read_text(encoding="utf-8"))
-    cand_info = parse_candidates_screening_disclosure(Path(args.candidates_md) if args.candidates_md else None)
-
     df_67 = df_80[df_80["pass_primary_coord_rule"]].copy().reset_index(drop=True)
     df_13 = df_80[~df_80["pass_primary_coord_rule"]].copy().reset_index(drop=True)
 
@@ -1519,19 +1585,8 @@ def main() -> None:
     # =========================================================================
     # DIAGNOSTICS (real logical passed assertions, zero hard-coding)
     # =========================================================================
-    # 1. Cohort reconciliation with real assertions
-    if cand_info["found"]:
-        reconciled = bool(
-            n_studies_80 == cand_info["expected_80_studies"]
-            and n_samples_80 == cand_info["expected_80_samples"]
-            and n_studies_67 == cand_info["expected_67_studies"]
-            and n_samples_67 == cand_info["expected_67_samples"]
-            and n_zero_ecm_80 == cand_info["expected_zero_ecm"]
-        )
-        rec_msg = f"Automated check vs {cand_info['path']}: matched={reconciled}."
-    else:
-        reconciled = bool(n_studies_80 > 0 and n_studies_67 > 0 and n_studies_67 + n_studies_13 == n_studies_80)
-        rec_msg = "CANDIDATES.md absent; checked internal cascade consistency only."
+    # 1. Cohort reconciliation with real assertions (computed before writing any outputs)
+    rec_msg = f"Automated check vs {cand_info['path']}: matched={reconciled}."
 
     diagnostics.append(
         {

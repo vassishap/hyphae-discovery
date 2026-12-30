@@ -1,0 +1,7 @@
+comparison,samples,sample_pct,studies,coordinates
+node_0001,144,2.24,2,46
+node_0002,12,0.19,2,12
+node_0003_primary67,647,10.07,8,313
+node_0003_all80,764,11.89,9,317
+union_0001_0003_primary67,803,12.5,12,371
+union_0001_0003_all80,920,14.32,13,375

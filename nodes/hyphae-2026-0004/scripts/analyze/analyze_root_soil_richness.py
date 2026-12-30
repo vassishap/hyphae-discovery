@@ -1858,10 +1858,27 @@ def main() -> None:
         "screening_disclosure_from_candidates_md": scr,
     }
 
+    # Computed diagnostic checks
+    unmatched_input = pd.read_csv(in_dir / "unmatched_genera_summary.csv")
+    design_block["primary_studies_by_shared_coords"] = {
+        "primary_studies": int(len(primary_df)),
+        "fewer_than_5_shared_coords": int((primary_df["n_shared_coords"] < 5).sum()),
+        "at_least_5_shared_coords": int((primary_df["n_shared_coords"] >= 5).sum()),
+    }
+
     diagnostics = [
         {
             "name": "declared_design_and_screening_disclosure",
-            "passed": True,
+            "passed": bool(
+                (cand_path.is_file()) and
+                (cand["candidates_md_sha256"] == sha256_file(cand_path)) and
+                (len(reconcile_checks) > 0 and all(a == b for a, b in reconcile_checks.values())) and
+                (all(scr.get(k) is not None and math.isfinite(float(scr[k])) for k in ("rar1000_studies", "rar1000_n_negative", "rar1000_n_positive", "rar1000_median_diff"))) and
+                (scr["rar1000_studies"] == len(primary_df) == tests_final[0]["n"]) and
+                (0 <= scr["rar1000_n_negative"] + scr["rar1000_n_positive"] <= scr["rar1000_studies"]) and
+                (tests_final[0]["name"] == "primary_wilcoxon_richness_diff_rar1000" and tests_final[0]["alternative"] == "two-sided") and
+                (set(df["arm"].unique()) == {"root", "soil"})
+            ),
             "detail": json.dumps(design_block, sort_keys=True),
             "value": scr["rar1000_median_diff"],
         },
@@ -1930,7 +1947,16 @@ def main() -> None:
         },
         {
             "name": "host_mycorrhizal_type_coverage",
-            "passed": True,
+            "passed": bool(
+                (host_cov["eligible_58_studies"]["total_samples"] == len(df)) and
+                (host_cov["eligible_58_studies"]["total_studies"] == df["paper_ID"].nunique()) and
+                (host_cov["primary_57_studies"]["total_samples"] == int(df["pass_primary_shared_coord"].sum())) and
+                (host_cov["primary_57_studies"]["total_studies"] == len(primary_df)) and
+                (host_cov["eligible_58_studies"]["non_missing_samples"] == int(_nonempty_dps(df["dominant_plant_species"]).sum())) and
+                (host_cov["primary_57_studies"]["non_missing_samples"] == int(_nonempty_dps(df.loc[df["pass_primary_shared_coord"], "dominant_plant_species"]).sum())) and
+                (all(0 <= h["studies_with_any_non_missing"] <= h["total_studies"] and 0 <= h["non_missing_samples"] <= h["total_samples"] and abs(h["sample_coverage_pct"] - 100.0 * h["non_missing_samples"] / h["total_samples"]) <= 0.005 + 1e-12 for h in (host_cov["eligible_58_studies"], host_cov["primary_57_studies"]))) and
+                (host_cov["eligible_58_studies"]["studies_with_100pct_coverage"] <= host_cov["eligible_58_studies"]["studies_with_any_non_missing"])
+            ),
             "detail": json.dumps(host_cov, sort_keys=True),
             "value": host_cov["eligible_58_studies"]["sample_coverage_pct"],
         },
@@ -1953,7 +1979,16 @@ def main() -> None:
         },
         {
             "name": "fungaltraits_unmatched_genera",
-            "passed": True,
+            "passed": bool(
+                (build_meta["cohort_matched_genera_count"] + build_meta["cohort_unmatched_genera_count"] == build_meta["cohort_total_genera_observed"]) and
+                (len(unmatched_input) == build_meta["cohort_unmatched_genera_count"]) and
+                (int(unmatched_input["total_reads"].sum()) == build_meta["cohort_unmatched_reads"]) and
+                (build_meta["cohort_total_genus_reads"] == int(df["genus_assigned_reads"].sum()) > 0) and
+                (build_meta["cohort_incertae_sedis_reads"] == int(df["incertae_sedis_reads"].sum())) and
+                (math.isclose(build_meta["cohort_unmatched_read_fraction"], int(unmatched_input["total_reads"].sum()) / int(df["genus_assigned_reads"].sum()), abs_tol=1e-9)) and
+                (math.isclose(build_meta["cohort_incertae_sedis_read_fraction"], int(df["incertae_sedis_reads"].sum()) / int(df["genus_assigned_reads"].sum()), abs_tol=1e-9)) and
+                ([g["genus"] for g in build_meta["top_15_unmatched_genera"]] == unmatched_input["genus"].head(15).tolist())
+            ),
             "detail": json.dumps(
                 {
                     "cohort_total_genera": build_meta["cohort_total_genera_observed"],
@@ -2007,7 +2042,14 @@ def main() -> None:
         },
         {
             "name": "geographic_share_continent_counts",
-            "passed": True,
+            "passed": bool(
+                (sum(cont_samples.values()) == len(df) > 0) and
+                (sum(cont_studies.values()) == len(primary_df) > 0) and
+                (set(primary_df["dominant_continent"].astype(str)) == set(cont_studies)) and
+                (all(cont_studies[c] <= int(df.loc[df["paper_ID"].isin(set(primary_df["paper_ID"])), ["paper_ID", "continent"]].drop_duplicates()["continent"].astype(str).eq(c).sum()) for c in cont_studies)) and
+                (multi_cont_studies == sum(1 for _, g in df.groupby("paper_ID") if len(set(g["continent"].dropna())) > 1)) and
+                (0 <= multi_cont_studies <= live_n_studies)
+            ),
             "detail": json.dumps(
                 {
                     "rule": "Sample counts from GlobalFungi continent column; study counts assign each primary study to its modal continent (multi-continent studies count reported separately).",
@@ -2027,25 +2069,48 @@ def main() -> None:
         },
         {
             "name": "min_attainable_p_and_small_study_flags",
-            "passed": True,
+            "passed": bool(
+                (len({f["name"] for f in small_n_flags}) == len(small_n_flags)) and
+                ({f["name"] for f in small_n_flags} == set(fdr_df.loc[fdr_df["n"] < 5, "name"]) | {t["name"] for t in tests_final if "UNINFORMATIVE" in t["notes"] or "NON_INTERPRETABLE" in t["notes"]}) and
+                (all(bool((t["n"] < 5) == ("SMALL_N_LT_5" in t["notes"])) for t in tests_final)) and
+                (all(0 <= float(m.group(1)) <= 1 and float(m.group(1)) <= t["p_value"] + 1e-3 and ((float(m.group(1)) > 0.05) == ("UNINFORMATIVE_MIN_P_GT_005" in t["notes"])) for t in tests_final for m in re.finditer(r"min_attainable_p=([0-9.eE+-]+)", t["notes"]))) and
+                (sum(1 for t in tests_final if "min_attainable_p=" in t["notes"]) == int(fdr_df["method"].isin(["exact", "approx_tie_correction_continuity_correction"]).sum()))
+            ),
             "detail": json.dumps({"flagged_tests": small_n_flags, "count": len(small_n_flags)}, sort_keys=True),
             "value": len(small_n_flags),
         },
         {
             "name": "bh_fdr_family_summary",
-            "passed": True,
+            "passed": bool(
+                (list(fdr_df["name"]) == [t["name"] for t in tests_final]) and
+                (fdr_df[["q_full", "q_family"]].apply(lambda col: col.between(0, 1).all()).all()) and
+                ((fdr_df["q_full"] + 1e-12 >= fdr_df["p_value"]).all()) and
+                ((fdr_df["q_family"] + 1e-12 >= fdr_df["p_value"]).all()) and
+                (fam_summary["full_family"]["n_tests"] == sum(v["n_tests"] for v in fam_summary["by_family"].values()) == len(tests_final)) and
+                (fam_summary["full_family"]["n_sig_q_lt_005"] == sum(v["n_sig_q_full_lt_005"] for v in fam_summary["by_family"].values()) == int((fdr_df["q_full"] < 0.05).sum())) and
+                (all(v["n_sig_q_family_lt_005"] == int(((fdr_df["family"] == f) & (fdr_df["q_family"] < 0.05)).sum()) for f, v in fam_summary["by_family"].items())) and
+                (not any(str(nm).startswith("loso") for nm in fdr_df["name"]))
+            ),
             "detail": json.dumps(fam_summary, sort_keys=True),
             "value": fam_summary["full_family"]["n_sig_q_lt_005"],
         },
         {
             "name": "raw_input_sha256s",
-            "passed": True,
+            "passed": bool(
+                (set(build_meta["raw_sha256s"]) == {"GlobalFungi_6_sample_metadata.txt.gz", "GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz", "FungalTraits_1.2.csv", "CHELSA_bio1_1981-2010_V.2.1.tif", "CHELSA_bio12_1981-2010_V.2.1.tif", "phh2o_0-5cm_mean.vrt", "CANDIDATES.md"}) and
+                (all(isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h) is not None for h in build_meta["raw_sha256s"].values())) and
+                (build_meta["raw_sha256s"].get("CANDIDATES.md") == sha256_file(cand_path))
+            ),
             "detail": json.dumps(build_meta["raw_sha256s"], sort_keys=True),
             "value": len(build_meta["raw_sha256s"]),
         },
         {
             "name": "runtime_package_versions",
-            "passed": True,
+            "passed": bool(
+                (all(isinstance(v, str) and v not in ("", "unknown") for v in (sys.version, platform.python_version(), np.__version__, pd.__version__, pyarrow.__version__, scipy.__version__, statsmodels.__version__))) and
+                (all(importlib.metadata.version(k) == mod.__version__ for k, mod in (("numpy", np), ("pandas", pd), ("pyarrow", pyarrow), ("scipy", scipy), ("statsmodels", statsmodels)))) and
+                (bool(importlib.metadata.version("jsonschema").strip()) and importlib.metadata.version("jsonschema") not in ("unknown",))
+            ),
             "detail": json.dumps(
                 {
                     "python": platform.python_version(),

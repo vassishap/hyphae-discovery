@@ -4,7 +4,8 @@
 Refuses to run (exits non-zero) unless:
   1. CANDIDATES.md exists and reconciles with live cohort counts;
   2. design_freeze.json exists and its split_file_sha256, discovery_set_sha256,
-     and freeze_content_sha256 match live recomputation.
+     and freeze_content_sha256 match live recomputation, and the full file
+     matches the pinned SHA-256 embedded in this script.
 
 Reads platinum inputs from nodes/hyphae-2026-0005/data/input/ and writes:
   - nodes/hyphae-2026-0005/data/output/stats.json
@@ -21,13 +22,17 @@ Only packages pinned in hyphae-runtime:v1 are imported.
 from __future__ import annotations
 
 import argparse
+import atexit
 import hashlib
 import importlib.metadata
 import json
 import math
+import os
 import platform
 import re
+import shutil
 import sys
+import tempfile
 import warnings
 from pathlib import Path
 from typing import Any
@@ -44,6 +49,12 @@ from statsmodels.regression.mixed_linear_model import MixedLM
 from statsmodels.stats.multitest import multipletests
 
 RANDOM_SEED = 20260005
+PINNED_DESIGN_FREEZE_SHA256 = "9e1f1a58632881174166dfbdcde7204a8eb516ee841a7067108a322ad524e424"
+PINNED_CANDIDATES_SHA256 = "00c2d0833a8c04f31297a71af646b254725ad7e7271313bb729483f8e15a21d8"
+RECONCILIATION_CANDIDATES_SHA256 = "00c2d0833a8c04f31297a71af646b254725ad7e7271313bb729483f8e15a21d8"
+EXPECTED_DISCOVERY_OPTIONS = 24
+THREAD_ENV_VARS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")
+PINNED_THREAD_COUNT = "1"
 N_BOOT = 2000
 PRIMARY_RAREFACTION_DEPTH = 1000
 Z_975 = 1.959963984540054
@@ -456,10 +467,23 @@ def parse_candidates_bs2(path: Path) -> dict[str, Any]:
     }
 
 
-def verify_design_freeze(freeze_path: Path, split_path: Path, samples: pd.DataFrame) -> dict[str, Any]:
+def require_pinned_freeze(freeze_path: Path) -> bytes:
     if not freeze_path.is_file():
-        raise SystemExit(f"ERROR: design_freeze.json missing at {freeze_path}; run Phase 1 first.")
-    freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+        print(f"ERROR: design_freeze.json missing at {freeze_path}; run Phase 1 first.", file=sys.stderr)
+        raise SystemExit(1)
+    data = freeze_path.read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != PINNED_DESIGN_FREEZE_SHA256:
+        print(
+            f"ERROR: design_freeze.json full-file SHA-256 mismatch: live={actual}, pinned={PINNED_DESIGN_FREEZE_SHA256}",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+    return data
+
+
+def verify_design_freeze(freeze_path: Path, split_path: Path, samples: pd.DataFrame) -> dict[str, Any]:
+    freeze = json.loads(require_pinned_freeze(freeze_path).decode("utf-8"))
 
     # Verify freeze_content_sha256
     recorded_self = freeze.get("freeze_content_sha256", "")
@@ -839,8 +863,11 @@ def main() -> None:
     freeze_path = Path(args.design_freeze)
     schema_path = Path(args.schema_path)
 
+    # Pinned full-file freeze gate: first check after parsing arguments, before any writes.
+    require_pinned_freeze(freeze_path)
+
     # HARD GATE 1: CANDIDATES.md parsing
-    expected_candidates_sha = "6bb84fc4391d1e2b4abbc4e30bca7cf7ca547d70f5b61ae8436aef869e583acd"
+    expected_candidates_sha = PINNED_CANDIDATES_SHA256
     live_candidates_sha = sha256_file(cand_path) if cand_path.is_file() else ""
     if live_candidates_sha != expected_candidates_sha:
         raise SystemExit(
@@ -891,7 +918,27 @@ def main() -> None:
     if mismatches:
         raise SystemExit(f"ERROR: CANDIDATES.md BS2 reconciliation failed: {mismatches}")
 
-    out_dir.mkdir(parents=True, exist_ok=True)
+    options_evaluated_count = len(freeze["options_evaluated"])
+    assert options_evaluated_count == EXPECTED_DISCOVERY_OPTIONS, (
+        f"Expected {EXPECTED_DISCOVERY_OPTIONS} evaluated discovery options, got {options_evaluated_count}"
+    )
+    study_ids_total = set(samples["paper_ID"].astype(str))
+    study_ids_discovery = set(samples.loc[samples["split_set"] == "discovery", "paper_ID"].astype(str))
+    study_ids_confirmation = set(samples.loc[samples["split_set"] == "confirmation", "paper_ID"].astype(str))
+    split_partition_valid = bool(
+        len(study_ids_total) > 0
+        and study_ids_discovery.isdisjoint(study_ids_confirmation)
+        and study_ids_discovery | study_ids_confirmation == study_ids_total
+    )
+    assert split_partition_valid, "Discovery and confirmation studies do not partition the cohort."
+    n_studies_total = len(study_ids_total)
+    discovery_study_proportion = len(study_ids_discovery) / n_studies_total
+    confirmation_study_proportion = len(study_ids_confirmation) / n_studies_total
+
+    final_out_dir = out_dir
+    staging = tempfile.TemporaryDirectory(prefix="hyphae-0005-phase2-")
+    atexit.register(staging.cleanup)
+    out_dir = Path(staging.name)
 
     metric = str(freeze["chosen_metric"])
     corr = str(freeze["chosen_prevalence_correction"])
@@ -1677,12 +1724,46 @@ def main() -> None:
     live_disc_sha_for_check = hashlib.sha256(
         (live_split_for_check + chr(10) + chr(10).join(live_disc_for_check)).encode("utf-8")
     ).hexdigest()
+    live_freeze_file_sha = sha256_file(freeze_path)
     freeze_check_passed = bool(
-        live_freeze_content_sha == live_freeze["freeze_content_sha256"] == freeze["freeze_content_sha256"]
+        live_freeze_file_sha == PINNED_DESIGN_FREEZE_SHA256
+        and split_partition_valid
+        and options_evaluated_count == len(live_freeze["options_evaluated"]) == EXPECTED_DISCOVERY_OPTIONS
+        and live_freeze_content_sha == live_freeze["freeze_content_sha256"] == freeze["freeze_content_sha256"]
         and live_split_for_check == live_freeze["split_file_sha256"]
         and live_disc_sha_for_check == live_freeze["discovery_set_sha256"]
         and live_disc_for_check == live_freeze["discovery_study_ids"]
     )
+
+    # Independently recount the pre-filter cohort from the persisted input file.
+    prefilter_rar = pd.read_parquet(
+        in_dir / "natural_soil_samples.parquet",
+        columns=["sample_ID", "split_set", "keep_dedup_001deg", "genus_assigned_reads"],
+    )
+    prefilter_rar = prefilter_rar.loc[
+        (prefilter_rar["split_set"] == "confirmation") & prefilter_rar["keep_dedup_001deg"]
+    ]
+    prefilter_ids = set(prefilter_rar["sample_ID"].astype(str))
+    rarefaction_partition_checks = []
+    for depth, retained_df, presence_col in (
+        (2000, conf_2000, "present_2000"),
+        (5000, conf_5000, "present_5000"),
+    ):
+        retained_ids = set(retained_df["sample_ID"].astype(str))
+        dropped_ids = {
+            str(sid)
+            for sid, reads in zip(prefilter_rar["sample_ID"], prefilter_rar["genus_assigned_reads"])
+            if not reads >= depth
+        }
+        positive_ids = set(occ.loc[occ[presence_col], "sample_ID"].astype(str))
+        rarefaction_partition_checks.append(bool(
+            retained_ids.isdisjoint(dropped_ids)
+            and retained_ids | dropped_ids == prefilter_ids
+            and len(retained_df) == len(retained_ids)
+            and len(retained_df) + len(dropped_ids) == len(prefilter_rar) == len(prefilter_ids)
+            and (positive_ids & prefilter_ids).issubset(retained_ids)
+        ))
+    rarefaction_partition_passed = bool(all(rarefaction_partition_checks))
 
     rarefaction_passed = bool(
         set(conf_5000["sample_ID"]).issubset(set(conf_2000["sample_ID"]))
@@ -1690,7 +1771,7 @@ def main() -> None:
         and len(conf_5000) == int((conf_dedup001["genus_assigned_reads"] >= 5000).sum())
         and len(conf_2000) == int((conf_dedup001["genus_assigned_reads"] >= 2000).sum())
         and kw_2000 is not None and kw_5000 is not None
-        and (len(conf_dedup001) - len(conf_5000)) + len(conf_5000) == len(conf_dedup001)
+        and rarefaction_partition_passed
     )
 
     exact_kept = samples[samples["keep_dedup_exact"]]
@@ -1773,6 +1854,35 @@ def main() -> None:
         and bool(importlib.metadata.version("jsonschema"))
     )
 
+    thread_settings = {name: os.environ.get(name) for name in THREAD_ENV_VARS}
+    runtime_passed = bool(
+        runtime_passed
+        and all(value == PINNED_THREAD_COUNT for value in thread_settings.values())
+    )
+
+    live_reconciliation_candidates_sha = sha256_file(cand_path)
+    reconcile_checks["candidates_md_sha256"] = (
+        live_reconciliation_candidates_sha, RECONCILIATION_CANDIDATES_SHA256
+    )
+    mismatches = {k: v for k, v in reconcile_checks.items() if v[0] != v[1]}
+
+    required_overlap = (
+        "node_0001", "node_0002", "node_0003_primary67", "node_0003_all80", "node_0004",
+        "union_0001_0004_primary67", "union_0001_0004_all80",
+    )
+    overlap_records_passed = bool(
+        all(
+            key in ov_all
+            and {"samples", "studies", "coordinates", "sample_pct"}.issubset(ov_all[key])
+            and math.isclose(
+                float(ov_all[key]["sample_pct"]),
+                round(100.0 * ov_all[key]["samples"] / int(samples["sample_ID"].nunique()), 2),
+                abs_tol=1e-12,
+            )
+            for key in required_overlap
+        )
+    )
+
     fam_summary = {
         "full_family": {
             "n_tests": int(len(fdr_df)),
@@ -1797,6 +1907,16 @@ def main() -> None:
             "detail": json.dumps(
                 {
                     "design_freeze_path": str(freeze_path),
+                    "design_freeze_file_sha256": live_freeze_file_sha,
+                    "pinned_design_freeze_sha256": PINNED_DESIGN_FREEZE_SHA256,
+                    "options_evaluated_count": options_evaluated_count,
+                    "n_studies_total": n_studies_total,
+                    "n_discovery_studies": len(study_ids_discovery),
+                    "n_confirmation_studies": len(study_ids_confirmation),
+                    "discovery_study_proportion": discovery_study_proportion,
+                    "confirmation_study_proportion": confirmation_study_proportion,
+                    "discovery_study_pct": round(100.0 * discovery_study_proportion, 2),
+                    "confirmation_study_pct": round(100.0 * confirmation_study_proportion, 2),
                     "split_file_sha256": freeze["split_file_sha256"],
                     "discovery_set_sha256": freeze["discovery_set_sha256"],
                     "freeze_content_sha256": freeze["freeze_content_sha256"],
@@ -1817,7 +1937,7 @@ def main() -> None:
         },
         {
             "name": "overlap_with_nodes_0001_0004",
-            "passed": bool(ov_all["union_0001_0004_primary67"]["samples"] == exp["ov_samples"]),
+            "passed": bool(ov_all["union_0001_0004_primary67"]["samples"] == exp["ov_samples"] and overlap_records_passed),
             "detail": json.dumps(
                 {
                     **ov_all,
@@ -2048,6 +2168,7 @@ def main() -> None:
             "detail": json.dumps(
                 {
                     "python": platform.python_version(),
+                    "thread_settings": thread_settings,
                     "packages_used": {
                         "numpy": np.__version__,
                         "pandas": pd.__version__,
@@ -2089,9 +2210,33 @@ def main() -> None:
         if t["effect_size_metric"] == "kruskal_wallis_epsilon_squared" and t["effect_size"] > 0 and t["ci_high"] == t["effect_size"] and t["ci_low"] == 0:
             raise SystemExit(f"ERROR: filler CI detected for {t['name']}")
 
+    require_pinned_freeze(freeze_path)
     stats_out = out_dir / "stats.json"
     stats_out.write_text(json.dumps(stats_obj, indent=2) + "\n", encoding="utf-8")
-    print(f"Done. Wrote {stats_out} ({len(tests_final)} tests, {len(diagnostics)} diagnostics, 0 schema errors).")
+    require_pinned_freeze(freeze_path)
+    final_out_dir.mkdir(parents=True, exist_ok=True)
+    staged_files = sorted(
+        (f for f in out_dir.iterdir() if f.is_file()),
+        key=lambda f: (f.name == "stats.json", f.name),
+    )
+    adjacent_files = []
+    try:
+        for staged_file in staged_files:
+            destination = final_out_dir / staged_file.name
+            fd, adjacent_name = tempfile.mkstemp(prefix=".hyphae-publish-", dir=str(final_out_dir))
+            os.close(fd)
+            adjacent = Path(adjacent_name)
+            adjacent_files.append((adjacent, destination))
+            shutil.copyfile(staged_file, adjacent)
+            os.chmod(adjacent, 0o644)
+        for adjacent, destination in adjacent_files:
+            os.replace(adjacent, destination)
+    finally:
+        for adjacent, _ in adjacent_files:
+            if adjacent.exists():
+                adjacent.unlink()
+    staging.cleanup()
+    print(f"Done. Wrote {final_out_dir / 'stats.json'} ({len(tests_final)} tests, {len(diagnostics)} diagnostics, 0 schema errors).")
 
 
 if __name__ == "__main__":

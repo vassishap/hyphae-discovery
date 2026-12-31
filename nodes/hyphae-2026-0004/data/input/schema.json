@@ -1,0 +1,343 @@
+{
+  "schema_version": "0.1",
+  "table": "root_soil_richness_samples.parquet",
+  "row_count": 6423,
+  "columns": [
+    {
+      "name": "sample_ID",
+      "type": "string",
+      "units": "identifier",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 unique sample identifier"
+    },
+    {
+      "name": "paper_ID",
+      "type": "string",
+      "units": "identifier",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 study/paper identifier"
+    },
+    {
+      "name": "arm",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "Sample-type arm (root or soil)"
+    },
+    {
+      "name": "sample_type",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 sample_type (root or soil)"
+    },
+    {
+      "name": "sample_type_specification",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 sample_type_specification"
+    },
+    {
+      "name": "latitude",
+      "type": "number",
+      "units": "degrees_north",
+      "missing_count": 0,
+      "description": "Sample latitude (WGS84, float64)"
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "units": "degrees_east",
+      "missing_count": 0,
+      "description": "Sample longitude (WGS84, float64)"
+    },
+    {
+      "name": "continent",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 continent"
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 country"
+    },
+    {
+      "name": "environment_type",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 environment_type"
+    },
+    {
+      "name": "ecosystem_classification",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 ecosystem_classification"
+    },
+    {
+      "name": "dominant_plant_species",
+      "type": "string",
+      "units": "text",
+      "missing_count": 611,
+      "description": "GlobalFungi v6 dominant_plant_species"
+    },
+    {
+      "name": "barcoding_region",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 barcoding_region (ITS1, ITS2, ITSboth)"
+    },
+    {
+      "name": "sequencing_platform",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 sequencing_platform"
+    },
+    {
+      "name": "year_of_sampling_from",
+      "type": "number",
+      "units": "year",
+      "missing_count": 171,
+      "description": "Sampling start year"
+    },
+    {
+      "name": "year_of_sampling_to",
+      "type": "number",
+      "units": "year",
+      "missing_count": 171,
+      "description": "Sampling end year"
+    },
+    {
+      "name": "total_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Total reads in combined ITS1+ITS2 genus table including pseudo-genus"
+    },
+    {
+      "name": "n_shared_coords_study",
+      "type": "integer",
+      "units": "count",
+      "missing_count": 0,
+      "description": "Number of exact coordinates shared by root and soil within the study"
+    },
+    {
+      "name": "pass_primary_shared_coord",
+      "type": "boolean",
+      "units": "boolean",
+      "missing_count": 0,
+      "description": "True if study has >=1 exact coordinate shared by root and soil"
+    },
+    {
+      "name": "pass_ge5_shared_coords",
+      "type": "boolean",
+      "units": "boolean",
+      "missing_count": 0,
+      "description": "True if study has >=5 exact coordinates shared by root and soil"
+    },
+    {
+      "name": "genus_assigned_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Genus-assigned reads excluding all_other_fungal_sequences"
+    },
+    {
+      "name": "clean_genus_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Genus-assigned reads excluding all_other_fungal_sequences and incertae sedis"
+    },
+    {
+      "name": "incertae_sedis_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Reads assigned to genus labels containing incertae sedis"
+    },
+    {
+      "name": "incertae_sedis_read_share",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Fraction of genus-assigned reads in incertae sedis labels"
+    },
+    {
+      "name": "ft_matched_read_share",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Fraction of genus-assigned reads matched to valid FungalTraits 1.2 genera"
+    },
+    {
+      "name": "ft_unmatched_read_share",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Fraction of genus-assigned reads not matched to valid FungalTraits 1.2 genera"
+    },
+    {
+      "name": "richness_observed",
+      "type": "integer",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Observed count of unique non-incertae-sedis fungal genera"
+    },
+    {
+      "name": "richness_rar1000",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied non-incertae-sedis genus richness at 1,000 genus-assigned reads (mean of 10 draws)"
+    },
+    {
+      "name": "richness_rar2000",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 713,
+      "description": "Rarefied non-incertae-sedis genus richness at 2,000 genus-assigned reads (mean of 10 draws)"
+    },
+    {
+      "name": "richness_rar5000",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 1612,
+      "description": "Rarefied non-incertae-sedis genus richness at 5,000 genus-assigned reads (mean of 10 draws)"
+    },
+    {
+      "name": "richness_rar1000_clean",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 448,
+      "description": "Rarefied genus richness at 1,000 clean reads (incertae sedis excluded before rarefaction)"
+    },
+    {
+      "name": "richness_rar1000_ectomycorrhizal",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied genus richness at 1,000 reads for FungalTraits 1.2 guild: ectomycorrhizal"
+    },
+    {
+      "name": "share_ectomycorrhizal",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Read share of genus-assigned reads for FungalTraits 1.2 guild: ectomycorrhizal"
+    },
+    {
+      "name": "richness_rar1000_root_endophyte",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied genus richness at 1,000 reads for FungalTraits 1.2 guild: root_endophyte"
+    },
+    {
+      "name": "share_root_endophyte",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Read share of genus-assigned reads for FungalTraits 1.2 guild: root_endophyte"
+    },
+    {
+      "name": "richness_rar1000_plant_pathogen",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied genus richness at 1,000 reads for FungalTraits 1.2 guild: plant_pathogen"
+    },
+    {
+      "name": "share_plant_pathogen",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Read share of genus-assigned reads for FungalTraits 1.2 guild: plant_pathogen"
+    },
+    {
+      "name": "richness_rar1000_soil_saprotroph",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied genus richness at 1,000 reads for FungalTraits 1.2 guild: soil_saprotroph"
+    },
+    {
+      "name": "share_soil_saprotroph",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Read share of genus-assigned reads for FungalTraits 1.2 guild: soil_saprotroph"
+    },
+    {
+      "name": "richness_rar1000_litter_saprotroph",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied genus richness at 1,000 reads for FungalTraits 1.2 guild: litter_saprotroph"
+    },
+    {
+      "name": "share_litter_saprotroph",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Read share of genus-assigned reads for FungalTraits 1.2 guild: litter_saprotroph"
+    },
+    {
+      "name": "richness_rar1000_wood_saprotroph",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied genus richness at 1,000 reads for FungalTraits 1.2 guild: wood_saprotroph"
+    },
+    {
+      "name": "share_wood_saprotroph",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Read share of genus-assigned reads for FungalTraits 1.2 guild: wood_saprotroph"
+    },
+    {
+      "name": "richness_rar1000_other",
+      "type": "number",
+      "units": "genera",
+      "missing_count": 0,
+      "description": "Rarefied genus richness at 1,000 reads for FungalTraits 1.2 guild: other"
+    },
+    {
+      "name": "share_other",
+      "type": "number",
+      "units": "proportion",
+      "missing_count": 0,
+      "description": "Read share of genus-assigned reads for FungalTraits 1.2 guild: other"
+    },
+    {
+      "name": "chelsa_bio1_c",
+      "type": "number",
+      "units": "degrees_C",
+      "missing_count": 0,
+      "description": "CHELSA v2.1 bio1 mean annual temperature (1981-2010)"
+    },
+    {
+      "name": "chelsa_bio12_mm",
+      "type": "number",
+      "units": "mm_per_year",
+      "missing_count": 0,
+      "description": "CHELSA v2.1 bio12 annual precipitation (1981-2010)"
+    },
+    {
+      "name": "soilgrids_ph_0_5cm",
+      "type": "number",
+      "units": "pH",
+      "missing_count": 200,
+      "description": "SoilGrids v2.0 phh2o 0-5 cm mean"
+    }
+  ]
+}

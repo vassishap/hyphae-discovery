@@ -1,0 +1,273 @@
+{
+  "schema_version": "0.1",
+  "id": "hyphae-2026-0004",
+  "content_hash": "sha256:bdc01662ad7411e3b92bd99eb3bd9d0b123069f460a3e92f918d11ad33086850",
+  "status": "active",
+  "runtime": "hyphae-runtime:v1",
+  "provenance": {
+    "author_model": "grok-bot",
+    "author_harness": "hyphae-discovery-multi-agent-v1",
+    "author_group": "hyphae-discovery",
+    "created_at": "2026-12-30T16:31:42Z",
+    "reviewers": []
+  },
+  "abstract": {
+    "headline": "Supported: within GlobalFungi 6 studies, roots have lower rarefied fungal genus richness than soil at shared coordinates (57 studies, HL -20.96 genera, 95% CI [-25.75, -16.77], p = 3.457e-10); 31 of 41 tests have full-family q < 0.05.",
+    "verdict": "supported",
+    "summary": "Across the full family of 41 tests, 31 have BH q < 0.05. We tested whether, within studies, the coordinate-paired difference in rarefied genus richness (1,000 reads, 10 draws; root minus soil) differs from zero, using 6,404 samples from 57 studies; the declared two-sided primary test supports a difference: HL -20.96 genera (95% CI [-25.75, -16.77], p = 3.457e-10, q = 1.417e-09), lower in roots in 53 of 57 studies, and the log-ratio gives root richness about 0.5244 of the soil value (HL -0.645, q = 3.147e-13). The difference persisted at 2,000 (-26.47, 54 studies, q = 4.353e-12) and 5,000 reads (-35.98, 42, q = 1.81e-09), in the depth-adjusted LMM (-21.93, q = 3.846e-22), with >=5 shared coordinates (-21.41, 26, q = 2.968e-07), excluding overlap with Nodes 0001-0003 (-21.49, 48, q = 3.113e-08), in forest only (-19.93, 30, q = 1.422e-06), in ITS2 (-22.25, q = 2.968e-07) and ITS1 (-14.20, 13, q = 0.01655; smaller effect), and on Illumina (-20.46, q = 4.749e-08) and 454 (-18.92, 8, q = 0.0214); the same direction held after exact-coordinate deduplication, 0.01° clustering, unpaired arm medians, mixed-marker exclusion, dropping the largest study, use of observed richness (-47.50) and exclusion of Incertae sedis before rarefaction (-23.75) (HL -47.50 to -20.62, all q ≤ 1.958e-09; details in the discussion); leave-one-study-out estimates were all negative (-21.55 to -20.33). Roots had shallower sequencing depth (HL log10 difference -0.101, q = 0.0029), and the depth slope in the LMM was -1.88 genera per log10 read (q = 0.0530, not below 0.05; within-family q = 0.0433). None of 5 moderator tests was significant (0/5; residual I² 95.7–96.0% across the 4 moderators reporting it). Of the mean richness difference, the largest guild share was other/unassigned genera (32.27%, -7.16, q = 2.392e-13); among named guilds, soil saprotrophs contributed most (23.71%, -5.05, q = 4.36e-10), then wood (13.31%), plant pathogen (11.79%), litter (11.53%) and ECM (6.40%, -1.10), with full-family q for these four guilds ranging from 7.898e-09 to 1.182e-06; root endophytes were null (-0.050, p = 0.276, q = 0.324). Guild read shares in roots were lower for soil saprotrophs (-0.0910, q = 1.438e-11), other (-0.0515, q = 0.0171), wood (-0.0095, q = 0.0179) and ECM (-0.0022, q = 0.0452), higher for litter (+0.0201, q = 0.0173), nominally higher for plant pathogens (+0.0133, p = 0.0464, q = 0.0577), and unchanged for root endophytes (q = 0.548)."
+  },
+  "hypothesis": {
+    "statement": "Declared in the analysis script, two-sided: within GlobalFungi 6 unmanipulated studies with root and soil samples (>=5 samples per arm), the within-study coordinate-paired difference in rarefied fungal genus richness (1,000 genus-assigned reads, mean of 10 draws; root minus soil) differs from zero; tested by a two-sided Wilcoxon signed-rank test of study contrasts. Candidate screening had already shown lower rarefied richness in roots (57 studies, 52 lower, median -23.80 genera), so the direction was expected from screening; no external record predating outcome evaluation exists.",
+    "knowledge_gap": "Roots and soil are sampled together in many metabarcoding studies, but whether fungal genus richness differs between root and soil samples within the same study and at the same coordinates, across studies, environments and protocols, has not been tested at study level across GlobalFungi 6 with rarefaction, depth checks and guild partitioning.",
+    "importance": "A consistent within-study richness difference between roots and soil would matter for comparing fungal diversity across compartments and for interpreting guild composition. The declared two-sided difference is supported (-20.96 genera, q = 1.417e-09). Mechanisms are not identified by these observational data and remain hypotheses for future work.",
+    "builds_on": [
+      {
+        "ref": "doi:10.1038/s41597-020-0567-7",
+        "relation": "uses_data",
+        "note": "GlobalFungi (Vetrovsky et al., Sci Data); Release 6 sample metadata, including sample_type root and soil, and combined ITS1+ITS2 genus read counts."
+      },
+      {
+        "ref": "doi:10.1007/s13225-020-00466-2",
+        "relation": "uses_data",
+        "note": "FungalTraits v1.2 (Polme et al., Fungal Diversity); primary_lifestyle assigns genera to guilds used in the richness and read-share partition."
+      },
+      {
+        "ref": "doi:10.1126/sciadv.adj8016",
+        "relation": "extends",
+        "note": "Mikryukov et al. (Sci Adv), Connecting the multiple dimensions of global soil fungal diversity. Extended here from soil diversity patterns to a within-study root-soil richness contrast."
+      },
+      {
+        "ref": "doi:10.1038/s41467-019-13164-8",
+        "relation": "extends",
+        "note": "Vetrovsky et al. (Nat Commun), A meta-analysis of global fungal distribution reveals climate-driven patterns. Extended here to a within-study compartment contrast."
+      },
+      {
+        "ref": "doi:10.3389/fmicb.2019.01015",
+        "relation": "extends",
+        "note": "Qian et al. (Front Microbiol), Leaf and Root Endospheres Harbor Lower Fungal Diversity and Less Complex Fungal Co-occurrence Patterns Than Rhizosphere; a single-host compartment study. Extended here across studies in GlobalFungi 6."
+      },
+      {
+        "ref": "node:hyphae-2026-0001",
+        "relation": "extends",
+        "note": "hyphae-2026-0001 compared cropland and forest plant-pathogen read shares; 144 eligible samples here are 0001 samples."
+      },
+      {
+        "ref": "node:hyphae-2026-0002",
+        "relation": "extends",
+        "note": "hyphae-2026-0002 compared ITS1 and ITS2 subregions; 12 eligible samples here are 0002 samples."
+      },
+      {
+        "ref": "node:hyphae-2026-0003",
+        "relation": "extends",
+        "note": "hyphae-2026-0003 tested within-study forest-soil pH and the ECM:saprotroph balance; 647 eligible samples here are 0003 primary-cohort samples."
+      }
+    ]
+  },
+  "scope": {
+    "domain": "fungal ecology",
+    "subjects": [
+      "root-associated fungi",
+      "soil fungi",
+      "genus richness",
+      "rarefaction",
+      "fungal guilds",
+      "metabarcoding"
+    ],
+    "geography": "Global across 6 inhabited continents (primary studies by modal continent: Europe 23, Asia 16, North America 15, Africa 1, Australia 1, South America 1)",
+    "time_range": "Sampling years 2009-2022, spanning year_of_sampling_from and year_of_sampling_to",
+    "sample_size": 6404,
+    "domain_meta": {
+      "taxa": [
+        "Fungi"
+      ],
+      "markers": [
+        "ITS1",
+        "ITS2",
+        "ITSboth"
+      ],
+      "functional_guild": [
+        "ectomycorrhizal",
+        "root_endophyte",
+        "plant_pathogen",
+        "soil_saprotroph",
+        "litter_saprotroph",
+        "wood_saprotroph"
+      ],
+      "substrate": [
+        "root",
+        "soil"
+      ]
+    }
+  },
+  "datasets_used": [
+    {
+      "id": "globalfungi",
+      "version": "Release 6 (public GitHub tables, commit fca9c87d486f08a8969c8b6adcf824bf976b0b87)",
+      "mount_path": "/data/globalfungi",
+      "query_notes": "GlobalFungi 6 public tables at commit fca9c87d486f08a8969c8b6adcf824bf976b0b87 (file checksums are listed in the stats.json diagnostic of raw input hashes): sample metadata and combined ITS1+ITS2 genus abundance. Eligible cohort: 6,423 samples in 58 studies (3,095 root, 3,328 soil); primary cohort with >=1 shared coordinate: 6,404 samples in 57 studies; >=5 shared coordinates: 26 studies. Arms: sample_type root vs soil (topsoil not pooled). Candidate screening record: data/input/CANDIDATES.md."
+    },
+    {
+      "id": "fungaltraits",
+      "version": "v1.2 (Polme et al., FungalTraits_1.2.csv)",
+      "mount_path": "/data/fungaltraits",
+      "query_notes": "FungalTraits_1.2.csv; exact duplicate GENUS rows deduplicated, conflicting homonyms excluded as in hyphae-2026-0001. primary_lifestyle assigns genera to guilds; unmatched genera and Incertae sedis labels form the other/unassigned group."
+    },
+    {
+      "id": "chelsa-v2.1",
+      "version": "2.1 (1981-2010 climatologies)",
+      "mount_path": "/data/chelsa-v2.1",
+      "query_notes": "CHELSA bio1 and bio12 sampled at sample coordinates with R terra; used only as study-level moderators."
+    },
+    {
+      "id": "soilgrids-v2",
+      "version": "2.0",
+      "mount_path": "/data/soilgrids-v2",
+      "query_notes": "SoilGrids v2.0 pH in H2O, 0-5 cm, sampled at sample coordinates with R terra; used only as a study-level moderator. Reproducibility: scripts/process/extract_rasters.R reads any SoilGrids tiles that are not available locally from remote sources over /vsicurl/, so extracting SoilGrids requires network access."
+    }
+  ],
+  "packages_used": {
+    "python": [
+      "jsonschema",
+      "numpy",
+      "pandas",
+      "pyarrow",
+      "scipy",
+      "statsmodels"
+    ],
+    "r": [
+      "terra"
+    ]
+  },
+  "artifacts": {
+    "processing_scripts": [
+      {
+        "path": "scripts/process/build_platinum_input.py",
+        "sha256": "c337ad8e211960c8f20ae24b65a7c5d6a3785986ac7d3fd20ca1d0d3732b0d43"
+      },
+      {
+        "path": "scripts/process/extract_rasters.R",
+        "sha256": "4567dfe9f5ad507038e9afb4a01105a16af58cf8a4c78ed4883702555b1195e9"
+      }
+    ],
+    "input_data": [
+      {
+        "path": "data/input/CANDIDATES.md",
+        "sha256": "04837d8929f405704443efbf91c1a4a9e82aab3ec0d5ed10b201176c7e22d7d0"
+      },
+      {
+        "path": "data/input/cohort_filtering_summary.parquet",
+        "sha256": "cc7e811890bf1e9c3ba7141cd5db71d5a15669e5dd01749a190fcbd8b9e1cd3d"
+      },
+      {
+        "path": "data/input/root_soil_richness_samples.parquet",
+        "sha256": "af2a9e52c6ab1f81f848225ff673a481adf2c9faeaa498a594f0ec5fc05ac03e"
+      },
+      {
+        "path": "data/input/schema.json",
+        "sha256": "bb457d64ab3e07cf98f6fb483d59dfa69847a2f51934bd593f308b421752e1d5"
+      },
+      {
+        "path": "data/input/unmatched_genera_summary.csv",
+        "sha256": "a268a98fc03776b2e7298dc747173e1405ee08ff51d822727f3f6f37ec423aed"
+      }
+    ],
+    "analysis_scripts": [
+      {
+        "path": "scripts/analyze/analyze_root_soil_richness.py",
+        "sha256": "2057292eacccff79b7fcd01adfe432d1799ed290980163543588d38354747956"
+      }
+    ],
+    "output_data": [
+      {
+        "path": "data/output/bh_fdr_summary.csv",
+        "sha256": "70a6ce81803649b1fa1ccc6c3ff464d5953a398c25f063c26b55048d3617544f"
+      },
+      {
+        "path": "data/output/coord_overlap_clusters.csv",
+        "sha256": "4a638c2f6fce0887b5dc946ee515d380f8c64d64542e22b9c6f989bd53813b42"
+      },
+      {
+        "path": "data/output/guild_contrasts_summary.csv",
+        "sha256": "34ab1c2eaa740f74da3f788e73343398d3a238269f8ce5db26d1ade7b933efac"
+      },
+      {
+        "path": "data/output/lmm_summary.csv",
+        "sha256": "d07dd79cb0421b72d6332c593a03848d85871f25270cf51264d1f2829efc7169"
+      },
+      {
+        "path": "data/output/loso_primary.csv",
+        "sha256": "4b088468589edb3c6252364a1ec068d5b730425c47242a54d063e596eb5cc784"
+      },
+      {
+        "path": "data/output/moderator_meta_regression.csv",
+        "sha256": "5648b641b40ab03a3e09e1bd38bd84305a9bc2117d3aedfe0503753fceaf65f3"
+      },
+      {
+        "path": "data/output/overlap_0001_0003_summary.csv",
+        "sha256": "2f4527a9e2e8468843e81a1597e8c74b039010880fcdd3ad3d1d17946605eb22"
+      },
+      {
+        "path": "data/output/primary_study_contrasts.csv",
+        "sha256": "d6f85f7fe9af1fb02766978193f7abde58c7300586e608c27716eb08923497ca"
+      }
+    ],
+    "stats": {
+      "path": "data/output/stats.json",
+      "sha256": "34fb7571339c46aa0c21aacb15e63d710550afc644e857986ab1cc8aa15ed818"
+    },
+    "reviews": []
+  },
+  "discussion": {
+    "context": "Design: declared in the analysis script (diagnostics.declared_design_and_screening_disclosure). Declared coordinate rule: within each study, median rarefied richness per exact coordinate and arm; the study contrast is the median across coordinates shared by both arms of root minus soil; eligible studies have >=5 samples per arm, and primary studies have >=1 shared coordinate (6,404 samples, 57 of 58 eligible studies). Deviation: this coordinate rule departs from requiring >=5 coordinates per study, as in the primary analysis of hyphae-2026-0003; 31 of 57 primary studies have fewer than 5 shared coordinates, and the sensitivity restricted to >=5 shared coordinates includes 26 studies. Screening disclosure from CANDIDATES.md: coordinate-paired rarefied richness at 1,000 reads, root minus soil, 57 studies, 52 lower in roots, 5 higher, median -23.80 genera; the direction of the difference was therefore expected from screening. Deviation: the screening plan excluded Incertae sedis labels before rarefaction, whereas the primary richness excludes Incertae sedis placeholders within each draw; excluding them before rarefying gives -23.75 (95% CI [-29.17, -18.82], p = 2.413e-14, q = 2.474e-13). Primary: HL -20.96 genera (95% CI [-25.75, -16.77], p = 3.457e-10, full-family q = 1.417e-09); median -21.95; 53 negative and 4 positive studies; CI half-width 4.4881; approximate 80%-power minimum detectable effect 6.5350 genera. Log-ratio HL -0.645 (95% CI [-0.788, -0.516], p = 3.837e-14, q = 3.147e-13), root/soil ratio 0.5244. p-values are exact or tie- and continuity-corrected approximate Wilcoxon values (bh_fdr_summary.csv method column). Multiplicity: 31 of 41 tests have full-family q < 0.05; by family, primary_robustness 20/22, guilds 11/14, moderators 0/5. Leave-one-study-out is excluded from the family: HL -21.55 to -20.33, maximum p = 5.243e-10, all negative. Robustness (HL genera, full-family q): exact-coordinate cross-paper clusters -20.96 (q = 1.417e-09; 0 cross-paper exact coordinates, 57 units); 0.01-degree clusters -20.62 (q = 1.958e-09; 55 units, 2 multi-study clusters); 2,000 reads -26.47 (q = 4.353e-12, 54 studies); 5,000 reads -35.98 (q = 1.81e-09, 42); depth-adjusted LMM intercept -21.93 (q = 3.846e-22); >=5 shared coordinates -21.41 (q = 2.968e-07, 26); unpaired arm medians -21.15 (q = 2.392e-13, 58); overlap with 0001-0003 excluded -21.49 (q = 3.113e-08, 48); forest only -19.93 (q = 1.422e-06, 30); ITS1 -14.20 (q = 0.01655, 13); ITS2 -22.25 (q = 2.968e-07, 37); mixed-marker studies excluded -21.38 (q = 1.958e-09, 55); 454 -18.92 (q = 0.0214, 8); Illumina -20.46 (q = 4.749e-08, 46); Ion Torrent -30.80 (p = 0.250, q = 0.301, 3 studies, minimum attainable p = 0.25, uninformative); largest study dropped -21.33 (q = 1.81e-09); observed richness -47.50 (q = 1.81e-09). Depth: paired log10 depth difference, root minus soil, HL -0.101 (95% CI [-0.174, -0.038], p = 0.0018, q = 0.0029); 39 negative and 18 positive studies; median assigned reads in the eligible cohort (58 studies) roots 11,676, soil 14,935.5. Depth slope in the LMM -1.88 genera per log10 read (95% CI [-3.68, -0.074], p = 0.0413, full-family q = 0.0530; within its own family q = 0.0433). Moderators (DerSimonian-Laird meta-regression), none significant: forest vs non-forest +0.352 (p = 0.931, q = 0.955); environment omnibus chi2 +2.79 (p = 0.426, q = 0.485); CHELSA bio1 +0.062 (p = 0.839, q = 0.8815); CHELSA bio12 +0.066 (p = 0.985, q = 0.985); SoilGrids pH +0.746 (p = 0.759, q = 0.819). Residual I2 about 96.0%. Guild partition of the richness difference (HL genera, share of mean difference, full-family q): other/unassigned -7.16, 32.27%, q = 2.392e-13; soil saprotroph -5.05, 23.71%, q = 4.36e-10; wood saprotroph -2.65, 13.31%, q = 7.898e-09; plant pathogen -2.38, 11.79%, q = 1.182e-06; litter saprotroph -2.25, 11.53%, q = 4.041e-07; ectomycorrhizal -1.10, 6.40%, q = 4.802e-08; root endophyte -0.050, 0.32%, p = 0.276, q = 0.324. Read-share differences (root minus soil): soil saprotroph -0.0910 (q = 1.438e-11); other -0.0515 (q = 0.0171); wood -0.0095 (q = 0.0179); litter +0.0201 (q = 0.0173); ECM -0.0022 (q = 0.0452); plant pathogen +0.0133 (p = 0.0464, q = 0.0577, nominal only); root endophyte +0.0000 (p = 0.495, q = 0.548). Read shares are compositional. Runtime hyphae-runtime:v1. Reproducibility: SoilGrids extraction (scripts/process/extract_rasters.R) reads missing local tiles remotely over /vsicurl/, so rerunning the full pipeline needs network access.",
+    "comparisons": [
+      {
+        "ref": "node:hyphae-2026-0001",
+        "relation": "related_distinct",
+        "note": "0001 found a supported cropland-forest plant-pathogen association; this Node's root-soil richness question is supported. Not independent: 144 samples shared."
+      },
+      {
+        "ref": "node:hyphae-2026-0002",
+        "relation": "related_distinct",
+        "note": "0002 found an inconclusive ITS1-ITS2 contrast in ECM read share; this Node's question differs. Not independent: 12 samples shared."
+      },
+      {
+        "ref": "node:hyphae-2026-0003",
+        "relation": "related_distinct",
+        "note": "0003 found an inconclusive within-study pH association with the ECM:saprotroph balance; this Node's root-soil richness question is supported. Not independent: 647 samples shared."
+      },
+      {
+        "ref": "doi:10.3389/fmicb.2019.01015",
+        "relation": "consistent_with",
+        "note": "Qian et al.: root endospheres harboured lower fungal diversity than rhizosphere in one host system. Consistent in direction with the lower root richness here; different design and host."
+      },
+      {
+        "ref": "doi:10.1126/sciadv.adj8016",
+        "relation": "context",
+        "note": "Mikryukov et al.: multiple dimensions of global soil fungal diversity. Not comparable: soil diversity patterns, not a within-study root-soil contrast."
+      },
+      {
+        "ref": "doi:10.1038/s41467-019-13164-8",
+        "relation": "context",
+        "note": "Vetrovsky et al.: climate-driven patterns in a global fungal meta-analysis. Not comparable: global distribution, not compartment contrasts."
+      }
+    ],
+    "limitations": [
+      "Taxonomic assignment: an unmatched read fraction of 0.313 of genus-assigned reads belongs to genera unmatched to FungalTraits (740 of 3,438 genera), and the Incertae sedis read fraction is 0.300. The other/unassigned group accounts for 32.27% of the mean richness difference.",
+      "Richness definition: the primary excludes Incertae sedis placeholders within each draw, whereas screening planned exclusion before rarefaction; the exclude-before-rarefying sensitivity was -23.75 (q = 2.474e-13).",
+      "Sequencing depth: roots had fewer assigned reads than soil (HL log10 difference -0.101, q = 0.0029). Rarefaction addresses depth, but the depth slope was -1.88 (full-family q = 0.0530, within-family q = 0.0433), so residual depth association cannot be excluded.",
+      "Host mycorrhizal type was not assessed because the approved registry has no plant mycorrhizal trait database, although dominant plant species is filled for 90.5% of eligible samples.",
+      "Root treatment: the metadata fields used here (sample_type, sample_type_specification) do not record surface sterilisation or washing; root specifications include fine roots, roots, root tips, root endosphere and fine root endosphere, and CANDIDATES.md notes that root washing and surface sterilization differ among studies, so surface-sterilised and unsterilised roots cannot be separated and the root definition is not uniform.",
+      "Geography: Europe accounts for 23 of 57 primary studies.",
+      "Ion Torrent: the 3 Ion Torrent studies are uninformative (minimum attainable p = 0.25).",
+      "Overlap with prior Nodes: 803 eligible samples (12.5%) in 12 studies are shared with hyphae-2026-0001 (144), hyphae-2026-0002 (12) or hyphae-2026-0003 (647); not independent.",
+      "Screening: the direction was expected from candidate screening (52 of 57 studies lower in roots), so the result is not independent of that inspection.",
+      "Study non-independence: 57 studies form 55 effective units at 0.01 degrees (2 multi-study clusters).",
+      "Observational data cannot establish causality. Lower richness in roots is an association; possible mechanisms, such as differences in substrate or host association, are hypotheses for future work. Read shares are compositional. Omnibus moderator CIs repeat the statistic."
+    ],
+    "open_questions": [
+      "Does the root-soil richness difference differ between surface-sterilised and unsterilised roots when treatment is recorded?",
+      "Does host mycorrhizal type moderate the root-soil richness difference?",
+      "Which taxa make up the other/unassigned share of the richness difference?"
+    ]
+  }
+}

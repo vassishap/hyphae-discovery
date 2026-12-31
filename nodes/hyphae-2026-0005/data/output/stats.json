@@ -14,7 +14,7 @@
       "p_value": 1.0175449692835992e-14,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=primary_and_pairwise; q_full=3.053e-14; q_family=2.035e-14; method=kruskal_wallis_chi2_approx; H=64.4376; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; medians={\"ectomycorrhizal\": -0.3628, \"plant_pathogen\": -0.212, \"soil_saprotroph\": -0.2147}; ci_half_width=0.0399; mde_80pct=0.0573; metric=sd; correction=null_diff; min_occ=30"
+      "notes": "family=primary_and_pairwise; q_full=4.409e-14; q_family=2.035e-14; method=kruskal_wallis_chi2_approx; H=64.4376; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; medians={\"ectomycorrhizal\": -0.3628, \"plant_pathogen\": -0.212, \"soil_saprotroph\": -0.2147}; ci_half_width=0.0399; mde_80pct=0.0573; metric=sd; correction=null_diff; min_occ=30"
     },
     {
       "name": "pairwise_mw_ecm_vs_soil_sap",
@@ -27,7 +27,7 @@
       "p_value": 1.7205913833118704e-11,
       "n": 298,
       "alternative": "two-sided",
-      "notes": "family=primary_and_pairwise; q_full=3.728e-11; q_family=2.294e-11; method=mannwhitneyu_asymptotic_tie_continuity_correction; U=5247.0; n1=102; n2=196; rank_biserial=-0.4751; has_ties=False"
+      "notes": "family=primary_and_pairwise; q_full=5.263e-11; q_family=2.294e-11; method=mannwhitneyu_asymptotic_tie_continuity_correction; U=5247.0; n1=102; n2=196; rank_biserial=-0.4751; has_ties=False"
     },
     {
       "name": "pairwise_mw_ecm_vs_plant_pathogen",
@@ -40,7 +40,7 @@
       "p_value": 4.051756020054632e-15,
       "n": 351,
       "alternative": "two-sided",
-      "notes": "family=primary_and_pairwise; q_full=1.612e-14; q_family=1.621e-14; method=mannwhitneyu_asymptotic_tie_continuity_correction; U=5920.0; n1=102; n2=249; rank_biserial=-0.5338; has_ties=False"
+      "notes": "family=primary_and_pairwise; q_full=2.364e-14; q_family=1.621e-14; method=mannwhitneyu_asymptotic_tie_continuity_correction; U=5920.0; n1=102; n2=249; rank_biserial=-0.5338; has_ties=False"
     },
     {
       "name": "pairwise_mw_soil_sap_vs_plant_pathogen",
@@ -53,46 +53,46 @@
       "p_value": 0.648733219679756,
       "n": 445,
       "alternative": "two-sided",
-      "notes": "family=primary_and_pairwise; q_full=0.6658; q_family=0.6487; method=mannwhitneyu_asymptotic_tie_continuity_correction; U=23788.0; n1=196; n2=249; rank_biserial=-0.0252; has_ties=False"
+      "notes": "family=primary_and_pairwise; q_full=0.6747; q_family=0.6487; method=mannwhitneyu_asymptotic_tie_continuity_correction; U=23788.0; n1=196; n2=249; rank_biserial=-0.0252; has_ties=False"
     },
     {
       "name": "lmm_breadth_guild_family",
-      "hypothesis": "Omnibus guild effect in mixed model lmm_breadth_guild_family (confirmation set).",
+      "hypothesis": "ECM vs soil_saprotroph contrast in mixed model lmm_breadth_guild_family (confirmation set).",
       "effect_size": -0.13820551368894174,
       "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
       "ci_low": -0.18537955794280703,
       "ci_high": -0.09103146943507645,
       "ci_level": 0.95,
-      "p_value": 5.23615003475556e-09,
+      "p_value": 9.351250001911708e-09,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=mixed_models; q_full=9.282e-09; q_family=7.854e-09; method=mixedlm_reml_omnibus_wald_chi2; n_groups=223; df=2; converged=True; group_var=0.0102; resid_var=0.0206; contrasts={\"C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]\": -0.1382, \"C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]\": 0.0034}; p is the omnibus guild Wald chi-square (chi2=38.1354, df=2); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient (-0.1382, normal-approximation Wald CI; coefficient own p=9.351e-09)"
+      "notes": "family=mixed_models; q_full=1.945e-08; q_family=1.403e-08; method=mixedlm_reml_wald_1df_contrast; df=2; converged=True; n_groups=223; group_var=0.0102; resid_var=0.0206; contrasts={\"C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]\": -0.1382, \"C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]\": 0.0034}; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.1382, normal-approximation Wald CI, contrast_p=9.351e-09); omnibus guild Wald chi-square (chi2=38.1354, df=2, omnibus_p=5.236e-09)"
     },
     {
       "name": "lmm_breadth_guild_order",
-      "hypothesis": "Omnibus guild effect in mixed model lmm_breadth_guild_order (confirmation set).",
+      "hypothesis": "ECM vs soil_saprotroph contrast in mixed model lmm_breadth_guild_order (confirmation set).",
       "effect_size": -0.14864006358866075,
       "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
       "ci_low": -0.19687553106734595,
       "ci_high": -0.10040459610997554,
       "ci_level": 0.95,
-      "p_value": 8.231838294569328e-09,
+      "p_value": 1.5437289169980209e-09,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=mixed_models; q_full=1.396e-08; q_family=8.232e-09; method=mixedlm_reml_omnibus_wald_chi2; n_groups=82; df=2; converged=True; group_var=0.0057; resid_var=0.0252; contrasts={\"C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]\": -0.1486, \"C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]\": -0.0148}; p is the omnibus guild Wald chi-square (chi2=37.2305, df=2); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient (-0.1486, normal-approximation Wald CI; coefficient own p=1.544e-09)"
+      "notes": "family=mixed_models; q_full=3.49e-09; q_family=4.631e-09; method=mixedlm_reml_wald_1df_contrast; df=2; converged=True; n_groups=82; group_var=0.0057; resid_var=0.0252; contrasts={\"C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]\": -0.1486, \"C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]\": -0.0148}; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.1486, normal-approximation Wald CI, contrast_p=1.544e-09); omnibus guild Wald chi-square (chi2=37.2305, df=2, omnibus_p=8.232e-09)"
     },
     {
       "name": "lmm_occurrence_level_study",
-      "hypothesis": "Omnibus guild effect in mixed model lmm_occurrence_level_study (confirmation set).",
-      "effect_size": -0.048105058544486184,
+      "hypothesis": "ECM vs soil_saprotroph contrast in crossed genus+study mixed model lmm_occurrence_level_study (confirmation set).",
+      "effect_size": -0.03614566135936525,
       "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
-      "ci_low": -0.052876323144981356,
-      "ci_high": -0.04333379394399101,
+      "ci_low": -0.06479426591222423,
+      "ci_high": -0.0074970568065062665,
       "ci_level": 0.95,
-      "p_value": 1.7353034366290362e-109,
+      "p_value": 0.013403393995754444,
       "n": 217246,
       "alternative": "two-sided",
-      "notes": "family=mixed_models; q_full=6.768e-108; q_family=5.206e-109; method=mixedlm_reml_omnibus_wald_chi2; n_groups=316; df=2; converged=True; group_var=0.1669; resid_var=0.1816; contrasts={\"C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]\": -0.0481, \"C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]\": 0.0065}; p is the omnibus guild Wald chi-square (chi2=500.8612, df=2); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient of occurrence-level absolute pH deviation (-0.0481, normal-approximation Wald CI; coefficient own p=6.472e-87)"
+      "notes": "family=mixed_models; q_full=0.01936; q_family=0.0134; method=lme4_lmer_reml_crossed_genus_study_1df_contrast; stage=revision_sensitivity; df=2; converged=True; n_genera=547; n_studies=316; genus_var=0.0129; study_var=0.1627; resid_var=0.1743; contrasts={\"C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]\": -0.0361, \"C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]\": 0.0075}; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.0361 of occurrence-level absolute pH deviation, normal-approximation Wald CI, contrast_p=0.0134); omnibus guild Wald chi-square (chi2=9.7859, df=2, omnibus_p=0.007499)"
     },
     {
       "name": "sens_dedup_exact_only",
@@ -105,7 +105,7 @@
       "p_value": 2.2659970301358736e-17,
       "n": 572,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=1.277e-16; q_family=1.133e-16; method=kruskal_wallis_chi2_approx; H=76.6519; df=2; counts={\"ectomycorrhizal\": 106, \"plant_pathogen\": 262, \"soil_saprotroph\": 204}; medians={\"ectomycorrhizal\": -0.3491, \"plant_pathogen\": -0.1675, \"soil_saprotroph\": -0.1847}"
+      "notes": "family=sensitivities; q_full=2.357e-16; q_family=1.133e-16; method=kruskal_wallis_chi2_approx; H=76.6519; df=2; counts={\"ectomycorrhizal\": 106, \"plant_pathogen\": 262, \"soil_saprotroph\": 204}; medians={\"ectomycorrhizal\": -0.3491, \"plant_pathogen\": -0.1675, \"soil_saprotroph\": -0.1847}"
     },
     {
       "name": "sens_dedup_addback_all",
@@ -118,7 +118,7 @@
       "p_value": 3.984330339575085e-19,
       "n": 583,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=3.885e-18; q_family=3.984e-18; method=kruskal_wallis_chi2_approx; H=84.7335; df=2; counts={\"ectomycorrhizal\": 109, \"plant_pathogen\": 265, \"soil_saprotroph\": 209}; medians={\"ectomycorrhizal\": -0.3389, \"plant_pathogen\": -0.1521, \"soil_saprotroph\": -0.181}"
+      "notes": "family=sensitivities; q_full=1.036e-17; q_family=3.984e-18; method=kruskal_wallis_chi2_approx; H=84.7335; df=2; counts={\"ectomycorrhizal\": 109, \"plant_pathogen\": 265, \"soil_saprotroph\": 209}; medians={\"ectomycorrhizal\": -0.3389, \"plant_pathogen\": -0.1521, \"soil_saprotroph\": -0.181}"
     },
     {
       "name": "sens_rar2000",
@@ -131,7 +131,7 @@
       "p_value": 5.811218162606068e-15,
       "n": 573,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=1.889e-14; q_family=1.453e-14; method=kruskal_wallis_chi2_approx; samples_kept=25304; studies_kept=326; H=65.5580; df=2; counts={\"ectomycorrhizal\": 106, \"plant_pathogen\": 259, \"soil_saprotroph\": 208}; medians={\"ectomycorrhizal\": -0.3512, \"plant_pathogen\": -0.1972, \"soil_saprotroph\": -0.1932}"
+      "notes": "family=sensitivities; q_full=2.747e-14; q_family=1.453e-14; method=kruskal_wallis_chi2_approx; samples_kept=25304; studies_kept=326; H=65.5580; df=2; counts={\"ectomycorrhizal\": 106, \"plant_pathogen\": 259, \"soil_saprotroph\": 208}; medians={\"ectomycorrhizal\": -0.3512, \"plant_pathogen\": -0.1972, \"soil_saprotroph\": -0.1932}"
     },
     {
       "name": "sens_rar5000",
@@ -144,7 +144,7 @@
       "p_value": 4.547098965409535e-15,
       "n": 602,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=1.612e-14; q_family=1.299e-14; method=kruskal_wallis_chi2_approx; samples_kept=21299; studies_kept=305; H=66.0486; df=2; counts={\"ectomycorrhizal\": 106, \"plant_pathogen\": 282, \"soil_saprotroph\": 214}; medians={\"ectomycorrhizal\": -0.3736, \"plant_pathogen\": -0.2094, \"soil_saprotroph\": -0.1897}"
+      "notes": "family=sensitivities; q_full=2.364e-14; q_family=1.299e-14; method=kruskal_wallis_chi2_approx; samples_kept=21299; studies_kept=305; H=66.0486; df=2; counts={\"ectomycorrhizal\": 106, \"plant_pathogen\": 282, \"soil_saprotroph\": 214}; medians={\"ectomycorrhizal\": -0.3736, \"plant_pathogen\": -0.2094, \"soil_saprotroph\": -0.1897}"
     },
     {
       "name": "sens_depth_confounding_guild",
@@ -157,7 +157,7 @@
       "p_value": 4.2133238172014095e-06,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=6.086e-06; q_family=4.957e-06; method=kruskal_wallis_chi2_approx; H=24.7545; df=2; primary_already_equal_depth_rarefied_1000=True; CI=percentile bootstrap (2000 draws, stratified by guild)"
+      "notes": "family=sensitivities; q_full=7.303e-06; q_family=4.957e-06; method=kruskal_wallis_chi2_approx; H=24.7545; df=2; primary_already_equal_depth_rarefied_1000=True; CI=percentile bootstrap (2000 draws, stratified by guild)"
     },
     {
       "name": "sens_depth_confounding_breadth",
@@ -170,7 +170,7 @@
       "p_value": 5.715506359725344e-20,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=7.43e-19; q_family=1.143e-18; method=spearman_rank_t_approx; primary_already_equal_depth_rarefied_1000=True"
+      "notes": "family=sensitivities; q_full=2.972e-18; q_family=1.143e-18; method=spearman_rank_t_approx; primary_already_equal_depth_rarefied_1000=True"
     },
     {
       "name": "sens_marker_its1",
@@ -183,7 +183,7 @@
       "p_value": 1.2546959125149935e-06,
       "n": 208,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=1.882e-06; q_family=1.568e-06; method=kruskal_wallis_chi2_approx; H=27.1772; df=2; counts={\"ectomycorrhizal\": 36, \"plant_pathogen\": 85, \"soil_saprotroph\": 87}; medians={\"ectomycorrhizal\": -0.4958, \"plant_pathogen\": -0.2517, \"soil_saprotroph\": -0.2209}"
+      "notes": "family=sensitivities; q_full=2.25e-06; q_family=1.568e-06; method=kruskal_wallis_chi2_approx; H=27.1772; df=2; counts={\"ectomycorrhizal\": 36, \"plant_pathogen\": 85, \"soil_saprotroph\": 87}; medians={\"ectomycorrhizal\": -0.4958, \"plant_pathogen\": -0.2517, \"soil_saprotroph\": -0.2209}"
     },
     {
       "name": "sens_marker_its2",
@@ -196,7 +196,7 @@
       "p_value": 1.1416703307395782e-15,
       "n": 396,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=5.566e-15; q_family=4.567e-15; method=kruskal_wallis_chi2_approx; H=68.8126; df=2; counts={\"ectomycorrhizal\": 76, \"plant_pathogen\": 174, \"soil_saprotroph\": 146}; medians={\"ectomycorrhizal\": -0.4261, \"plant_pathogen\": -0.2178, \"soil_saprotroph\": -0.2488}"
+      "notes": "family=sensitivities; q_full=9.894e-15; q_family=4.567e-15; method=kruskal_wallis_chi2_approx; H=68.8126; df=2; counts={\"ectomycorrhizal\": 76, \"plant_pathogen\": 174, \"soil_saprotroph\": 146}; medians={\"ectomycorrhizal\": -0.4261, \"plant_pathogen\": -0.2178, \"soil_saprotroph\": -0.2488}"
     },
     {
       "name": "sens_platform_454roche",
@@ -209,7 +209,7 @@
       "p_value": 0.14767608801752116,
       "n": 150,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=0.1694; q_family=0.1477; method=kruskal_wallis_chi2_approx; H=3.8255; df=2; counts={\"ectomycorrhizal\": 38, \"plant_pathogen\": 53, \"soil_saprotroph\": 59}; medians={\"ectomycorrhizal\": -0.0948, \"plant_pathogen\": -0.1861, \"soil_saprotroph\": -0.1904}"
+      "notes": "family=sensitivities; q_full=0.1786; q_family=0.1477; method=kruskal_wallis_chi2_approx; H=3.8255; df=2; counts={\"ectomycorrhizal\": 38, \"plant_pathogen\": 53, \"soil_saprotroph\": 59}; medians={\"ectomycorrhizal\": -0.0948, \"plant_pathogen\": -0.1861, \"soil_saprotroph\": -0.1904}"
     },
     {
       "name": "sens_platform_illumina",
@@ -222,7 +222,7 @@
       "p_value": 8.31889478488251e-18,
       "n": 439,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=6.489e-17; q_family=5.546e-17; method=kruskal_wallis_chi2_approx; H=78.6560; df=2; counts={\"ectomycorrhizal\": 79, \"plant_pathogen\": 196, \"soil_saprotroph\": 164}; medians={\"ectomycorrhizal\": -0.4688, \"plant_pathogen\": -0.2414, \"soil_saprotroph\": -0.2452}"
+      "notes": "family=sensitivities; q_full=1.442e-16; q_family=5.546e-17; method=kruskal_wallis_chi2_approx; H=78.6560; df=2; counts={\"ectomycorrhizal\": 79, \"plant_pathogen\": 196, \"soil_saprotroph\": 164}; medians={\"ectomycorrhizal\": -0.4688, \"plant_pathogen\": -0.2414, \"soil_saprotroph\": -0.2452}"
     },
     {
       "name": "sens_platform_iontorrent",
@@ -235,7 +235,7 @@
       "p_value": 0.104776049352123,
       "n": 64,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=0.1238; q_family=0.1103; method=kruskal_wallis_chi2_approx; H=4.5119; df=2; counts={\"ectomycorrhizal\": 6, \"plant_pathogen\": 33, \"soil_saprotroph\": 25}; medians={\"ectomycorrhizal\": -0.1569, \"plant_pathogen\": -0.094, \"soil_saprotroph\": -0.0482}"
+      "notes": "family=sensitivities; q_full=0.1329; q_family=0.1103; method=kruskal_wallis_chi2_approx; H=4.5119; df=2; counts={\"ectomycorrhizal\": 6, \"plant_pathogen\": 33, \"soil_saprotroph\": 25}; medians={\"ectomycorrhizal\": -0.1569, \"plant_pathogen\": -0.094, \"soil_saprotroph\": -0.0482}"
     },
     {
       "name": "sens_platform_pacbio",
@@ -248,7 +248,7 @@
       "p_value": 0.00016424409255162752,
       "n": 330,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=0.0002288; q_family=0.0001825; method=kruskal_wallis_chi2_approx; H=17.4283; df=2; counts={\"ectomycorrhizal\": 83, \"plant_pathogen\": 132, \"soil_saprotroph\": 115}; medians={\"ectomycorrhizal\": -0.1853, \"plant_pathogen\": -0.1124, \"soil_saprotroph\": -0.178}"
+      "notes": "family=sensitivities; q_full=0.0002755; q_family=0.0001825; method=kruskal_wallis_chi2_approx; H=17.4283; df=2; counts={\"ectomycorrhizal\": 83, \"plant_pathogen\": 132, \"soil_saprotroph\": 115}; medians={\"ectomycorrhizal\": -0.1853, \"plant_pathogen\": -0.1124, \"soil_saprotroph\": -0.178}"
     },
     {
       "name": "sens_spatial_5deg_block",
@@ -261,20 +261,20 @@
       "p_value": 3.68900354770725e-08,
       "n": 416,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=5.755e-08; q_family=4.919e-08; method=kruskal_wallis_chi2_approx; H=34.2306; df=2; counts={\"ectomycorrhizal\": 81, \"plant_pathogen\": 178, \"soil_saprotroph\": 157}; medians={\"ectomycorrhizal\": -0.1714, \"plant_pathogen\": -0.0969, \"soil_saprotroph\": -0.0972}"
+      "notes": "family=sensitivities; q_full=7.105e-08; q_family=4.919e-08; method=kruskal_wallis_chi2_approx; H=34.2306; df=2; counts={\"ectomycorrhizal\": 81, \"plant_pathogen\": 178, \"soil_saprotroph\": 157}; medians={\"ectomycorrhizal\": -0.1714, \"plant_pathogen\": -0.0969, \"soil_saprotroph\": -0.0972}"
     },
     {
       "name": "sens_sampling_year_adjusted_guild",
-      "hypothesis": "Guild effect on standardized SoilGrids pH breadth remains after adjusting for genus-mean sampling year.",
+      "hypothesis": "ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for genus-mean sampling year.",
       "effect_size": -0.13781017156444209,
       "effect_size_metric": "ols_ecm_vs_soil_saprotroph_coefficient",
       "ci_low": -0.17810355826364574,
       "ci_high": -0.09751678486523843,
       "ci_level": 0.95,
-      "p_value": 2.8623321805799513e-13,
+      "p_value": 5.112963309112722e-11,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=6.977e-13; q_family=5.204e-13; method=ols_partial_f_test; df_num=2; df_denom=543; r2=0.1679; p is the omnibus guild partial F (F=30.4741, df=2, 543); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient (-0.1378, normal-approximation Wald CI; coefficient own p=5.113e-11)"
+      "notes": "family=sensitivities; q_full=1.399e-10; q_family=9.296e-11; method=ols_t_test_1df_contrast; df_num=2; df_denom=543; r2=0.1679; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.1378, normal-approximation Wald CI, contrast_p=5.113e-11); omnibus guild partial F (F=30.4741, df=2, 543, omnibus_p=2.862e-13)"
     },
     {
       "name": "sens_sampling_year_covariate_slope",
@@ -287,7 +287,7 @@
       "p_value": 3.955961521643186e-09,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=7.347e-09; q_family=5.651e-09; method=ols_t_test; se=0.00894; df_resid=543"
+      "notes": "family=sensitivities; q_full=8.571e-09; q_family=5.651e-09; method=ols_t_test; se=0.00894; df_resid=543"
     },
     {
       "name": "sens_topsoil_le10cm",
@@ -300,7 +300,7 @@
       "p_value": 1.0264381358027403e-10,
       "n": 472,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=2.107e-10; q_family=1.711e-10; method=kruskal_wallis_chi2_approx; H=45.9995; df=2; counts={\"ectomycorrhizal\": 90, \"plant_pathogen\": 211, \"soil_saprotroph\": 171}; medians={\"ectomycorrhizal\": -0.3885, \"plant_pathogen\": -0.2372, \"soil_saprotroph\": -0.2529}"
+      "notes": "family=sensitivities; q_full=2.669e-10; q_family=1.711e-10; method=kruskal_wallis_chi2_approx; H=45.9995; df=2; counts={\"ectomycorrhizal\": 90, \"plant_pathogen\": 211, \"soil_saprotroph\": 171}; medians={\"ectomycorrhizal\": -0.3885, \"plant_pathogen\": -0.2372, \"soil_saprotroph\": -0.2529}"
     },
     {
       "name": "sens_measured_ph",
@@ -313,7 +313,7 @@
       "p_value": 1.1528264472904665e-10,
       "n": 488,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=2.248e-10; q_family=1.774e-10; method=kruskal_wallis_chi2_approx; H=45.7673; df=2; counts={\"ectomycorrhizal\": 90, \"plant_pathogen\": 218, \"soil_saprotroph\": 180}; medians={\"ectomycorrhizal\": -0.4866, \"plant_pathogen\": -0.3378, \"soil_saprotroph\": -0.3775}"
+      "notes": "family=sensitivities; q_full=2.855e-10; q_family=1.774e-10; method=kruskal_wallis_chi2_approx; H=45.7673; df=2; counts={\"ectomycorrhizal\": 90, \"plant_pathogen\": 218, \"soil_saprotroph\": 180}; medians={\"ectomycorrhizal\": -0.4866, \"plant_pathogen\": -0.3378, \"soil_saprotroph\": -0.3775}"
     },
     {
       "name": "sens_min_occ_10",
@@ -326,7 +326,7 @@
       "p_value": 1.6421264056358694e-13,
       "n": 717,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=4.27e-13; q_family=3.284e-13; method=kruskal_wallis_chi2_approx; H=58.8752; df=2; counts={\"ectomycorrhizal\": 132, \"plant_pathogen\": 333, \"soil_saprotroph\": 252}; medians={\"ectomycorrhizal\": -0.3763, \"plant_pathogen\": -0.2342, \"soil_saprotroph\": -0.2253}"
+      "notes": "family=sensitivities; q_full=5.337e-13; q_family=3.284e-13; method=kruskal_wallis_chi2_approx; H=58.8752; df=2; counts={\"ectomycorrhizal\": 132, \"plant_pathogen\": 333, \"soil_saprotroph\": 252}; medians={\"ectomycorrhizal\": -0.3763, \"plant_pathogen\": -0.2342, \"soil_saprotroph\": -0.2253}"
     },
     {
       "name": "sens_min_occ_20",
@@ -339,7 +339,7 @@
       "p_value": 3.5570892519865556e-14,
       "n": 612,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=9.909e-14; q_family=7.905e-14; method=kruskal_wallis_chi2_approx; H=61.9345; df=2; counts={\"ectomycorrhizal\": 116, \"plant_pathogen\": 277, \"soil_saprotroph\": 219}; medians={\"ectomycorrhizal\": -0.3683, \"plant_pathogen\": -0.2256, \"soil_saprotroph\": -0.2244}"
+      "notes": "family=sensitivities; q_full=1.321e-13; q_family=7.905e-14; method=kruskal_wallis_chi2_approx; H=61.9345; df=2; counts={\"ectomycorrhizal\": 116, \"plant_pathogen\": 277, \"soil_saprotroph\": 219}; medians={\"ectomycorrhizal\": -0.3683, \"plant_pathogen\": -0.2256, \"soil_saprotroph\": -0.2244}"
     },
     {
       "name": "sens_alt_metric_q05_95",
@@ -352,7 +352,7 @@
       "p_value": 4.296648191590362e-15,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=sensitivities; q_full=1.612e-14; q_family=1.299e-14; method=kruskal_wallis_chi2_approx; H=66.1619; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; medians={\"ectomycorrhizal\": -1.2632, \"plant_pathogen\": -0.6671, \"soil_saprotroph\": -0.7032}"
+      "notes": "family=sensitivities; q_full=2.364e-14; q_family=1.299e-14; method=kruskal_wallis_chi2_approx; H=66.1619; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; medians={\"ectomycorrhizal\": -1.2632, \"plant_pathogen\": -0.6671, \"soil_saprotroph\": -0.7032}"
     },
     {
       "name": "postfreeze_forest_only_kw",
@@ -365,7 +365,7 @@
       "p_value": 0.0021564417441967032,
       "n": 435,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=0.002803; q_family=0.004313; method=kruskal_wallis_chi2_approx; stage=post_freeze_sensitivity; H=12.2786; df=2; counts={\"ectomycorrhizal\": 95, \"plant_pathogen\": 183, \"soil_saprotroph\": 157}; medians={\"ectomycorrhizal\": -0.1295, \"plant_pathogen\": -0.08, \"soil_saprotroph\": -0.1027}; habitat_field=environment_type; forest_samples=18976; forest_studies=209; metric=sd; correction=null_diff; min_occ=30"
+      "notes": "family=post_freeze_sensitivities; q_full=0.003398; q_family=0.005175; method=kruskal_wallis_chi2_approx; stage=post_freeze_sensitivity; H=12.2786; df=2; counts={\"ectomycorrhizal\": 95, \"plant_pathogen\": 183, \"soil_saprotroph\": 157}; medians={\"ectomycorrhizal\": -0.1295, \"plant_pathogen\": -0.08, \"soil_saprotroph\": -0.1027}; habitat_field=environment_type; forest_samples=18976; forest_studies=209; metric=sd; correction=null_diff; min_occ=30"
     },
     {
       "name": "postfreeze_forest_only_ecm_vs_soil_sap",
@@ -378,7 +378,7 @@
       "p_value": 0.0342811188513495,
       "n": 252,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=0.04313; q_family=0.05877; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=6270.0; n1=95; n2=157; rank_biserial=-0.1592; has_ties=False"
+      "notes": "family=post_freeze_sensitivities; q_full=0.04571; q_family=0.05877; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=6270.0; n1=95; n2=157; rank_biserial=-0.1592; has_ties=False"
     },
     {
       "name": "postfreeze_forest_only_ecm_vs_plant_pathogen",
@@ -391,7 +391,7 @@
       "p_value": 0.0005684781160952202,
       "n": 278,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=0.0007645; q_family=0.001364; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=6501.0; n1=95; n2=183; rank_biserial=-0.2521; has_ties=False"
+      "notes": "family=post_freeze_sensitivities; q_full=0.0009238; q_family=0.001705; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=6501.0; n1=95; n2=183; rank_biserial=-0.2521; has_ties=False"
     },
     {
       "name": "postfreeze_forest_only_soil_sap_vs_plant_pathogen",
@@ -404,7 +404,7 @@
       "p_value": 0.10329333693132121,
       "n": 340,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=0.1238; q_family=0.1549; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=12893.0; n1=157; n2=183; rank_biserial=-0.1025; has_ties=False"
+      "notes": "family=post_freeze_sensitivities; q_full=0.1329; q_family=0.1549; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=12893.0; n1=157; n2=183; rank_biserial=-0.1025; has_ties=False"
     },
     {
       "name": "postfreeze_habitat_conditioned_null_kw",
@@ -417,7 +417,7 @@
       "p_value": 0.4114513336185207,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=0.4337; q_family=0.4489; method=kruskal_wallis_chi2_approx; stage=post_freeze_sensitivity; H=1.7761; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; medians={\"ectomycorrhizal\": -0.1708, \"plant_pathogen\": -0.1635, \"soil_saprotroph\": -0.1756}; habitat_field=environment_type; mixed_sites=78; replacement_class_draws=0; metric=sd; correction=null_diff; min_occ=30"
+      "notes": "family=post_freeze_sensitivities; q_full=0.4457; q_family=0.4489; method=kruskal_wallis_chi2_approx; stage=post_freeze_sensitivity; H=1.7761; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; medians={\"ectomycorrhizal\": -0.1708, \"plant_pathogen\": -0.1635, \"soil_saprotroph\": -0.1756}; habitat_field=environment_type; mixed_sites=78; replacement_class_draws=0; metric=sd; correction=null_diff; min_occ=30"
     },
     {
       "name": "postfreeze_habitat_conditioned_null_ecm_vs_soil_sap",
@@ -430,7 +430,7 @@
       "p_value": 0.31545321695084283,
       "n": 298,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=0.3417; q_family=0.3785; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=9287.0; n1=102; n2=196; rank_biserial=-0.0709; has_ties=False"
+      "notes": "family=post_freeze_sensitivities; q_full=0.349; q_family=0.3785; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=9287.0; n1=102; n2=196; rank_biserial=-0.0709; has_ties=False"
     },
     {
       "name": "postfreeze_habitat_conditioned_null_ecm_vs_plant_pathogen",
@@ -443,7 +443,7 @@
       "p_value": 0.17506811388864385,
       "n": 351,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=0.1951; q_family=0.2334; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=11528.0; n1=102; n2=249; rank_biserial=-0.0922; has_ties=False"
+      "notes": "family=post_freeze_sensitivities; q_full=0.2023; q_family=0.2334; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=post_freeze_sensitivity; U=11528.0; n1=102; n2=249; rank_biserial=-0.0922; has_ties=False"
     },
     {
       "name": "postfreeze_habitat_conditioned_null_soil_sap_vs_plant_pathogen",
@@ -460,55 +460,224 @@
     },
     {
       "name": "postfreeze_depth_ols_guild",
-      "hypothesis": "Post-freeze sensitivity: guild effect on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth.",
+      "hypothesis": "Post-freeze sensitivity: ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth.",
       "effect_size": -0.12736630595724824,
       "effect_size_metric": "ols_ecm_vs_soil_saprotroph_coefficient",
       "ci_low": -0.16779330985708707,
       "ci_high": -0.0869393020574094,
       "ci_level": 0.95,
-      "p_value": 9.51986023838611e-12,
+      "p_value": 1.2977520339435e-09,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=2.184e-11; q_family=3.808e-11; method=ols_partial_f_test; stage=post_freeze_sensitivity; df_num=2; df_denom=543; r2=0.1798; ecm_vs_soil_saprotroph=-0.1274 [-0.1678, -0.0869]; plant_pathogen_vs_soil_saprotroph=0.0122 [-0.0189, 0.0432]; depth_coef=0.2999 [0.2115, 0.3883]; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; p is the omnibus guild partial F (F=26.6015, df=2, 543); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient (-0.1274, normal-approximation Wald CI; coefficient own p=1.298e-09)"
+      "notes": "family=post_freeze_sensitivities; q_full=3.067e-09; q_family=7.787e-09; method=ols_t_test_1df_contrast; stage=post_freeze_sensitivity; df_num=2; df_denom=543; r2=0.1798; ecm_vs_soil_saprotroph=-0.1274 [-0.1678, -0.0869]; plant_pathogen_vs_soil_saprotroph=0.0122 [-0.0189, 0.0432]; depth_coef=0.2999 [0.2115, 0.3883]; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.1274, normal-approximation Wald CI, contrast_p=1.298e-09); omnibus guild partial F (F=26.6015, df=2, 543, omnibus_p=9.52e-12)"
     },
     {
       "name": "postfreeze_depth_lmm_family",
-      "hypothesis": "Post-freeze sensitivity: guild effect on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth, with a Family random intercept.",
+      "hypothesis": "Post-freeze sensitivity: ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth, with a Family random intercept.",
       "effect_size": -0.12453798159034411,
       "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
       "ci_low": -0.17009329300717857,
       "ci_high": -0.07898267017350967,
       "ci_level": 0.95,
-      "p_value": 2.679868259287969e-08,
+      "p_value": 8.410123503580934e-08,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=4.355e-08; q_family=8.04e-08; method=mixedlm_reml_omnibus_wald_chi2; stage=post_freeze_sensitivity; n_groups=223; converged=True; stable=True; group_var=0.0076; ecm_vs_soil_saprotroph=-0.1245 [-0.1701, -0.0790]; plant_pathogen_vs_soil_saprotroph=0.0074 [-0.0290, 0.0438]; depth_coef=0.2328; n_warnings=1; p is the omnibus guild Wald chi-square (chi2=34.8698, df=2); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient (-0.1245, normal-approximation Wald CI; coefficient own p=8.41e-08)"
+      "notes": "family=post_freeze_sensitivities; q_full=1.562e-07; q_family=3.364e-07; method=mixedlm_reml_wald_1df_contrast; stage=post_freeze_sensitivity; n_groups=223; converged=True; stable=True; group_var=0.0076; ecm_vs_soil_saprotroph=-0.1245 [-0.1701, -0.0790]; plant_pathogen_vs_soil_saprotroph=0.0074 [-0.0290, 0.0438]; depth_coef=0.2328; n_warnings=1; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.1245, normal-approximation Wald CI, contrast_p=8.41e-08); omnibus guild Wald chi-square (chi2=34.8698, df=2, omnibus_p=2.68e-08)"
     },
     {
       "name": "postfreeze_depth_occurrence_study",
-      "hypothesis": "Post-freeze sensitivity: occurrence-level absolute pH deviation differs by guild after within-study centering of log10 sequencing depth, with a study random intercept.",
-      "effect_size": -0.04790514913281788,
+      "hypothesis": "Post-freeze sensitivity (refit in revision): ECM vs soil_saprotroph contrast in occurrence-level absolute pH deviation after within-study centering of log10 sequencing depth, with crossed genus and study random intercepts.",
+      "effect_size": -0.03596225037752138,
       "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
-      "ci_low": -0.05267805142057598,
-      "ci_high": -0.043132246845059785,
+      "ci_low": -0.06460463755985352,
+      "ci_high": -0.007319863195189246,
       "ci_level": 0.95,
-      "p_value": 3.43488579545259e-108,
+      "p_value": 0.013860699399485582,
       "n": 217246,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=6.698e-107; q_family=4.122e-107; method=mixedlm_reml_omnibus_wald_chi2; stage=post_freeze_sensitivity; n_groups=316; converged=True; stable=True; group_var=0.1670; ecm_vs_soil_saprotroph=-0.0479 [-0.0527, -0.0431]; depth_within_study_coef=-0.0143; adjustment=site log10 genus-assigned reads centered on the confirmation study mean, plus study random intercept; p is the omnibus guild Wald chi-square (chi2=494.8904, df=2); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient of occurrence-level absolute pH deviation (-0.0479, normal-approximation Wald CI; coefficient own p=3.75e-86)"
+      "notes": "family=post_freeze_sensitivities; q_full=0.01948; q_family=0.02772; method=lme4_lmer_reml_crossed_genus_study_1df_contrast; stage=post_freeze_sensitivity; revised_in=revision_sensitivity; n_genera=547; n_studies=316; converged=True; stable=True; genus_var=0.0129; study_var=0.1627; resid_var=0.1743; ecm_vs_soil_saprotroph=-0.0360 [-0.0646, -0.0073]; depth_within_study_coef=-0.0109; adjustment=site log10 genus-assigned reads centered on the confirmation study mean, plus crossed genus and study random intercepts; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.0360 of occurrence-level absolute pH deviation, normal-approximation Wald CI, contrast_p=0.01386); omnibus guild Wald chi-square (chi2=9.6699, df=2, omnibus_p=0.007947)"
     },
     {
       "name": "postfreeze_prevalence_ols_guild",
-      "hypothesis": "Post-freeze sensitivity: guild effect on standardized SoilGrids pH breadth remains after adjusting for log(n_occ).",
+      "hypothesis": "Post-freeze sensitivity: ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for log(n_occ).",
       "effect_size": -0.1591359724890409,
       "effect_size_metric": "ols_ecm_vs_soil_saprotroph_coefficient",
       "ci_low": -0.19934941290800495,
       "ci_high": -0.11892253207007686,
       "ci_level": 0.95,
-      "p_value": 2.291736170489356e-17,
+      "p_value": 4.356967680826407e-14,
       "n": 547,
       "alternative": "two-sided",
-      "notes": "family=post_freeze_sensitivities; q_full=1.277e-16; q_family=1.375e-16; method=ols_partial_f_test; stage=post_freeze_sensitivity; df_num=2; df_denom=543; r2=0.1583; ecm_vs_soil_saprotroph=-0.1591 [-0.1993, -0.1189]; plant_pathogen_vs_soil_saprotroph=0.0147 [-0.0169, 0.0463]; log_n_occ_coef=0.0325 [0.0207, 0.0443]; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; p is the omnibus guild partial F (F=41.1499, df=2, 543); effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient (-0.1591, normal-approximation Wald CI; coefficient own p=4.357e-14)"
+      "notes": "family=post_freeze_sensitivities; q_full=1.51e-13; q_family=5.228e-13; method=ols_t_test_1df_contrast; stage=post_freeze_sensitivity; df_num=2; df_denom=543; r2=0.1583; ecm_vs_soil_saprotroph=-0.1591 [-0.1993, -0.1189]; plant_pathogen_vs_soil_saprotroph=0.0147 [-0.0169, 0.0463]; log_n_occ_coef=0.0325 [0.0207, 0.0443]; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.1591, normal-approximation Wald CI, contrast_p=4.357e-14); omnibus guild partial F (F=41.1499, df=2, 543, omnibus_p=2.292e-17)"
+    },
+    {
+      "name": "rev_study_stratified_null_kw",
+      "hypothesis": "Revision sensitivity: standardized SoilGrids pH breadth differs among guilds under a cluster-preserving null stratified by each genus's study composition.",
+      "effect_size": 0.002152525219893378,
+      "effect_size_metric": "kruskal_wallis_epsilon_squared",
+      "ci_low": 0.0,
+      "ci_high": 0.026961880543526433,
+      "ci_level": 0.95,
+      "p_value": 0.20484803655867587,
+      "n": 547,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.2316; q_family=0.2421; method=kruskal_wallis_chi2_approx; stage=revision_sensitivity; null_stratification=paper_ID; n_null_draws=200; metric=sd; correction=null_diff; min_occ=30; H=3.1710; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}; medians={\"ectomycorrhizal\": -0.0872, \"plant_pathogen\": -0.07, \"soil_saprotroph\": -0.0814}"
+    },
+    {
+      "name": "rev_study_stratified_null_mw_ecm_vs_soil_sap",
+      "hypothesis": "Revision sensitivity (rev_study_stratified_null): standardized SoilGrids pH breadth differs between ectomycorrhizal and soil_saprotroph genera.",
+      "effect_size": -0.0027776093680316194,
+      "effect_size_metric": "hodges_lehmann_shift_std_breadth",
+      "ci_low": -0.021090346442653896,
+      "ci_high": 0.014605676144503053,
+      "ci_level": 0.95,
+      "p_value": 0.7655131200210026,
+      "n": 298,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.7805; q_family=0.7655; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=revision_sensitivity; U=9785.0; n1=102; n2=196; rank_biserial=-0.0211; has_ties=False"
+    },
+    {
+      "name": "rev_study_stratified_null_mw_ecm_vs_plant_pathogen",
+      "hypothesis": "Revision sensitivity (rev_study_stratified_null): standardized SoilGrids pH breadth differs between ectomycorrhizal and plant_pathogen genera.",
+      "effect_size": -0.011644311246260641,
+      "effect_size_metric": "hodges_lehmann_shift_std_breadth",
+      "ci_low": -0.029645297925687618,
+      "ci_high": 0.004791256725251598,
+      "ci_level": 0.95,
+      "p_value": 0.17141124998875978,
+      "n": 351,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.2023; q_family=0.2228; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=revision_sensitivity; U=11518.0; n1=102; n2=249; rank_biserial=-0.0930; has_ties=False"
+    },
+    {
+      "name": "rev_study_stratified_null_mw_soil_sap_vs_plant_pathogen",
+      "hypothesis": "Revision sensitivity (rev_study_stratified_null): standardized SoilGrids pH breadth differs between soil_saprotroph and plant_pathogen genera.",
+      "effect_size": -0.010915583808763507,
+      "effect_size_metric": "hodges_lehmann_shift_std_breadth",
+      "ci_low": -0.024127239249193855,
+      "ci_high": 0.0025632668261766052,
+      "ci_level": 0.95,
+      "p_value": 0.12384634100104339,
+      "n": 445,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.1533; q_family=0.1789; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=revision_sensitivity; U=22329.0; n1=196; n2=249; rank_biserial=-0.0850; has_ties=False"
+    },
+    {
+      "name": "rev_forest_only_lmm_family",
+      "hypothesis": "Revision sensitivity: within forest-only confirmation samples, ECM vs soil_saprotroph pH breadth contrast with a Family random intercept.",
+      "effect_size": -0.037152447256253676,
+      "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
+      "ci_low": -0.06852498896616623,
+      "ci_high": -0.005779905546341127,
+      "ci_level": 0.95,
+      "p_value": 0.02028376596955195,
+      "n": 435,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.02776; q_family=0.03296; method=mixedlm_reml_wald_1df_contrast; stage=revision_sensitivity; subset=forest_only; group=Family; n_groups=193; converged=True; group_var=0.0009; resid_var=0.0126; n_warnings=1; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.0372, normal-approximation Wald CI, contrast_p=0.02028); omnibus guild Wald chi-square (chi2=11.8594, df=2, omnibus_p=0.002659)"
+    },
+    {
+      "name": "rev_forest_only_lmm_order",
+      "hypothesis": "Revision sensitivity: within forest-only confirmation samples, ECM vs soil_saprotroph pH breadth contrast with an Order random intercept.",
+      "effect_size": -0.041141442688713295,
+      "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
+      "ci_low": -0.07290141761149385,
+      "ci_high": -0.009381467765932745,
+      "ci_level": 0.95,
+      "p_value": 0.011119814439177153,
+      "n": 435,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.01652; q_family=0.02065; method=mixedlm_reml_wald_1df_contrast; stage=revision_sensitivity; subset=forest_only; group=Order; n_groups=75; converged=True; group_var=0.0005; resid_var=0.0130; n_warnings=1; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.0411, normal-approximation Wald CI, contrast_p=0.01112); omnibus guild Wald chi-square (chi2=9.7720, df=2, omnibus_p=0.007552)"
+    },
+    {
+      "name": "rev_forest_only_climate_lmm_family",
+      "hypothesis": "Revision sensitivity: within forest-only confirmation samples, ECM vs soil_saprotroph pH breadth contrast adjusting for genus-mean CHELSA bio1 and bio12 with a Family random intercept.",
+      "effect_size": -0.04197207606473036,
+      "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
+      "ci_low": -0.07151947440706194,
+      "ci_high": -0.012424677722398782,
+      "ci_level": 0.95,
+      "p_value": 0.005367174564992079,
+      "n": 435,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.008209; q_family=0.01163; method=mixedlm_reml_wald_1df_contrast; stage=revision_sensitivity; subset=forest_only; group=Family; covariates=mean_chelsa_bio1_c+mean_chelsa_bio12_mm; n_groups=193; converged=True; group_var=0.0004; resid_var=0.0112; n_warnings=1; cov_coefs={\"mean_chelsa_bio12_mm\": -0.00019, \"mean_chelsa_bio1_c\": 0.00889}; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.0420, normal-approximation Wald CI, contrast_p=0.005367); omnibus guild Wald chi-square (chi2=14.9991, df=2, omnibus_p=0.0005533)"
+    },
+    {
+      "name": "rev_joint_covariate_lmm_family",
+      "hypothesis": "Revision sensitivity: on the full confirmation set, ECM vs soil_saprotroph pH breadth contrast jointly adjusting for mean log10 depth, sampling year, and log(n_occ) with a Family random intercept.",
+      "effect_size": -0.12441820836797907,
+      "effect_size_metric": "lmm_ecm_vs_soil_saprotroph_coefficient",
+      "ci_low": -0.16808358102935253,
+      "ci_high": -0.0807528357066056,
+      "ci_level": 0.95,
+      "p_value": 2.341903379397203e-08,
+      "n": 547,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=4.684e-08; q_family=6.089e-08; method=mixedlm_reml_wald_1df_contrast; stage=revision_sensitivity; subset=full_confirmation; group=Family; covariates=mean_log10_reads+mean_sampling_year+log_n_occ; n_groups=223; converged=True; group_var=0.0079; resid_var=0.0179; n_warnings=1; cov_coefs={\"log_n_occ\": 0.03927, \"mean_log10_reads\": 0.22735, \"mean_sampling_year\": 0.0319}; p_value is the 1-df ECM-vs-soil_saprotroph contrast test (effect_size=-0.1244, normal-approximation Wald CI, contrast_p=2.342e-08); omnibus guild Wald chi-square (chi2=43.2750, df=2, omnibus_p=4.008e-10)"
+    },
+    {
+      "name": "rev_taxonomy_mortierellaceae_kw",
+      "hypothesis": "Revision sensitivity: standardized SoilGrids pH breadth differs among guilds after remapping Mortierellaceae segregates (Podila, Linnemannia, etc.; DOI 10.1007/s13225-020-00455-5) to soil_saprotroph.",
+      "effect_size": 0.11196593684234854,
+      "effect_size_metric": "kruskal_wallis_epsilon_squared",
+      "ci_low": 0.07667051051544108,
+      "ci_high": 0.15611245373153995,
+      "ci_level": 0.95,
+      "p_value": 1.6512649634270806e-14,
+      "n": 552,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=6.605e-14; q_family=7.155e-14; method=kruskal_wallis_chi2_approx; stage=revision_sensitivity; scenario=s1_mortierellaceae_only; doi=10.1007/s13225-020-00455-5; metric=sd; correction=null_diff; min_occ=30; H=63.4693; df=2; counts={\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 201}; medians={\"ectomycorrhizal\": -0.3694, \"plant_pathogen\": -0.2086, \"soil_saprotroph\": -0.221}"
+    },
+    {
+      "name": "rev_taxonomy_mortierellaceae_mw_ecm_vs_soil_sap",
+      "hypothesis": "Revision sensitivity (rev_taxonomy_mortierellaceae): standardized SoilGrids pH breadth differs between ectomycorrhizal and soil_saprotroph genera.",
+      "effect_size": -0.14730091080544339,
+      "effect_size_metric": "hodges_lehmann_shift_std_breadth",
+      "ci_low": -0.18710285498894996,
+      "ci_high": -0.10726404001427714,
+      "ci_level": 0.95,
+      "p_value": 4.189559795956857e-11,
+      "n": 303,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=1.21e-10; q_family=1.362e-10; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=revision_sensitivity; U=5496.0; n1=102; n2=201; rank_biserial=-0.4639; has_ties=False"
+    },
+    {
+      "name": "rev_taxonomy_mortierellaceae_mw_ecm_vs_plant_pathogen",
+      "hypothesis": "Revision sensitivity (rev_taxonomy_mortierellaceae): standardized SoilGrids pH breadth differs between ectomycorrhizal and plant_pathogen genera.",
+      "effect_size": -0.15983059908797798,
+      "effect_size_metric": "hodges_lehmann_shift_std_breadth",
+      "ci_low": -0.19137614832391026,
+      "ci_high": -0.12665122815181135,
+      "ci_level": 0.95,
+      "p_value": 3.8331107404120595e-15,
+      "n": 351,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=2.364e-14; q_family=2.492e-14; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=revision_sensitivity; U=5914.0; n1=102; n2=249; rank_biserial=-0.5343; has_ties=False"
+    },
+    {
+      "name": "rev_taxonomy_mortierellaceae_mw_soil_sap_vs_plant_pathogen",
+      "hypothesis": "Revision sensitivity (rev_taxonomy_mortierellaceae): standardized SoilGrids pH breadth differs between soil_saprotroph and plant_pathogen genera.",
+      "effect_size": -0.01029120356592883,
+      "effect_size_metric": "hodges_lehmann_shift_std_breadth",
+      "ci_low": -0.04613472625205299,
+      "ci_high": 0.023415195598590774,
+      "ci_level": 0.95,
+      "p_value": 0.55870787169469,
+      "n": 450,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=0.5929; q_family=0.6053; method=mannwhitneyu_asymptotic_tie_continuity_correction; stage=revision_sensitivity; U=24222.0; n1=201; n2=249; rank_biserial=-0.0321; has_ties=False"
+    },
+    {
+      "name": "rev_within_split_dedup_kw",
+      "hypothesis": "Revision sensitivity: primary KW test when 0.01-degree cross-paper deduplication is run strictly within the confirmation split.",
+      "effect_size": 0.13387450241455556,
+      "effect_size_metric": "kruskal_wallis_epsilon_squared",
+      "ci_low": 0.09544930435083866,
+      "ci_high": 0.17887776501881716,
+      "ci_level": 0.95,
+      "p_value": 1.2936431659515025e-17,
+      "n": 569,
+      "alternative": "two-sided",
+      "notes": "family=revision_sensitivities; q_full=1.682e-16; q_family=1.682e-16; method=kruskal_wallis_chi2_approx; stage=revision_sensitivity; samples_kept=29371; studies_kept=341; H=77.7730; df=2; counts={\"ectomycorrhizal\": 107, \"plant_pathogen\": 257, \"soil_saprotroph\": 205}; medians={\"ectomycorrhizal\": -0.352, \"plant_pathogen\": -0.1808, \"soil_saprotroph\": -0.1924}"
     }
   ],
   "diagnostics": [
@@ -533,7 +702,7 @@
     {
       "name": "variable_coverage_and_soilgrids_gaps",
       "passed": true,
-      "detail": "{\"bs2_soilgrids_missing_coords\": 1501, \"bs2_unique_coords\": 19282, \"candidates_md_bs1_ref_soilgrids_missing_coords\": 534, \"candidates_md_bs1_ref_total_coords\": 22435, \"soilgrids_raster_extraction\": {\"n_coords_extracted\": 19282, \"n_coords_in_vrt_sources\": 18748, \"n_coords_nodata_inside_vrt\": 967, \"n_coords_outside_vrt_extent\": 534, \"n_soilgrids_missing_from_extract_log\": 1501, \"n_tiles_local\": 769, \"n_tiles_opened\": 1535, \"n_tiles_remote\": 766, \"remote_tile_reading_used\": true}, \"soilgrids_sample_coverage_pct\": 88.5, \"variable_coverage\": {\"PCR_primers\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"barcoding_region\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"chelsa_bio12_mm\": {\"coverage_pct\": 99.96, \"non_missing_samples\": 43700}, \"chelsa_bio1_c\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"continent\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"measured_pH\": {\"coverage_pct\": 59.18, \"non_missing_samples\": 25869}, \"sample_depth_max_cm\": {\"coverage_pct\": 91.4, \"non_missing_samples\": 39958}, \"sampling_year_mid\": {\"coverage_pct\": 99.73, \"non_missing_samples\": 43596}, \"sequencing_platform\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"soilgrids_ph_0_5cm\": {\"coverage_pct\": 88.5, \"non_missing_samples\": 38687}}}",
+      "detail": "{\"bs2_soilgrids_missing_coords\": 1501, \"bs2_unique_coords\": 19282, \"candidates_md_bs1_ref_soilgrids_missing_coords\": 534, \"candidates_md_bs1_ref_total_coords\": 22435, \"soilgrids_raster_extraction\": {\"n_coords_extracted\": 19282, \"n_coords_in_vrt_sources\": 18748, \"n_coords_nodata_inside_vrt\": 967, \"n_coords_outside_vrt_extent\": 534, \"n_soilgrids_missing_from_extract_log\": 1501, \"n_tiles_local\": 769, \"n_tiles_local_sha256_verified\": 769, \"n_tiles_opened\": 1535, \"n_tiles_remote\": 766, \"remote_tile_reading_used\": true}, \"soilgrids_sample_coverage_pct\": 88.5, \"variable_coverage\": {\"PCR_primers\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"barcoding_region\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"chelsa_bio12_mm\": {\"coverage_pct\": 99.96, \"non_missing_samples\": 43700}, \"chelsa_bio1_c\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"continent\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"measured_pH\": {\"coverage_pct\": 59.18, \"non_missing_samples\": 25869}, \"sample_depth_max_cm\": {\"coverage_pct\": 91.4, \"non_missing_samples\": 39958}, \"sampling_year_mid\": {\"coverage_pct\": 99.73, \"non_missing_samples\": 43596}, \"sequencing_platform\": {\"coverage_pct\": 100.0, \"non_missing_samples\": 43716}, \"soilgrids_ph_0_5cm\": {\"coverage_pct\": 88.5, \"non_missing_samples\": 38687}}}",
       "value": 1501
     },
     {
@@ -545,7 +714,7 @@
     {
       "name": "genus_counts_per_guild_by_threshold",
       "passed": true,
-      "detail": "{\"confirmation_counts_by_min_occ\": {\"10\": {\"ectomycorrhizal\": 132, \"plant_pathogen\": 333, \"soil_saprotroph\": 252, \"total\": 717}, \"15\": {\"ectomycorrhizal\": 121, \"plant_pathogen\": 300, \"soil_saprotroph\": 237, \"total\": 658}, \"20\": {\"ectomycorrhizal\": 116, \"plant_pathogen\": 277, \"soil_saprotroph\": 219, \"total\": 612}, \"30\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196, \"total\": 547}}, \"skipped_platforms\": [{\"counts_per_guild\": {\"ectomycorrhizal\": 0, \"plant_pathogen\": 0, \"soil_saprotroph\": 0}, \"n_samples\": 3649, \"platform\": \"DNBSEQ-G400\"}]}",
+      "detail": "{\"confirmation_counts_by_min_occ\": {\"10\": {\"ectomycorrhizal\": 132, \"plant_pathogen\": 333, \"soil_saprotroph\": 252, \"total\": 717}, \"15\": {\"ectomycorrhizal\": 121, \"plant_pathogen\": 300, \"soil_saprotroph\": 237, \"total\": 658}, \"20\": {\"ectomycorrhizal\": 116, \"plant_pathogen\": 277, \"soil_saprotroph\": 219, \"total\": 612}, \"30\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196, \"total\": 547}}, \"skipped_platforms\": [{\"counts_per_guild\": {\"ectomycorrhizal\": 0, \"plant_pathogen\": 0, \"soil_saprotroph\": 0}, \"n_cells_with_ph\": 2, \"n_samples\": 3649, \"n_samples_with_ph\": 2280, \"n_studies_with_ph\": 1, \"platform\": \"DNBSEQ-G400\", \"reason\": \"no guild genus met min_occ=30\"}]}",
       "value": 547
     },
     {
@@ -593,8 +762,8 @@
     {
       "name": "bh_fdr_family_summary",
       "passed": true,
-      "detail": "{\"by_family\": {\"mixed_models\": {\"n_sig_q_family_lt_005\": 3, \"n_sig_q_full_lt_005\": 3, \"n_tests\": 3}, \"post_freeze_sensitivities\": {\"n_sig_q_family_lt_005\": 6, \"n_sig_q_full_lt_005\": 7, \"n_tests\": 12}, \"primary_and_pairwise\": {\"n_sig_q_family_lt_005\": 3, \"n_sig_q_full_lt_005\": 3, \"n_tests\": 4}, \"sensitivities\": {\"n_sig_q_family_lt_005\": 18, \"n_sig_q_full_lt_005\": 18, \"n_tests\": 20}}, \"descriptive_sets_excluded_from_fdr\": true, \"full_family\": {\"n_sig_q_lt_005\": 31, \"n_tests\": 39}}",
-      "value": 31
+      "detail": "{\"by_family\": {\"mixed_models\": {\"n_sig_q_family_lt_005\": 3, \"n_sig_q_full_lt_005\": 3, \"n_tests\": 3}, \"post_freeze_sensitivities\": {\"n_sig_q_family_lt_005\": 6, \"n_sig_q_full_lt_005\": 7, \"n_tests\": 12}, \"primary_and_pairwise\": {\"n_sig_q_family_lt_005\": 3, \"n_sig_q_full_lt_005\": 3, \"n_tests\": 4}, \"revision_sensitivities\": {\"n_sig_q_family_lt_005\": 8, \"n_sig_q_full_lt_005\": 8, \"n_tests\": 13}, \"sensitivities\": {\"n_sig_q_family_lt_005\": 18, \"n_sig_q_full_lt_005\": 18, \"n_tests\": 20}}, \"descriptive_sets_excluded_from_fdr\": true, \"full_family\": {\"n_sig_q_lt_005\": 39, \"n_tests\": 52}}",
+      "value": 39
     },
     {
       "name": "raw_input_sha256s",
@@ -611,14 +780,50 @@
     {
       "name": "habitat_field_and_postfreeze_sensitivities",
       "passed": true,
-      "detail": "{\"classes\": [\"desert\", \"forest\", \"grassland\", \"mangrove\", \"shrubland\", \"tundra\", \"wetland\", \"woodland\"], \"coverage_pct\": 100.0, \"coverage_samples_non_missing\": 43716, \"depth_lmm_family\": {\"converged\": true, \"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"covariate_coef\": 0.23284662129881564, \"ecm_ci_high\": -0.07898267017350967, \"ecm_ci_low\": -0.17009329300717857, \"ecm_coef\": -0.12453798159034411, \"ecm_p\": 8.410123503580934e-08, \"ecm_se\": 0.023242932919262257, \"group_var\": 0.007617959500440255, \"model\": \"postfreeze_depth_lmm_family\", \"n_groups\": 223, \"n_obs\": 547, \"p_value\": 2.679868259287969e-08, \"pp_ci_high\": 0.04383230771053838, \"pp_ci_low\": -0.02895353073667427, \"pp_coef\": 0.007439388486932056, \"resid_var\": 0.020769614192392524, \"stable\": true, \"wald_chi2\": 34.86982621523989, \"warnings\": [\"postfreeze_depth_lmm_family: ConvergenceWarning: The MLE may be on the boundary of the parameter space.\"]}, \"depth_occurrence_study\": {\"adjustment\": \"site log10 genus-assigned reads centered on the confirmation study mean, plus study random intercept\", \"converged\": true, \"depth_coef\": -0.014311350200611953, \"ecm_ci_high\": -0.043132246845059785, \"ecm_ci_low\": -0.05267805142057598, \"ecm_coef\": -0.04790514913281788, \"group_var\": 0.16695143347745595, \"n_groups\": 316, \"n_obs\": 217246, \"p_value\": 3.43488579545259e-108, \"stable\": true, \"wald_chi2\": 494.8904127311125, \"warnings\": []}, \"depth_ols\": {\"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"covariate\": \"mean_log10_reads\", \"covariate_ci_high\": 0.38831088893376614, \"covariate_ci_low\": 0.211476467059797, \"covariate_coef\": 0.29989367799678157, \"covariate_p\": 7.258218941209113e-11, \"covariate_se\": 0.04511165084379521, \"df_denom\": 543, \"df_num\": 2, \"ecm_ci_high\": -0.0869393020574094, \"ecm_ci_low\": -0.16779330985708707, \"ecm_coef\": -0.12736630595724824, \"ecm_p\": 1.2977520339435e-09, \"ecm_se\": 0.020626401412843238, \"n\": 547, \"p_value\": 9.51986023838611e-12, \"partial_f\": 26.60152410454252, \"pp_ci_high\": 0.043226195935010266, \"pp_ci_low\": -0.01892091134162504, \"pp_coef\": 0.012152642296692615, \"r2\": 0.17976701353951596}, \"forest_only\": {\"H\": 12.278591512586672, \"counts\": {\"ectomycorrhizal\": 95, \"plant_pathogen\": 183, \"soil_saprotroph\": 157}, \"epsilon2\": 0.023793035908765445, \"n_samples\": 18976, \"n_studies\": 209, \"p_value\": 0.0021564417441967032}, \"habitat_conditioned_null\": {\"H\": 1.776129063341159, \"background_sites_by_class\": {\"desert\": 183, \"forest\": 3970, \"grassland\": 1255, \"mangrove\": 1, \"shrubland\": 578, \"tundra\": 106, \"wetland\": 92, \"woodland\": 195}, \"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"epsilon2\": 0.0, \"n_background_sites\": 6380, \"n_class_draws_with_replacement\": 0, \"n_sites_with_mixed_habitat\": 78, \"p_value\": 0.4114513336185207, \"site_habitat_rule\": \"modal environment_type within study x 0.01-deg cell; ties -> alphabetically first class\"}, \"habitat_field\": \"environment_type\", \"mapping\": \"identity: each recorded environment_type value is its own habitat class; woodland is not merged into forest\", \"prevalence_ols\": {\"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"covariate\": \"log_n_occ\", \"covariate_ci_high\": 0.04426937996996753, \"covariate_ci_low\": 0.02071354603893904, \"covariate_coef\": 0.03249146300445328, \"covariate_p\": 9.621355910113877e-08, \"covariate_se\": 0.0060092517303465525, \"df_denom\": 543, \"df_num\": 2, \"ecm_ci_high\": -0.11892253207007686, \"ecm_ci_low\": -0.19934941290800495, \"ecm_coef\": -0.1591359724890409, \"ecm_p\": 4.356967680826407e-14, \"ecm_se\": 0.020517438450993256, \"n\": 547, \"p_value\": 2.291736170489356e-17, \"partial_f\": 41.14994889694003, \"pp_ci_high\": 0.04629121181070599, \"pp_ci_low\": -0.016882613532797602, \"pp_coef\": 0.014704299138954194, \"r2\": 0.15832537303705851}}",
+      "detail": "{\"classes\": [\"desert\", \"forest\", \"grassland\", \"mangrove\", \"shrubland\", \"tundra\", \"wetland\", \"woodland\"], \"coverage_pct\": 100.0, \"coverage_samples_non_missing\": 43716, \"depth_lmm_family\": {\"converged\": true, \"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"covariate_coef\": 0.23284662129881564, \"ecm_ci_high\": -0.07898267017350967, \"ecm_ci_low\": -0.17009329300717857, \"ecm_coef\": -0.12453798159034411, \"ecm_p\": 8.410123503580934e-08, \"ecm_se\": 0.023242932919262257, \"group_var\": 0.007617959500440255, \"model\": \"postfreeze_depth_lmm_family\", \"n_groups\": 223, \"n_obs\": 547, \"p_value\": 2.679868259287969e-08, \"pp_ci_high\": 0.04383230771053838, \"pp_ci_low\": -0.02895353073667427, \"pp_coef\": 0.007439388486932056, \"resid_var\": 0.020769614192392524, \"stable\": true, \"wald_chi2\": 34.86982621523989, \"warnings\": [\"postfreeze_depth_lmm_family: ConvergenceWarning: The MLE may be on the boundary of the parameter space.\"]}, \"depth_occurrence_study\": {\"adjustment\": \"site log10 genus-assigned reads centered on the confirmation study mean, plus crossed genus and study random intercepts\", \"contrasts\": {\"C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]\": {\"ci_high\": -0.007319863195189246, \"ci_low\": -0.06460463755985352, \"estimate\": -0.03596225037752138, \"p\": 0.013860699399485582, \"se\": 0.01461373137887208}, \"C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]\": {\"ci_high\": 0.029920016197759386, \"ci_low\": -0.015201544214230284, \"estimate\": 0.007359235991764552, \"p\": 0.5226067226429449, \"se\": 0.011510813659817931}}, \"converged\": true, \"depth_coef\": -0.010899513930926561, \"depth_p\": 0.018011798420804227, \"depth_se\": 0.004607942355521948, \"df\": 2, \"ecm_ci_high\": -0.007319863195189246, \"ecm_ci_low\": -0.06460463755985352, \"ecm_coef\": -0.03596225037752138, \"ecm_p\": 0.013860699399485582, \"ecm_se\": 0.01461373137887208, \"genus_var\": 0.012939147874621791, \"group_var\": 0.16272760419072715, \"lme4_version\": \"2.1.0\", \"method\": \"lme4_lmer_reml_crossed_genus_study_1df_contrast\", \"model\": \"postfreeze_depth_occurrence_study\", \"n_genera\": 547, \"n_groups\": 316, \"n_obs\": 217246, \"n_studies\": 316, \"p_omnibus\": 0.00794704182678294, \"p_value\": 0.013860699399485582, \"pp_ci_high\": 0.029920016197759386, \"pp_ci_low\": -0.015201544214230284, \"pp_coef\": 0.007359235991764552, \"pp_p\": 0.5226067226429449, \"resid_var\": 0.1742560292337635, \"stable\": true, \"study_var\": 0.16272760419072715, \"twoway_cluster_ols_crosscheck\": {\"ecm_ci_high\": -0.05957294144420621, \"ecm_ci_low\": -0.17972391666715537, \"ecm_est\": -0.1196484290556808, \"ecm_p\": 9.479885659346231e-05, \"ecm_se\": 0.03065132221068467}, \"wald_chi2\": 9.669911033642535, \"warnings\": []}, \"depth_ols\": {\"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"covariate\": \"mean_log10_reads\", \"covariate_ci_high\": 0.38831088893376614, \"covariate_ci_low\": 0.211476467059797, \"covariate_coef\": 0.29989367799678157, \"covariate_p\": 7.258218941209113e-11, \"covariate_se\": 0.04511165084379521, \"df_denom\": 543, \"df_num\": 2, \"ecm_ci_high\": -0.0869393020574094, \"ecm_ci_low\": -0.16779330985708707, \"ecm_coef\": -0.12736630595724824, \"ecm_p\": 1.2977520339435e-09, \"ecm_se\": 0.020626401412843238, \"n\": 547, \"p_value\": 9.51986023838611e-12, \"partial_f\": 26.60152410454252, \"pp_ci_high\": 0.043226195935010266, \"pp_ci_low\": -0.01892091134162504, \"pp_coef\": 0.012152642296692615, \"r2\": 0.17976701353951596}, \"forest_only\": {\"H\": 12.278591512586672, \"counts\": {\"ectomycorrhizal\": 95, \"plant_pathogen\": 183, \"soil_saprotroph\": 157}, \"epsilon2\": 0.023793035908765445, \"n_samples\": 18976, \"n_studies\": 209, \"p_value\": 0.0021564417441967032}, \"habitat_conditioned_null\": {\"H\": 1.776129063341159, \"background_sites_by_class\": {\"desert\": 183, \"forest\": 3970, \"grassland\": 1255, \"mangrove\": 1, \"shrubland\": 578, \"tundra\": 106, \"wetland\": 92, \"woodland\": 195}, \"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"epsilon2\": 0.0, \"n_background_sites\": 6380, \"n_class_draws_with_replacement\": 0, \"n_sites_with_mixed_habitat\": 78, \"p_value\": 0.4114513336185207, \"site_habitat_rule\": \"modal environment_type within study x 0.01-deg cell; ties -> alphabetically first class\"}, \"habitat_field\": \"environment_type\", \"mapping\": \"identity: each recorded environment_type value is its own habitat class; woodland is not merged into forest\", \"prevalence_ols\": {\"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 196}, \"covariate\": \"log_n_occ\", \"covariate_ci_high\": 0.04426937996996753, \"covariate_ci_low\": 0.02071354603893904, \"covariate_coef\": 0.03249146300445328, \"covariate_p\": 9.621355910113877e-08, \"covariate_se\": 0.0060092517303465525, \"df_denom\": 543, \"df_num\": 2, \"ecm_ci_high\": -0.11892253207007686, \"ecm_ci_low\": -0.19934941290800495, \"ecm_coef\": -0.1591359724890409, \"ecm_p\": 4.356967680826407e-14, \"ecm_se\": 0.020517438450993256, \"n\": 547, \"p_value\": 2.291736170489356e-17, \"partial_f\": 41.14994889694003, \"pp_ci_high\": 0.04629121181070599, \"pp_ci_low\": -0.016882613532797602, \"pp_coef\": 0.014704299138954194, \"r2\": 0.15832537303705851}}",
       "value": 100.0
     },
     {
       "name": "runtime_package_versions",
       "passed": true,
-      "detail": "{\"packages_used\": {\"jsonschema\": \"4.26.0\", \"numpy\": \"2.5.5\", \"pandas\": \"3.1.2\", \"pyarrow\": \"27.0.0\", \"scipy\": \"1.18.1\", \"statsmodels\": \"0.15.0\"}, \"python\": \"3.12.3\", \"thread_settings\": {\"MKL_NUM_THREADS\": \"1\", \"OMP_NUM_THREADS\": \"1\", \"OPENBLAS_NUM_THREADS\": \"1\"}}",
+      "detail": "{\"packages_used\": {\"jsonschema\": \"4.26.0\", \"lme4_r\": \"2.1.0\", \"numpy\": \"2.5.5\", \"pandas\": \"3.1.2\", \"pyarrow\": \"27.0.0\", \"scipy\": \"1.18.1\", \"statsmodels\": \"0.15.0\"}, \"python\": \"3.12.3\", \"thread_settings\": {\"MKL_NUM_THREADS\": \"1\", \"OMP_NUM_THREADS\": \"1\", \"OPENBLAS_NUM_THREADS\": \"1\"}}",
       "value": "3.12.3"
+    },
+    {
+      "name": "revision_primary_cluster_bootstraps",
+      "passed": true,
+      "detail": "{\"family_clustered_bootstrap\": {\"epsilon2_ci_95\": [0.06546605575180987, 0.18058739179568112], \"n_families_resampled\": 223, \"n_replicates_requested\": 2000, \"n_replicates_valid\": 2000, \"pairwise_hl_ci_95\": {\"ecm_vs_plant_pathogen\": [-0.19757621959383326, -0.12197605324320857], \"ecm_vs_soil_sap\": [-0.19727735904221194, -0.09361694745536661], \"soil_sap_vs_plant_pathogen\": [-0.06251566432470396, 0.04086327898724933]}}, \"kw_epsilon2_formula\": \"(H - k + 1) / (n - k)\", \"kw_epsilon2_formula_verified\": true, \"occurrence_lmm_twoway_cluster_ols_crosscheck\": {\"lmm_occurrence_level_study\": {\"ecm_ci_high\": -0.05921477395996914, \"ecm_ci_low\": -0.180242563604703, \"ecm_est\": -0.11972866878233607, \"ecm_p\": 0.00010538314329582652, \"ecm_se\": 0.03087500346929475}, \"postfreeze_depth_occurrence_study\": {\"ecm_ci_high\": -0.05957294144420621, \"ecm_ci_low\": -0.17972391666715537, \"ecm_est\": -0.1196484290556808, \"ecm_p\": 9.479885659346231e-05, \"ecm_se\": 0.03065132221068467}}, \"study_level_cluster_bootstrap\": {\"epsilon2_ci_95\": [0.050809445535547934, 0.15741158891301535], \"genus_retention_variability\": {\"ectomycorrhizal\": {\"max\": 121, \"mean\": 100.85, \"median\": 100.0, \"min\": 83, \"q25\": 95.0, \"q75\": 108.0, \"sd\": 7.56}, \"plant_pathogen\": {\"max\": 273, \"mean\": 238.03, \"median\": 239.0, \"min\": 190, \"q25\": 228.0, \"q75\": 249.0, \"sd\": 15.13}, \"soil_saprotroph\": {\"max\": 230, \"mean\": 194.19, \"median\": 194.0, \"min\": 159, \"q25\": 187.0, \"q75\": 200.0, \"sd\": 10.55}, \"total\": {\"max\": 618, \"mean\": 533.08, \"median\": 534.0, \"min\": 439, \"q25\": 511.0, \"q75\": 555.0, \"sd\": 31.52}}, \"n_null_draws_per_replicate\": 200, \"n_replicates_requested\": 500, \"n_replicates_valid\": 500, \"n_studies_resampled\": 316, \"pairwise_hl_ci_95\": {\"ecm_vs_plant_pathogen\": [-0.22111785817924165, -0.10427675326459684], \"ecm_vs_soil_sap\": [-0.21071459230930453, -0.09467010539233728], \"soil_sap_vs_plant_pathogen\": [-0.026917924722265722, 0.01755995118344688]}}}",
+      "value": 500
+    },
+    {
+      "name": "revision_optimizer_crosscheck",
+      "passed": true,
+      "detail": "{\"lmm_breadth_guild_order\": {\"lbfgs\": {\"converged\": true, \"ecm_coef\": -0.1522942090377021, \"ecm_p\": 3.7368132901690795e-08, \"ecm_se\": 0.02767547010920171, \"error\": null, \"error_class\": null, \"group_var\": 0.0, \"n_warnings\": 5, \"status\": \"converged\"}, \"max_abs_diff_ecm_coef_powell_vs_lbfgs\": 0.003654145449041357, \"max_abs_diff_ecm_coef_powell_vs_nm\": 1.0844979941859734e-08, \"nm\": {\"converged\": true, \"ecm_coef\": -0.1486400527436808, \"ecm_p\": 1.5435312503515374e-09, \"ecm_se\": 0.02461029861758012, \"error\": null, \"error_class\": null, \"group_var\": 0.005734864343061783, \"n_warnings\": 1, \"status\": \"converged\"}, \"powell\": {\"converged\": true, \"ecm_coef\": -0.14864006358866075, \"ecm_p\": 1.5437289169980209e-09, \"ecm_se\": 0.024610384608676705, \"error\": null, \"error_class\": null, \"group_var\": 0.005735187158781135, \"n_warnings\": 1, \"status\": \"converged\"}}, \"postfreeze_depth_lmm_family\": {\"lbfgs\": {\"converged\": false, \"ecm_coef\": null, \"ecm_p\": null, \"ecm_se\": null, \"error\": \"LinAlgError: Singular matrix\", \"error_class\": \"LinAlgError\", \"group_var\": null, \"n_warnings\": 1, \"status\": \"did not converge\"}, \"max_abs_diff_ecm_coef_powell_vs_lbfgs\": null, \"max_abs_diff_ecm_coef_powell_vs_nm\": 2.077165919128765e-07, \"nm\": {\"converged\": true, \"ecm_coef\": -0.1245377738737522, \"ecm_p\": 8.412398822112404e-08, \"ecm_se\": 0.023243106214070535, \"error\": null, \"error_class\": null, \"group_var\": 0.007618747772517099, \"n_warnings\": 1, \"status\": \"converged\"}, \"powell\": {\"converged\": true, \"ecm_coef\": -0.12453798159034411, \"ecm_p\": 8.410123503580934e-08, \"ecm_se\": 0.023242932919262257, \"error\": null, \"error_class\": null, \"group_var\": 0.007617959500440255, \"n_warnings\": 1, \"status\": \"converged\"}}}",
+      "value": 0.0
+    },
+    {
+      "name": "revision_platform_strata_details",
+      "passed": true,
+      "detail": "{\"454Roche\": {\"counts_per_guild\": {\"ectomycorrhizal\": 38, \"plant_pathogen\": 53, \"soil_saprotroph\": 59}, \"included_in_kw\": true, \"kw_H\": 3.8254679963345666, \"kw_epsilon2\": 0.012418149634929024, \"kw_p\": 0.14767608801752116, \"medians_per_guild\": {\"ectomycorrhizal\": -0.09377012494485693, \"plant_pathogen\": -0.18195869316828583, \"soil_saprotroph\": -0.19103257347705704}, \"n_cells_with_ph\": 455, \"n_samples_dedup\": 2871, \"n_samples_with_ph\": 2469, \"n_studies_with_ph\": 44, \"pairwise\": {\"ecm_vs_plant_pathogen\": {\"ci_high\": 0.15428137685397691, \"ci_low\": -0.021263595039603695, \"hl_shift\": 0.061217741127781916, \"method\": \"mannwhitneyu_exact\", \"n1\": 38, \"n2\": 53, \"p_value\": 0.16340639344594404}, \"ecm_vs_soil_sap\": {\"ci_high\": 0.17015047589693302, \"ci_low\": -0.005768881077329307, \"hl_shift\": 0.07940591571996392, \"method\": \"mannwhitneyu_exact\", \"n1\": 38, \"n2\": 59, \"p_value\": 0.05299553243919515}, \"soil_sap_vs_plant_pathogen\": {\"ci_high\": 0.0455475360154651, \"ci_low\": -0.06846896136097903, \"hl_shift\": -0.009217844179819079, \"method\": \"mannwhitneyu_exact\", \"n1\": 59, \"n2\": 53, \"p_value\": 0.7627719424200451}}}, \"DNBSEQ-G400\": {\"counts_per_guild\": {\"ectomycorrhizal\": 0, \"plant_pathogen\": 0, \"soil_saprotroph\": 0}, \"included_in_kw\": false, \"medians_per_guild\": {\"ectomycorrhizal\": null, \"plant_pathogen\": null, \"soil_saprotroph\": null}, \"n_cells_with_ph\": 2, \"n_samples_dedup\": 3649, \"n_samples_with_ph\": 2280, \"n_studies_with_ph\": 1, \"pairwise\": null, \"reason\": \"no guild genus met min_occ=30\"}, \"Illumina\": {\"counts_per_guild\": {\"ectomycorrhizal\": 79, \"plant_pathogen\": 196, \"soil_saprotroph\": 164}, \"included_in_kw\": true, \"kw_H\": 78.65600453247794, \"kw_epsilon2\": 0.17581652415705948, \"kw_p\": 8.31889478488251e-18, \"medians_per_guild\": {\"ectomycorrhizal\": -0.47552551842814217, \"plant_pathogen\": -0.24201368980987448, \"soil_saprotroph\": -0.2429220617888757}, \"n_cells_with_ph\": 3206, \"n_samples_dedup\": 17468, \"n_samples_with_ph\": 15874, \"n_studies_with_ph\": 242, \"pairwise\": {\"ecm_vs_plant_pathogen\": {\"ci_high\": -0.18087558075653226, \"ci_low\": -0.270135520952979, \"hl_shift\": -0.22609630558252136, \"method\": \"mannwhitneyu_asymptotic_tie_continuity_correction\", \"n1\": 79, \"n2\": 196, \"p_value\": 1.2272323491444062e-16}, \"ecm_vs_soil_sap\": {\"ci_high\": -0.182557353669471, \"ci_low\": -0.27865374321066955, \"hl_shift\": -0.22845692785253108, \"method\": \"mannwhitneyu_asymptotic_tie_continuity_correction\", \"n1\": 79, \"n2\": 164, \"p_value\": 9.747267938323687e-16}, \"soil_sap_vs_plant_pathogen\": {\"ci_high\": 0.04790859054347975, \"ci_low\": -0.03944758059707527, \"hl_shift\": 0.005224038701993727, \"method\": \"mannwhitneyu_asymptotic_tie_continuity_correction\", \"n1\": 164, \"n2\": 196, \"p_value\": 0.8146742974475645}}}, \"IonTorrent\": {\"counts_per_guild\": {\"ectomycorrhizal\": 6, \"plant_pathogen\": 33, \"soil_saprotroph\": 25}, \"included_in_kw\": true, \"kw_H\": 4.511860139860147, \"kw_epsilon2\": 0.04117803507967454, \"kw_p\": 0.104776049352123, \"medians_per_guild\": {\"ectomycorrhizal\": -0.15712299466870733, \"plant_pathogen\": -0.09516144279159211, \"soil_saprotroph\": -0.04925566078180843}, \"n_cells_with_ph\": 165, \"n_samples_dedup\": 441, \"n_samples_with_ph\": 428, \"n_studies_with_ph\": 15, \"pairwise\": {\"ecm_vs_plant_pathogen\": {\"ci_high\": -0.008424912221712155, \"ci_low\": -0.18157378405325408, \"hl_shift\": -0.07117794412084755, \"method\": \"mannwhitneyu_exact\", \"n1\": 6, \"n2\": 33, \"p_value\": 0.06342626776063308}, \"ecm_vs_soil_sap\": {\"ci_high\": -0.029982116876030473, \"ci_low\": -0.2071265176958032, \"hl_shift\": -0.0878634111401167, \"method\": \"mannwhitneyu_exact\", \"n1\": 6, \"n2\": 25, \"p_value\": 0.040595913788349834}, \"soil_sap_vs_plant_pathogen\": {\"ci_high\": 0.06076241404729621, \"ci_low\": -0.02411731806045203, \"hl_shift\": 0.02437334787155776, \"method\": \"mannwhitneyu_exact\", \"n1\": 25, \"n2\": 33, \"p_value\": 0.3652809841751288}}}, \"PacBio\": {\"counts_per_guild\": {\"ectomycorrhizal\": 83, \"plant_pathogen\": 132, \"soil_saprotroph\": 115}, \"included_in_kw\": true, \"kw_H\": 17.42831373489298, \"kw_epsilon2\": 0.04718138756848007, \"kw_p\": 0.00016424409255162752, \"medians_per_guild\": {\"ectomycorrhizal\": -0.19132924482145064, \"plant_pathogen\": -0.1100243909057953, \"soil_saprotroph\": -0.1761642030721423}, \"n_cells_with_ph\": 2553, \"n_samples_dedup\": 3303, \"n_samples_with_ph\": 3122, \"n_studies_with_ph\": 15, \"pairwise\": {\"ecm_vs_plant_pathogen\": {\"ci_high\": -0.046704634701252044, \"ci_low\": -0.11353781868570074, \"hl_shift\": -0.08015520687501487, \"method\": \"mannwhitneyu_asymptotic_tie_continuity_correction\", \"n1\": 83, \"n2\": 132, \"p_value\": 2.908138786924272e-05}, \"ecm_vs_soil_sap\": {\"ci_high\": 0.006692407514625215, \"ci_low\": -0.062118139330642086, \"hl_shift\": -0.027784519450023692, \"method\": \"mannwhitneyu_asymptotic_tie_continuity_correction\", \"n1\": 83, \"n2\": 115, \"p_value\": 0.12094492106363904}, \"soil_sap_vs_plant_pathogen\": {\"ci_high\": -0.01241022829802742, \"ci_low\": -0.0856174686675868, \"hl_shift\": -0.05040097533410365, \"method\": \"mannwhitneyu_asymptotic_tie_continuity_correction\", \"n1\": 115, \"n2\": 132, \"p_value\": 0.007114229176924624}}}}",
+      "value": 5
+    },
+    {
+      "name": "revision_taxonomy_mortierellaceae_remap",
+      "passed": true,
+      "detail": "{\"doi\": \"10.1007/s13225-020-00455-5\", \"genera_gained_per_guild\": {\"ectomycorrhizal\": 0, \"plant_pathogen\": 0, \"soil_saprotroph\": 5}, \"genera_observed_in_cohort\": [\"Actinomortierella\", \"Entomortierella\", \"Gryganskiella\", \"Linnemannia\", \"Lunasporangiospora\", \"Necromortierella\", \"Podila\"], \"genera_remapped_spec\": [\"Actinomortierella\", \"Entomortierella\", \"Gryganskiella\", \"Linnemannia\", \"Lunasporangiospora\", \"Necromortierella\", \"Podila\"], \"genera_retained_in_confirmation_min_occ_30\": [\"Actinomortierella\", \"Entomortierella\", \"Gryganskiella\", \"Linnemannia\", \"Podila\"], \"kw\": {\"H\": 63.469299326449345, \"counts\": {\"ectomycorrhizal\": 102, \"plant_pathogen\": 249, \"soil_saprotroph\": 201}, \"epsilon2\": 0.11196593684234854, \"medians\": {\"ectomycorrhizal\": -0.3694010096425595, \"plant_pathogen\": -0.20864203050459462, \"soil_saprotroph\": -0.2210321240547326}, \"p_value\": 1.6512649634270806e-14}, \"pairwise\": {\"ecm_vs_plant_pathogen\": {\"ci_high\": -0.12665122815181135, \"ci_low\": -0.19137614832391026, \"hl_shift\": -0.15983059908797798, \"p_value\": 3.8331107404120595e-15}, \"ecm_vs_soil_sap\": {\"ci_high\": -0.10726404001427714, \"ci_low\": -0.18710285498894996, \"hl_shift\": -0.14730091080544339, \"p_value\": 4.189559795956857e-11}, \"soil_sap_vs_plant_pathogen\": {\"ci_high\": 0.023415195598590774, \"ci_low\": -0.04613472625205299, \"hl_shift\": -0.01029120356592883, \"p_value\": 0.55870787169469}}, \"per_genus_reads\": [{\"genus\": \"Podila\", \"n_samples\": 25793, \"read_pct_total\": 4.1627, \"total_reads\": 79353170}, {\"genus\": \"Linnemannia\", \"n_samples\": 27143, \"read_pct_total\": 2.1384, \"total_reads\": 40764594}, {\"genus\": \"Gryganskiella\", \"n_samples\": 10453, \"read_pct_total\": 0.0956, \"total_reads\": 1822603}, {\"genus\": \"Entomortierella\", \"n_samples\": 3983, \"read_pct_total\": 0.0337, \"total_reads\": 641613}, {\"genus\": \"Actinomortierella\", \"n_samples\": 518, \"read_pct_total\": 0.0018, \"total_reads\": 34990}, {\"genus\": \"Lunasporangiospora\", \"n_samples\": 273, \"read_pct_total\": 0.0008, \"total_reads\": 15953}, {\"genus\": \"Necromortierella\", \"n_samples\": 250, \"read_pct_total\": 0.0002, \"total_reads\": 4305}], \"reads_moved\": 122637228, \"reads_moved_pct_of_total_genus_reads\": 6.4333, \"reads_moved_pct_of_unmatched_reads\": 21.7667, \"reference_genus\": \"Mortierella\", \"scenario\": \"s1_mortierellaceae_only\", \"target_guild\": \"soil_saprotroph\"}",
+      "value": 122637228
+    },
+    {
+      "name": "revision_scope_counts_and_raw_breadth",
+      "passed": true,
+      "detail": "{\"counts_by_continent_confirmation_primary\": {\"Africa\": {\"retained_primary_genera\": 465, \"samples\": 1495, \"studies\": 15}, \"Antarctica\": {\"retained_primary_genera\": 19, \"samples\": 45, \"studies\": 1}, \"Asia\": {\"retained_primary_genera\": 531, \"samples\": 8430, \"studies\": 107}, \"Australia\": {\"retained_primary_genera\": 383, \"samples\": 778, \"studies\": 16}, \"Europe\": {\"retained_primary_genera\": 522, \"samples\": 6937, \"studies\": 112}, \"North America\": {\"retained_primary_genera\": 528, \"samples\": 5518, \"studies\": 63}, \"South America\": {\"retained_primary_genera\": 445, \"samples\": 970, \"studies\": 24}}, \"counts_by_continent_full_cohort\": {\"Africa\": {\"samples\": 2265, \"studies\": 25}, \"Antarctica\": {\"samples\": 989, \"studies\": 20}, \"Asia\": {\"samples\": 13636, \"studies\": 165}, \"Australia\": {\"samples\": 2771, \"studies\": 26}, \"Europe\": {\"samples\": 14524, \"studies\": 172}, \"North America\": {\"samples\": 7856, \"studies\": 97}, \"South America\": {\"samples\": 1675, \"studies\": 39}}, \"measured_ph_method_mix\": {\"counts\": {\"CaCl2\": 1395, \"H2O\": 9771, \"KCl\": 1835, \"in situ\": 3, \"missing\": 4053}, \"field_name\": \"pH_method\", \"n_samples_in_sens_measured_ph\": 17057, \"n_studies_in_sens_measured_ph\": 246, \"pct\": {\"CaCl2\": 8.18, \"H2O\": 57.28, \"KCl\": 10.76, \"in situ\": 0.02, \"missing\": 23.76}}, \"primary_actual_inputs\": {\"samples\": 24173, \"samples_per_site_iqr\": [1.0, 2.0], \"samples_per_site_max\": 1579, \"samples_per_site_mean\": 3.79, \"samples_per_site_median\": 1.0, \"single_sample_sites_pct\": 66.11, \"studies\": 316, \"study_x_001deg_sites\": 6380, \"unique_coordinates\": 9402}, \"raw_ph_breadth_sd_by_guild\": {\"ectomycorrhizal\": {\"iqr\": 0.16234014884139414, \"median_raw_sd_ph\": 0.6646955835513878, \"n_genera\": 102, \"q25\": 0.5822007765569885, \"q75\": 0.7445409253983827}, \"plant_pathogen\": {\"iqr\": 0.2495114459011053, \"median_raw_sd_ph\": 0.8223091085336283, \"n_genera\": 249, \"q25\": 0.6966714252493563, \"q75\": 0.9461828711504616}, \"soil_saprotroph\": {\"iqr\": 0.2837262953131323, \"median_raw_sd_ph\": 0.8111727167499929, \"n_genera\": 196, \"q25\": 0.6616590828661858, \"q75\": 0.9453853781793181}}, \"sampling_year_range\": {\"primary_year_of_sampling_from_min\": 2005, \"primary_year_of_sampling_to_max\": 2024, \"sampling_year_mid_max\": 2025.0, \"sampling_year_mid_min\": 2004.0, \"year_of_sampling_from_min\": 2003, \"year_of_sampling_to_max\": 2025}, \"soilgrids_missing_coords_breakdown\": {\"by_continent\": {\"Africa\": 77, \"Antarctica\": 441, \"Asia\": 210, \"Australia\": 61, \"Europe\": 447, \"North America\": 200, \"South America\": 65}, \"by_continent_pct\": {\"Africa\": 5.13, \"Antarctica\": 29.38, \"Asia\": 13.99, \"Australia\": 4.06, \"Europe\": 29.78, \"North America\": 13.32, \"South America\": 4.33}, \"n_missing_unique_coords\": 1501, \"n_studies_with_missing_coords\": 105, \"summary\": \"SoilGrids missingness (1501 unique coordinates across 105 studies) is strongly concentrated geographically and by study: Europe (447) and Antarctica (441) account for 59.2% of missing coordinates, and the top 5 studies account for 46.5% (725/1560) of study-coordinate pairs.\", \"top10_studies_share_pct\": 58.72, \"top5_studies_share_pct\": 46.47, \"top_10_studies\": [{\"missing_coords\": 268, \"paper_ID\": \"Bissett_AAAA_2016\"}, {\"missing_coords\": 173, \"paper_ID\": \"Tedersoo_2021_TJ\"}, {\"missing_coords\": 173, \"paper_ID\": \"Mikryukov_2023_CEG\"}, {\"missing_coords\": 61, \"paper_ID\": \"Wu_2022_ASV\"}, {\"missing_coords\": 50, \"paper_ID\": \"Tedersoo_2024_CBA\"}, {\"missing_coords\": 40, \"paper_ID\": \"Farrer_2021_MM\"}, {\"missing_coords\": 40, \"paper_ID\": \"Cheng_2025_CVX\"}, {\"missing_coords\": 38, \"paper_ID\": \"Detheridge_2020_Z\"}, {\"missing_coords\": 38, \"paper_ID\": \"Mikryukov_2026_CZI\"}, {\"missing_coords\": 35, \"paper_ID\": \"Singleton_2026_CYC\"}], \"total_study_x_missing_coord_pairs\": 1560}}",
+      "value": 24173
+    },
+    {
+      "name": "reproducibility_split_and_soilgrids_manifest",
+      "passed": true,
+      "detail": "{\"n_tiles_local\": 769, \"n_tiles_local_sha256_verified\": 769, \"n_tiles_remote\": 766, \"soilgrids_tile_manifest_sha256\": \"eb9ec630f1950a074f8a6d4a53ebd4f3492ebd6b9da50a6d58e620b571d52a24\", \"split_generator_script\": \"nodes/hyphae-2026-0005/scripts/process/generate_between_study_split.py\", \"split_generator_seed\": 20260005, \"split_generator_verified\": true}",
+      "value": 769
     }
   ]
 }

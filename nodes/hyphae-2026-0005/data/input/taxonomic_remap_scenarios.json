@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1",
+  "status": "verified_by_literature_and_data",
+  "source_document": "MORTIERELLACEAE_SENSITIVITY.md (Hyphae Literature & Data, 2026-12-29)",
+  "excluded_genera_explicitly": [
+    "Keithomyces",
+    "Marquandomyces"
+  ],
+  "scenarios": {
+    "s1_mortierellaceae_only": {
+      "label": "S1: Mortierellaceae segregates -> soil_saprotroph (Mortierella)",
+      "saprotroph_additions": {
+        "genera": [
+          "Actinomortierella",
+          "Entomortierella",
+          "Gryganskiella",
+          "Linnemannia",
+          "Lunasporangiospora",
+          "Necromortierella",
+          "Podila"
+        ],
+        "reference_genus": "Mortierella",
+        "target_primary_lifestyle": "soil_saprotroph",
+        "dois": [
+          "10.1007/s13225-020-00455-5"
+        ]
+      },
+      "ecm_additions": {
+        "genera": [],
+        "reference_genera": [],
+        "target_primary_lifestyle": "ectomycorrhizal",
+        "dois": []
+      }
+    },
+    "s2_symmetric": {
+      "label": "S2 (symmetric): S1 + Penicillago -> unspecified_saprotroph (Penicillium) + Inocybe & Cortinarius segregates -> ectomycorrhizal",
+      "saprotroph_additions": {
+        "genera": [
+          "Actinomortierella",
+          "Entomortierella",
+          "Gryganskiella",
+          "Linnemannia",
+          "Lunasporangiospora",
+          "Necromortierella",
+          "Podila",
+          "Penicillago"
+        ],
+        "reference_genera": {
+          "Mortierella": [
+            "Actinomortierella",
+            "Entomortierella",
+            "Gryganskiella",
+            "Linnemannia",
+            "Lunasporangiospora",
+            "Necromortierella",
+            "Podila"
+          ],
+          "Penicillium": [
+            "Penicillago"
+          ]
+        },
+        "target_primary_lifestyles": {
+          "Mortierella": "soil_saprotroph",
+          "Penicillium": "unspecified_saprotroph"
+        },
+        "dois": [
+          "10.1007/s13225-020-00455-5",
+          "10.3114/fuse.2020.05.03"
+        ]
+      },
+      "ecm_additions": {
+        "genera": [
+          "Aureonarius",
+          "Calonarius",
+          "Inosperma",
+          "Mystinarius",
+          "Phlegmacium",
+          "Pseudosperma",
+          "Volvanarius"
+        ],
+        "reference_genera": {
+          "Inocybe": [
+            "Inosperma",
+            "Pseudosperma"
+          ],
+          "Cortinarius": [
+            "Aureonarius",
+            "Calonarius",
+            "Mystinarius",
+            "Phlegmacium",
+            "Volvanarius"
+          ]
+        },
+        "target_primary_lifestyle": "ectomycorrhizal",
+        "dois": [
+          "10.1080/00275514.2019.1668906",
+          "10.1007/s13225-022-00499-9"
+        ]
+      }
+    }
+  }
+}

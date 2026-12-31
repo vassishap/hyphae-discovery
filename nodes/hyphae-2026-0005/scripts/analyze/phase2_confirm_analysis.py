@@ -31,6 +31,7 @@ import os
 import platform
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import warnings
@@ -563,16 +564,317 @@ def compute_overlap_0001_0004(
 
 
 def omnibus_coefficient_note(
-    kind: str, statistic: float, df: str, coefficient: float, coefficient_p: float, occurrence: bool = False
+    kind: str,
+    statistic: float,
+    df: str,
+    coefficient: float,
+    coefficient_p: float,
+    occurrence: bool = False,
+    omnibus_p: float | None = None,
 ) -> str:
     outcome = " of occurrence-level absolute pH deviation" if occurrence else ""
-    omnibus = "p is the omnibus guild partial F" if kind == "F" else "p is the omnibus guild Wald chi-square"
+    omnibus_lbl = "omnibus guild partial F" if kind == "F" else "omnibus guild Wald chi-square"
     symbol = "F" if kind == "F" else "chi2"
+    om_p_str = f", omnibus_p={omnibus_p:.4g}" if omnibus_p is not None else ""
     return (
-        f"{omnibus} ({symbol}={statistic:.4f}, df={df}); "
-        f"effect_size and 95% CI are the ECM-vs-soil_saprotroph coefficient{outcome} "
-        f"({coefficient:.4f}, normal-approximation Wald CI; coefficient own p={coefficient_p:.4g})"
+        f"p_value is the 1-df ECM-vs-soil_saprotroph contrast test "
+        f"(effect_size={coefficient:.4f}{outcome}, normal-approximation Wald CI, contrast_p={coefficient_p:.4g}); "
+        f"{omnibus_lbl} ({symbol}={statistic:.4f}, df={df}{om_p_str})"
     )
+
+
+def fit_crossed_lme4_occurrence(
+    df: pd.DataFrame,
+    model_name: str,
+    include_depth: bool = False,
+) -> dict[str, Any]:
+    """Fit crossed random-effects LMM abs_ph_dev ~ guild [+ depth_within_study] + (1|genus) + (1|paper_ID) via R lme4."""
+    req_cols = ["abs_ph_dev", "guild", "genus", "paper_ID"] + (["depth_within_study"] if include_depth else [])
+    sub = df.dropna(subset=req_cols).copy()
+    formula_rhs = "guild + depth_within_study + (1 | genus) + (1 | paper_ID)" if include_depth else "guild + (1 | genus) + (1 | paper_ID)"
+    with tempfile.TemporaryDirectory(prefix="hyphae-lme4-") as td:
+        in_csv = Path(td) / "occ.csv"
+        out_json = Path(td) / "res.json"
+        sub[req_cols].to_csv(in_csv, index=False)
+        r_script = (
+            "suppressPackageStartupMessages({library(lme4); library(jsonlite)})\n"
+            f'df <- read.csv("{in_csv}", stringsAsFactors = FALSE)\n'
+            'df$guild <- factor(df$guild, levels = c("soil_saprotroph", "ectomycorrhizal", "plant_pathogen"))\n'
+            f"m <- lmer(abs_ph_dev ~ {formula_rhs}, data = df, REML = TRUE)\n"
+            "cf <- summary(m)$coefficients\n"
+            "vc <- as.data.frame(VarCorr(m))\n"
+            "cov_m <- as.matrix(vcov(m))\n"
+            'g_names <- c("guildectomycorrhizal", "guildplant_pathogen")\n'
+            "b_g <- cf[g_names, 1]\n"
+            "cov_g <- cov_m[g_names, g_names, drop = FALSE]\n"
+            "wald_chi2 <- as.numeric(t(b_g) %*% solve(cov_g) %*% b_g)\n"
+            "msgs <- m@optinfo$conv$lme4$messages\n"
+            "if (is.null(msgs)) msgs <- character(0)\n"
+            "res <- list(\n"
+            "  n_obs = nrow(df),\n"
+            "  n_genera = length(unique(df$genus)),\n"
+            "  n_studies = length(unique(df$paper_ID)),\n"
+            "  converged = (length(msgs) == 0),\n"
+            "  warnings = as.list(msgs),\n"
+            "  wald_chi2 = wald_chi2,\n"
+            "  df = 2L,\n"
+            '  genus_var = as.numeric(vc$vcov[vc$grp == "genus"]),\n'
+            '  study_var = as.numeric(vc$vcov[vc$grp == "paper_ID"]),\n'
+            '  resid_var = as.numeric(vc$vcov[vc$grp == "Residual"]),\n'
+            '  ecm_est = as.numeric(cf["guildectomycorrhizal", 1]),\n'
+            '  ecm_se = as.numeric(cf["guildectomycorrhizal", 2]),\n'
+            '  pp_est = as.numeric(cf["guildplant_pathogen", 1]),\n'
+            '  pp_se = as.numeric(cf["guildplant_pathogen", 2]),\n'
+            '  lme4_version = as.character(packageVersion("lme4"))\n'
+            ")\n"
+            + (
+                'res$depth_est <- as.numeric(cf["depth_within_study", 1])\n'
+                'res$depth_se <- as.numeric(cf["depth_within_study", 2])\n'
+                if include_depth else ""
+            )
+            + f'writeLines(toJSON(res, auto_unbox = TRUE, digits = 17), "{out_json}")\n'
+        )
+        proc = subprocess.run(["Rscript", "-e", r_script], capture_output=True, text=True, check=False)
+        if proc.returncode != 0:
+            raise SystemExit(f"ERROR: R lme4 failed for {model_name}: {proc.stdout} {proc.stderr}")
+        res = json.loads(out_json.read_text(encoding="utf-8"))
+
+    ecm_est = float(res["ecm_est"])
+    ecm_se = float(res["ecm_se"])
+    ecm_p = float(2.0 * stats.norm.sf(abs(ecm_est / ecm_se)))
+    pp_est = float(res["pp_est"])
+    pp_se = float(res["pp_se"])
+    pp_p = float(2.0 * stats.norm.sf(abs(pp_est / pp_se)))
+    wald_chi2 = float(res["wald_chi2"])
+    p_omnibus = float(stats.chi2.sf(wald_chi2, df=2))
+
+    # Also compute two-way cluster-robust OLS (Cameron-Gelbach-Miller) on genus x paper_ID as cross-check
+    ols_formula = (
+        "abs_ph_dev ~ C(guild, Treatment(reference='soil_saprotroph')) + depth_within_study"
+        if include_depth else
+        "abs_ph_dev ~ C(guild, Treatment(reference='soil_saprotroph'))"
+    )
+    ols_fit = smf.ols(ols_formula, data=sub).fit()
+    g_codes = pd.Categorical(sub["genus"]).codes
+    p_codes = pd.Categorical(sub["paper_ID"]).codes
+    gp_codes = pd.Categorical(sub["genus"].astype(str) + "|" + sub["paper_ID"].astype(str)).codes
+    cov_2w = (
+        ols_fit.get_robustcov_results(cov_type="cluster", groups=g_codes).cov_params()
+        + ols_fit.get_robustcov_results(cov_type="cluster", groups=p_codes).cov_params()
+        - ols_fit.get_robustcov_results(cov_type="cluster", groups=gp_codes).cov_params()
+    )
+    ecm_ols_key = [nm for nm in ols_fit.params.index if "[T.ectomycorrhizal]" in nm][0]
+    ecm_ols_idx = list(ols_fit.params.index).index(ecm_ols_key)
+    ecm_ols_est = float(ols_fit.params[ecm_ols_key])
+    ecm_ols_se = float(np.sqrt(max(0.0, cov_2w[ecm_ols_idx, ecm_ols_idx])))
+    ecm_ols_p = float(2.0 * stats.norm.sf(abs(ecm_ols_est / ecm_ols_se))) if ecm_ols_se > 0 else float("nan")
+
+    contrasts = {
+        "C(guild, Treatment(reference='soil_saprotroph'))[T.ectomycorrhizal]": {
+            "estimate": ecm_est,
+            "se": ecm_se,
+            "ci_low": float(ecm_est - Z_975 * ecm_se),
+            "ci_high": float(ecm_est + Z_975 * ecm_se),
+            "p": ecm_p,
+        },
+        "C(guild, Treatment(reference='soil_saprotroph'))[T.plant_pathogen]": {
+            "estimate": pp_est,
+            "se": pp_se,
+            "ci_low": float(pp_est - Z_975 * pp_se),
+            "ci_high": float(pp_est + Z_975 * pp_se),
+            "p": pp_p,
+        },
+    }
+    out: dict[str, Any] = {
+        "model": model_name,
+        "n_obs": int(res["n_obs"]),
+        "n_groups": int(res["n_studies"]),
+        "n_genera": int(res["n_genera"]),
+        "n_studies": int(res["n_studies"]),
+        "converged": bool(res["converged"]),
+        "stable": bool(res["converged"] and np.isfinite(wald_chi2) and float(res["genus_var"]) > 0.0 and float(res["study_var"]) > 0.0),
+        "wald_chi2": wald_chi2,
+        "df": 2,
+        "p_omnibus": p_omnibus,
+        "p_value": ecm_p,
+        "ecm_coef": ecm_est,
+        "ecm_se": ecm_se,
+        "ecm_ci_low": float(ecm_est - Z_975 * ecm_se),
+        "ecm_ci_high": float(ecm_est + Z_975 * ecm_se),
+        "ecm_p": ecm_p,
+        "pp_coef": pp_est,
+        "pp_ci_low": float(pp_est - Z_975 * pp_se),
+        "pp_ci_high": float(pp_est + Z_975 * pp_se),
+        "pp_p": pp_p,
+        "group_var": float(res["study_var"]),
+        "genus_var": float(res["genus_var"]),
+        "study_var": float(res["study_var"]),
+        "resid_var": float(res["resid_var"]),
+        "contrasts": contrasts,
+        "warnings": [f"{model_name}: {w}" for w in res.get("warnings", [])],
+        "method": "lme4_lmer_reml_crossed_genus_study_1df_contrast",
+        "lme4_version": str(res["lme4_version"]),
+        "twoway_cluster_ols_crosscheck": {
+            "ecm_est": ecm_ols_est,
+            "ecm_se": ecm_ols_se,
+            "ecm_ci_low": float(ecm_ols_est - Z_975 * ecm_ols_se),
+            "ecm_ci_high": float(ecm_ols_est + Z_975 * ecm_ols_se),
+            "ecm_p": ecm_ols_p,
+        },
+    }
+    if include_depth:
+        d_est = float(res["depth_est"])
+        d_se = float(res["depth_se"])
+        out["depth_coef"] = d_est
+        out["depth_se"] = d_se
+        out["depth_p"] = float(2.0 * stats.norm.sf(abs(d_est / d_se)))
+    return out
+
+
+
+def _crosscheck_entry(res: dict[str, Any]) -> dict[str, Any]:
+    """Record one optimizer cross-check, including a computed did-not-converge result."""
+    def num(v: Any) -> float | None:
+        if v is None:
+            return None
+        try:
+            fv = float(v)
+        except (TypeError, ValueError):
+            return None
+        return None if not np.isfinite(fv) else fv
+
+    converged = bool(res.get("converged")) and not res.get("error")
+    status = "converged" if converged else "did not converge"
+    err = res.get("error")
+    err_class = res.get("error_class")
+    if not converged and err_class is None:
+        err_class = "OptimizerDidNotConverge"
+        if err is None:
+            err = "OptimizerDidNotConverge: optimizer reported converged=False"
+    return {
+        "ecm_coef": num(res.get("ecm_coef")),
+        "ecm_se": num(res.get("ecm_se")),
+        "ecm_p": num(res.get("ecm_p")),
+        "group_var": num(res.get("group_var")),
+        "converged": converged,
+        "status": status,
+        "error_class": None if converged else err_class,
+        "error": None if converged else err,
+        "n_warnings": len(res.get("warnings") or []),
+    }
+
+
+def fit_multi_covariate_lmm(
+    df: pd.DataFrame,
+    covariates: list[str],
+    group_col: str,
+    model_name: str,
+    optimizer: str = "powell",
+) -> dict[str, Any]:
+    """Fit std_breadth ~ C(guild, Treatment(reference='soil_saprotroph')) + cov1 + cov2 + ... + (1|group_col)."""
+    sub = df.dropna(subset=["std_breadth", "guild", group_col] + covariates).copy()
+    sub[group_col] = sub[group_col].astype(str)
+    cov_terms = []
+    for c in covariates:
+        cname = f"{c}_c"
+        sub[cname] = sub[c].astype(np.float64) - float(sub[c].astype(np.float64).mean())
+        cov_terms.append(cname)
+    rhs = "C(guild, Treatment(reference='soil_saprotroph'))" + ((" + " + " + ".join(cov_terms)) if cov_terms else "")
+    wlist: list[str] = []
+    with warnings.catch_warnings(record=True) as wrec:
+        warnings.simplefilter("always")
+        md = MixedLM.from_formula(f"std_breadth ~ {rhs}", groups=group_col, data=sub)
+        try:
+            fit = md.fit(reml=True, method=optimizer)
+        except Exception as exc:
+            return {
+                "model": model_name,
+                "optimizer": optimizer,
+                "n_obs": int(len(sub)),
+                "n_groups": int(sub[group_col].nunique()),
+                "converged": False,
+                "stable": False,
+                "status": "did not converge",
+                "error_class": type(exc).__name__,
+                "error": f"{type(exc).__name__}: {exc}",
+                "ecm_coef": float("nan"),
+                "ecm_se": float("nan"),
+                "ecm_p": float("nan"),
+                "group_var": float("nan"),
+                "resid_var": float("nan"),
+                "warnings": [f"{model_name}({optimizer}): {type(exc).__name__}: {exc}"],
+            }
+        for w in wrec:
+            wlist.append(f"{model_name}({optimizer}): {w.category.__name__}: {w.message}")
+    fe_names = [nm for nm in fit.fe_params.index if "C(guild" in nm]
+    assert len(fe_names) == 2
+    b_vec = fit.fe_params.loc[fe_names].to_numpy(dtype=np.float64)
+    cov_mat = fit.cov_params().loc[fe_names, fe_names].to_numpy(dtype=np.float64)
+    wald_chi2 = float(b_vec.T @ np.linalg.inv(cov_mat) @ b_vec)
+    p_omnibus = float(stats.chi2.sf(wald_chi2, df=2))
+    ecm_key = [nm for nm in fe_names if "ectomycorrhizal" in nm][0]
+    pp_key = [nm for nm in fe_names if "plant_pathogen" in nm][0]
+    ecm_est = float(fit.fe_params[ecm_key])
+    ecm_se = float(fit.bse_fe[ecm_key])
+    ecm_p = float(fit.pvalues[ecm_key])
+    pp_est = float(fit.fe_params[pp_key])
+    pp_se = float(fit.bse_fe[pp_key])
+    pp_p = float(fit.pvalues[pp_key])
+    group_var = float(fit.cov_re.iloc[0, 0]) if fit.cov_re.shape[0] > 0 else 0.0
+    resid_var = float(fit.scale)
+    cov_coefs = {
+        c: {
+            "estimate": float(fit.fe_params[f"{c}_c"]),
+            "se": float(fit.bse_fe[f"{c}_c"]),
+            "p": float(fit.pvalues[f"{c}_c"]),
+        }
+        for c in covariates
+    }
+    return {
+        "model": model_name,
+        "optimizer": optimizer,
+        "n_obs": int(len(sub)),
+        "n_groups": int(sub[group_col].nunique()),
+        "converged": bool(fit.converged),
+        "stable": bool(fit.converged and np.isfinite(wald_chi2) and np.isfinite(ecm_se) and ecm_se > 0),
+        "status": "converged" if bool(fit.converged) else "did not converge",
+        "error_class": None if bool(fit.converged) else "OptimizerDidNotConverge",
+        "error": None if bool(fit.converged) else "OptimizerDidNotConverge: optimizer reported converged=False",
+        "wald_chi2": wald_chi2,
+        "df": 2,
+        "p_omnibus": p_omnibus,
+        "p_value": ecm_p,
+        "ecm_coef": ecm_est,
+        "ecm_se": ecm_se,
+        "ecm_ci_low": float(ecm_est - Z_975 * ecm_se),
+        "ecm_ci_high": float(ecm_est + Z_975 * ecm_se),
+        "ecm_p": ecm_p,
+        "pp_coef": pp_est,
+        "pp_se": pp_se,
+        "pp_ci_low": float(pp_est - Z_975 * pp_se),
+        "pp_ci_high": float(pp_est + Z_975 * pp_se),
+        "pp_p": pp_p,
+        "group_var": group_var,
+        "resid_var": resid_var,
+        "covariate_coefs": cov_coefs,
+        "warnings": wlist,
+        "counts": {g: int((sub["guild"] == g).sum()) for g in TARGET_GUILDS},
+        "method": "mixedlm_reml_wald_1df_contrast",
+    }
+
+
+def resolve_cross_paper_duplicates_local(df: pd.DataFrame, key_cols: list[str]) -> pd.Series:
+    counts = (
+        df.groupby(key_cols + ["paper_ID"], sort=True)
+        .size()
+        .reset_index(name="n_samples_in_loc")
+        .sort_values(key_cols + ["n_samples_in_loc", "paper_ID"], ascending=[True] * len(key_cols) + [False, True])
+    )
+    winners = counts.drop_duplicates(subset=key_cols, keep="first")[key_cols + ["paper_ID"]].rename(
+        columns={"paper_ID": "_winner_paper"}
+    )
+    merged = df[key_cols + ["paper_ID"]].merge(winners, on=key_cols, how="left")
+    return pd.Series((merged["paper_ID"].values == merged["_winner_paper"].values), index=df.index)
 
 
 def independent_bh(pvalues: np.ndarray) -> np.ndarray:
@@ -1017,15 +1319,20 @@ def main() -> None:
     lmm_fam = fit_guild_lmm(conf_tbl, "std_breadth", "Family", "lmm_breadth_guild_family")
     lmm_ord = fit_guild_lmm(conf_tbl, "std_breadth", "Order", "lmm_breadth_guild_order")
 
-    # Occurrence-level model: abs(site_ph - genus_mean_ph) ~ guild + (1 | paper_ID) on retained genera
+    # Occurrence-level model with crossed random effects: abs(site_ph - genus_mean_ph) ~ guild + (1 | genus) + (1 | paper_ID)
     retained_meta = conf_tbl[["genus", "guild", "mean_ph"]].copy()
     occ_mod_df = conf_occ_cells.merge(retained_meta, on="genus", how="inner")
     occ_mod_df["abs_ph_dev"] = np.abs(occ_mod_df["site_ph"] - occ_mod_df["mean_ph"])
-    lmm_occ = fit_guild_lmm(occ_mod_df, "abs_ph_dev", "paper_ID", "lmm_occurrence_level_study")
+    lmm_occ = fit_crossed_lme4_occurrence(occ_mod_df, "lmm_occurrence_level_study", include_depth=False)
 
     lmm_all = [lmm_fam, lmm_ord, lmm_occ]
     lmm_csv_rows = []
     for lm in lmm_all:
+        lm_ecm_keys = [nm for nm in lm["contrasts"] if "[T.ectomycorrhizal]" in nm]
+        assert len(lm_ecm_keys) == 1
+        lm_ecm = lm["contrasts"][lm_ecm_keys[0]]
+        om_p = float(lm.get("p_omnibus", lm["p_value"]))
+        is_occ = lm["model"] == "lmm_occurrence_level_study"
         lmm_csv_rows.append(
             {
                 "model": lm["model"],
@@ -1034,32 +1341,44 @@ def main() -> None:
                 "converged": lm["converged"],
                 "wald_chi2": lm["wald_chi2"],
                 "df": lm["df"],
-                "p_value": lm["p_value"],
+                "p_value": lm_ecm["p"],
+                "p_omnibus": om_p,
                 "group_var": lm["group_var"],
+                "genus_var": lm.get("genus_var", float("nan")),
                 "resid_var": lm["resid_var"],
                 "contrasts_json": json.dumps(lm["contrasts"], sort_keys=True),
                 "n_warnings": len(lm["warnings"]),
             }
         )
-        lm_ecm_keys = [nm for nm in lm["contrasts"] if "[T.ectomycorrhizal]" in nm]
-        assert len(lm_ecm_keys) == 1
-        lm_ecm = lm["contrasts"][lm_ecm_keys[0]]
+        var_str = (
+            f"n_genera={lm['n_genera']}; n_studies={lm['n_studies']}; genus_var={lm['genus_var']:.4f}; study_var={lm['study_var']:.4f}; resid_var={lm['resid_var']:.4f}"
+            if is_occ else
+            f"n_groups={lm['n_groups']}; group_var={lm['group_var']:.4f}; resid_var={lm['resid_var']:.4f}"
+        )
+        stage_str = "stage=revision_sensitivity; " if is_occ else ""
         tests_raw.append(
             make_test(
                 name=lm["model"],
-                hypothesis=f"Omnibus guild effect in mixed model {lm['model']} (confirmation set).",
+                hypothesis=(
+                    f"ECM vs soil_saprotroph contrast in crossed genus+study mixed model {lm['model']} (confirmation set)."
+                    if is_occ else
+                    f"ECM vs soil_saprotroph contrast in mixed model {lm['model']} (confirmation set)."
+                ),
                 effect_size=lm_ecm["estimate"],
-                effect_size_metric='lmm_ecm_vs_soil_saprotroph_coefficient',
+                effect_size_metric="lmm_ecm_vs_soil_saprotroph_coefficient",
                 ci_low=lm_ecm["ci_low"],
                 ci_high=lm_ecm["ci_high"],
-                p_value=lm["p_value"],
+                p_value=lm_ecm["p"],
                 n=lm["n_obs"],
                 family="mixed_models",
-                method=lm["method"],
+                method=lm["method"] if is_occ else "mixedlm_reml_wald_1df_contrast",
                 extra_notes=(
-                    (f"n_groups={lm['n_groups']}; df={lm['df']}; converged={lm['converged']}; "
-                    f"group_var={lm['group_var']:.4f}; resid_var={lm['resid_var']:.4f}; "
-                    f"contrasts={json.dumps({k: round(v['estimate'], 4) for k, v in lm['contrasts'].items()}, sort_keys=True)}") + '; ' + omnibus_coefficient_note('Wald chi-square', lm["wald_chi2"], str(lm["df"]), lm_ecm["estimate"], lm_ecm["p"], occurrence=lm["model"] == "lmm_occurrence_level_study")
+                    f"{stage_str}df={lm['df']}; converged={lm['converged']}; {var_str}; "
+                    f"contrasts={json.dumps({k: round(v['estimate'], 4) for k, v in lm['contrasts'].items()}, sort_keys=True)}; "
+                    + omnibus_coefficient_note(
+                        "Wald chi-square", lm["wald_chi2"], str(lm["df"]),
+                        lm_ecm["estimate"], lm_ecm["p"], occurrence=is_occ, omnibus_p=om_p,
+                    )
                 ),
             )
         )
@@ -1213,10 +1532,12 @@ def main() -> None:
         conf_dedup001[conf_dedup001["barcoding_region"] == "ITS2"],
     )
 
-    # Platform strata (run every platform retaining >=5 genera per guild)
+    # Platform strata (run every platform retaining >=5 genera per guild) + full pairwise details for every platform
     skipped_platforms = []
+    platform_strata_details: dict[str, Any] = {}
     for plat in sorted(conf_dedup001["sequencing_platform"].dropna().unique().tolist()):
         psub = conf_dedup001[conf_dedup001["sequencing_platform"] == plat]
+        psub_ph = psub[psub["soilgrids_ph_0_5cm"].notna()]
         slug = re.sub(r"[^a-z0-9]+", "_", str(plat).lower()).strip("_")
         t_check, _, _ = compute_genus_breadth_df(
             psub, occ, tax,
@@ -1226,13 +1547,64 @@ def main() -> None:
         )
         c_g = {g: int((t_check["guild"] == g).sum()) if len(t_check) else 0 for g in TARGET_GUILDS}
         if all(v >= 5 for v in c_g.values()):
-            add_kw_sens(
+            kw_pl = add_kw_sens(
                 f"sens_platform_{slug}",
                 f"Primary KW test restricted to sequencing_platform == '{plat}' confirmation samples.",
                 psub,
             )
+            plat_pw = {}
+            for g1, g2, pslug in GUILD_PAIRS:
+                a_p = t_check.loc[t_check["guild"] == g1, "std_breadth"].to_numpy(dtype=np.float64)
+                b_p = t_check.loc[t_check["guild"] == g2, "std_breadth"].to_numpy(dtype=np.float64)
+                pw_p = mw_pairwise_hl(a_p, b_p, f"rev_plat_{slug}_{pslug}")
+                plat_pw[pslug] = {
+                    "n1": pw_p["n1"],
+                    "n2": pw_p["n2"],
+                    "hl_shift": pw_p["hl_shift"],
+                    "ci_low": pw_p["ci_low"],
+                    "ci_high": pw_p["ci_high"],
+                    "p_value": pw_p["p_value"],
+                    "method": pw_p["method"],
+                }
+            platform_strata_details[str(plat)] = {
+                "included_in_kw": True,
+                "n_samples_dedup": int(len(psub)),
+                "n_samples_with_ph": int(len(psub_ph)),
+                "n_studies_with_ph": int(psub_ph["paper_ID"].nunique()),
+                "n_cells_with_ph": int(psub_ph["cell_001_id"].nunique()),
+                "counts_per_guild": c_g,
+                "medians_per_guild": {g: float(t_check.loc[t_check["guild"] == g, "std_breadth"].median()) for g in TARGET_GUILDS},
+                "kw_H": kw_pl["H"] if kw_pl else None,
+                "kw_p": kw_pl["p_value"] if kw_pl else None,
+                "kw_epsilon2": kw_pl["epsilon2"] if kw_pl else None,
+                "pairwise": plat_pw,
+            }
         else:
-            skipped_platforms.append({"platform": str(plat), "counts_per_guild": c_g, "n_samples": int(len(psub))})
+            reason = (
+                f"no guild genus met min_occ={min_occ}"
+                if all(v == 0 for v in c_g.values())
+                else f"fewer than 5 genera in at least one guild at min_occ={min_occ}"
+            )
+            skipped_platforms.append({
+                "platform": str(plat),
+                "counts_per_guild": c_g,
+                "n_samples": int(len(psub)),
+                "n_samples_with_ph": int(len(psub_ph)),
+                "n_studies_with_ph": int(psub_ph["paper_ID"].nunique()),
+                "n_cells_with_ph": int(psub_ph["cell_001_id"].nunique()),
+                "reason": reason,
+            })
+            platform_strata_details[str(plat)] = {
+                "included_in_kw": False,
+                "n_samples_dedup": int(len(psub)),
+                "n_samples_with_ph": int(len(psub_ph)),
+                "n_studies_with_ph": int(psub_ph["paper_ID"].nunique()),
+                "n_cells_with_ph": int(psub_ph["cell_001_id"].nunique()),
+                "counts_per_guild": c_g,
+                "medians_per_guild": {g: None for g in TARGET_GUILDS},
+                "pairwise": None,
+                "reason": reason,
+            }
 
     # Spatial 5-degree block thinning (1 occurrence per genus x 5-deg block)
     add_kw_sens(
@@ -1276,19 +1648,26 @@ def main() -> None:
     yr_ecm_est = float(ols_yr.params[yr_ecm_key])
     yr_ecm_se = float(ols_yr.bse[yr_ecm_key])
 
+    yr_ecm_p = float(ols_yr.pvalues[yr_ecm_key])
     tests_raw.append(
         make_test(
             name="sens_sampling_year_adjusted_guild",
-            hypothesis="Guild effect on standardized SoilGrids pH breadth remains after adjusting for genus-mean sampling year.",
+            hypothesis="ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for genus-mean sampling year.",
             effect_size=yr_ecm_est,
-            effect_size_metric='ols_ecm_vs_soil_saprotroph_coefficient',
+            effect_size_metric="ols_ecm_vs_soil_saprotroph_coefficient",
             ci_low=yr_ecm_est - Z_975 * yr_ecm_se,
             ci_high=yr_ecm_est + Z_975 * yr_ecm_se,
-            p_value=float(ft_yr.pvalue),
+            p_value=yr_ecm_p,
             n=int(len(yr_df)),
             family="sensitivities",
-            method="ols_partial_f_test",
-            extra_notes=(f"df_num=2; df_denom={int(ols_yr.df_resid)}; r2={float(ols_yr.rsquared):.4f}") + '; ' + omnibus_coefficient_note('F', float(ft_yr.fvalue), str(int(r_mat.shape[0])) + ', ' + str(int(ols_yr.df_resid)), yr_ecm_est, float(ols_yr.pvalues[yr_ecm_key])),
+            method="ols_t_test_1df_contrast",
+            extra_notes=(
+                f"df_num=2; df_denom={int(ols_yr.df_resid)}; r2={float(ols_yr.rsquared):.4f}; "
+                + omnibus_coefficient_note(
+                    "F", float(ft_yr.fvalue), f"{int(r_mat.shape[0])}, {int(ols_yr.df_resid)}",
+                    yr_ecm_est, yr_ecm_p, omnibus_p=float(ft_yr.pvalue),
+                )
+            ),
         )
     )
     yr_est = float(ols_yr.params["year_c"])
@@ -1426,7 +1805,7 @@ def main() -> None:
         return {"kw": kw, "pairs": pair_out}
 
     forest_conf = conf_dedup001[conf_dedup001["environment_type"] == "forest"].copy()
-    forest_tbl, _, _ = compute_genus_breadth_df(
+    forest_tbl, forest_occ_cells, _ = compute_genus_breadth_df(
         forest_conf, occ, tax,
         ph_col="soilgrids_ph_0_5cm", presence_col="present_1000", spatial_col="cell_001_id",
         metric=metric, correction=corr, min_occ=min_occ,
@@ -1463,24 +1842,28 @@ def main() -> None:
     tests_raw.append(
         make_test(
             name="postfreeze_depth_ols_guild",
-            hypothesis="Post-freeze sensitivity: guild effect on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth.",
+            hypothesis="Post-freeze sensitivity: ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth.",
             effect_size=depth_ols["ecm_coef"],
-            effect_size_metric='ols_ecm_vs_soil_saprotroph_coefficient',
+            effect_size_metric="ols_ecm_vs_soil_saprotroph_coefficient",
             ci_low=depth_ols["ecm_ci_low"],
             ci_high=depth_ols["ecm_ci_high"],
-            p_value=depth_ols["p_value"],
+            p_value=depth_ols["ecm_p"],
             n=depth_ols["n"],
             family="post_freeze_sensitivities",
-            method="ols_partial_f_test",
+            method="ols_t_test_1df_contrast",
             extra_notes=(
-                (f"stage=post_freeze_sensitivity; df_num={depth_ols['df_num']}; df_denom={depth_ols['df_denom']}; "
+                f"stage=post_freeze_sensitivity; df_num={depth_ols['df_num']}; df_denom={depth_ols['df_denom']}; "
                 f"r2={depth_ols['r2']:.4f}; ecm_vs_soil_saprotroph={depth_ols['ecm_coef']:.4f} "
                 f"[{depth_ols['ecm_ci_low']:.4f}, {depth_ols['ecm_ci_high']:.4f}]; "
                 f"plant_pathogen_vs_soil_saprotroph={depth_ols['pp_coef']:.4f} "
                 f"[{depth_ols['pp_ci_low']:.4f}, {depth_ols['pp_ci_high']:.4f}]; "
                 f"depth_coef={depth_ols['covariate_coef']:.4f} "
                 f"[{depth_ols['covariate_ci_low']:.4f}, {depth_ols['covariate_ci_high']:.4f}]; "
-                f"counts={json.dumps(depth_ols['counts'], sort_keys=True)}") + '; ' + omnibus_coefficient_note('F', depth_ols["partial_f"], str(depth_ols["df_num"]) + ', ' + str(depth_ols["df_denom"]), depth_ols["ecm_coef"], depth_ols["ecm_p"])
+                f"counts={json.dumps(depth_ols['counts'], sort_keys=True)}; "
+                + omnibus_coefficient_note(
+                    "F", depth_ols["partial_f"], f"{depth_ols['df_num']}, {depth_ols['df_denom']}",
+                    depth_ols["ecm_coef"], depth_ols["ecm_p"], omnibus_p=depth_ols["p_value"],
+                )
             ),
         )
     )
@@ -1490,89 +1873,63 @@ def main() -> None:
         tests_raw.append(
             make_test(
                 name="postfreeze_depth_lmm_family",
-                hypothesis="Post-freeze sensitivity: guild effect on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth, with a Family random intercept.",
+                hypothesis="Post-freeze sensitivity: ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for genus-mean log10 sequencing depth, with a Family random intercept.",
                 effect_size=depth_lmm["ecm_coef"],
-                effect_size_metric='lmm_ecm_vs_soil_saprotroph_coefficient',
+                effect_size_metric="lmm_ecm_vs_soil_saprotroph_coefficient",
                 ci_low=depth_lmm["ecm_ci_low"],
                 ci_high=depth_lmm["ecm_ci_high"],
-                p_value=depth_lmm["p_value"],
+                p_value=depth_lmm["ecm_p"],
                 n=depth_lmm["n_obs"],
                 family="post_freeze_sensitivities",
-                method="mixedlm_reml_omnibus_wald_chi2",
+                method="mixedlm_reml_wald_1df_contrast",
                 extra_notes=(
-                    (f"stage=post_freeze_sensitivity; n_groups={depth_lmm['n_groups']}; converged={depth_lmm['converged']}; "
+                    f"stage=post_freeze_sensitivity; n_groups={depth_lmm['n_groups']}; converged={depth_lmm['converged']}; "
                     f"stable={depth_lmm['stable']}; group_var={depth_lmm['group_var']:.4f}; "
                     f"ecm_vs_soil_saprotroph={depth_lmm['ecm_coef']:.4f} "
                     f"[{depth_lmm['ecm_ci_low']:.4f}, {depth_lmm['ecm_ci_high']:.4f}]; "
                     f"plant_pathogen_vs_soil_saprotroph={depth_lmm['pp_coef']:.4f} "
                     f"[{depth_lmm['pp_ci_low']:.4f}, {depth_lmm['pp_ci_high']:.4f}]; "
-                    f"depth_coef={depth_lmm['covariate_coef']:.4f}; n_warnings={len(depth_lmm['warnings'])}") + '; ' + omnibus_coefficient_note('Wald chi-square', depth_lmm["wald_chi2"], str(len(TARGET_GUILDS) - 1), depth_lmm["ecm_coef"], depth_lmm["ecm_p"], occurrence=False)
+                    f"depth_coef={depth_lmm['covariate_coef']:.4f}; n_warnings={len(depth_lmm['warnings'])}; "
+                    + omnibus_coefficient_note(
+                        "Wald chi-square", depth_lmm["wald_chi2"], str(len(TARGET_GUILDS) - 1),
+                        depth_lmm["ecm_coef"], depth_lmm["ecm_p"], occurrence=False, omnibus_p=depth_lmm["p_value"],
+                    )
                 ),
             )
         )
 
-    # Study-level depth adjustment: occurrence-level model with within-study centered log10 depth.
+    # Study-level depth adjustment: crossed genus + study random-effects occurrence-level model via R lme4.
     occ_depth = conf_occ_cells.merge(retained_meta, on="genus", how="inner").copy()
     occ_depth["abs_ph_dev"] = np.abs(occ_depth["site_ph"] - occ_depth["mean_ph"])
     study_depth_mean = occ_depth.groupby("paper_ID", sort=True)["site_log10_reads"].transform("mean")
     occ_depth["depth_within_study"] = occ_depth["site_log10_reads"] - study_depth_mean
-    occ_depth_fit_df = occ_depth.dropna(subset=["abs_ph_dev", "guild", "depth_within_study", "paper_ID"]).copy()
-    wlist_occ: list[str] = []
-    with warnings.catch_warnings(record=True) as wrec:
-        warnings.simplefilter("always")
-        md_occ = MixedLM.from_formula(
-            "abs_ph_dev ~ C(guild, Treatment(reference='soil_saprotroph')) + depth_within_study",
-            groups="paper_ID",
-            data=occ_depth_fit_df,
-        )
-        fit_occ = md_occ.fit(reml=True, method="powell")
-        for w in wrec:
-            wlist_occ.append(f"postfreeze_depth_occurrence_study: {w.category.__name__}: {w.message}")
-    fe_occ = [nm for nm in fit_occ.fe_params.index if "C(guild" in nm]
-    assert len(fe_occ) == 2
-    b_occ = fit_occ.fe_params.loc[fe_occ].to_numpy(dtype=np.float64)
-    cov_occ = fit_occ.cov_params().loc[fe_occ, fe_occ].to_numpy(dtype=np.float64)
-    wald_occ = float(b_occ.T @ np.linalg.inv(cov_occ) @ b_occ)
-    p_occ = float(stats.chi2.sf(wald_occ, df=2))
-    ecm_occ_name = [nm for nm in fe_occ if "ectomycorrhizal" in nm][0]
-    ecm_occ = float(fit_occ.fe_params[ecm_occ_name])
-    ecm_occ_se = float(fit_occ.bse_fe[ecm_occ_name])
-    ecm_occ_p = float(fit_occ.pvalues[ecm_occ_name])
-    occ_group_var = float(fit_occ.cov_re.iloc[0, 0]) if fit_occ.cov_re.shape[0] > 0 else 0.0
-    occ_stable = bool(fit_occ.converged and np.isfinite(wald_occ) and occ_group_var > 0.0)
-    depth_occ = {
-        "n_obs": int(len(occ_depth_fit_df)),
-        "n_groups": int(occ_depth_fit_df["paper_ID"].nunique()),
-        "converged": bool(fit_occ.converged),
-        "stable": occ_stable,
-        "wald_chi2": wald_occ,
-        "p_value": p_occ,
-        "group_var": occ_group_var,
-        "ecm_coef": ecm_occ,
-        "ecm_ci_low": ecm_occ - Z_975 * ecm_occ_se,
-        "ecm_ci_high": ecm_occ + Z_975 * ecm_occ_se,
-        "depth_coef": float(fit_occ.fe_params["depth_within_study"]),
-        "warnings": wlist_occ,
-        "adjustment": "site log10 genus-assigned reads centered on the confirmation study mean, plus study random intercept",
-    }
-    if occ_stable:
+    occ_depth_fit_df = occ_depth.dropna(subset=["abs_ph_dev", "guild", "depth_within_study", "genus", "paper_ID"]).copy()
+    depth_occ = fit_crossed_lme4_occurrence(occ_depth_fit_df, "postfreeze_depth_occurrence_study", include_depth=True)
+    depth_occ["adjustment"] = "site log10 genus-assigned reads centered on the confirmation study mean, plus crossed genus and study random intercepts"
+    if depth_occ["stable"]:
         tests_raw.append(
             make_test(
                 name="postfreeze_depth_occurrence_study",
-                hypothesis="Post-freeze sensitivity: occurrence-level absolute pH deviation differs by guild after within-study centering of log10 sequencing depth, with a study random intercept.",
-                effect_size=ecm_occ,
-                effect_size_metric='lmm_ecm_vs_soil_saprotroph_coefficient',
+                hypothesis="Post-freeze sensitivity (refit in revision): ECM vs soil_saprotroph contrast in occurrence-level absolute pH deviation after within-study centering of log10 sequencing depth, with crossed genus and study random intercepts.",
+                effect_size=depth_occ["ecm_coef"],
+                effect_size_metric="lmm_ecm_vs_soil_saprotroph_coefficient",
                 ci_low=depth_occ["ecm_ci_low"],
                 ci_high=depth_occ["ecm_ci_high"],
-                p_value=p_occ,
-                n=int(len(occ_depth_fit_df)),
+                p_value=depth_occ["ecm_p"],
+                n=depth_occ["n_obs"],
                 family="post_freeze_sensitivities",
-                method="mixedlm_reml_omnibus_wald_chi2",
+                method=depth_occ["method"],
                 extra_notes=(
-                    (f"stage=post_freeze_sensitivity; n_groups={depth_occ['n_groups']}; converged={depth_occ['converged']}; "
-                    f"stable={occ_stable}; group_var={occ_group_var:.4f}; "
-                    f"ecm_vs_soil_saprotroph={ecm_occ:.4f} [{depth_occ['ecm_ci_low']:.4f}, {depth_occ['ecm_ci_high']:.4f}]; "
-                    f"depth_within_study_coef={depth_occ['depth_coef']:.4f}; adjustment={depth_occ['adjustment']}") + '; ' + omnibus_coefficient_note('Wald chi-square', wald_occ, str(len(fe_occ)), ecm_occ, ecm_occ_p, occurrence=True)
+                    f"stage=post_freeze_sensitivity; revised_in=revision_sensitivity; "
+                    f"n_genera={depth_occ['n_genera']}; n_studies={depth_occ['n_studies']}; converged={depth_occ['converged']}; "
+                    f"stable={depth_occ['stable']}; genus_var={depth_occ['genus_var']:.4f}; study_var={depth_occ['study_var']:.4f}; "
+                    f"resid_var={depth_occ['resid_var']:.4f}; "
+                    f"ecm_vs_soil_saprotroph={depth_occ['ecm_coef']:.4f} [{depth_occ['ecm_ci_low']:.4f}, {depth_occ['ecm_ci_high']:.4f}]; "
+                    f"depth_within_study_coef={depth_occ['depth_coef']:.4f}; adjustment={depth_occ['adjustment']}; "
+                    + omnibus_coefficient_note(
+                        "Wald chi-square", depth_occ["wald_chi2"], str(depth_occ["df"]),
+                        depth_occ["ecm_coef"], depth_occ["ecm_p"], occurrence=True, omnibus_p=depth_occ["p_omnibus"],
+                    )
                 ),
             )
         )
@@ -1583,27 +1940,583 @@ def main() -> None:
     tests_raw.append(
         make_test(
             name="postfreeze_prevalence_ols_guild",
-            hypothesis="Post-freeze sensitivity: guild effect on standardized SoilGrids pH breadth remains after adjusting for log(n_occ).",
+            hypothesis="Post-freeze sensitivity: ECM vs soil_saprotroph contrast on standardized SoilGrids pH breadth remains after adjusting for log(n_occ).",
             effect_size=prev_ols["ecm_coef"],
-            effect_size_metric='ols_ecm_vs_soil_saprotroph_coefficient',
+            effect_size_metric="ols_ecm_vs_soil_saprotroph_coefficient",
             ci_low=prev_ols["ecm_ci_low"],
             ci_high=prev_ols["ecm_ci_high"],
-            p_value=prev_ols["p_value"],
+            p_value=prev_ols["ecm_p"],
             n=prev_ols["n"],
             family="post_freeze_sensitivities",
-            method="ols_partial_f_test",
+            method="ols_t_test_1df_contrast",
             extra_notes=(
-                (f"stage=post_freeze_sensitivity; df_num={prev_ols['df_num']}; df_denom={prev_ols['df_denom']}; "
+                f"stage=post_freeze_sensitivity; df_num={prev_ols['df_num']}; df_denom={prev_ols['df_denom']}; "
                 f"r2={prev_ols['r2']:.4f}; ecm_vs_soil_saprotroph={prev_ols['ecm_coef']:.4f} "
                 f"[{prev_ols['ecm_ci_low']:.4f}, {prev_ols['ecm_ci_high']:.4f}]; "
                 f"plant_pathogen_vs_soil_saprotroph={prev_ols['pp_coef']:.4f} "
                 f"[{prev_ols['pp_ci_low']:.4f}, {prev_ols['pp_ci_high']:.4f}]; "
                 f"log_n_occ_coef={prev_ols['covariate_coef']:.4f} "
                 f"[{prev_ols['covariate_ci_low']:.4f}, {prev_ols['covariate_ci_high']:.4f}]; "
-                f"counts={json.dumps(prev_ols['counts'], sort_keys=True)}") + '; ' + omnibus_coefficient_note('F', prev_ols["partial_f"], str(prev_ols["df_num"]) + ', ' + str(prev_ols["df_denom"]), prev_ols["ecm_coef"], prev_ols["ecm_p"])
+                f"counts={json.dumps(prev_ols['counts'], sort_keys=True)}; "
+                + omnibus_coefficient_note(
+                    "F", prev_ols["partial_f"], f"{prev_ols['df_num']}, {prev_ols['df_denom']}",
+                    prev_ols["ecm_coef"], prev_ols["ecm_p"], omnibus_p=prev_ols["p_value"],
+                )
             ),
         )
     )
+
+
+    # =========================================================================
+    # 4B. ROUND 1 REVISION SENSITIVITIES (revision_sensitivities family)
+    # =========================================================================
+    def add_rev_kw_pairs(prefix: str, hyp_kw: str, tbl: pd.DataFrame, extra_kw: str) -> dict[str, Any]:
+        kw_r = kw_with_epsilon2_ci(tbl, prefix)
+        tests_raw.append(
+            make_test(
+                name=f"{prefix}_kw",
+                hypothesis=hyp_kw,
+                effect_size=kw_r["epsilon2"],
+                effect_size_metric="kruskal_wallis_epsilon_squared",
+                ci_low=kw_r["ci_low"],
+                ci_high=kw_r["ci_high"],
+                p_value=kw_r["p_value"],
+                n=kw_r["n"],
+                family="revision_sensitivities",
+                method=kw_r["method"],
+                extra_notes=(
+                    f"stage=revision_sensitivity; {extra_kw}; H={kw_r['H']:.4f}; df={kw_r['df']}; "
+                    f"counts={json.dumps(kw_r['counts'], sort_keys=True)}; "
+                    f"medians={json.dumps({k: round(v, 4) for k, v in kw_r['medians'].items()}, sort_keys=True)}"
+                ),
+            )
+        )
+        pws = {}
+        for g1, g2, slug in GUILD_PAIRS:
+            a_r = tbl.loc[tbl["guild"] == g1, "std_breadth"].to_numpy(dtype=np.float64)
+            b_r = tbl.loc[tbl["guild"] == g2, "std_breadth"].to_numpy(dtype=np.float64)
+            pw_r = mw_pairwise_hl(a_r, b_r, f"{prefix}_{slug}")
+            pws[slug] = pw_r
+            tests_raw.append(
+                make_test(
+                    name=f"{prefix}_mw_{slug}",
+                    hypothesis=f"Revision sensitivity ({prefix}): standardized SoilGrids pH breadth differs between {g1} and {g2} genera.",
+                    effect_size=pw_r["hl_shift"],
+                    effect_size_metric="hodges_lehmann_shift_std_breadth",
+                    ci_low=pw_r["ci_low"],
+                    ci_high=pw_r["ci_high"],
+                    p_value=pw_r["p_value"],
+                    n=pw_r["n_total"],
+                    family="revision_sensitivities",
+                    method=pw_r["method"],
+                    extra_notes=(
+                        f"stage=revision_sensitivity; U={pw_r['U']:.1f}; n1={pw_r['n1']}; n2={pw_r['n2']}; "
+                        f"rank_biserial={pw_r['rank_biserial']:.4f}; has_ties={pw_r['has_ties']}"
+                    ),
+                )
+            )
+        return {"kw": kw_r, "pairwise": pws}
+
+    # --- Item 2(a): Study-level cluster bootstrap (500 reps, full n_null=200) ---
+    conf_pri_samples = conf_dedup001[conf_dedup001["soilgrids_ph_0_5cm"].notna()].copy()
+    pri_site_df = conf_pri_samples.groupby(["paper_ID", "cell_001_id"], as_index=False, sort=True).agg(
+        site_ph=("soilgrids_ph_0_5cm", "mean"),
+        n_samples_in_site=("sample_ID", "nunique"),
+    )
+    pri_studies_sorted = sorted(pri_site_df["paper_ID"].unique().tolist())
+    n_pri_studies = len(pri_studies_sorted)
+    study_to_idx = {pid: idx for idx, pid in enumerate(pri_studies_sorted)}
+    site_study_idx = pri_site_df["paper_ID"].map(study_to_idx).to_numpy()
+    site_ph_vec = pri_site_df["site_ph"].to_numpy(dtype=np.float64)
+    study_site_ph_list = [site_ph_vec[site_study_idx == idx] for idx in range(n_pri_studies)]
+
+    tax_guild_map = dict(zip(tax["genus"].astype(str), tax["guild"].astype(str)))
+    all_conf_genera = sorted(conf_occ_cells["genus"].astype(str).unique().tolist())
+    g_to_idx = {g: idx for idx, g in enumerate(all_conf_genera)}
+    g_guild_idx = np.array([TARGET_GUILDS.index(tax_guild_map[g]) for g in all_conf_genera], dtype=np.int32)
+    n_all_conf_gen = len(all_conf_genera)
+
+    tmp_occ = conf_occ_cells[["genus", "paper_ID", "site_ph"]].copy()
+    tmp_occ["g_idx"] = tmp_occ["genus"].astype(str).map(g_to_idx)
+    tmp_occ["s_idx"] = tmp_occ["paper_ID"].map(study_to_idx)
+    tmp_occ["ph2"] = tmp_occ["site_ph"] ** 2
+    gs_agg_boot = tmp_occ.groupby(["s_idx", "g_idx"], as_index=False).agg(
+        cnt=("site_ph", "count"), s1=("site_ph", "sum"), s2=("ph2", "sum")
+    )
+    M_cnt = np.zeros((n_pri_studies, n_all_conf_gen), dtype=np.int32)
+    M_s1 = np.zeros((n_pri_studies, n_all_conf_gen), dtype=np.float64)
+    M_s2 = np.zeros((n_pri_studies, n_all_conf_gen), dtype=np.float64)
+    M_cnt[gs_agg_boot["s_idx"].to_numpy(), gs_agg_boot["g_idx"].to_numpy()] = gs_agg_boot["cnt"].to_numpy()
+    M_s1[gs_agg_boot["s_idx"].to_numpy(), gs_agg_boot["g_idx"].to_numpy()] = gs_agg_boot["s1"].to_numpy()
+    M_s2[gs_agg_boot["s_idx"].to_numpy(), gs_agg_boot["g_idx"].to_numpy()] = gs_agg_boot["s2"].to_numpy()
+
+    N_STUDY_BOOT = 500
+    sb_eps: list[float] = []
+    sb_hl: dict[str, list[float]] = {slug: [] for _, _, slug in GUILD_PAIRS}
+    sb_ret_total: list[int] = []
+    sb_ret_guild: dict[str, list[int]] = {g: [] for g in TARGET_GUILDS}
+    for rep_i in range(N_STUDY_BOOT):
+        rng_b = seeded_rng(f"study_cluster_boot:rep:{rep_i}")
+        draw_s = rng_b.integers(0, n_pri_studies, size=n_pri_studies)
+        w = np.bincount(draw_s, minlength=n_pri_studies)
+        tot_cnt = w @ M_cnt
+        keep_mask = tot_cnt >= min_occ
+        k_vec = tot_cnt[keep_mask]
+        g_keep = g_guild_idx[keep_mask]
+        cnts_rep = [int((g_keep == gi).sum()) for gi in range(3)]
+        sb_ret_total.append(int(keep_mask.sum()))
+        for gi, gname in enumerate(TARGET_GUILDS):
+            sb_ret_guild[gname].append(cnts_rep[gi])
+        if any(c < 2 for c in cnts_rep):
+            continue
+        s1_vec = (w @ M_s1)[keep_mask]
+        s2_vec = (w @ M_s2)[keep_mask]
+        obs_sd = np.sqrt(np.maximum(0.0, (s2_vec - (s1_vec ** 2) / k_vec) / (k_vec - 1.0)))
+        bg_b = np.concatenate([np.repeat(study_site_ph_list[si], w[si]) for si in range(n_pri_studies) if w[si] > 0])
+        n_bg_b = len(bg_b)
+        uniq_k = np.unique(k_vec)
+        acc = np.zeros(len(uniq_k), dtype=np.float64)
+        for _ in range(n_null):
+            perm = bg_b[rng_b.permutation(n_bg_b)]
+            cs1 = np.cumsum(perm)
+            cs2 = np.cumsum(perm * perm)
+            s1k = cs1[uniq_k - 1]
+            s2k = cs2[uniq_k - 1]
+            acc += np.sqrt(np.maximum(0.0, (s2k - (s1k * s1k) / uniq_k) / (uniq_k - 1.0)))
+        acc /= float(n_null)
+        k_to_null = dict(zip(uniq_k.tolist(), acc.tolist()))
+        std_b = obs_sd - np.array([k_to_null[int(kk)] for kk in k_vec], dtype=np.float64)
+        g0, g1, g2 = std_b[g_keep == 0], std_b[g_keep == 1], std_b[g_keep == 2]
+        hb_s, _ = stats.kruskal(g0, g1, g2)
+        sb_eps.append(float(max(0.0, (float(hb_s) - 2.0) / (len(std_b) - 3.0))))
+        sb_hl["ecm_vs_soil_sap"].append(float(np.median(g0[:, None] - g1[None, :])))
+        sb_hl["ecm_vs_plant_pathogen"].append(float(np.median(g0[:, None] - g2[None, :])))
+        sb_hl["soil_sap_vs_plant_pathogen"].append(float(np.median(g1[:, None] - g2[None, :])))
+
+    def summarize_vec(arr: list[int]) -> dict[str, float | int]:
+        a = np.asarray(arr, dtype=np.float64)
+        return {
+            "mean": round(float(np.mean(a)), 2),
+            "sd": round(float(np.std(a, ddof=1)), 2),
+            "min": int(np.min(a)),
+            "q25": float(np.percentile(a, 25)),
+            "median": float(np.median(a)),
+            "q75": float(np.percentile(a, 75)),
+            "max": int(np.max(a)),
+        }
+
+    study_cluster_boot_summary = {
+        "n_replicates_requested": N_STUDY_BOOT,
+        "n_replicates_valid": len(sb_eps),
+        "n_studies_resampled": n_pri_studies,
+        "n_null_draws_per_replicate": n_null,
+        "epsilon2_ci_95": [float(np.percentile(sb_eps, 2.5)), float(np.percentile(sb_eps, 97.5))],
+        "pairwise_hl_ci_95": {
+            slug: [float(np.percentile(sb_hl[slug], 2.5)), float(np.percentile(sb_hl[slug], 97.5))]
+            for _, _, slug in GUILD_PAIRS
+        },
+        "genus_retention_variability": {
+            "total": summarize_vec(sb_ret_total),
+            **{g: summarize_vec(sb_ret_guild[g]) for g in TARGET_GUILDS},
+        },
+    }
+
+    # --- Item 2(b): Family-clustered bootstrap (2000 reps) ---
+    fams_sorted = sorted(conf_tbl["Family"].astype(str).unique().tolist())
+    fam_arrays = [
+        [conf_tbl.loc[(conf_tbl["Family"].astype(str) == fm) & (conf_tbl["guild"] == g), "std_breadth"].to_numpy(dtype=np.float64)
+         for g in TARGET_GUILDS]
+        for fm in fams_sorted
+    ]
+    n_fams_boot = len(fams_sorted)
+    rng_fb = seeded_rng("family_cluster_boot:primary")
+    fb_eps: list[float] = []
+    fb_hl: dict[str, list[float]] = {slug: [] for _, _, slug in GUILD_PAIRS}
+    for _ in range(N_BOOT):
+        idx_f = rng_fb.integers(0, n_fams_boot, size=n_fams_boot)
+        g_arrs = [np.concatenate([fam_arrays[i][gi] for i in idx_f if len(fam_arrays[i][gi]) > 0]) for gi in range(3)]
+        if any(len(a) < 2 for a in g_arrs):
+            continue
+        hb_f, _ = stats.kruskal(*g_arrs)
+        fb_eps.append(float(max(0.0, (float(hb_f) - 2.0) / (sum(len(a) for a in g_arrs) - 3.0))))
+        fb_hl["ecm_vs_soil_sap"].append(float(np.median(g_arrs[0][:, None] - g_arrs[1][None, :])))
+        fb_hl["ecm_vs_plant_pathogen"].append(float(np.median(g_arrs[0][:, None] - g_arrs[2][None, :])))
+        fb_hl["soil_sap_vs_plant_pathogen"].append(float(np.median(g_arrs[1][:, None] - g_arrs[2][None, :])))
+
+    family_cluster_boot_summary = {
+        "n_replicates_requested": N_BOOT,
+        "n_replicates_valid": len(fb_eps),
+        "n_families_resampled": n_fams_boot,
+        "epsilon2_ci_95": [float(np.percentile(fb_eps, 2.5)), float(np.percentile(fb_eps, 97.5))],
+        "pairwise_hl_ci_95": {
+            slug: [float(np.percentile(fb_hl[slug], 2.5)), float(np.percentile(fb_hl[slug], 97.5))]
+            for _, _, slug in GUILD_PAIRS
+        },
+    }
+
+    # --- Item 2(c): Study-stratified cluster-preserving null ---
+    study_bg_map = {pid: grp["site_ph"].to_numpy(dtype=np.float64) for pid, grp in pri_site_df.groupby("paper_ID", sort=True)}
+    ss_rows = []
+    for g, gdf in conf_occ_cells.groupby("genus", sort=True, observed=True):
+        k_g = len(gdf)
+        if k_g < min_occ:
+            continue
+        arr_g = gdf["site_ph"].to_numpy(dtype=np.float64)
+        obs_g = raw_breadth(arr_g, metric)
+        sc = gdf.groupby("paper_ID", sort=True).size()
+        study_items = list(sc.items())
+        rng_ss = seeded_rng(f"study_strat_null:{g}")
+        null_sds = np.empty(n_null, dtype=np.float64)
+        for di in range(n_null):
+            parts = []
+            for pid, cnt in study_items:
+                bg_p = study_bg_map[pid]
+                if cnt >= len(bg_p):
+                    parts.append(bg_p)
+                else:
+                    parts.append(bg_p[rng_ss.choice(len(bg_p), size=cnt, replace=False)])
+            null_sds[di] = raw_breadth(np.concatenate(parts), metric)
+        ss_rows.append({"genus": str(g), "guild": tax_guild_map[str(g)], "std_breadth": float(obs_g - np.mean(null_sds)), "n_occ": int(k_g)})
+    ss_tbl = pd.DataFrame(ss_rows)
+    ss_res = add_rev_kw_pairs(
+        "rev_study_stratified_null",
+        "Revision sensitivity: standardized SoilGrids pH breadth differs among guilds under a cluster-preserving null stratified by each genus's study composition.",
+        ss_tbl,
+        f"null_stratification=paper_ID; n_null_draws={n_null}; metric={metric}; correction=null_diff; min_occ={min_occ}",
+    )
+
+    # --- Item 3: Forest-only LMMs (Family, Order, Climate-adjusted Family), Joint Covariate Family LMM, Optimizer Cross-checks ---
+    rev_forest_fam = fit_multi_covariate_lmm(forest_tbl, [], "Family", "rev_forest_only_lmm_family", optimizer="powell")
+    rev_forest_ord = fit_multi_covariate_lmm(forest_tbl, [], "Order", "rev_forest_only_lmm_order", optimizer="powell")
+
+    # Genus-mean CHELSA bio1 and bio12 over forest occurrences
+    forest_site_clim = forest_conf[forest_conf["soilgrids_ph_0_5cm"].notna()].groupby(
+        ["paper_ID", "cell_001_id"], as_index=False, sort=True
+    ).agg(site_bio1=("chelsa_bio1_c", "mean"), site_bio12=("chelsa_bio12_mm", "mean"))
+    forest_occ_clim = forest_occ_cells.merge(forest_site_clim, on=["paper_ID", "cell_001_id"], how="left")
+    genus_forest_clim = forest_occ_clim.groupby("genus", as_index=False, sort=True, observed=True).agg(
+        mean_chelsa_bio1_c=("site_bio1", "mean"),
+        mean_chelsa_bio12_mm=("site_bio12", "mean"),
+    )
+    forest_clim_tbl = forest_tbl.merge(genus_forest_clim, on="genus", how="left")
+    rev_forest_clim_lmm = fit_multi_covariate_lmm(
+        forest_clim_tbl, ["mean_chelsa_bio1_c", "mean_chelsa_bio12_mm"], "Family",
+        "rev_forest_only_climate_lmm_family", optimizer="powell",
+    )
+
+    # Joint covariate-adjusted Family LMM on full confirmation set: mean_log10_reads + mean_sampling_year + log_n_occ
+    joint_tbl = conf_tbl.copy()
+    joint_tbl["log_n_occ"] = np.log(joint_tbl["n_occ"].astype(np.float64))
+    rev_joint_lmm = fit_multi_covariate_lmm(
+        joint_tbl, ["mean_log10_reads", "mean_sampling_year", "log_n_occ"], "Family",
+        "rev_joint_covariate_lmm_family", optimizer="powell",
+    )
+
+    for rlm in (rev_forest_fam, rev_forest_ord, rev_forest_clim_lmm, rev_joint_lmm):
+        if (not rlm.get("converged")) or rlm.get("error"):
+            raise SystemExit(
+                f"ERROR: main revision model {rlm['model']} did not converge: "
+                f"{rlm.get('error_class')}: {rlm.get('error')}"
+            )
+
+    for rlm, hyp_txt, cov_note in (
+        (
+            rev_forest_fam,
+            "Revision sensitivity: within forest-only confirmation samples, ECM vs soil_saprotroph pH breadth contrast with a Family random intercept.",
+            "subset=forest_only; group=Family",
+        ),
+        (
+            rev_forest_ord,
+            "Revision sensitivity: within forest-only confirmation samples, ECM vs soil_saprotroph pH breadth contrast with an Order random intercept.",
+            "subset=forest_only; group=Order",
+        ),
+        (
+            rev_forest_clim_lmm,
+            "Revision sensitivity: within forest-only confirmation samples, ECM vs soil_saprotroph pH breadth contrast adjusting for genus-mean CHELSA bio1 and bio12 with a Family random intercept.",
+            "subset=forest_only; group=Family; covariates=mean_chelsa_bio1_c+mean_chelsa_bio12_mm",
+        ),
+        (
+            rev_joint_lmm,
+            "Revision sensitivity: on the full confirmation set, ECM vs soil_saprotroph pH breadth contrast jointly adjusting for mean log10 depth, sampling year, and log(n_occ) with a Family random intercept.",
+            "subset=full_confirmation; group=Family; covariates=mean_log10_reads+mean_sampling_year+log_n_occ",
+        ),
+    ):
+        cov_str = (
+            "; cov_coefs=" + json.dumps({k: round(v["estimate"], 5) for k, v in rlm["covariate_coefs"].items()}, sort_keys=True)
+            if rlm["covariate_coefs"] else ""
+        )
+        tests_raw.append(
+            make_test(
+                name=rlm["model"],
+                hypothesis=hyp_txt,
+                effect_size=rlm["ecm_coef"],
+                effect_size_metric="lmm_ecm_vs_soil_saprotroph_coefficient",
+                ci_low=rlm["ecm_ci_low"],
+                ci_high=rlm["ecm_ci_high"],
+                p_value=rlm["ecm_p"],
+                n=rlm["n_obs"],
+                family="revision_sensitivities",
+                method=rlm["method"],
+                extra_notes=(
+                    f"stage=revision_sensitivity; {cov_note}; n_groups={rlm['n_groups']}; "
+                    f"converged={rlm['converged']}; group_var={rlm['group_var']:.4f}; resid_var={rlm['resid_var']:.4f}; "
+                    f"n_warnings={len(rlm['warnings'])}{cov_str}; "
+                    + omnibus_coefficient_note(
+                        "Wald chi-square", rlm["wald_chi2"], str(rlm["df"]),
+                        rlm["ecm_coef"], rlm["ecm_p"], occurrence=False, omnibus_p=rlm["p_omnibus"],
+                    )
+                ),
+            )
+        )
+
+    # Optimizer cross-checks for lmm_breadth_guild_order and postfreeze_depth_lmm_family (powell vs lbfgs and nm)
+    ord_lbfgs = fit_multi_covariate_lmm(conf_tbl, [], "Order", "lmm_breadth_guild_order", optimizer="lbfgs")
+    ord_nm = fit_multi_covariate_lmm(conf_tbl, [], "Order", "lmm_breadth_guild_order", optimizer="nm")
+    dep_lbfgs = fit_multi_covariate_lmm(conf_tbl, ["mean_log10_reads"], "Family", "postfreeze_depth_lmm_family", optimizer="lbfgs")
+    dep_nm = fit_multi_covariate_lmm(conf_tbl, ["mean_log10_reads"], "Family", "postfreeze_depth_lmm_family", optimizer="nm")
+
+    ord_powell_ecm = [v for k, v in lmm_ord["contrasts"].items() if "[T.ectomycorrhizal]" in k][0]
+    def _powell_entry(coef: float, se: float, p: float, group_var: float, converged: bool, n_warnings: int) -> dict[str, Any]:
+        ok = bool(converged)
+        return {
+            "ecm_coef": coef,
+            "ecm_se": se,
+            "ecm_p": p,
+            "group_var": group_var,
+            "converged": ok,
+            "status": "converged" if ok else "did not converge",
+            "error_class": None if ok else "OptimizerDidNotConverge",
+            "error": None if ok else "OptimizerDidNotConverge: optimizer reported converged=False",
+            "n_warnings": n_warnings,
+        }
+
+    def _abs_diff(a: float | None, b: float | None) -> float | None:
+        if a is None or b is None:
+            return None
+        return abs(float(a) - float(b))
+
+    ord_lbfgs_e = _crosscheck_entry(ord_lbfgs)
+    ord_nm_e = _crosscheck_entry(ord_nm)
+    dep_lbfgs_e = _crosscheck_entry(dep_lbfgs)
+    dep_nm_e = _crosscheck_entry(dep_nm)
+    ord_powell_e = _powell_entry(
+        ord_powell_ecm["estimate"], ord_powell_ecm["se"], ord_powell_ecm["p"],
+        lmm_ord["group_var"], lmm_ord["converged"], len(lmm_ord["warnings"]),
+    )
+    dep_powell_se = (depth_lmm["ecm_ci_high"] - depth_lmm["ecm_coef"]) / Z_975
+    dep_powell_e = _powell_entry(
+        depth_lmm["ecm_coef"], dep_powell_se, depth_lmm["ecm_p"],
+        depth_lmm["group_var"], depth_lmm["converged"], len(depth_lmm["warnings"]),
+    )
+    optimizer_crosscheck = {
+        "lmm_breadth_guild_order": {
+            "powell": ord_powell_e,
+            "lbfgs": ord_lbfgs_e,
+            "nm": ord_nm_e,
+            "max_abs_diff_ecm_coef_powell_vs_lbfgs": _abs_diff(ord_powell_e["ecm_coef"], ord_lbfgs_e["ecm_coef"]),
+            "max_abs_diff_ecm_coef_powell_vs_nm": _abs_diff(ord_powell_e["ecm_coef"], ord_nm_e["ecm_coef"]),
+        },
+        "postfreeze_depth_lmm_family": {
+            "powell": dep_powell_e,
+            "lbfgs": dep_lbfgs_e,
+            "nm": dep_nm_e,
+            "max_abs_diff_ecm_coef_powell_vs_lbfgs": _abs_diff(dep_powell_e["ecm_coef"], dep_lbfgs_e["ecm_coef"]),
+            "max_abs_diff_ecm_coef_powell_vs_nm": _abs_diff(dep_powell_e["ecm_coef"], dep_nm_e["ecm_coef"]),
+        },
+    }
+
+    # --- Item 5: Taxonomy remap sensitivity (Mortierellaceae segregates -> soil_saprotroph) ---
+    remap_path = in_dir / "taxonomic_remap_scenarios.json"
+    mort_occ_path = in_dir / "mortierellaceae_occurrences_rarefied.parquet"
+    assert remap_path.is_file() and mort_occ_path.is_file(), "Missing Mortierellaceae remap inputs"
+    remap_spec = json.loads(remap_path.read_text(encoding="utf-8"))
+    s1_spec = remap_spec["scenarios"]["s1_mortierellaceae_only"]["saprotroph_additions"]
+    mort_genera_list = sorted(s1_spec["genera"])
+    mort_ref = tax.loc[tax["genus"].astype(str) == s1_spec["reference_genus"]]
+    assert len(mort_ref) == 1, f"Reference genus {s1_spec['reference_genus']} not found in taxonomy"
+    mort_tax_add = pd.DataFrame([
+        {
+            "genus": mg,
+            "guild": str(s1_spec["target_primary_lifestyle"]),
+            "Family": str(mort_ref["Family"].iloc[0]),
+            "Order": str(mort_ref["Order"].iloc[0]),
+            "Phylum": str(mort_ref["Phylum"].iloc[0]),
+        }
+        for mg in mort_genera_list
+    ])
+    tax_mort = pd.concat([tax, mort_tax_add], ignore_index=True)
+    mort_occ = pd.read_parquet(mort_occ_path)
+    occ_mort = pd.concat([occ, mort_occ], ignore_index=True)
+    mort_tbl, _, _ = compute_genus_breadth_df(
+        conf_dedup001, occ_mort, tax_mort,
+        ph_col="soilgrids_ph_0_5cm", presence_col="present_1000", spatial_col="cell_001_id",
+        metric=metric, correction=corr, min_occ=min_occ,
+        n_null_draws=n_null, n_subsample_draws=n_sub, namespace="rev_mortierellaceae",
+    )
+    mort_res = add_rev_kw_pairs(
+        "rev_taxonomy_mortierellaceae",
+        "Revision sensitivity: standardized SoilGrids pH breadth differs among guilds after remapping Mortierellaceae segregates (Podila, Linnemannia, etc.; DOI 10.1007/s13225-020-00455-5) to soil_saprotroph.",
+        mort_tbl,
+        f"scenario=s1_mortierellaceae_only; doi=10.1007/s13225-020-00455-5; metric={metric}; correction={corr}; min_occ={min_occ}",
+    )
+    unm_df_for_mort = pd.read_csv(in_dir / "unmatched_genera_summary.csv")
+    mort_unm_rows = unm_df_for_mort[unm_df_for_mort["genus"].isin(mort_genera_list)].sort_values("total_reads", ascending=False)
+    mort_reads_moved = int(mort_unm_rows["total_reads"].sum())
+    mort_reads_pct_total = 100.0 * mort_reads_moved / float(build_meta["cohort_total_genus_reads"])
+    mort_reads_pct_unmatched = 100.0 * mort_reads_moved / float(build_meta["cohort_unmatched_reads"])
+    mort_genera_retained_conf = sorted(set(mort_tbl["genus"].astype(str)) & set(mort_genera_list))
+    mort_gained_per_guild = {
+        g: int(mort_res["kw"]["counts"][g] - kw_pri["counts"][g]) for g in TARGET_GUILDS
+    }
+    mort_remap_summary = {
+        "scenario": "s1_mortierellaceae_only",
+        "doi": "10.1007/s13225-020-00455-5",
+        "reference_genus": str(s1_spec["reference_genus"]),
+        "target_guild": str(s1_spec["target_primary_lifestyle"]),
+        "genera_remapped_spec": mort_genera_list,
+        "genera_observed_in_cohort": sorted(mort_unm_rows["genus"].astype(str).tolist()),
+        "genera_retained_in_confirmation_min_occ_30": mort_genera_retained_conf,
+        "genera_gained_per_guild": mort_gained_per_guild,
+        "reads_moved": mort_reads_moved,
+        "reads_moved_pct_of_total_genus_reads": round(mort_reads_pct_total, 4),
+        "reads_moved_pct_of_unmatched_reads": round(mort_reads_pct_unmatched, 4),
+        "per_genus_reads": [
+            {"genus": str(r["genus"]), "total_reads": int(r["total_reads"]), "read_pct_total": round(100.0 * float(r["read_fraction"]), 4), "n_samples": int(r["n_samples"])}
+            for _, r in mort_unm_rows.iterrows()
+        ],
+        "kw": {"H": mort_res["kw"]["H"], "p_value": mort_res["kw"]["p_value"], "epsilon2": mort_res["kw"]["epsilon2"], "counts": mort_res["kw"]["counts"], "medians": mort_res["kw"]["medians"]},
+        "pairwise": {k: {"hl_shift": v["hl_shift"], "ci_low": v["ci_low"], "ci_high": v["ci_high"], "p_value": v["p_value"]} for k, v in mort_res["pairwise"].items()},
+    }
+
+    # --- Reviewer 2 extra: within-split 0.01-deg deduplication sensitivity ---
+    conf_within_dedup = conf_all.copy()
+    conf_within_dedup["keep_within_001deg"] = resolve_cross_paper_duplicates_local(conf_within_dedup, ["cell_001_id"])
+    conf_within_sub = conf_within_dedup[conf_within_dedup["keep_within_001deg"]].copy()
+    within_tbl, _, _ = compute_genus_breadth_df(
+        conf_within_sub, occ, tax,
+        ph_col="soilgrids_ph_0_5cm", presence_col="present_1000", spatial_col="cell_001_id",
+        metric=metric, correction=corr, min_occ=min_occ,
+        n_null_draws=n_null, n_subsample_draws=n_sub, namespace="rev_within_split_dedup",
+    )
+    kw_within = kw_with_epsilon2_ci(within_tbl, "rev_within_split_dedup_kw")
+    tests_raw.append(
+        make_test(
+            name="rev_within_split_dedup_kw",
+            hypothesis="Revision sensitivity: primary KW test when 0.01-degree cross-paper deduplication is run strictly within the confirmation split.",
+            effect_size=kw_within["epsilon2"],
+            effect_size_metric="kruskal_wallis_epsilon_squared",
+            ci_low=kw_within["ci_low"],
+            ci_high=kw_within["ci_high"],
+            p_value=kw_within["p_value"],
+            n=kw_within["n"],
+            family="revision_sensitivities",
+            method=kw_within["method"],
+            extra_notes=(
+                f"stage=revision_sensitivity; samples_kept={len(conf_within_sub)}; studies_kept={conf_within_sub['paper_ID'].nunique()}; "
+                f"H={kw_within['H']:.4f}; df={kw_within['df']}; "
+                f"counts={json.dumps(kw_within['counts'], sort_keys=True)}; "
+                f"medians={json.dumps({k: round(v, 4) for k, v in kw_within['medians'].items()}, sort_keys=True)}"
+            ),
+        )
+    )
+
+    # --- Items 6 & 9: Scope counts, continent counts, pH method mix, SoilGrids missingness breakdown, raw breadth ---
+    site_samp_counts = pri_site_df["n_samples_in_site"].to_numpy(dtype=np.float64)
+    primary_actual_inputs = {
+        "samples": int(len(conf_pri_samples)),
+        "studies": int(conf_pri_samples["paper_ID"].nunique()),
+        "unique_coordinates": int(len(conf_pri_samples[["latitude", "longitude"]].drop_duplicates())),
+        "study_x_001deg_sites": int(len(pri_site_df)),
+        "samples_per_site_median": float(np.median(site_samp_counts)),
+        "samples_per_site_iqr": [float(np.percentile(site_samp_counts, 25)), float(np.percentile(site_samp_counts, 75))],
+        "samples_per_site_mean": round(float(np.mean(site_samp_counts)), 2),
+        "samples_per_site_max": int(np.max(site_samp_counts)),
+        "single_sample_sites_pct": round(100.0 * float(np.mean(site_samp_counts == 1)), 2),
+    }
+    sampling_year_range = {
+        "year_of_sampling_from_min": int(samples["year_of_sampling_from"].dropna().min()),
+        "year_of_sampling_to_max": int(samples["year_of_sampling_to"].dropna().max()),
+        "sampling_year_mid_min": float(samples["sampling_year_mid"].dropna().min()),
+        "sampling_year_mid_max": float(samples["sampling_year_mid"].dropna().max()),
+        "primary_year_of_sampling_from_min": int(conf_pri_samples["year_of_sampling_from"].dropna().min()),
+        "primary_year_of_sampling_to_max": int(conf_pri_samples["year_of_sampling_to"].dropna().max()),
+    }
+    # Counts by continent (full cohort and confirmation primary, plus retained genera per continent)
+    cont_full = {
+        str(c): {"samples": int(g["sample_ID"].nunique()), "studies": int(g["paper_ID"].nunique())}
+        for c, g in samples.groupby("continent", dropna=False, sort=True)
+    }
+    site_cont = conf_pri_samples.groupby(["paper_ID", "cell_001_id"], as_index=False, sort=True).agg(
+        continent=("continent", "first")
+    )
+    occ_cont = conf_occ_cells.merge(site_cont, on=["paper_ID", "cell_001_id"], how="left")
+    retained_set = set(conf_tbl["genus"].astype(str))
+    occ_cont_ret = occ_cont[occ_cont["genus"].astype(str).isin(retained_set)]
+    cont_conf_pri = {}
+    for c, g in conf_pri_samples.groupby("continent", dropna=False, sort=True):
+        c_str = str(c)
+        cont_conf_pri[c_str] = {
+            "samples": int(g["sample_ID"].nunique()),
+            "studies": int(g["paper_ID"].nunique()),
+            "retained_primary_genera": int(occ_cont_ret.loc[occ_cont_ret["continent"] == c, "genus"].nunique()),
+        }
+    # Measured pH method mix for samples entering sens_measured_ph (conf_dedup001 with non-null measured_pH)
+    mp_conf = conf_dedup001[conf_dedup001["measured_pH"].notna()]
+    mp_counts = mp_conf["pH_method"].fillna("missing").astype(str).value_counts().sort_index()
+    measured_ph_method_mix = {
+        "n_samples_in_sens_measured_ph": int(len(mp_conf)),
+        "n_studies_in_sens_measured_ph": int(mp_conf["paper_ID"].nunique()),
+        "field_name": "pH_method",
+        "counts": {str(k): int(v) for k, v in mp_counts.items()},
+        "pct": {str(k): round(100.0 * int(v) / len(mp_conf), 2) for k, v in mp_counts.items()},
+    }
+    # 1,501 SoilGrids-missing unique coordinates broken down by continent and by study
+    u_coords_sg = samples[["latitude", "longitude", "continent", "soilgrids_ph_0_5cm"]].drop_duplicates(subset=["latitude", "longitude"])
+    miss_coords = u_coords_sg[u_coords_sg["soilgrids_ph_0_5cm"].isna()]
+    miss_by_cont = miss_coords["continent"].fillna("missing").astype(str).value_counts()
+    miss_by_study = (
+        samples[samples["soilgrids_ph_0_5cm"].isna()]
+        .groupby("paper_ID", sort=True)
+        .apply(lambda g: int(len(g[["latitude", "longitude"]].drop_duplicates())), include_groups=False)
+        .sort_values(ascending=False)
+    )
+    top5_sum = int(miss_by_study.head(5).sum())
+    top10_sum = int(miss_by_study.head(10).sum())
+    total_study_coord_miss = int(miss_by_study.sum())
+    soilgrids_missing_breakdown = {
+        "n_missing_unique_coords": int(len(miss_coords)),
+        "by_continent": {str(k): int(v) for k, v in miss_by_cont.items()},
+        "by_continent_pct": {str(k): round(100.0 * int(v) / len(miss_coords), 2) for k, v in miss_by_cont.items()},
+        "n_studies_with_missing_coords": int(len(miss_by_study)),
+        "total_study_x_missing_coord_pairs": total_study_coord_miss,
+        "top_10_studies": [{"paper_ID": str(pid), "missing_coords": int(cnt)} for pid, cnt in miss_by_study.head(10).items()],
+        "top5_studies_share_pct": round(100.0 * top5_sum / total_study_coord_miss, 2),
+        "top10_studies_share_pct": round(100.0 * top10_sum / total_study_coord_miss, 2),
+        "summary": (
+            f"SoilGrids missingness ({len(miss_coords)} unique coordinates across {len(miss_by_study)} studies) is strongly "
+            f"concentrated geographically and by study: Europe ({int(miss_by_cont.get('Europe', 0))}) and Antarctica "
+            f"({int(miss_by_cont.get('Antarctica', 0))}) account for "
+            f"{round(100.0 * (int(miss_by_cont.get('Europe', 0)) + int(miss_by_cont.get('Antarctica', 0))) / len(miss_coords), 1)}% "
+            f"of missing coordinates, and the top 5 studies account for {round(100.0 * top5_sum / total_study_coord_miss, 1)}% "
+            f"({top5_sum}/{total_study_coord_miss}) of study-coordinate pairs."
+        ),
+    }
+    # Item 9: Median raw pH breadth (unstandardized SD in pH units) with IQR per guild on confirmation primary set
+    raw_breadth_by_guild = {}
+    for g in TARGET_GUILDS:
+        vals_raw = conf_tbl.loc[conf_tbl["guild"] == g, "raw_breadth"].to_numpy(dtype=np.float64)
+        q25, q50, q75 = np.percentile(vals_raw, [25.0, 50.0, 75.0])
+        raw_breadth_by_guild[g] = {
+            "n_genera": int(len(vals_raw)),
+            "median_raw_sd_ph": float(q50),
+            "q25": float(q25),
+            "q75": float(q75),
+            "iqr": float(q75 - q25),
+        }
+    # Verify KW epsilon-squared formula == (H - k + 1) / (n - k)
+    kw_formula_expected = max(0.0, (kw_pri["H"] - len(TARGET_GUILDS) + 1.0) / (kw_pri["n"] - len(TARGET_GUILDS)))
+    kw_epsilon2_formula_verified = bool(math.isclose(kw_pri["epsilon2"], kw_formula_expected, rel_tol=1e-12, abs_tol=1e-15))
+    assert kw_epsilon2_formula_verified, "KW epsilon-squared formula mismatch!"
 
     # =========================================================================
     # 5. MULTIPLE TESTING: FULL-FAMILY BH + WITHIN-FAMILY BH
@@ -2170,6 +3083,7 @@ def main() -> None:
                     "python": platform.python_version(),
                     "thread_settings": thread_settings,
                     "packages_used": {
+                        "lme4_r": lmm_occ["lme4_version"],
                         "numpy": np.__version__,
                         "pandas": pd.__version__,
                         "pyarrow": pyarrow.__version__,
@@ -2181,6 +3095,110 @@ def main() -> None:
                 sort_keys=True,
             ),
             "value": platform.python_version(),
+        },
+        {
+            "name": "revision_primary_cluster_bootstraps",
+            "passed": bool(
+                study_cluster_boot_summary["n_replicates_valid"] == N_STUDY_BOOT
+                and family_cluster_boot_summary["n_replicates_valid"] == N_BOOT
+                and kw_epsilon2_formula_verified
+            ),
+            "detail": json.dumps(
+                {
+                    "study_level_cluster_bootstrap": study_cluster_boot_summary,
+                    "family_clustered_bootstrap": family_cluster_boot_summary,
+                    "kw_epsilon2_formula": "(H - k + 1) / (n - k)",
+                    "kw_epsilon2_formula_verified": kw_epsilon2_formula_verified,
+                    "occurrence_lmm_twoway_cluster_ols_crosscheck": {
+                        "lmm_occurrence_level_study": lmm_occ["twoway_cluster_ols_crosscheck"],
+                        "postfreeze_depth_occurrence_study": depth_occ["twoway_cluster_ols_crosscheck"],
+                    },
+                },
+                sort_keys=True,
+            ),
+            "value": study_cluster_boot_summary["n_replicates_valid"],
+        },
+        {
+            "name": "revision_optimizer_crosscheck",
+            "passed": bool(
+                (optimizer_crosscheck["lmm_breadth_guild_order"]["lbfgs"]["converged"] or optimizer_crosscheck["lmm_breadth_guild_order"]["nm"]["converged"])
+                and (optimizer_crosscheck["postfreeze_depth_lmm_family"]["lbfgs"]["converged"] or optimizer_crosscheck["postfreeze_depth_lmm_family"]["nm"]["converged"])
+                and optimizer_crosscheck["lmm_breadth_guild_order"]["max_abs_diff_ecm_coef_powell_vs_nm"] is not None
+                and optimizer_crosscheck["postfreeze_depth_lmm_family"]["max_abs_diff_ecm_coef_powell_vs_nm"] is not None
+                and optimizer_crosscheck["lmm_breadth_guild_order"]["max_abs_diff_ecm_coef_powell_vs_nm"] < 1e-3
+                and optimizer_crosscheck["postfreeze_depth_lmm_family"]["max_abs_diff_ecm_coef_powell_vs_nm"] < 1e-3
+            ),
+            "detail": json.dumps(optimizer_crosscheck, sort_keys=True),
+            "value": round(
+                max(
+                    optimizer_crosscheck["lmm_breadth_guild_order"]["max_abs_diff_ecm_coef_powell_vs_nm"],
+                    optimizer_crosscheck["postfreeze_depth_lmm_family"]["max_abs_diff_ecm_coef_powell_vs_nm"],
+                ),
+                6,
+            ),
+        },
+        {
+            "name": "revision_platform_strata_details",
+            "passed": bool(
+                len(platform_strata_details) == int(conf_dedup001["sequencing_platform"].dropna().nunique())
+                and platform_strata_details.get("DNBSEQ-G400", {}).get("reason") == f"no guild genus met min_occ={min_occ}"
+            ),
+            "detail": json.dumps(platform_strata_details, sort_keys=True),
+            "value": len(platform_strata_details),
+        },
+        {
+            "name": "revision_taxonomy_mortierellaceae_remap",
+            "passed": bool(
+                mort_reads_moved > 0
+                and len(mort_genera_retained_conf) > 0
+                and mort_gained_per_guild["soil_saprotroph"] == len(mort_genera_retained_conf)
+            ),
+            "detail": json.dumps(mort_remap_summary, sort_keys=True),
+            "value": mort_reads_moved,
+        },
+        {
+            "name": "revision_scope_counts_and_raw_breadth",
+            "passed": bool(
+                primary_actual_inputs["samples"] > 0
+                and soilgrids_missing_breakdown["n_missing_unique_coords"] == build_meta["n_soilgrids_missing_coords"]
+                and all(raw_breadth_by_guild[g]["median_raw_sd_ph"] > 0 for g in TARGET_GUILDS)
+            ),
+            "detail": json.dumps(
+                {
+                    "primary_actual_inputs": primary_actual_inputs,
+                    "sampling_year_range": sampling_year_range,
+                    "counts_by_continent_full_cohort": cont_full,
+                    "counts_by_continent_confirmation_primary": cont_conf_pri,
+                    "measured_ph_method_mix": measured_ph_method_mix,
+                    "soilgrids_missing_coords_breakdown": soilgrids_missing_breakdown,
+                    "raw_ph_breadth_sd_by_guild": raw_breadth_by_guild,
+                },
+                sort_keys=True,
+            ),
+            "value": primary_actual_inputs["samples"],
+        },
+        {
+            "name": "reproducibility_split_and_soilgrids_manifest",
+            "passed": bool(
+                build_meta.get("split_generator_verified") is True
+                and build_meta["soilgrids_raster_extraction"].get("n_tiles_local_sha256_verified")
+                == build_meta["soilgrids_raster_extraction"].get("n_tiles_local")
+                and (in_dir / "ph_raster_tile_manifest.csv").is_file()
+                and sha256_file(in_dir / "ph_raster_tile_manifest.csv") == build_meta.get("soilgrids_tile_manifest_sha256")
+            ),
+            "detail": json.dumps(
+                {
+                    "split_generator_verified": build_meta.get("split_generator_verified"),
+                    "split_generator_seed": build_meta.get("split_generator_seed"),
+                    "split_generator_script": build_meta.get("split_generator_script"),
+                    "soilgrids_tile_manifest_sha256": build_meta.get("soilgrids_tile_manifest_sha256"),
+                    "n_tiles_local": build_meta["soilgrids_raster_extraction"].get("n_tiles_local"),
+                    "n_tiles_local_sha256_verified": build_meta["soilgrids_raster_extraction"].get("n_tiles_local_sha256_verified"),
+                    "n_tiles_remote": build_meta["soilgrids_raster_extraction"].get("n_tiles_remote"),
+                },
+                sort_keys=True,
+            ),
+            "value": build_meta["soilgrids_raster_extraction"].get("n_tiles_local_sha256_verified", 0),
         },
     ]
 

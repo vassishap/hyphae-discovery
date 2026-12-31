@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
 # Extract CHELSA v2.1 bio1 (MAT) / bio12 (MAP) and SoilGrids v2.0 phh2o (0-5 cm)
-# at unique sample coordinates for Hyphae Node hyphae-2026-0001.
+# at unique sample coordinates for Hyphae Node hyphae-2026-0005.
 #
 # Usage:
-#   Rscript extract_rasters.R <coords_csv> <out_csv> [<data_dir>]
+#   Rscript extract_rasters.R <coords_csv> <out_csv> [<data_dir>] [<manifest_csv>]
 #
 # <coords_csv>: columns coord_id, latitude, longitude (WGS84 / EPSG:4326)
 # <out_csv>:    columns coord_id, chelsa_bio1_c, chelsa_bio12_mm, soilgrids_ph_0_5cm
@@ -54,18 +54,19 @@ Sys.setenv(
 suppressPackageStartupMessages(library(terra))
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 2 || length(args) > 3) {
-  stop("Usage: Rscript extract_rasters.R <coords_csv> <out_csv> [<data_dir>]")
+if (length(args) < 2 || length(args) > 4) {
+  stop("Usage: Rscript extract_rasters.R <coords_csv> <out_csv> [<data_dir>] [<manifest_csv>]")
 }
 coords_path <- args[[1]]
 out_path <- args[[2]]
-data_dir <- if (length(args) == 3 && nzchar(args[[3]])) {
+data_dir <- if (length(args) >= 3 && nzchar(args[[3]])) {
   args[[3]]
 } else if (nzchar(Sys.getenv("HYPHAE_DATA_DIR"))) {
   Sys.getenv("HYPHAE_DATA_DIR")
 } else {
   "/data"
 }
+manifest_path <- if (length(args) >= 4 && nzchar(args[[4]])) args[[4]] else ""
 
 CHELSA_BASE_URL <- paste0(
   "/vsicurl/https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/",
@@ -173,14 +174,6 @@ if (length(blocks) == 0 || n_sources_total != length(blocks)) {
   stop("unexpected SoilGrids VRT source structure")
 }
 src_file <- sub("^\\./", "", sub(".*<SourceFilename[^>]*>(.*?)</SourceFilename>.*", "\\1", blocks))
-rect <- function(tag) {
-  txt <- sub(paste0(".*<(", tag, ")\\b[^>]*>.*"), "\\1", "")
-  out <- lapply(c("xOff", "yOff", "xSize", "ySize"), function(a) {
-    m <- regmatches(blocks, regexec(paste0("<", tag, "\\b[^>]*>"), blocks))
-    NA_real_
-  })
-  out
-}
 tag_of <- function(tag) {
   m <- regmatches(blocks, gregexpr(paste0("<", tag, "\\b[^>]*>"), blocks))
   vapply(m, function(z) if (length(z) == 1) z[[1]] else NA_character_, character(1))
@@ -218,6 +211,45 @@ for (i in seq_len(n)) {
 
 v_ph_raw <- rep(NA_real_, n)
 used <- sort(unique(stats::na.omit(src_of_point)))
+n_local_verified <- 0L
+if (nzchar(manifest_path)) {
+  if (!file.exists(manifest_path)) {
+    stop(sprintf("SoilGrids tile manifest missing: %s", manifest_path))
+  }
+  man <- utils::read.csv(manifest_path, stringsAsFactors = FALSE)
+  if (!all(c("tile_rel_path", "source_type", "sha256") %in% names(man))) {
+    stop("SoilGrids tile manifest missing required columns (tile_rel_path, source_type, sha256)")
+  }
+  used_rels <- src$file[used]
+  missing_in_man <- setdiff(used_rels, man$tile_rel_path)
+  if (length(missing_in_man) > 0) {
+    stop(sprintf("SoilGrids tiles missing from manifest (%d), e.g. %s", length(missing_in_man), missing_in_man[[1]]))
+  }
+  man_idx <- match(used_rels, man$tile_rel_path)
+  local_mask <- file.exists(file.path(data_dir, "soilgrids-v2", used_rels))
+  local_rels <- used_rels[local_mask]
+  if (length(local_rels) > 0) {
+    local_full <- file.path(data_dir, "soilgrids-v2", local_rels)
+    expected_shas <- man$sha256[man_idx[local_mask]]
+    if (any(!nzchar(expected_shas) | is.na(expected_shas))) {
+      stop("SoilGrids tile manifest missing sha256 for one or more local tiles")
+    }
+    sha_out <- system2("sha256sum", local_full, stdout = TRUE)
+    if (length(sha_out) != length(local_full)) {
+      stop("sha256sum output length mismatch during SoilGrids local tile verification")
+    }
+    actual_shas <- sub("^([0-9a-fA-F]{64})[[:space:]].*$", "\\1", sha_out)
+    bad <- which(tolower(actual_shas) != tolower(expected_shas))
+    if (length(bad) > 0) {
+      b1 <- bad[[1]]
+      stop(sprintf(
+        "SoilGrids local tile SHA-256 mismatch for %s: live=%s, manifest=%s",
+        local_rels[[b1]], actual_shas[[b1]], expected_shas[[b1]]
+      ))
+    }
+    n_local_verified <- length(local_rels)
+  }
+}
 n_local <- 0L
 n_remote <- 0L
 for (s in used) {
@@ -249,9 +281,9 @@ for (s in used) {
 v_ph_raw[!is.na(v_ph_raw) & v_ph_raw <= 0] <- NA
 v_ph <- v_ph_raw / 10
 cat(sprintf(
-  "  SoilGrids phh2o done in %.1fs (missing=%d; points in VRT sources=%d, tiles opened=%d [local=%d, remote=%d])\n",
+  "  SoilGrids phh2o done in %.1fs (missing=%d; points in VRT sources=%d, tiles opened=%d [local=%d, remote=%d, local_sha256_verified=%d])\n",
   as.numeric(difftime(Sys.time(), t2, units = "secs")), sum(is.na(v_ph)),
-  sum(!is.na(src_of_point)), length(used), n_local, n_remote
+  sum(!is.na(src_of_point)), length(used), n_local, n_remote, n_local_verified
 ))
 
 fmt17 <- function(x) ifelse(is.na(x), "", sprintf("%.17g", x))

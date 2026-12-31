@@ -28,6 +28,7 @@ import math
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import unicodedata
 from collections import defaultdict
@@ -222,7 +223,7 @@ def scan_abundance_pass2(path: Path, eligible_ids: set[str]) -> dict[str, dict[s
     return sample_counts
 
 
-def extract_rasters(df: pd.DataFrame, r_script: Path, data_dir: Path) -> tuple[pd.DataFrame, dict[str, int]]:
+def extract_rasters(df: pd.DataFrame, r_script: Path, data_dir: Path, manifest_path: Path | None = None) -> tuple[pd.DataFrame, dict[str, int]]:
     coords = (
         df[["latitude", "longitude"]]
         .dropna()
@@ -237,6 +238,8 @@ def extract_rasters(df: pd.DataFrame, r_script: Path, data_dir: Path) -> tuple[p
         out_csv = Path(tmpdir) / "rasters.csv"
         coords[["coord_id", "longitude", "latitude"]].to_csv(in_csv, index=False)
         cmd = ["Rscript", str(r_script), str(in_csv), str(out_csv), str(data_dir)]
+        if manifest_path is not None and manifest_path.is_file():
+            cmd.append(str(manifest_path))
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             raise SystemExit(
@@ -246,7 +249,7 @@ def extract_rasters(df: pd.DataFrame, r_script: Path, data_dir: Path) -> tuple[p
         extracted = pd.read_csv(out_csv)
 
     tile_m = re.search(
-        r"SoilGrids phh2o done in [0-9.]+s \(missing=(\d+); points in VRT sources=(\d+), tiles opened=(\d+) \[local=(\d+), remote=(\d+)\]\)",
+        r"SoilGrids phh2o done in [0-9.]+s \(missing=(\d+); points in VRT sources=(\d+), tiles opened=(\d+) \[local=(\d+), remote=(\d+), local_sha256_verified=(\d+)\]\)",
         proc.stdout,
     )
     if tile_m is None:
@@ -258,6 +261,7 @@ def extract_rasters(df: pd.DataFrame, r_script: Path, data_dir: Path) -> tuple[p
         "n_tiles_opened": int(tile_m.group(3)),
         "n_tiles_local": int(tile_m.group(4)),
         "n_tiles_remote": int(tile_m.group(5)),
+        "n_tiles_local_sha256_verified": int(tile_m.group(6)),
     }
     merged_coords = coords.merge(extracted, on="coord_id", how="left")
     merged = df.merge(
@@ -355,6 +359,9 @@ def main() -> None:
     parser.add_argument("--out-dir", default="nodes/hyphae-2026-0005/data/input")
     parser.add_argument("--split-csv", default="nodes/hyphae-2026-0005/data/input/between_study_split.csv")
     parser.add_argument("--extract-rasters-script", default="nodes/hyphae-2026-0005/scripts/process/extract_rasters.R")
+    parser.add_argument("--split-generator-script", default="nodes/hyphae-2026-0005/scripts/process/generate_between_study_split.py")
+    parser.add_argument("--soilgrids-manifest", default="nodes/hyphae-2026-0005/data/input/ph_raster_tile_manifest.csv")
+    parser.add_argument("--taxonomic-remap-json", default="nodes/hyphae-2026-0005/data/input/taxonomic_remap_scenarios.json")
     args = parser.parse_args()
 
     data_dir = resolve_data_dir(args.data_dir)
@@ -366,6 +373,17 @@ def main() -> None:
     split_sha = sha256_file(split_path)
     if not split_sha.startswith(EXPECTED_SPLIT_SHA_PREFIX):
         raise SystemExit(f"ERROR: split CSV SHA mismatch: got {split_sha}, expected prefix {EXPECTED_SPLIT_SHA_PREFIX}")
+    split_gen_script = Path(args.split_generator_script)
+    if not split_gen_script.is_file():
+        raise SystemExit(f"ERROR: split generator script missing: {split_gen_script}")
+    gen_proc = subprocess.run(
+        [sys.executable, str(split_gen_script), "--data-dir", str(data_dir), "--output", str(split_path), "--verify-only"],
+        text=True,
+        capture_output=True,
+    )
+    if gen_proc.returncode != 0:
+        raise SystemExit(f"ERROR: split generator verification failed: {gen_proc.stdout} {gen_proc.stderr}")
+    print(f"0. {gen_proc.stdout.strip()}")
 
     meta_path = data_dir / "globalfungi" / "GlobalFungi_6_sample_metadata.txt.gz"
     abund_path = data_dir / "globalfungi" / "GlobalFungi_6_genus_abundance_ITS1_ITS2.long.txt.gz"
@@ -480,11 +498,22 @@ def main() -> None:
     pat_reads_col = np.zeros(n_elig_samples, dtype=np.int64)
 
     # Target guild occurrences at 1000, 2000, 5000 reads
+    remap_path = Path(args.taxonomic_remap_json)
+    if not remap_path.is_file():
+        raise SystemExit(f"ERROR: taxonomic remap JSON missing: {remap_path}")
+    remap_obj = json.loads(remap_path.read_text(encoding="utf-8"))
+    mort_genera_set = set(remap_obj["scenarios"]["s1_mortierellaceae_only"]["saprotroph_additions"]["genera"])
+
     occ_sid: list[str] = []
     occ_gen: list[str] = []
     occ_p1000: list[bool] = []
     occ_p2000: list[bool] = []
     occ_p5000: list[bool] = []
+    mort_sid: list[str] = []
+    mort_gen: list[str] = []
+    mort_p1000: list[bool] = []
+    mort_p2000: list[bool] = []
+    mort_p5000: list[bool] = []
     observed_target_genera: set[str] = set()
 
     target_guild_set = set(TARGET_GUILDS)
@@ -500,6 +529,7 @@ def main() -> None:
         sap_r = 0
         pat_r = 0
         target_indices: list[tuple[int, str]] = []
+        mort_indices: list[tuple[int, str]] = []
 
         for gi, g in enumerate(labels):
             cnt = int(counts[gi])
@@ -513,6 +543,8 @@ def main() -> None:
                 total_cohort_unmatched_reads += cnt
                 unmatched_reads_by_genus[g] += cnt
                 unmatched_samples_by_genus[g] += 1
+                if g in mort_genera_set:
+                    mort_indices.append((gi, g))
             elif ls in target_guild_set:
                 target_indices.append((gi, m_ft))
                 if ls == "ectomycorrhizal":
@@ -527,7 +559,7 @@ def main() -> None:
         sap_reads_col[idx_row] = sap_r
         pat_reads_col[idx_row] = pat_r
 
-        if not target_indices:
+        if not target_indices and not mort_indices:
             continue
 
         # Deterministic per-sample rarefaction draws at 1000, 2000, 5000
@@ -559,13 +591,27 @@ def main() -> None:
             occ_p2000.append(b2)
             occ_p5000.append(b5)
 
+        for gi, mg in mort_indices:
+            b1 = bool(d1000 is not None and d1000[gi] > 0)
+            b2 = bool(d2000 is not None and d2000[gi] > 0)
+            b5 = bool(d5000 is not None and d5000[gi] > 0)
+            if b1 or b2 or b5:
+                mort_sid.append(sid)
+                mort_gen.append(mg)
+                mort_p1000.append(b1)
+                mort_p2000.append(b2)
+                mort_p5000.append(b5)
+
     elig["clean_genus_reads"] = clean_reads_col
     elig["ecm_reads"] = ecm_reads_col
     elig["soil_sap_reads"] = sap_reads_col
     elig["plant_pathogen_reads"] = pat_reads_col
 
     print("5. Extracting CHELSA bio1/bio12 and SoilGrids pH 0-5cm via R terra...")
-    elig, raster_stats = extract_rasters(elig, Path(args.extract_rasters_script), data_dir)
+    manifest_path = Path(args.soilgrids_manifest)
+    if not manifest_path.is_file():
+        raise SystemExit(f"ERROR: SoilGrids tile manifest missing: {manifest_path}")
+    elig, raster_stats = extract_rasters(elig, Path(args.extract_rasters_script), data_dir, manifest_path=manifest_path)
 
     keep_cols = [
         "sample_ID",
@@ -617,6 +663,17 @@ def main() -> None:
     )
     occ_df.to_parquet(out_dir / "guild_occurrences_rarefied.parquet", index=False)
 
+    mort_occ_df = pd.DataFrame(
+        {
+            "sample_ID": pd.Categorical(mort_sid),
+            "genus": pd.Categorical(mort_gen),
+            "present_1000": np.array(mort_p1000, dtype=bool),
+            "present_2000": np.array(mort_p2000, dtype=bool),
+            "present_5000": np.array(mort_p5000, dtype=bool),
+        }
+    )
+    mort_occ_df.to_parquet(out_dir / "mortierellaceae_occurrences_rarefied.parquet", index=False)
+
     tax_rows = []
     for g in sorted(observed_target_genera):
         info = ft_info["genus_to_info"][g]
@@ -658,6 +715,11 @@ def main() -> None:
 
     meta_payload = {
         "raw_sha256s": raw_sha256s,
+        "split_generator_verified": True,
+        "split_generator_seed": 20260005,
+        "split_generator_script": str(split_gen_script),
+        "soilgrids_tile_manifest_sha256": sha256_file(manifest_path),
+        "taxonomic_remap_scenarios_sha256": sha256_file(remap_path),
         "chelsa_layers_available": chelsa_layers_available,
         "headers_skipped_in_genus_table": headers_skipped,
         "fungaltraits_total_rows": ft_info["total_rows"],

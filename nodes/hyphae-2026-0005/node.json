@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "id": "hyphae-2026-0005",
-  "content_hash": "sha256:5c10a9dbcb539216d65d5a56e80acc8f9b91916103996a99d09bd1d20ba8c34e",
+  "content_hash": "sha256:e9b5101e3bddfb70c490d6286e4c26c74ceeec7995bbf9bdf55a7501bef959dc",
   "status": "active",
   "runtime": "hyphae-runtime:v1",
   "provenance": {
@@ -12,14 +12,14 @@
     "reviewers": []
   },
   "abstract": {
-    "headline": "Across GlobalFungi natural soils, fungal guilds differ in realised soil-pH breadth (ECM narrowest), but the difference is largely habitat-structured: in post-design-lock sensitivities the forest-only effect is smaller and a habitat-conditioned null finds no guild difference.",
-    "verdict": "supported",
-    "summary": "Across the full family of 39 tests, 31 have BH q < 0.05. Across GlobalFungi natural soils, guilds differ in realised soil-pH breadth, with ECM narrowest and soil saprotroph vs plant pathogen null, but the difference is largely habitat-structured: in post-design-lock sensitivities the forest-only effect drops to ε² 0.024 (full-family q 0.002803; ECM vs plant pathogen still lower, full-family q 0.0007645; ECM vs soil saprotroph not significant within its family, p 0.0343, full-family q 0.04313, within-family q 0.05877), and with a habitat-conditioned null guilds no longer differ (p 0.411, ε² 0.000). The declared two-sided primary test, a confirmation-set Kruskal-Wallis test of guild differences in standardised pH breadth, supports a guild difference: H 64.4376, p 1.018e-14, q 3.053e-14, ε² 0.115 (95% CI [0.080, 0.160]), 547 genera; median breadth ECM -0.363, soil saprotroph -0.215, plant pathogen -0.212; pairwise HL ECM vs soil saprotroph -0.150 (q 3.728e-11), ECM vs plant pathogen -0.159 (q 1.612e-14), soil saprotroph vs plant pathogen -0.008 (p 0.649, q 0.6658). The guild difference persisted after exact-coordinate deduplication and add-back, at 2,000 and 5,000 reads, in ITS1 and ITS2, on Illumina and PacBio, with 5° blocks, topsoil, measured pH, min_occ 10 and 20, and the q05_95 metric (ε² 0.047 to 0.176, all q ≤ 0.0002288); it was null on 454 (p 0.148, q 0.1694) and Ion Torrent (p 0.105, q 0.1238), for soil saprotroph vs plant pathogen overall (p 0.649) and in forest (p 0.103), and in all four habitat-null tests (KW p 0.411; pairwise p 0.315, 0.175, 0.811). With sampling-year adjustment, the ECM vs soil saprotroph OLS coefficient was -0.138 (95% CI [-0.178, -0.098], full-family q 6.977e-13). Adjusting for depth, the ECM vs soil saprotroph coefficient was -0.127 (95% CI [-0.168, -0.087], full-family q 2.184e-11; depth coefficient +0.300 [+0.211, +0.388]), and adjusting for prevalence -0.159 (95% CI [-0.199, -0.119], full-family q 1.277e-16; log-occurrence coefficient +0.032 [+0.021, +0.044]); the study-level occurrence model gave a much smaller ECM coefficient, -0.048 (95% CI [-0.053, -0.043], full-family q 6.768e-108). Residual Moran's I was 0.227 (diagnostic). The discussion also gives the remaining full-family significant tests (ECM vs soil saprotroph for model coefficients): family/order LMMs -0.138 to -0.149 (q ≤ 1.396e-08); depth-adjusted family/occurrence LMMs -0.125 and -0.048 (q ≤ 4.355e-08); depth confounding ε² 0.042 and ρ 0.378 (q ≤ 6.086e-06); sampling-year slope +0.054 per year (q 7.347e-09)."
+    "headline": "ECM genera occupy a narrower realised soil-pH span across GlobalFungi, but the difference is explained by study and habitat structure",
+    "verdict": "inconclusive",
+    "summary": "Across the full family of 52 tests, 39 have BH q < 0.05 (verdict: inconclusive because the unconditioned realised-breadth difference cannot be separated from study and habitat structure). The locked confirmation Kruskal-Wallis test (24,173 samples, 316 studies, 9,402 coordinates, 6,380 study×0.01° sites; 547 genera) detects a guild difference in null-standardised SoilGrids pH breadth: H 64.4376, p 1.018e-14, q 4.409e-14, ε² 0.115 (genus bootstrap 95% CI [0.080, 0.160], study-cluster bootstrap [0.051, 0.157], family-cluster bootstrap [0.065, 0.181]); standardised medians are ECM -0.363, soil saprotroph -0.215, plant pathogen -0.212 (raw SD breadth medians 0.665, 0.811, 0.822 pH units), with pairwise HL ECM vs soil saprotroph -0.150 (q 5.263e-11), ECM vs plant pathogen -0.159 (q 2.364e-14), and soil saprotroph vs plant pathogen null (-0.008, p 0.6487, q 0.6747). However, both structure-preserving nulls eliminate the guild difference: the habitat-conditioned null gives ε² 0.000 (p 0.4115, q 0.4457; all three pairwise null, p 0.1751 to 0.8113) and the study-stratified null gives ε² 0.002 (p 0.2048, q 0.2316; all three pairwise null, p 0.1238 to 0.7655). Within forests, effects attenuate sharply: forest-only KW ε² 0.024 (q 0.003398; ECM vs plant pathogen q 0.0009238, ECM vs soil saprotroph p 0.03428, full-family q 0.04571, within-family q 0.05877, soil saprotroph vs plant pathogen null p 0.1033), forest-only family LMM -0.037 ([-0.069, -0.006], p 0.02028, q 0.02776), order LMM -0.041 (q 0.01652), and climate-adjusted family LMM -0.042 (q 0.008209); crossed genus+study occurrence-level LMMs (217,246 occurrences) similarly attenuate to -0.036 ([-0.065, -0.007], p 0.0134, q 0.01936; depth-adjusted -0.036, q 0.01948). Platform strata are heterogeneous: the gap is concentrated in Illumina (ε² 0.176, q 1.442e-16; medians ECM -0.476, SS -0.243, PP -0.242; ECM vs SS HL -0.228), reverses on 454 (null KW ε² 0.012, p 0.1477, q 0.1786; ECM widest at -0.094 vs SS -0.191, PP -0.182, ECM vs SS HL +0.079, p 0.053), shows ECM (-0.191) and SS (-0.176) nearly equal on PacBio (KW ε² 0.047, q 0.0002755; ECM vs SS HL -0.028, p 0.1209; PP -0.110), and is null on Ion Torrent (ε² 0.041, p 0.1048, q 0.1329). Remapping Mortierellaceae segregates (Podila, Linnemannia, and three other genera) to soil saprotroph leaves the unconditioned KW unchanged (ε² 0.112, q 6.605e-14, 552 genera; ECM vs SS/PP q ≤ 1.21e-10, SS vs PP null p 0.5587). All OLS/LMM q-values above and in the discussion are for the 1-df ECM vs soil saprotroph contrast (2-df omnibus tests are in the discussion); remaining unconditioned KW sensitivities (deduplication, within-split deduplication, rarefaction, ITS1/ITS2, 5° blocks, topsoil, measured pH, min_occ, q05_95; ε² 0.078 to 0.170, all q ≤ 2.25e-06), full-confirmation OLS/LMMs (-0.159 to -0.124, all q ≤ 1.562e-07), and confounder tests (depth, year slope; all q ≤ 7.303e-06) are detailed in the discussion. This inconclusive between-study result does not contradict hyphae-2026-0003's inconclusive within-study forest soil-pH result."
   },
   "hypothesis": {
     "statement": "Design locked before confirmation (design_freeze.json, content SHA-256 b98004fd39e71903d391e0aaa0c76d1c8b14e41d3716700a37e541afdb9a6725), two-sided: across confirmation-set natural-soil studies, standardised SoilGrids pH niche breadth differs among ectomycorrhizal, soil-saprotroph and plant-pathogen genera; tested by a Kruskal-Wallis test. A priori basis: Bahram et al. (Nature) reported that fungal diversity responds to soil pH and precipitation, and Vetrovsky et al. (Nat Commun) reported narrower climatic tolerances for mycorrhizal than pathogenic fungi; neither states a guild difference in soil-pH breadth.",
     "knowledge_gap": "Whether fungal guilds differ in the range of soil pH across which their genera occur, across studies, and whether any such difference is separable from the habitats in which guilds occur, has not been tested with a locked metric and a held-out confirmation set in GlobalFungi 6.",
-    "importance": "Differences in realised pH breadth among guilds would matter for interpreting guild distributions along soil pH gradients. The declared primary test supports a guild difference (H 64.4376, q 3.053e-14), while post-design-lock habitat sensitivities indicate that the difference is largely habitat-structured. Mechanisms, including any difference in physiological tolerance, are not identified by these observational data and remain hypotheses for future work.",
+    "importance": "Differences in realised pH breadth among guilds would matter for interpreting guild distributions along soil pH gradients. Although the locked primary test detects an unconditioned breadth difference (H 64.4376, q 4.409e-14), both habitat-conditioned (p 0.4115) and study-stratified (p 0.2048) nulls eliminate it, rendering the verdict inconclusive. Mechanisms, including physiological pH tolerance, are not identified by these observational data.",
     "builds_on": [
       {
         "ref": "doi:10.1038/s41597-020-0567-7",
@@ -44,7 +44,7 @@
       {
         "ref": "node:hyphae-2026-0003",
         "relation": "extends",
-        "note": "hyphae-2026-0003 tested a within-study forest-soil pH association with the ECM:saprotroph balance; breadth across studies is a different estimand. 10,237 samples here are 0003 primary-cohort samples."
+        "note": "hyphae-2026-0003 tested a within-study forest-soil pH association with the ECM:saprotroph balance (inconclusive); this inconclusive between-study breadth result does not contradict 0003. 10,237 samples here are 0003 primary-cohort samples."
       },
       {
         "ref": "node:hyphae-2026-0001",
@@ -74,8 +74,8 @@
       "plant pathogens",
       "between-study comparison"
     ],
-    "geography": "Global natural soils across 7 continents (Europe, Asia, North America, Australia, Africa, South America, Antarctica)",
-    "time_range": "Sampling years recorded in year_of_sampling_from and year_of_sampling_to",
+    "geography": "GlobalFungi natural soils across six populated continents (Asia, Europe, North America, Africa, South America, Australia) plus minimal Antarctic coverage (1 study, 45 samples in the primary confirmation set)",
+    "time_range": "2005–2024 (primary confirmation set; full natural-soil cohort 2003–2025)",
     "sample_size": 43716,
     "domain_meta": {
       "taxa": [
@@ -102,7 +102,7 @@
       "id": "globalfungi",
       "version": "Release 6 (public GitHub tables, commit fca9c87d486f08a8969c8b6adcf824bf976b0b87)",
       "mount_path": "/data/globalfungi",
-      "query_notes": "GlobalFungi 6 sample metadata and combined ITS1+ITS2 genus abundance; file checksums are listed in the stats.json diagnostic of raw input hashes. Unmanipulated soil and topsoil in natural environments, >=1,000 genus-assigned reads: 43,716 samples, 490 studies, 19,282 coordinates. Seeded study split stratified by continent and marker: discovery 146 studies (12,710 samples), confirmation 344 studies (31,006 samples). Design record: data/input/design_freeze.json; split: data/input/between_study_split.csv; screening: data/input/CANDIDATES.md."
+      "query_notes": "GlobalFungi 6 sample metadata and combined ITS1+ITS2 genus abundance; file checksums are listed in stats.json. Unmanipulated natural soil/topsoil, >=1,000 genus-assigned reads: 43,716 samples, 490 studies, 19,282 coordinates; primary confirmation analysis set after 0.01° dedup and SoilGrids pH filtering: 24,173 samples, 316 studies, 9,402 coordinates, 6,380 sites. Split generated by scripts/process/generate_between_study_split.py (seed 20260005): discovery 146 studies, confirmation 344 studies."
     },
     {
       "id": "fungaltraits",
@@ -114,13 +114,13 @@
       "id": "soilgrids-v2",
       "version": "2.0",
       "mount_path": "/data/soilgrids-v2",
-      "query_notes": "SoilGrids v2.0 pH in H2O, 0-5 cm, sampled at sample coordinates with R terra; the pH used for breadth. Sample coverage 88.5%. Reproducibility: scripts/process/extract_rasters.R reads SoilGrids tiles not available locally from remote sources over /vsicurl/, so extraction requires network access. BLAS/OpenMP threads must be pinned to 1 (OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS); the runtime package diagnostic enforces this."
+      "query_notes": "SoilGrids v2.0 pH in H2O, 0-5 cm, sampled with R terra; coverage 88.5% (1,501 missing coordinates across 105 studies). Reproducibility: data/input/ph_raster_tile_manifest.csv records 769 local SHA-256-verified tiles and 766 remote /vsicurl/ /latest/ URLs (network required if local tiles are absent; remote /latest/ drift risk disclosed). extract_rasters.R cleaned up; BLAS/OpenMP threads pinned to 1."
     },
     {
       "id": "chelsa-v2.1",
       "version": "2.1 (1981-2010 climatologies)",
       "mount_path": "/data/chelsa-v2.1",
-      "query_notes": "CHELSA bio1 and bio12 sampled at sample coordinates; staged covariates, not used in the primary test."
+      "query_notes": "CHELSA bio1 and bio12 sampled at sample coordinates; staged covariates used in the forest-only climate-adjusted family LMM sensitivity (not in the primary test)."
     }
   ],
   "packages_used": {
@@ -133,6 +133,7 @@
       "statsmodels"
     ],
     "r": [
+      "lme4",
       "terra"
     ]
   },
@@ -140,11 +141,15 @@
     "processing_scripts": [
       {
         "path": "scripts/process/build_platinum_input.py",
-        "sha256": "2b8684aed9eb239b0c16e5796183b9ec809eba6dbaf4a58eec2812fc7c8739a3"
+        "sha256": "4bc660501aeb13d3398aa41836f18ec108fa34e921c191bb7c4ee14d74c8ea52"
       },
       {
         "path": "scripts/process/extract_rasters.R",
-        "sha256": "4567dfe9f5ad507038e9afb4a01105a16af58cf8a4c78ed4883702555b1195e9"
+        "sha256": "8d26d7d0aa5f83a5fcc4f5bf57d745bf3eb54bf738227329d513ffa901e1e2cd"
+      },
+      {
+        "path": "scripts/process/generate_between_study_split.py",
+        "sha256": "258f4ea93385d654704e10f7f88f207bcf33f7c2ebe185d0aee7be906cf93e22"
       }
     ],
     "input_data": [
@@ -158,7 +163,7 @@
       },
       {
         "path": "data/input/cohort_filtering_summary.parquet",
-        "sha256": "99ac09a242d1db634439b363b43db363f778d3d839e4a52ad0a2fafdb867f564"
+        "sha256": "0b003a7801de4a19bcc44f601775f7e99358f4cc4a16c292c9d7ee79226b602b"
       },
       {
         "path": "data/input/design_freeze.json",
@@ -169,8 +174,16 @@
         "sha256": "82d04da3cdac037dc50cb1c60a739a30b77cfebd51b93c34e4f9793694f23c0a"
       },
       {
+        "path": "data/input/mortierellaceae_occurrences_rarefied.parquet",
+        "sha256": "0ccff49a4d772aa4c4ce5b8a35de2f56a218e9069f11eec06d2f56f4c644ab10"
+      },
+      {
         "path": "data/input/natural_soil_samples.parquet",
         "sha256": "e5071dc3d33b7eb14abf721851ac3551ab30e136d6dbbb81f558eae49be351aa"
+      },
+      {
+        "path": "data/input/ph_raster_tile_manifest.csv",
+        "sha256": "eb9ec630f1950a074f8a6d4a53ebd4f3492ebd6b9da50a6d58e620b571d52a24"
       },
       {
         "path": "data/input/schema.json",
@@ -179,6 +192,10 @@
       {
         "path": "data/input/target_genera_taxonomy.parquet",
         "sha256": "ed4c9c33844f5d709a2ae9df60fb75e14b5f90fc24c1f127c8d550cd022914b6"
+      },
+      {
+        "path": "data/input/taxonomic_remap_scenarios.json",
+        "sha256": "fd98cac2a994736f26d58b3925f7f222d4d4da9b3c57de2383a2964753a211b9"
       },
       {
         "path": "data/input/unmatched_genera_summary.csv",
@@ -192,13 +209,13 @@
       },
       {
         "path": "scripts/analyze/phase2_confirm_analysis.py",
-        "sha256": "bbe6ebc2297dee3d1279af838e5ec8adfc9cf0c712d26f26e0175ed25b2ae9c5"
+        "sha256": "ae4723bad48aae8d8e246c7d2e5f91851a0bb129cf52561d0f7f0b0d2146c8dd"
       }
     ],
     "output_data": [
       {
         "path": "data/output/bh_fdr_summary.csv",
-        "sha256": "7aafaba3ffd8aef82b05ac89c04c7387443c62c684604df28d2e49179855c8e0"
+        "sha256": "787589545a63c8578abcdb278ba9d3529ef3dd957dfb2b0e9e06d97af3ed0756"
       },
       {
         "path": "data/output/confirmation_genus_breadth.csv",
@@ -210,7 +227,7 @@
       },
       {
         "path": "data/output/lmm_summary.csv",
-        "sha256": "65a19fc9dfcb81a72d3f280a53dffdaa9e0661bbd0b85e0a5dbb1e125de28910"
+        "sha256": "f3d60150d2d77e7976f69f5e8ca2680041b7fbaa4e645555772ad413236fff41"
       },
       {
         "path": "data/output/overlap_0001_0004_summary.csv",
@@ -223,12 +240,29 @@
     ],
     "stats": {
       "path": "data/output/stats.json",
-      "sha256": "276c0aac69ffe18ceae4be7e10c619992f5ab06977e540bfc77301a4895e6a55"
+      "sha256": "a8af34b62c514add8da672d0d97cd3cb522d6fdbf8d49288a008308514e53c13"
     },
-    "reviews": []
+    "reviews": [
+      {
+        "path": "reviews/round1_author_response.json",
+        "sha256": "3dc78f61ec3f9922efa155cd4f18bd6f61bcb7cf4c29a1f3e15076adde3f7949"
+      },
+      {
+        "path": "reviews/round1_review_1.json",
+        "sha256": "8f6006ea35847269113dd201090b3f840a759b4f5018413d3465d446dfd50ca5"
+      },
+      {
+        "path": "reviews/round1_review_2.json",
+        "sha256": "6173324a93fa142dfa98ec29c43b621ffc3e47e865e0192f0559c0685f0f93b7"
+      },
+      {
+        "path": "reviews/round1_review_3.json",
+        "sha256": "5c6bfbcedbd5dd10257ee65c40f24459bcb1f4f6af878252604731a8de58de11"
+      }
+    ]
   },
   "discussion": {
-    "context": "Design locked before confirmation: design_freeze.json content SHA-256 b98004fd39e71903d391e0aaa0c76d1c8b14e41d3716700a37e541afdb9a6725, split file SHA-256 116f23c5bae106bef406e2cef0afd99a78aec1f296650ce66bf8f7d12d4bf065; the full-file hash of design_freeze.json is pinned outside that file, in the phase 2 analysis script (9e1f1a58632881174166dfbdcde7204a8eb516ee841a7067108a322ad524e424); phase 2 fails closed and exits unless the file matches this pin and the recorded hashes match live recomputation. Split: seeded, stratified by modal continent and marker; discovery 146 studies (29.80%), confirmation 344 studies (70.20%); the primary test uses the confirmation set only. Metric selection used only the discovery set and was guild-blind (selection_blind_to_guild_differences true): 24 evaluated options combined breadth metric, prevalence correction and minimum occurrences, and the locked choice was metric sd, prevalence correction null_diff, min_occ 30. Runners-up in the design record were sd with subsample_k at the same min_occ and q05_95 with null_diff at a lower min_occ. The null_z correction produced negative correlations with occurrence count in discovery, consistent with overcorrection, and was not chosen. Occurrence: genus presence after rarefaction to 1,000 genus-assigned reads, at most one occurrence per genus x study x 0.01° cell. Standardised breadth is the genus SD of site pH minus the mean SD of null draws with the same number of occurrences. Primary (confirmation): H 64.4376, df 2, p 1.018e-14, full-family q 3.053e-14, ε² 0.115 (95% CI [0.080, 0.160]); genera ECM 102, soil saprotroph 196, plant pathogen 249; medians -0.363, -0.215, -0.212. Pairwise HL: ECM vs soil saprotroph -0.150 [-0.187, -0.110] (q 3.728e-11); ECM vs plant pathogen -0.159 [-0.193, -0.126] (q 1.612e-14); soil saprotroph vs plant pathogen -0.008 [-0.046, +0.027] (p 0.649, q 0.6658). Multiplicity: 31 of 39 tests have full-family q < 0.05; by family primary_and_pairwise 3/4, mixed_models 3/3, sensitivities 18/20, post_freeze_sensitivities 7/12. Descriptive, outside FDR: discovery set H 51.26, p 7.41e-12, ε² 0.104, 476 genera; full set H 62.50, p 2.68e-14, ε² 0.096, 631 genera; ECM median lowest in both. Robustness (ε², full-family q): exact-coordinate dedup 0.131 (q 1.277e-16, 572); add-back 0.143 (q 3.885e-18, 583); 2,000 reads 0.112 (q 1.889e-14); 5,000 reads 0.107 (q 1.612e-14); ITS1 0.123 (q 1.882e-06); ITS2 0.170 (q 5.566e-15); Illumina 0.176 (q 6.489e-17); PacBio 0.047 (q 0.0002288); 5° blocks 0.078 (q 5.755e-08); topsoil 0.094 (q 2.107e-10); measured pH 0.090 (q 2.248e-10); min_occ 10 0.080 (q 4.27e-13); min_occ 20 0.098 (q 9.909e-14); q05_95 0.118 (q 1.612e-14). Sampling-year-adjusted ECM vs soil saprotroph -0.138 [-0.178, -0.098] (q 6.977e-13); year slope +0.054 per year (q 7.347e-09). Null: 454 0.012 (p 0.148, q 0.1694, 150); Ion Torrent 0.041 (p 0.105, q 0.1238, 64). DNBSEQ-G400 (3,649 samples) had no guild genera and was skipped. Mixed models, ECM vs soil saprotroph: family random intercept -0.138 [-0.185, -0.091] (q 9.282e-09); order random intercept -0.149 [-0.197, -0.100] (q 1.396e-08); occurrence-level study model -0.048 [-0.053, -0.043] (q 6.768e-108, 217,246 occurrences). Post-design-lock sensitivities: forest only KW H 12.28, p 0.0022, q 0.002803, ε² 0.024 [0.003, 0.065], 435 genera, 209 studies; ECM vs soil saprotroph -0.027 [-0.053, -0.001] (p 0.0343, full-family q 0.04313, within-family q 0.05877); ECM vs plant pathogen -0.048 [-0.073, -0.021] (q 0.0007645); soil saprotroph vs plant pathogen -0.019 (p 0.103, q 0.1238). Habitat-conditioned null (null draws matched to each genus's environment_type composition): KW H 1.78, p 0.411, q 0.4337, ε² 0.000; ECM vs soil saprotroph -0.014 (p 0.315, q 0.3417); ECM vs plant pathogen -0.016 (p 0.175, q 0.1951); soil saprotroph vs plant pathogen -0.003 (p 0.811, q 0.8113). Habitat matching partly controls host-associated pH, so this null helps explain the guild difference rather than invalidating the primary result. Depth and prevalence: genus-mean depth differs among guilds (ε² 0.042, q 6.086e-06) and correlates with breadth (Spearman ρ 0.378 [0.302, 0.454], q 7.43e-19). Depth-adjusted OLS ECM vs soil saprotroph -0.127 [-0.168, -0.087] (q 2.184e-11), depth coefficient +0.300 [+0.211, +0.388]; depth-adjusted family LMM -0.125 [-0.170, -0.079] (q 4.355e-08); depth-adjusted occurrence-level study model -0.048 [-0.053, -0.043] (q 6.698e-107). Prevalence-adjusted OLS -0.159 [-0.199, -0.119] (q 1.277e-16), log-occurrence coefficient +0.032 [+0.021, +0.044]; residual prevalence correlation ρ 0.187. Residual Moran's I 0.227 [0.190, 0.264] (p 4.16e-34, 316 studies; diagnostic, outside FDR). Runtime hyphae-runtime:v1. Reproducibility: the run needs network access for remote SoilGrids tiles, and BLAS/OpenMP threads must be pinned to 1 (OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS); the runtime package diagnostic enforces this.",
+    "context": "Design & split: design_freeze.json (content SHA-256 b98004fd39e71903d391e0aaa0c76d1c8b14e41d3716700a37e541afdb9a6725; pinned in phase2_confirm_analysis.py: 9e1f1a58632881174166dfbdcde7204a8eb516ee841a7067108a322ad524e424) locked sd/null_diff/min_occ 30 on discovery (29.80%, 146 studies, 24 guild-blind options); confirmation 70.20% (344 studies). Split generator scripts/process/generate_between_study_split.py (seed 20260005) reproduces between_study_split.csv (SHA-256 116f23c5bae106bef406e2cef0afd99a78aec1f296650ce66bf8f7d12d4bf065). Primary inputs after 0.01° dedup & SoilGrids pH: 24,173 samples, 316 studies, 9,402 coords, 6,380 sites (median 1.0, mean 3.79, 66.11% single-sample, max 1,579; years 2005–2024). By continent (samples/studies/genera): Asia 8,430/107/531, Europe 6,937/112/522, North America 5,518/63/528, Africa 1,495/15/465, South America 970/24/445, Australia 778/16/383, Antarctica 45/1/19. Primary (102 ECM, 196 SS, 249 PP) pairwise HL (500-rep study-cluster / 2,000-rep family-cluster 95% CIs): ECM vs SS [-0.211, -0.095] / [-0.197, -0.094]; ECM vs PP [-0.221, -0.104] / [-0.198, -0.122]; SS vs PP [-0.027, 0.018] / [-0.063, 0.041]. FDR: 39/52 full-family q < 0.05 (36 guild contrasts + 3 confounder tests: depth-guild ε² 0.042 q 7.303e-06, depth-breadth ρ 0.378 q 2.972e-18, year slope +0.054 q 8.571e-09); by family: primary_and_pairwise 3/4, mixed_models 3/3, sensitivities 18/20, post_freeze 7/12 (6 within-family), revision 8/13. Descriptive outside FDR: discovery H 51.26, p 7.406e-12, ε² 0.104 (476); full H 62.50, p 2.683e-14, ε² 0.096 (631). Structure nulls: habitat-conditioned H 1.7761 (pairwise p 0.3155, 0.1751, 0.8113); study-stratified H 3.1710 (pairwise p 0.7655, 0.1714, 0.1238). OLS/LMM 1-df ECM vs SS (2-df omnibus): forest family -0.037 (χ² 11.8594, p 0.002659); forest order -0.041 (χ² 9.7720, p 0.007552); forest climate -0.042 (χ² 14.9991, p 0.0005533); crossed (1|genus)+(1|paper_ID) occurrence lme4 -0.036 (χ² 9.7859, p 0.007499; depth-adj -0.036, χ² 9.6699, p 0.007947; two-way cluster OLS -0.120, p 0.0001054); full-confirmation family -0.138 q 1.945e-08 (χ² 38.1354, p 5.236e-09); order -0.149 q 3.49e-09 (χ² 37.2305, p 8.232e-09); joint covariate family -0.124 q 4.684e-08 (χ² 43.2750, p 4.008e-10); year OLS -0.138 q 1.399e-10 (F 30.4741, p 2.862e-13); depth OLS -0.127 q 3.067e-09 (F 26.6015, p 9.52e-12); depth family -0.125 q 1.562e-07 (χ² 34.8698, p 2.68e-08); prevalence OLS -0.159 q 1.51e-13 (F 41.1499, p 2.292e-17). Sensitivities (ε², q_full): exact dedup 0.131 (2.357e-16), add-back 0.143 (1.036e-17), within-split dedup 0.134 (1.682e-16, 569), rar2000 0.112 (2.747e-14), rar5000 0.107 (2.364e-14), ITS1 0.123 (2.25e-06), ITS2 0.170 (9.894e-15), 5° 0.078 (7.105e-08), topsoil 0.094 (2.669e-10), measured pH 0.090 (2.855e-10), min_occ 10/20 0.080/0.098 (5.337e-13/1.321e-13), q05_95 0.118 (2.364e-14). Platforms: DNBSEQ-G400 (2,280 samples with pH, 1 study) skipped because no guild genus met min_occ 30; PacBio ECM vs PP HL -0.080; Ion Torrent medians ECM -0.157, SS -0.049, PP -0.095. Diagnostic: residual Moran's I 0.227 ([0.190, 0.264], p 4.161e-34, 316 studies). Reproducibility: split generator (seed 20260005), tile manifest (769 local SHA-verified, 766 remote URLs), extract_rasters.R cleaned, BLAS/OpenMP threads pinned to 1. Does not contradict hyphae-2026-0003.",
     "comparisons": [
       {
         "ref": "node:hyphae-2026-0001",
@@ -263,15 +297,17 @@
     ],
     "limitations": [
       "Overlap with prior Nodes is disclosed: 17,538 samples (40.12%) in 132 studies are shared with hyphae-2026-0001 to hyphae-2026-0004 using the 0003 primary cohort of 67 studies, and 18,439 samples (42.18%) using all 80 0003 studies. This overlap is disclosed as an approved exception for this between-study Node. This Node is not independent of hyphae-2026-0001–0004.",
-      "Prevalence: standardised breadth remains correlated with occurrence count (Spearman ρ 0.187, p 1.07e-05).",
-      "Depth: genus-mean sequencing depth correlates with breadth (ρ 0.378, q 7.43e-19) and differs among guilds (ε² 0.042, q 6.086e-06), although occurrences are defined at equal rarefaction depth.",
-      "Spatial autocorrelation: residual Moran's I 0.227 (p 4.16e-34).",
-      "SoilGrids pH coverage is 88.5% (1,501 coordinates missing). Extraction reads remote tiles over /vsicurl/ when local tiles are absent, which needs network access. SoilGrids pH is modelled, not measured; the measured-pH sensitivity agreed.",
-      "Taxonomy: an unmatched read fraction of 0.296 belongs to genera unmatched to FungalTraits (1,009 of 4,849 genera); Incertae sedis read fraction 0.226. Guilds are assigned at genus level, which hides within-genus variation.",
-      "Mixed-model boundary warning: the order-level random-intercept model and the depth-adjusted family model reported a boundary convergence warning.",
-      "Phase 1 metric selection is declared guild-blind in the design record; this is a declared statement about the selection procedure.",
-      "Habitat: environment_type classes (8) are coarse, and 78 sites had mixed habitat labels.",
-      "Observational data cannot establish causality. Narrower realised pH breadth of ECM genera is an association that is largely habitat-structured; differences in physiological pH tolerance are hypotheses for future work."
+      "Habitat and geography confounding: environment_type classes (8) are coarse (78 sites had mixed labels) and are strongly confounded with geography and study composition; both the habitat-conditioned null (p 0.4115, ε² 0.000) and study-stratified null (p 0.2048, ε² 0.002) eliminate the guild difference, so realised pH breadth cannot be separated from habitat and study structure.",
+      "Within-forest biome, climate, and host heterogeneity: although forest-only Family/Order/climate LMMs retain a small attenuated ECM vs soil saprotroph contrast (-0.037 to -0.042), forest samples span boreal coniferous, temperate, and tropical stands with unmeasured ECM vs AM tree-host composition.",
+      "Platform heterogeneity: the ECM vs soil saprotroph breadth gap is concentrated in Illumina studies (ε² 0.176), reverses on 454 (ECM widest, HL +0.079), shows ECM and soil saprotroph nearly equal on PacBio (HL -0.028, p 0.1209), and is null on Ion Torrent; DNBSEQ-G400 had no guild genus meeting min_occ 30.",
+      "Measured pH mixes extraction methods without harmonisation across 17,057 samples (246 studies): H2O 57.28% (9,771), KCl 10.76% (1,835), CaCl2 8.18% (1,395), in situ 0.02% (3), and missing pH_method 23.76% (4,053).",
+      "SoilGrids missingness is geographically and study-clustered: 1,501 unique coordinates lack SoilGrids pH (coverage 88.5%) across 105 studies, with Europe (447, 29.78%) and Antarctica (441, 29.38%) accounting for 59.2% and the top 5 studies holding 46.47% (725/1,560) of missing study-coordinate pairs. SoilGrids pH is modelled, not measured.",
+      "SoilGrids /latest/ remote-drift risk: data/input/ph_raster_tile_manifest.csv records 769 local SHA-256-verified tiles and 766 remote tiles by URL; remote /vsicurl/ /latest/ tiles require network access when local tiles are absent and could drift if upstream files change.",
+      "Phase 1 split-half study sharing: compute_split_half_stability alternates rows sorted by study, so the two discovery halves share studies; this inflates split-half stability used during metric selection and cannot be changed without altering the frozen design. Phase 1 guild-blind selection is a declared procedure in design_freeze.json.",
+      "Optimizer cross-check: lmm_breadth_guild_order and postfreeze_depth_lmm_family reported boundary warnings; under lbfgs, postfreeze_depth_lmm_family failed to converge (LinAlgError) and lmm_breadth_guild_order hit boundary degeneracy (group_var 0.0), so both were cross-checked with nm and powell, which agreed within 2.077e-07 on ECM coefficients.",
+      "Taxonomy synonym lag and genus-level aggregation: an unmatched read fraction of 0.296 belongs to genera unmatched to FungalTraits v1.2 (1,009 of 4,849 genera; Incertae sedis read fraction 0.226), including Mortierellaceae segregates Podila (4.16% reads) and Linnemannia (2.14% reads); remapping 5 retained Mortierellaceae genera left KW ε² unchanged (0.112), but other segregates and within-genus species variation remain unmodelled.",
+      "Prevalence, depth, and spatial autocorrelation: standardised breadth retains a residual correlation with occurrence count (Spearman ρ 0.187, p 1.074e-05), genus-mean sequencing depth correlates with breadth (ρ 0.378, q 2.972e-18) and differs among guilds (ε² 0.042, q 7.303e-06), and residual Moran's I is 0.227 (p 4.161e-34).",
+      "Observational data cannot establish causality: narrower realised SoilGrids pH breadth of ECM genera is an observational association explained by study and habitat structure; differences in physiological pH tolerance remain untested hypotheses."
     ],
     "open_questions": [
       "Do guild differences in realised pH breadth persist with finer habitat and host information?",

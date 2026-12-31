@@ -1,0 +1,45 @@
+{
+  "rubric_version": "v1",
+  "reviewer_model": "blind-reviewer-3",
+  "criteria": {
+    "hypothesis_grounding": {
+      "rating": "pass",
+      "evidence": "node.json hypothesis.statement is a two-sided, locked Kruskal-Wallis test that confirmation-set standardised SoilGrids pH breadth differs among ectomycorrhizal, soil_saprotroph, and plant_pathogen genera (design_freeze content SHA-256 b98004fd39e71903d391e0aaa0c76d1c8b14e41d3716700a37e541afdb9a6725). knowledge_gap correctly notes that Bahram et al. (doi:10.1038/s41586-018-0386-6) and Vetrovsky et al. (doi:10.1038/s41467-019-13164-8) do not test guild soil-pH breadth, and that hyphae-2026-0003 is a different within-study estimand. The gap also asks whether any difference is separable from habitat, which is a distinct question from the locked primary.",
+      "required_fix": null
+    },
+    "data_scope_validity": {
+      "rating": "minor",
+      "evidence": "Registered inputs match the question: GlobalFungi 6 natural unmanipulated soil/topsoil with >=1,000 genus-assigned reads (43,716 samples, 490 studies; scripts/process/build_platinum_input.py filters manipulated==NO, sample_type in soil/topsoil, NATURAL_ENVS), FungalTraits 1.2 primary_lifestyle, and SoilGrids v2.0 phh2o 0-5 cm. schema.json shows soilgrids_ph_0_5cm missing_count 5029 (coverage 88.5%; 1,501 coordinates missing) and measured_pH missing_count 17847. Unmatched FungalTraits reads are 0.296 (1,009 of 4,849 genera). Scope claims 7 continents including Antarctica, but neither node.json nor stats.json reports sample counts or breadth tests by continent, and SoilGrids missingness is not shown to be geographically unstructured. Overlap with nodes 0001-0004 is 17,538 samples (40.12%) and is disclosed.",
+      "required_fix": "Add confirmation-set sample, study, and genus counts by continent, and a check of whether the 1,501 SoilGrids-missing coordinates are geographically clustered; if coverage is thin on any claimed continent, narrow scope.geography to the sampled GlobalFungi distribution."
+    },
+    "methods_stats_rigor": {
+      "rating": "major",
+      "evidence": "The locked primary is a genus-level Kruskal-Wallis test (stats.json primary_kw_guild_ph_breadth: H 64.4376, n 547, epsilon-squared 0.115, 95% CI [0.080, 0.160]) with BH-FDR across 39 tests. That test uses a prevalence-matched but habitat-unconditioned null: scripts/analyze/phase2_confirm_analysis.py build_null_lookup draws k sites from the full confirmation background bg_ph, while ECM, saprotroph, and pathogen genera occupy different environment_type classes. The post-freeze habitat-conditioned null, which matches draws to each genus's habitat composition, returns H 1.78, p 0.411, epsilon-squared 0.000. Forest-only epsilon-squared falls to 0.024. Separately, lmm_occurrence_level_study models 217,246 occurrences with only a study random intercept (phase2_confirm_analysis.py: abs_ph_dev ~ guild + (1|paper_ID)); occurrences of the same genus are dependent, so q 6.768e-108 is not independent evidence. Genus-level KW and OLS treat genera as independent despite family/order structure and residual Moran's I 0.227; bootstrap CIs resample genera i.i.d. Family/order LMMs only partly address taxonomy, and the order model plus depth-adjusted family model hit a boundary warning.",
+      "required_fix": "Treat habitat-conditioned or habitat-stratified breadth as part of the confirmatory interpretation, not only a post-freeze note. Refit the occurrence-level model with a genus random intercept or genus-clustered uncertainty. Report genus-level uncertainty that is not i.i.d. across genera (family-clustered bootstrap or equivalent), and do not cite the n=217,246 occurrence p-value as support for the genus-level breadth claim."
+    },
+    "reproducibility_consistency": {
+      "rating": "pass",
+      "evidence": "Abstract, discussion, and stats.json agree on the primary numbers: H 64.4376, p 1.018e-14, q 3.053e-14, epsilon-squared 0.115 [0.080, 0.160], n 547, guild counts 102/196/249, medians -0.363/-0.215/-0.212, and pairwise HL shifts -0.150, -0.159, -0.008. Forest-only epsilon-squared 0.024 (q 0.002803), habitat-null p 0.411, year-adjusted ECM coefficient -0.138, depth-adjusted -0.127, prevalence-adjusted -0.159, occurrence-model -0.048, and Moran's I 0.227 also match. random_seed 20260005, runtime hyphae-runtime:v1, dataset IDs, package versions, and the design-freeze file hash 9e1f1a58... versus content hash b98004fd... are declared. Phase 2 pins the freeze hash and fails closed. scripts/process/extract_rasters.R still comments that it is for hyphae-2026-0001, which is a leftover label, not a numeric mismatch.",
+      "required_fix": null
+    },
+    "claim_calibration": {
+      "rating": "major",
+      "evidence": "abstract.verdict is \"supported\". The locked unconditioned KW is significant, but the same abstract reports that a habitat-conditioned null finds no guild difference (p 0.411, epsilon-squared 0.000) and that forest-only epsilon-squared is 0.024, with ECM vs soil saprotroph within-family q 0.05877. discussion.context then says habitat matching \"helps explain the guild difference rather than invalidating the primary result.\" A conditioned analysis that removes the entire effect means the guild difference is not shown to be separable from habitat, which the knowledge gap asked. \"Supported\" overstates that evidence. Causal language is otherwise avoided, and the headline correctly says the difference is largely habitat-structured.",
+      "required_fix": "Change abstract.verdict off unqualified \"supported\". State that an unconditioned realised-breadth difference is detected in confirmation data, and that after habitat conditioning guilds do not differ; do not describe the habitat-conditioned null as merely explanatory of a supported guild effect."
+    },
+    "context_limitations": {
+      "rating": "minor",
+      "evidence": "Comparisons to hyphae-2026-0001 through 0004 and to Bahram and Vetrovsky are labelled related_distinct or context and match the different estimands. discussion.limitations lists overlap, residual prevalence correlation (rho 0.187), depth confounding, Moran's I 0.227, SoilGrids coverage, unmatched taxonomy, LMM boundary warnings, coarse habitat classes, and non-causality. The limitations array does not state plainly that the habitat-conditioned null is null, which is the main failure mode, and it does not flag occurrence-level non-independence in lmm_occurrence_level_study.",
+      "required_fix": "Add limitations that the habitat-conditioned null finds no guild difference (p 0.411, epsilon-squared 0.000) and that the occurrence-level mixed model treats within-genus occurrences as independent given study."
+    }
+  },
+  "falsification_check": {
+    "alternative_explanation": "The confirmation guild difference in standardised pH breadth is produced by guild differences in habitat occupancy, especially ECM concentration in forest, combined with a prevalence-matched null drawn from the global confirmation background rather than from each genus's habitats. Matching null draws to each genus's environment_type composition yields KW p 0.411 and epsilon-squared 0.000, which overturns a habitat-independent guild-breadth claim.",
+    "addressed_by_node": true
+  },
+  "evidence_strength": "incomplete",
+  "verdict": "revise",
+  "escalate_to_human": true,
+  "escalation_reason": "The Node hinges on a domain judgment: whether a significant unconditioned realised-breadth difference can be called supported after a habitat-conditioned null finds no guild difference, and how that sits next to hyphae-2026-0003's inconclusive within-study pH result.",
+  "summary": "The locked confirmation Kruskal-Wallis test is numerically consistent and technically robust, but the primary null is habitat-unconditioned and the habitat-conditioned null is fully null (p 0.411, epsilon-squared 0.000). Verdict \"supported\" therefore overclaims a guild pH-breadth difference that is not separable from habitat. Revise the verdict, the habitat interpretation, and the pseudoreplicated occurrence-level model before downstream use."
+}

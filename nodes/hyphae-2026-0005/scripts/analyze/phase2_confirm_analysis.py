@@ -583,6 +583,97 @@ def omnibus_coefficient_note(
     )
 
 
+
+def r_package_version(pkg: str) -> str:
+    """Read an R package version from the runtime via packageVersion."""
+    proc = subprocess.run(
+        ["Rscript", "-e", f'cat(as.character(packageVersion("{pkg}")))'],
+        capture_output=True, text=True, check=False,
+    )
+    ver = proc.stdout.strip()
+    if proc.returncode != 0 or not ver:
+        raise SystemExit(f"ERROR: could not read R packageVersion for {pkg}: {proc.stderr}")
+    return ver
+
+
+def reconcile_crossed_occurrence_models(df: pd.DataFrame) -> dict[str, Any]:
+    """Compare occurrence-weighted OLS, genus-weighted OLS, and LMMs with study and/or genus intercepts."""
+    req = ["abs_ph_dev", "guild", "genus", "paper_ID"]
+    sub = df.dropna(subset=req).copy()
+    with tempfile.TemporaryDirectory(prefix="hyphae-recon-") as td:
+        in_csv = Path(td) / "occ.csv"
+        out_json = Path(td) / "res.json"
+        sub[req].to_csv(in_csv, index=False)
+        r_script = (
+            "suppressPackageStartupMessages({library(lme4); library(jsonlite)})\n"
+            f'df <- read.csv("{in_csv}", stringsAsFactors = FALSE)\n'
+            'df$guild <- factor(df$guild, levels = c("soil_saprotroph", "ectomycorrhizal", "plant_pathogen"))\n'
+            "ecm <- function(m) as.numeric(fixef(m)[\"guildectomycorrhizal\"])\n"
+            "ols <- lm(abs_ph_dev ~ guild, data = df)\n"
+            "m_study <- lmer(abs_ph_dev ~ guild + (1 | paper_ID), data = df, REML = TRUE)\n"
+            "m_genus <- lmer(abs_ph_dev ~ guild + (1 | genus), data = df, REML = TRUE)\n"
+            "m_cross <- lmer(abs_ph_dev ~ guild + (1 | genus) + (1 | paper_ID), data = df, REML = TRUE)\n"
+            "fe_study <- lm(abs_ph_dev ~ guild + factor(paper_ID), data = df)\n"
+            "gm <- aggregate(abs_ph_dev ~ genus + guild, data = df, FUN = mean)\n"
+            "cnt <- as.data.frame(table(genus = df$genus), stringsAsFactors = FALSE)\n"
+            "names(cnt) <- c(\"genus\", \"n_occ\")\n"
+            "gm <- merge(gm, cnt, by = \"genus\")\n"
+            "g_ols <- lm(abs_ph_dev ~ guild, data = gm)\n"
+            "g_wols <- lm(abs_ph_dev ~ guild, data = gm, weights = n_occ)\n"
+            "re <- ranef(m_cross, condVar = TRUE)$genus\n"
+            "vc <- as.data.frame(VarCorr(m_cross))\n"
+            "gvar <- as.numeric(vc$vcov[vc$grp == \"genus\"])\n"
+            "pv <- as.numeric(attr(re, \"postVar\")[1, 1, ])\n"
+            "bl <- data.frame(genus = rownames(re), blup = as.numeric(re[, 1]), post_var = pv, stringsAsFactors = FALSE)\n"
+            "bl$shrinkage <- 1 - bl$post_var / gvar\n"
+            "bl <- merge(bl, gm[, c(\"genus\", \"guild\", \"n_occ\")], by = \"genus\")\n"
+            "guilds <- c(\"ectomycorrhizal\", \"soil_saprotroph\", \"plant_pathogen\")\n"
+            "by_guild <- list()\n"
+            "for (g in guilds) {\n"
+            "  b <- bl[bl$guild == g, ]\n"
+            "  f <- sort(b$n_occ, decreasing = TRUE)\n"
+            "  by_guild[[g]] <- list(\n"
+            "    n_genera = nrow(b),\n"
+            "    n_occurrences = sum(f),\n"
+            "    mean_blup = mean(b$blup),\n"
+            "    occurrence_weighted_mean_blup = sum(b$blup * b$n_occ) / sum(b$n_occ),\n"
+            "    mean_shrinkage = mean(b$shrinkage),\n"
+            "    occurrence_weighted_mean_shrinkage = sum(b$shrinkage * b$n_occ) / sum(b$n_occ),\n"
+            "    median_shrinkage = median(b$shrinkage),\n"
+            "    min_shrinkage = min(b$shrinkage),\n"
+            "    max_shrinkage = max(b$shrinkage),\n"
+            "    median_occurrences_per_genus = median(f),\n"
+            "    max_occurrences_per_genus = max(f),\n"
+            "    top1_occurrence_share = f[1] / sum(f),\n"
+            "    top5_occurrence_share = sum(f[1:min(5, length(f))]) / sum(f),\n"
+            "    top10_occurrence_share = sum(f[1:min(10, length(f))]) / sum(f)\n"
+            "  )\n"
+            "}\n"
+            "res <- list(\n"
+            "  n_obs = nrow(df),\n"
+            "  n_genera = length(unique(df$genus)),\n"
+            "  n_studies = length(unique(df$paper_ID)),\n"
+            "  occurrence_weighted_ols_ecm = as.numeric(coef(ols)[\"guildectomycorrhizal\"]),\n"
+            "  genus_equal_ols_on_genus_means_ecm = as.numeric(coef(g_ols)[\"guildectomycorrhizal\"]),\n"
+            "  occurrence_weighted_ols_on_genus_means_ecm = as.numeric(coef(g_wols)[\"guildectomycorrhizal\"]),\n"
+            "  study_only_lmm_ecm = ecm(m_study),\n"
+            "  genus_only_lmm_ecm = ecm(m_genus),\n"
+            "  crossed_lmm_ecm = ecm(m_cross),\n"
+            "  study_fixed_effects_ols_ecm = as.numeric(coef(fe_study)[\"guildectomycorrhizal\"]),\n"
+            "  genus_var = gvar,\n"
+            '  study_var = as.numeric(vc$vcov[vc$grp == "paper_ID"]),\n'
+            '  resid_var = as.numeric(vc$vcov[vc$grp == "Residual"]),\n'
+            "  by_guild = by_guild\n"
+            ")\n"
+            f'writeLines(toJSON(res, auto_unbox = TRUE, digits = 17), "{out_json}")\n'
+        )
+        proc = subprocess.run(["Rscript", "-e", r_script], capture_output=True, text=True, check=False)
+        if proc.returncode != 0:
+            raise SystemExit(f"ERROR: occurrence-model reconciliation failed: {proc.stdout} {proc.stderr}")
+        res = json.loads(out_json.read_text(encoding="utf-8"))
+    return res
+
+
 def fit_crossed_lme4_occurrence(
     df: pd.DataFrame,
     model_name: str,
@@ -1539,18 +1630,37 @@ def main() -> None:
         psub = conf_dedup001[conf_dedup001["sequencing_platform"] == plat]
         psub_ph = psub[psub["soilgrids_ph_0_5cm"].notna()]
         slug = re.sub(r"[^a-z0-9]+", "_", str(plat).lower()).strip("_")
+        # One null realisation per platform: the same namespace as the former sens_platform_* test
+        # (add_kw_sens used namespace "sens_" + name). Medians, KW and pairwise all come from this table.
+        plat_namespace = f"sens_sens_platform_{slug}"
         t_check, _, _ = compute_genus_breadth_df(
             psub, occ, tax,
             ph_col="soilgrids_ph_0_5cm", presence_col="present_1000", spatial_col="cell_001_id",
             metric=metric, correction=corr, min_occ=min_occ,
-            n_null_draws=n_null, n_subsample_draws=n_sub, namespace=f"chk_plat_{slug}",
+            n_null_draws=n_null, n_subsample_draws=n_sub, namespace=plat_namespace,
         )
         c_g = {g: int((t_check["guild"] == g).sum()) if len(t_check) else 0 for g in TARGET_GUILDS}
         if all(v >= 5 for v in c_g.values()):
-            kw_pl = add_kw_sens(
-                f"sens_platform_{slug}",
-                f"Primary KW test restricted to sequencing_platform == '{plat}' confirmation samples.",
-                psub,
+            if len(t_check) == 0 or any((t_check["guild"] == g).sum() < 2 for g in TARGET_GUILDS):
+                raise SystemExit(f"ERROR: platform stratum {plat} cannot support the KW test")
+            kw_pl = kw_with_epsilon2_ci(t_check, f"sens_platform_{slug}")
+            tests_raw.append(
+                make_test(
+                    name=f"sens_platform_{slug}",
+                    hypothesis=f"Primary KW test restricted to sequencing_platform == '{plat}' confirmation samples.",
+                    effect_size=kw_pl["epsilon2"],
+                    effect_size_metric="kruskal_wallis_epsilon_squared",
+                    ci_low=kw_pl["ci_low"],
+                    ci_high=kw_pl["ci_high"],
+                    p_value=kw_pl["p_value"],
+                    n=kw_pl["n"],
+                    family="sensitivities",
+                    method=kw_pl["method"],
+                    extra_notes=(
+                        f"H={kw_pl['H']:.4f}; df={kw_pl['df']}; counts={json.dumps(kw_pl['counts'], sort_keys=True)}; "
+                        f"medians={json.dumps({k: round(v, 4) for k, v in kw_pl['medians'].items()}, sort_keys=True)}"
+                    ),
+                )
             )
             plat_pw = {}
             for g1, g2, pslug in GUILD_PAIRS:
@@ -1565,19 +1675,25 @@ def main() -> None:
                     "ci_high": pw_p["ci_high"],
                     "p_value": pw_p["p_value"],
                     "method": pw_p["method"],
+                    "fdr_status": "uncorrected_descriptive_outside_family",
                 }
             platform_strata_details[str(plat)] = {
                 "included_in_kw": True,
+                "null_namespace": plat_namespace,
                 "n_samples_dedup": int(len(psub)),
                 "n_samples_with_ph": int(len(psub_ph)),
                 "n_studies_with_ph": int(psub_ph["paper_ID"].nunique()),
                 "n_cells_with_ph": int(psub_ph["cell_001_id"].nunique()),
                 "counts_per_guild": c_g,
                 "medians_per_guild": {g: float(t_check.loc[t_check["guild"] == g, "std_breadth"].median()) for g in TARGET_GUILDS},
-                "kw_H": kw_pl["H"] if kw_pl else None,
-                "kw_p": kw_pl["p_value"] if kw_pl else None,
-                "kw_epsilon2": kw_pl["epsilon2"] if kw_pl else None,
+                "kw_H": kw_pl["H"],
+                "kw_p": kw_pl["p_value"],
+                "kw_epsilon2": kw_pl["epsilon2"],
+                "kw_ci_low": kw_pl["ci_low"],
+                "kw_ci_high": kw_pl["ci_high"],
+                "kw_n": kw_pl["n"],
                 "pairwise": plat_pw,
+                "pairwise_fdr_status": "uncorrected_descriptive_outside_family",
             }
         else:
             reason = (
@@ -1596,6 +1712,8 @@ def main() -> None:
             })
             platform_strata_details[str(plat)] = {
                 "included_in_kw": False,
+                "null_namespace": plat_namespace,
+                "pairwise_fdr_status": "uncorrected_descriptive_outside_family",
                 "n_samples_dedup": int(len(psub)),
                 "n_samples_with_ph": int(len(psub_ph)),
                 "n_studies_with_ph": int(psub_ph["paper_ID"].nunique()),
@@ -2813,6 +2931,167 @@ def main() -> None:
     }
 
     all_lmm_warnings = [w for lm in lmm_all for w in lm["warnings"]]
+
+    # Platform strata agreement: tests.sens_platform_* vs revision_platform_strata_details, same table.
+    platform_agreement = {}
+    platform_agreement_ok = True
+    tests_by_name = {t["name"]: t for t in tests_final}
+    for plat, det in platform_strata_details.items():
+        slug = re.sub(r"[^a-z0-9]+", "_", str(plat).lower()).strip("_")
+        tname = f"sens_platform_{slug}"
+        if not det.get("included_in_kw"):
+            platform_agreement[str(plat)] = {"included_in_kw": False, "agree": tname not in tests_by_name}
+            platform_agreement_ok = platform_agreement_ok and platform_agreement[str(plat)]["agree"]
+            continue
+        tr = tests_by_name[tname]
+        note = tr["notes"]
+        med_note = json.loads(re.search(r"medians=(\{.*?\})", note).group(1))
+        cnt_note = json.loads(re.search(r"counts=(\{.*?\})", note).group(1))
+        h_note = float(re.search(r"H=([0-9.eE+-]+)", note).group(1))
+        med_round = {g: round(float(det["medians_per_guild"][g]), 4) for g in TARGET_GUILDS}
+        agree = (
+            float(tr["effect_size"]) == float(det["kw_epsilon2"])
+            and float(tr["p_value"]) == float(det["kw_p"])
+            and float(tr["ci_low"]) == float(det["kw_ci_low"])
+            and float(tr["ci_high"]) == float(det["kw_ci_high"])
+            and int(tr["n"]) == int(det["kw_n"])
+            and med_note == med_round
+            and cnt_note == det["counts_per_guild"]
+            and abs(h_note - float(det["kw_H"])) < 5e-5
+            and det.get("pairwise_fdr_status") == "uncorrected_descriptive_outside_family"
+            and all(v.get("fdr_status") == "uncorrected_descriptive_outside_family" for v in det["pairwise"].values())
+        )
+        platform_agreement[str(plat)] = {
+            "included_in_kw": True,
+            "agree": bool(agree),
+            "test_epsilon2": float(tr["effect_size"]),
+            "detail_epsilon2": float(det["kw_epsilon2"]),
+            "test_p": float(tr["p_value"]),
+            "detail_p": float(det["kw_p"]),
+            "note_medians_rounded_4": med_note,
+            "detail_medians_rounded_4": med_round,
+        }
+        platform_agreement_ok = platform_agreement_ok and bool(agree)
+    if not platform_agreement_ok:
+        raise SystemExit(f"ERROR: platform strata disagree between tests and diagnostic: {platform_agreement}")
+
+    occ_recon = reconcile_crossed_occurrence_models(occ_mod_df)
+    if abs(float(occ_recon["crossed_lmm_ecm"]) - float(lmm_occ["ecm_coef"])) > 1e-8:
+        raise SystemExit("ERROR: reconciliation crossed LMM does not reproduce lmm_occurrence_level_study")
+    if abs(float(occ_recon["occurrence_weighted_ols_ecm"]) - float(lmm_occ["twoway_cluster_ols_crosscheck"]["ecm_est"])) > 1e-8:
+        raise SystemExit("ERROR: reconciliation OLS does not reproduce the two-way cluster OLS point estimate")
+    occ_recon["estimands"] = {
+        "outcome": "occurrence-level absolute deviation of site SoilGrids pH from the genus mean pH",
+        "unit": "pH units",
+        "contrast": "ectomycorrhizal minus soil_saprotroph",
+        "occurrence_weighted_ols": "OLS of occurrence-level absolute pH deviation on guild; each occurrence has equal weight; point estimate equals the two-way cluster-robust OLS cross-check, whose clustering changes SEs but not the coefficient",
+        "crossed_lmm": "REML LMM of the same occurrence-level outcome on guild with crossed random intercepts (1|genus) + (1|paper_ID)",
+        "genus_equal_ols_on_genus_means": "OLS of genus-mean absolute pH deviation on guild; each genus has equal weight",
+        "study_only_lmm": "REML LMM of the occurrence-level outcome on guild with (1|paper_ID) only",
+        "genus_only_lmm": "REML LMM of the occurrence-level outcome on guild with (1|genus) only",
+        "study_fixed_effects_ols": "OLS of the occurrence-level outcome on guild plus study fixed effects",
+        "shrinkage_definition": "1 - posterior variance of the genus random intercept / estimated genus variance, from the crossed REML fit",
+    }
+    occ_recon["stage"] = "revision_sensitivity"
+
+    # Study-stratified null saturation.
+    # A genus-study block is saturated when the genus occupies at least as many distinct
+    # study x 0.01-degree sites in that study as the study has background sites in pri_site_df.
+    # The null then returns that study's entire background pool, which equals the genus's
+    # observed sites in that study. A block is single-site when the study has exactly one
+    # background site; such a block is necessarily saturated if the genus occurs there.
+    retained_genera = set(ss_tbl["genus"].astype(str))
+    sat_rows = []
+    for g, gdf in conf_occ_cells.groupby("genus", sort=True, observed=True):
+        g = str(g)
+        if g not in retained_genera:
+            continue
+        guild_g = tax_guild_map[g]
+        for pid, cnt in gdf.groupby("paper_ID", sort=True).size().items():
+            n_bg = int(len(study_bg_map[pid]))
+            sat_rows.append({
+                "genus": g,
+                "guild": guild_g,
+                "paper_ID": str(pid),
+                "n_occ": int(cnt),
+                "n_study_sites": n_bg,
+                "saturated": bool(int(cnt) >= n_bg),
+                "single_site_study": bool(n_bg == 1),
+            })
+    sat_df = pd.DataFrame(sat_rows)
+    sat_summary = {
+        "criterion": (
+            "A genus-by-study block is saturated when the number of distinct study x 0.01-degree sites "
+            "occupied by that genus in that study is >= the number of background sites of that study "
+            "(pri_site_df). The study-stratified null then returns every background site of that study, "
+            "which is exactly the set of sites observed for that genus in that study. "
+            "A block is single-site when its study has exactly one background site; every such block is saturated."
+        ),
+        "null": "study-stratified cluster-preserving null, stratified by paper_ID",
+        "by_guild": {},
+    }
+    for guild_g in TARGET_GUILDS:
+        subg = sat_df[sat_df["guild"] == guild_g]
+        n_occ = int(subg["n_occ"].sum())
+        n_blocks = int(len(subg))
+        studies = subg["paper_ID"].unique()
+        genera = subg["genus"].unique()
+        sat_studies = set(subg.loc[subg["saturated"], "paper_ID"])
+        single_studies = set(subg.loc[subg["single_site_study"], "paper_ID"])
+        fully_sat_genera = [
+            gg for gg, ggdf in subg.groupby("genus")
+            if bool(ggdf["saturated"].all())
+        ]
+        any_sat_genera = set(subg.loc[subg["saturated"], "genus"])
+        sat_summary["by_guild"][guild_g] = {
+            "n_occurrences": n_occ,
+            "n_genus_study_blocks": n_blocks,
+            "n_studies": int(len(studies)),
+            "n_genera": int(len(genera)),
+            "saturated_occurrences": int(subg.loc[subg["saturated"], "n_occ"].sum()),
+            "saturated_occurrence_share": float(subg.loc[subg["saturated"], "n_occ"].sum() / n_occ),
+            "saturated_genus_study_blocks": int(subg["saturated"].sum()),
+            "saturated_genus_study_block_share": float(subg["saturated"].mean()),
+            "studies_with_any_saturated_block": int(len(sat_studies)),
+            "study_share_with_any_saturated_block": float(len(sat_studies) / len(studies)),
+            "single_site_occurrences": int(subg.loc[subg["single_site_study"], "n_occ"].sum()),
+            "single_site_occurrence_share": float(subg.loc[subg["single_site_study"], "n_occ"].sum() / n_occ),
+            "single_site_studies": int(len(single_studies)),
+            "single_site_study_share": float(len(single_studies) / len(studies)),
+            "genera_fully_saturated": int(len(fully_sat_genera)),
+            "genera_fully_saturated_share": float(len(fully_sat_genera) / len(genera)),
+            "genera_with_any_saturated_block": int(len(any_sat_genera)),
+            "genera_with_any_saturated_block_share": float(len(any_sat_genera) / len(genera)),
+        }
+    sat_summary["stage"] = "revision_sensitivity"
+
+    def _hl_record(name: str) -> dict[str, Any]:
+        tr = next(t for t in tests_final if t["name"] == name)
+        return {
+            "test_name": name,
+            "effect_size": tr["effect_size"],
+            "ci_low": tr["ci_low"],
+            "ci_high": tr["ci_high"],
+            "p_value": tr["p_value"],
+            "n": tr["n"],
+            "effect_size_metric": tr["effect_size_metric"],
+            "key_effect": f"tests[name={name}].effect_size",
+            "key_ci_low": f"tests[name={name}].ci_low",
+            "key_ci_high": f"tests[name={name}].ci_high",
+        }
+
+    conditioned_null_hl = {
+        "habitat_conditioned": {
+            slug: _hl_record(f"postfreeze_habitat_conditioned_null_{slug}")
+            for _, _, slug in GUILD_PAIRS
+        },
+        "study_stratified": {
+            slug: _hl_record(f"rev_study_stratified_null_mw_{slug}")
+            for _, _, slug in GUILD_PAIRS
+        },
+        "stage": "revision_sensitivity",
+    }
+
     diagnostics = [
         {
             "name": "design_freeze_hash_verification",
@@ -3090,6 +3369,8 @@ def main() -> None:
                         "scipy": scipy.__version__,
                         "statsmodels": statsmodels.__version__,
                         "jsonschema": importlib.metadata.version("jsonschema"),
+                        "terra_r": r_package_version("terra"),
+                        "jsonlite_r": r_package_version("jsonlite"),
                     },
                 },
                 sort_keys=True,
@@ -3142,6 +3423,7 @@ def main() -> None:
             "passed": bool(
                 len(platform_strata_details) == int(conf_dedup001["sequencing_platform"].dropna().nunique())
                 and platform_strata_details.get("DNBSEQ-G400", {}).get("reason") == f"no guild genus met min_occ={min_occ}"
+                and platform_agreement_ok
             ),
             "detail": json.dumps(platform_strata_details, sort_keys=True),
             "value": len(platform_strata_details),
@@ -3201,6 +3483,42 @@ def main() -> None:
             "value": build_meta["soilgrids_raster_extraction"].get("n_tiles_local_sha256_verified", 0),
         },
     ]
+
+    diagnostics.extend([
+        {
+            "name": "revision_platform_strata_agreement",
+            "passed": bool(platform_agreement_ok),
+            "detail": json.dumps(platform_agreement, sort_keys=True),
+            "value": int(sum(1 for v in platform_agreement.values() if v.get("agree"))),
+        },
+        {
+            "name": "revision_occurrence_model_reconciliation",
+            "passed": bool(
+                abs(float(occ_recon["crossed_lmm_ecm"]) - float(lmm_occ["ecm_coef"])) <= 1e-8
+                and abs(float(occ_recon["occurrence_weighted_ols_ecm"]) - float(lmm_occ["twoway_cluster_ols_crosscheck"]["ecm_est"])) <= 1e-8
+            ),
+            "detail": json.dumps(occ_recon, sort_keys=True),
+            "value": float(occ_recon["crossed_lmm_ecm"]),
+        },
+        {
+            "name": "revision_study_stratified_null_saturation",
+            "passed": bool(len(sat_summary["by_guild"]) == len(TARGET_GUILDS)),
+            "detail": json.dumps(sat_summary, sort_keys=True),
+            "value": float(sat_summary["by_guild"]["ectomycorrhizal"]["saturated_occurrence_share"]),
+        },
+        {
+            "name": "revision_conditioned_null_hl_shifts",
+            "passed": bool(
+                all(
+                    conditioned_null_hl[k][slug]["ci_low"] <= conditioned_null_hl[k][slug]["effect_size"] <= conditioned_null_hl[k][slug]["ci_high"]
+                    for k in ("habitat_conditioned", "study_stratified")
+                    for _, _, slug in GUILD_PAIRS
+                )
+            ),
+            "detail": json.dumps(conditioned_null_hl, sort_keys=True),
+            "value": float(conditioned_null_hl["study_stratified"]["ecm_vs_soil_sap"]["effect_size"]),
+        },
+    ])
 
     stats_obj = {
         "schema_version": "0.1",

@@ -1,0 +1,8 @@
+comparison,samples,sample_pct,studies,coordinates,is_main,role
+node_0001,6731,15.4,27,5502,False,secondary
+node_0002,6444,14.74,25,5393,False,secondary
+node_0003_primary67,10237,23.42,67,5949,False,secondary
+node_0003_all80,11287,25.82,80,5973,False,secondary
+node_0004,2416,5.53,46,1147,False,secondary
+union_0001_0004_primary67,17538,40.12,132,10726,True,main
+union_0001_0004_all80,18439,42.18,142,10742,False,secondary

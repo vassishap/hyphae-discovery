@@ -1,0 +1,3 @@
+dataset,n_genera,H,p_value,epsilon2,ci_low,ci_high,counts_json,medians_json
+discovery_only_descriptive,476,51.257505847072025,7.405834921367477e-12,0.10413849016294296,0.0628377843824662,0.15818021505208293,"{""ectomycorrhizal"": 97, ""plant_pathogen"": 207, ""soil_saprotroph"": 172}","{""ectomycorrhizal"": -0.2766, ""plant_pathogen"": -0.1189, ""soil_saprotroph"": -0.1711}"
+full_set_descriptive,631,62.49853256150118,2.6829716937549616e-14,0.09633524293232672,0.06441756367376142,0.1371185331942602,"{""ectomycorrhizal"": 121, ""plant_pathogen"": 282, ""soil_saprotroph"": 228}","{""ectomycorrhizal"": -0.3325, ""plant_pathogen"": -0.1908, ""soil_saprotroph"": -0.1951}"

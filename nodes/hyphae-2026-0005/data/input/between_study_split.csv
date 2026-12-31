@@ -1,0 +1,1573 @@
+candidate,paper_ID,set,stratum,n_samples
+A_pH_breadth,Abrego_2020_CV,confirmation,Europe|ITS2,43
+A_pH_breadth,Adamo_2020_JY,confirmation,Europe|ITSboth,8
+A_pH_breadth,Ahonen_2021_mDW,discovery,Europe|ITS2,3
+A_pH_breadth,Allingham_2022_APH,discovery,North America|ITS2,54
+A_pH_breadth,Almario_2017_2082,confirmation,Europe|ITS2,6
+A_pH_breadth,Almeida_2018_65FE,confirmation,Europe|ITS2,24
+A_pH_breadth,AlmonacidMunoz_2022_ZL,confirmation,South America|ITS2,6
+A_pH_breadth,Angst_2024_CAR,discovery,Europe|ITS1,24
+A_pH_breadth,Ankuda_2024_BVE,confirmation,Europe|ITSboth,21
+A_pH_breadth,Anslan_2018_AB3E,confirmation,Europe|ITS2,22
+A_pH_breadth,Anthony_2017_647F,confirmation,North America|ITS2,142
+A_pH_breadth,Anthony_2020_mBY,discovery,North America|ITS2,18
+A_pH_breadth,Araya_2019_add,confirmation,South America|ITS2,21
+A_pH_breadth,Archer_2019_BV,confirmation,Antarctica|ITS1,9
+A_pH_breadth,Argiroff_2021_SY,confirmation,North America|ITS2,72
+A_pH_breadth,ArraianoCastilho_2020_BA,confirmation,Europe|ITS2,82
+A_pH_breadth,Bahram_2016_7246,confirmation,Europe|ITS2,50
+A_pH_breadth,Bahram_2020_AZ,confirmation,Europe|ITSboth,77
+A_pH_breadth,Bahram_2022_XD,discovery,Europe|ITSboth,57
+A_pH_breadth,Bai_2020_addB,confirmation,Asia|ITS1,129
+A_pH_breadth,Balami_2021_PJ,discovery,Asia|ITS2,20
+A_pH_breadth,Baldrian_2012_0486,confirmation,Europe|ITSboth,2
+A_pH_breadth,Ballauff_2021_HI,confirmation,Asia|ITS1,36
+A_pH_breadth,Banerjee_2018_BC45,confirmation,Australia|ITSboth,18
+A_pH_breadth,Bao_2020_PB,discovery,Asia|ITS2,6
+A_pH_breadth,Barbi_2025_CPX,confirmation,Europe|ITS2,159
+A_pH_breadth,Bastida_2017_498D,confirmation,Europe|ITS2,10
+A_pH_breadth,Bayranvand_2020_FT,discovery,Asia|ITS2,18
+A_pH_breadth,BellDoyon_2022_AON,confirmation,North America|ITS1,28
+A_pH_breadth,Benucci_2019_EV,confirmation,Australia|ITSboth,28
+A_pH_breadth,BermudezContreras_2022_XA,discovery,North America|ITS2,12
+A_pH_breadth,Bhople_2022_ZA,confirmation,Europe|ITS2,72
+A_pH_breadth,Bickford_2020_LV,confirmation,North America|ITS2,35
+A_pH_breadth,Bissett_AAAA_2016,discovery,Australia|ITSboth,1739
+A_pH_breadth,Blaalid_2013_HK,confirmation,Europe|ITS2,38
+A_pH_breadth,Blonska_2024_CBU,confirmation,Europe|ITS1,18
+A_pH_breadth,Boeraeve_2019_1AJ,confirmation,Europe|ITS2,62
+A_pH_breadth,Boeraeve_2021_II,confirmation,Europe|ITS2,127
+A_pH_breadth,Boeraeve_2022_YF,confirmation,Europe|ITS2,22
+A_pH_breadth,Bowd_2022_SU,confirmation,Australia|ITSboth,157
+A_pH_breadth,Bowd_2022_YO,confirmation,Australia|ITS2,42
+A_pH_breadth,Brearley_2020_LK,confirmation,Asia|ITS1,4
+A_pH_breadth,Brown_2013_JC,discovery,North America|ITS1,3
+A_pH_breadth,Brown_2019_add,discovery,North America|ITS2,32
+A_pH_breadth,Buee_2009_C0E2,confirmation,Europe|ITS1,6
+A_pH_breadth,Caiafa_2023_BGW,confirmation,North America|ITS2,286
+A_pH_breadth,Camargo_2023_AQB,confirmation,South America|ITS2,12
+A_pH_breadth,Canini_2020_AD,confirmation,Antarctica|ITS1,37
+A_pH_breadth,Canini_2021_IF,confirmation,Antarctica|ITS1,3
+A_pH_breadth,Cao_2022_XL,confirmation,Asia|ITSboth,24
+A_pH_breadth,Carson_2019_B39C,discovery,North America|ITS2,80
+A_pH_breadth,Castano_2018_127D,discovery,Europe|ITS2,1
+A_pH_breadth,Chaput_2015_41F7,confirmation,North America|ITSboth,4
+A_pH_breadth,Che_2019_8140,discovery,Asia|ITS2,23
+A_pH_breadth,Che_2019_9CCB,confirmation,Asia|ITS2,8
+A_pH_breadth,Chen_2019_6B36,confirmation,Asia|ITS1,188
+A_pH_breadth,Chen_2019_A884,discovery,Asia|ITS1,16
+A_pH_breadth,Chen_2020_LNX,confirmation,Asia|ITS1,30
+A_pH_breadth,Chen_2020_XO,discovery,Asia|ITS1,40
+A_pH_breadth,Chen_2021_MK,confirmation,Asia|ITS1,7
+A_pH_breadth,Chen_2021_NC,discovery,Australia|ITS2,155
+A_pH_breadth,Chen_2022_AAT,discovery,Asia|ITS1,120
+A_pH_breadth,Chen_2022_AKD,confirmation,Asia|ITS2,62
+A_pH_breadth,Cheng_2025_CVX,confirmation,Asia|ITS1,50
+A_pH_breadth,Choma_2017_3070,confirmation,Europe|ITS2,13
+A_pH_breadth,Choma_2023_BHE,discovery,Europe|ITSboth,39
+A_pH_breadth,Clemmensen_2015_B0AE,discovery,Europe|ITS2,46
+A_pH_breadth,Clemmensen_2021_OP,confirmation,Europe|ITS2,3
+A_pH_breadth,Coince_2013_VX,discovery,Europe|ITS1,33
+A_pH_breadth,Coleine_2018_AQ,confirmation,Antarctica|ITS1,50
+A_pH_breadth,Coleine_2018_EEA5,discovery,Antarctica|ITS1,33
+A_pH_breadth,Coleine_2021_IC,discovery,Antarctica|ITS1,3
+A_pH_breadth,Cowan_2022_AKY,confirmation,Africa|ITSboth,767
+A_pH_breadth,Cox_2016_EDC5,confirmation,Antarctica|ITSboth,135
+A_pH_breadth,Cregger_2018_added,confirmation,North America|ITS2,20
+A_pH_breadth,Cui_2021_mEN,confirmation,Asia|ITS1,8
+A_pH_breadth,Dahl_2019_TG,discovery,Europe|ITS2,46
+A_pH_breadth,Dahl_2023_ARY,confirmation,Europe|ITS2,29
+A_pH_breadth,Daws_2020_FB,discovery,North America|ITS1,25
+A_pH_breadth,DeBeeck_2015_8CE2,confirmation,Europe|ITS2,8
+A_pH_breadth,Defrenne_2023_BAE,confirmation,North America|ITS2,1
+A_pH_breadth,DelgadoBaquerizo_2017_BB88,confirmation,Europe|ITS2,80
+A_pH_breadth,Delgado_2021_TQ,discovery,South America|ITS2,3
+A_pH_breadth,Demenois_2020_CSL,confirmation,Australia|ITS2,4
+A_pH_breadth,Deng_2019_547D,confirmation,Asia|ITS1,15
+A_pH_breadth,Detheridge_2020_Z,discovery,Africa|ITS2,68
+A_pH_breadth,DiezHermano_2023_BSF,confirmation,Europe|ITS2,24
+A_pH_breadth,Ding_2025_CQV,confirmation,Asia|ITS1,189
+A_pH_breadth,Donald_2021_SQ,confirmation,South America|ITS1,22
+A_pH_breadth,Dong_2016_ED53,confirmation,Europe|ITS1,31
+A_pH_breadth,Dove_2021_HT,confirmation,North America|ITS2,9
+A_pH_breadth,Dragone_2021_CU,confirmation,Antarctica|ITS1,15
+A_pH_breadth,Dragone_2025_CPP,confirmation,Antarctica|ITS1,43
+A_pH_breadth,Duchesneau_2021_JW,confirmation,North America|ITS2,17
+A_pH_breadth,Egidi_2018_75FE,confirmation,Australia|ITSboth,63
+A_pH_breadth,Egidi_AD_2019,discovery,Australia|ITS2,161
+A_pH_breadth,Elliott_2015_7CC2,confirmation,Europe|ITS1,16
+A_pH_breadth,Fanin_2022_ACM,confirmation,Europe|ITS2,7
+A_pH_breadth,Farrer_2019_50DE,discovery,North America|ITS1,95
+A_pH_breadth,Farrer_2021_MM,discovery,North America|ITS1,119
+A_pH_breadth,FelipeLucia_2020_QA,confirmation,Europe|ITS2,300
+A_pH_breadth,FernandezGonzalez_2020_JZ,confirmation,Europe|ITS2,5
+A_pH_breadth,Fernandez_Martinez_2017_14C3,discovery,South America|ITSboth,8
+A_pH_breadth,Fischer_2023_BLL,confirmation,North America|ITS2,559
+A_pH_breadth,FitzAxen_2024_CND,confirmation,North America|ITS2,30
+A_pH_breadth,Fort_2021_HS,discovery,Europe|ITS1,81
+A_pH_breadth,Fox_2021_VA,discovery,Europe|ITS2,338
+A_pH_breadth,Fracchia_2021_OC,discovery,Europe|ITS2,3
+A_pH_breadth,Franzetti_2020_GF,confirmation,Europe|ITS1,30
+A_pH_breadth,Freed_2019_B98F,confirmation,North America|ITS1,39
+A_pH_breadth,Frey_2016_5D5C,confirmation,Europe|ITS2,12
+A_pH_breadth,Frey_2020_mDE,confirmation,Europe|ITS2,15
+A_pH_breadth,Frey_2021_QQ,confirmation,Europe|ITS2,117
+A_pH_breadth,Froeslev_2019_CA74,confirmation,Europe|ITS2,203
+A_pH_breadth,Fu_2019_IH,confirmation,Asia|ITS1,10
+A_pH_breadth,Fuentes_2022_WY,confirmation,South America|ITS1,9
+A_pH_breadth,Gannes_2016_5E98,confirmation,South America|ITSboth,22
+A_pH_breadth,GarciaCarmona_2022_AIZ,discovery,Europe|ITS2,35
+A_pH_breadth,GarridoBenavent_2020_QN,confirmation,Antarctica|ITS1,6
+A_pH_breadth,Geml_2014_2936,discovery,Europe|ITSboth,10
+A_pH_breadth,Geml_2015_1A45,confirmation,North America|ITS2,10
+A_pH_breadth,Geml_2019_8775,confirmation,Europe|ITS2,14
+A_pH_breadth,Geml_2022_WM,confirmation,South America|ITS2,20
+A_pH_breadth,George_2019_9BEA,discovery,Europe|ITS1,409
+A_pH_breadth,Ghignone_2021_TP,confirmation,Africa|ITS2,12
+A_pH_breadth,GilMartinez_2021_ND,confirmation,Europe|ITS1,99
+A_pH_breadth,Gimenez_2025_CWD,discovery,South America|ITS1,12
+A_pH_breadth,Glaser_2022_AJQ,confirmation,Europe|ITS2,16
+A_pH_breadth,Glassman_2016_E625,confirmation,North America|ITS1,21
+A_pH_breadth,Glassman_2017_E29A,confirmation,North America|ITS1,80
+A_pH_breadth,Glassman_2023_ASE,discovery,North America|ITS2,96
+A_pH_breadth,Goldmann_2015_EA26,discovery,Europe|ITSboth,47
+A_pH_breadth,Goldmann_2016_0757,discovery,Europe|ITSboth,28
+A_pH_breadth,Gomes_2017_2AFC,confirmation,Australia|ITS2,25
+A_pH_breadth,Gong_2022_UM,discovery,Asia|ITS2,52
+A_pH_breadth,Gourmelon_2016_9281,confirmation,Australia|ITS2,5
+A_pH_breadth,Grau_2017_E29A,confirmation,North America|ITS2,27
+A_pH_breadth,Grau_2019_B3C6,discovery,Europe|ITS2,60
+A_pH_breadth,Gravuer_2020_mCY,confirmation,North America|ITS1,35
+A_pH_breadth,Greenwood_2023_BJG,confirmation,Australia|ITS2,57
+A_pH_breadth,Gschwend_2021_9214b,discovery,Europe|ITS2,300
+A_pH_breadth,Guo_2018_0653,discovery,North America|ITS2,36
+A_pH_breadth,Guo_2025_CSW,confirmation,Asia|ITS2,48
+A_pH_breadth,Habiyaremye_2020_AW,discovery,Europe|ITS2,38
+A_pH_breadth,Han_2021_LF,confirmation,Asia|ITS2,60
+A_pH_breadth,Hanif_2019_2019,confirmation,Asia|ITS2,36
+A_pH_breadth,Harantova_2017_FU,confirmation,Europe|ITS2,36
+A_pH_breadth,Hargreaves_2018_027D,confirmation,South America|ITS1,17
+A_pH_breadth,Hartmann_2012_B1A3,confirmation,North America|ITS2,6
+A_pH_breadth,Hartmann_2017_IR,confirmation,Europe|ITS2,12
+A_pH_breadth,He_2016_D113,confirmation,Asia|ITS1,6
+A_pH_breadth,He_2017_BCFB,confirmation,Asia|ITS1,143
+A_pH_breadth,He_2017_EB1D,confirmation,Asia|ITS1,12
+A_pH_breadth,He_2021_UE,confirmation,Asia|ITS1,18
+A_pH_breadth,He_2021_mEA,confirmation,Asia|ITS2,24
+A_pH_breadth,He_2024_BSH,discovery,Asia|ITS1,150
+A_pH_breadth,Hedenec_2019_0f1b,confirmation,Europe|ITSboth,3
+A_pH_breadth,Heine_2021_AAE,discovery,Europe|ITS1,16
+A_pH_breadth,Hiiesalu_2017_E29A,discovery,Europe|ITS2,1
+A_pH_breadth,Hu_2021_LP,discovery,Asia|ITS1,1
+A_pH_breadth,Hu_2023_BJB,confirmation,Asia|ITSboth,3
+A_pH_breadth,Hughes_2020_CXZ,confirmation,North America|ITS2,83
+A_pH_breadth,Hui_2019_53DC,confirmation,Asia|ITS2,28
+A_pH_breadth,Ihrmark_2012_3AE5,confirmation,Europe|ITS2,9
+A_pH_breadth,Ji_2016_C06E,discovery,Antarctica|ITSboth,47
+A_pH_breadth,Ji_2021_ST,confirmation,Asia|ITS2,6
+A_pH_breadth,Ji_2022_TY,discovery,Asia|ITS2,24
+A_pH_breadth,Jiao_2018_19D7,confirmation,Asia|ITS1,270
+A_pH_breadth,Jin_2019_5217,discovery,Asia|ITS1,6
+A_pH_breadth,Joergensen_2021_TK,confirmation,Europe|ITS2,62
+A_pH_breadth,Junker_2021_CVI,confirmation,Europe|ITS2,109
+A_pH_breadth,Kadowaki_2014_B85B,confirmation,Asia|ITS2,3
+A_pH_breadth,Kamutando_2017_6F2C,confirmation,Africa|ITSboth,39
+A_pH_breadth,Kang_2021_ACV,confirmation,Asia|ITSboth,32
+A_pH_breadth,Kang_2021_PW,confirmation,Asia|ITS1,36
+A_pH_breadth,Kapoor_2023_CYB,confirmation,North America|ITS2,40
+A_pH_breadth,Kengdo_2022_WW,discovery,Europe|ITS2,22
+A_pH_breadth,Kerfahi_2016_19C8,confirmation,Asia|ITS1,15
+A_pH_breadth,Kiesewetter_2021_QM,discovery,North America|ITSboth,11
+A_pH_breadth,Kluting_2019_AAH,confirmation,Europe|ITS2,42
+A_pH_breadth,Knight_2024_COO,confirmation,Europe|ITS2,30
+A_pH_breadth,Korhonen_2024_CJJ,confirmation,Europe|ITS2,73
+A_pH_breadth,Kosunen_2020_IK,confirmation,Europe|ITS2,6
+A_pH_breadth,Kupagme_2026_CZF,confirmation,Africa|ITSboth,206
+A_pH_breadth,Kuprina_2025_CPZ,confirmation,Europe|ITS2,21
+A_pH_breadth,Kyaschenko_2017_89D4,confirmation,Europe|ITS2,9
+A_pH_breadth,Labouyrie_2023_BBS,confirmation,Europe|ITSboth,452
+A_pH_breadth,Ladwig_2021_aa6b,confirmation,North America|ITS2,56
+A_pH_breadth,Lamit_2021_1abq,discovery,North America|ITS2,10
+A_pH_breadth,Lankau_2016_MZ,discovery,North America|ITS2,18
+A_pH_breadth,Lanzen_2016_CCBC,confirmation,Europe|ITS1,37
+A_pH_breadth,Laperriere_2019_EO,confirmation,North America|ITS2,250
+A_pH_breadth,Lebre_2023_BGN,discovery,Antarctica|ITS1,34
+A_pH_breadth,Lee_2020_OO,confirmation,North America|ITS2,112
+A_pH_breadth,Legeay_2024_COK,confirmation,Africa|ITS2,50
+A_pH_breadth,Lepinay_2024_CHD,confirmation,Europe|ITS2,12
+A_pH_breadth,Li_2016_1EBC,confirmation,Asia|ITS2,21
+A_pH_breadth,Li_2019_mBN,confirmation,Asia|ITS1,4
+A_pH_breadth,Li_2019_mEE,discovery,Asia|ITS2,4
+A_pH_breadth,Li_2020_AS,confirmation,Asia|ITS2,8
+A_pH_breadth,Li_2020_LO,discovery,Asia|ITS1,20
+A_pH_breadth,Li_2020_LY,confirmation,Asia|ITS2,12
+A_pH_breadth,Li_2020_TE,confirmation,Asia|ITS2,71
+A_pH_breadth,Li_2021_mDU,confirmation,North America|ITS2,31
+A_pH_breadth,Li_2024_CHX,confirmation,Asia|ITSboth,24
+A_pH_breadth,Likulunga_2021_UN,confirmation,Europe|ITS2,120
+A_pH_breadth,Lin_2020_KX,confirmation,Asia|ITS2,70
+A_pH_breadth,Lin_2021_RK,discovery,North America|ITS1,117
+A_pH_breadth,Lindahl_2021_ADO,discovery,Europe|ITS2,69
+A_pH_breadth,Lindahl_2026_CZJ,confirmation,Europe|ITS2,382
+A_pH_breadth,Liu_2019_250D,confirmation,Asia|ITS2,6
+A_pH_breadth,Liu_2019_ABFE,discovery,Asia|ITS2,1
+A_pH_breadth,Liu_2020_F,confirmation,Asia|ITS1,20
+A_pH_breadth,Liu_2020_FEBA,discovery,Asia|ITSboth,2
+A_pH_breadth,Liu_2020_LA,confirmation,Asia|ITS1,32
+A_pH_breadth,Liu_2020_add,confirmation,Asia|ITS2,144
+A_pH_breadth,Liu_2021_HQ,confirmation,Asia|ITS2,95
+A_pH_breadth,Liu_2022_AAZ,confirmation,Asia|ITS1,4
+A_pH_breadth,Lou_2023_AZB,confirmation,Asia|ITS1,36
+A_pH_breadth,Luo_2021_QL,discovery,Asia|ITS2,44
+A_pH_breadth,Ma_2022_UP,confirmation,Asia|ITS1,60
+A_pH_breadth,Maillard_2023_APV,confirmation,Europe|ITS1,50
+A_pH_breadth,Makwela_2022_UR,confirmation,Africa|ITSboth,11
+A_pH_breadth,Mani_2026_CYU,discovery,Asia|ITSboth,68
+A_pH_breadth,Marasco_2018_DBE1,confirmation,Africa|ITS2,7
+A_pH_breadth,Marin_2017_23B5,confirmation,South America|ITSboth,18
+A_pH_breadth,Marin_2023_APF,discovery,South America|ITS2,31
+A_pH_breadth,MartinPinto_2023_AWS,confirmation,Europe|ITS2,27
+A_pH_breadth,Martinovic_2021_SN,discovery,Europe|ITS2,65
+A_pH_breadth,Martirosyan_2016_95DE,confirmation,Asia|ITS1,3
+A_pH_breadth,Marupakula_2021_mDK,discovery,Europe|ITS2,9
+A_pH_breadth,Masch_2025_CQB,confirmation,Europe|ITS2,32
+A_pH_breadth,Masoudi_2020_RU,confirmation,Asia|ITS2,98
+A_pH_breadth,Matsuoka_2021_RL,discovery,Asia|ITS1,10
+A_pH_breadth,Maurice_2024_BTW,discovery,Asia|ITS2,59
+A_pH_breadth,Maurice_2024_CKK,confirmation,Asia|ITS2,367
+A_pH_breadth,Mayer_2023_BAJ,confirmation,Europe|ITS2,249
+A_pH_breadth,McGee_2019_ADF4,confirmation,North America|ITSboth,18
+A_pH_breadth,McGee_2020_LF,confirmation,North America|ITSboth,3
+A_pH_breadth,McHugh_2014_F229,confirmation,North America|ITSboth,20
+A_pH_breadth,McHugh_2015_CAE1,confirmation,North America|ITS2,20
+A_pH_breadth,Meidl_2021_QE,discovery,Africa|ITSboth,79
+A_pH_breadth,Mello_2011_676F,confirmation,Europe|ITS1,2
+A_pH_breadth,Merges_2018_DD53,discovery,Europe|ITS2,288
+A_pH_breadth,MerinoMartin_2020_c453,discovery,Europe|ITS2,17
+A_pH_breadth,MerinoMartin_2021_4085,confirmation,Europe|ITS2,12
+A_pH_breadth,MerinoMartin_2022_b647,confirmation,Europe|ITS2,69
+A_pH_breadth,Meszarosova_2024_BVF,confirmation,Europe|ITS2,40
+A_pH_breadth,Meszarosova_2024_CMB,confirmation,Europe|ITS2,35
+A_pH_breadth,Mikryukov_2018_ZV,confirmation,Asia|ITS2,9
+A_pH_breadth,Mikryukov_2023_CEG,discovery,Europe|ITSboth,2852
+A_pH_breadth,Mikryukov_2026_CZI,discovery,Asia|ITSboth,626
+A_pH_breadth,Mino_2021_VC,confirmation,North America|ITS2,88
+A_pH_breadth,Montagna_2018_E316,discovery,Europe|ITSboth,24
+A_pH_breadth,Monteiro_2023_AOO,confirmation,South America|ITS2,48
+A_pH_breadth,Moravcova_2023_CWS,confirmation,Europe|ITS2,47
+A_pH_breadth,Moussa_2017_F933,confirmation,Asia|ITSboth,4
+A_pH_breadth,Mundra_2022_XF,discovery,Europe|ITS2,27
+A_pH_breadth,Myeong_2025_CXF,confirmation,North America|ITS2,32
+A_pH_breadth,Nacke_2016_8F49,confirmation,Europe|ITSboth,139
+A_pH_breadth,Nakayama_2019_3780,confirmation,Asia|ITS1,96
+A_pH_breadth,Nandakumar_2024_BXX,discovery,Asia|ITSboth,3
+A_pH_breadth,Narayanan_2021_mDO,confirmation,North America|ITS2,39
+A_pH_breadth,Naumova_2021_KO,confirmation,Asia|ITS2,15
+A_pH_breadth,Naumova_2022_BJF,confirmation,Asia|ITS2,10
+A_pH_breadth,Navarrete_2022_ALO,confirmation,South America|ITSboth,12
+A_pH_breadth,Nelson_2022_ALV,discovery,North America|ITS1,98
+A_pH_breadth,Netherway_2024_BUB,confirmation,Europe|ITS2,274
+A_pH_breadth,Newsham_2016_191B,confirmation,Antarctica|ITS2,29
+A_pH_breadth,Nieva_2018_C8F4,discovery,South America|ITSboth,9
+A_pH_breadth,Nkuekam_2018_1C32,confirmation,Africa|ITSboth,15
+A_pH_breadth,Nunez_2021_AFM,confirmation,Australia|ITS2,230
+A_pH_breadth,Odriozola_2020_GA,confirmation,Europe|ITS2,27
+A_pH_breadth,Odriozola_2021_QY,confirmation,Europe|ITS2,58
+A_pH_breadth,Odriozola_2024_BPV,confirmation,Europe|ITS2,139
+A_pH_breadth,Ogwu_2019_38FE,confirmation,Asia|ITS2,13
+A_pH_breadth,Oh_2016_DEBA,discovery,Asia|ITSboth,12
+A_pH_breadth,Oh_2021_IE,confirmation,Asia|ITS2,45
+A_pH_breadth,Ohigashi_2025_CVU,discovery,Africa|ITS1,45
+A_pH_breadth,Oja_2015_88D4,discovery,Europe|ITSboth,18
+A_pH_breadth,Oja_2017_AD29,confirmation,Europe|ITSboth,183
+A_pH_breadth,Okrasinska_2022_YD,confirmation,Europe|ITS2,31
+A_pH_breadth,Osborne_2018_ER,confirmation,Australia|ITS2,1
+A_pH_breadth,Packard_2023_BCA,confirmation,North America|ITS2,72
+A_pH_breadth,Packard_2025_CVM,discovery,Europe|ITS2,191
+A_pH_breadth,Park_2021_RM,confirmation,Asia|ITS2,75
+A_pH_breadth,Parlade_2019_3132,confirmation,Europe|ITS1,45
+A_pH_breadth,Pascual_2018_30D1,confirmation,Europe|ITS2,60
+A_pH_breadth,Peay_2013_74BB,confirmation,South America|ITSboth,25
+A_pH_breadth,Peay_2017_BCFB,confirmation,North America|ITS1,125
+A_pH_breadth,Peeters_2022_XQ,confirmation,Europe|ITS2,15
+A_pH_breadth,Peguero_2022_UA,confirmation,South America|ITS1,17
+A_pH_breadth,Perez-Valera_2018_JX,confirmation,Europe|ITSboth,150
+A_pH_breadth,PerezIzquierdo_2021_HF,confirmation,Europe|ITS2,87
+A_pH_breadth,Phillips_2019_1CN,confirmation,North America|ITS2,26
+A_pH_breadth,PicheChoquette_2023_BOY,confirmation,Europe|ITS2,49
+A_pH_breadth,Polackova_2016_KRTINY,discovery,Europe|ITS2,133
+A_pH_breadth,Poosakkannu_2017_B342,discovery,Europe|ITS2,8
+A_pH_breadth,Porazinska_2018_2471,confirmation,North America|ITS1,38
+A_pH_breadth,Porter_2016_CD8D,discovery,North America|ITSboth,2
+A_pH_breadth,Porter_2023_BAL,confirmation,North America|ITS2,82
+A_pH_breadth,PradaSalcedo_2021_GT,confirmation,Europe|ITS2,64
+A_pH_breadth,Praeg_2019_F04A,discovery,Europe|ITS2,4
+A_pH_breadth,Praeg_2020_GI,confirmation,Europe|ITS2,15
+A_pH_breadth,PulidoChavez_2023_ATO,confirmation,North America|ITS2,308
+A_pH_breadth,Pushkareva_2021_ABP,confirmation,Europe|ITS2,20
+A_pH_breadth,Querejeta_2021_mDX,discovery,Europe|ITS1,1
+A_pH_breadth,QuinterosUrquieta_2024_COY,discovery,South America|ITS1,16
+A_pH_breadth,Radujkovic_2018_mBA,confirmation,Europe|ITS1,12
+A_pH_breadth,Rahn_2024_CAZ,confirmation,Europe|ITSboth,39
+A_pH_breadth,Rakotonindrina_2025_CVP,confirmation,Africa|ITS2,24
+A_pH_breadth,Ramirez_2019_D0B2,confirmation,Europe|ITS2,318
+A_pH_breadth,Rao_2020_NW,confirmation,North America|ITS2,14
+A_pH_breadth,Rasmussen_2018_C8E6,confirmation,Europe|ITS2,4
+A_pH_breadth,Rasmussen_2020_PL,confirmation,Europe|ITS2,3
+A_pH_breadth,Reazin_2016_AUC,discovery,North America|ITS1,22
+A_pH_breadth,Ren_2018_5FED,confirmation,Asia|ITS1,12
+A_pH_breadth,Ren_2020_LM,discovery,Asia|ITS1,4
+A_pH_breadth,Retter_2019_30F9,confirmation,Europe|ITS2,14
+A_pH_breadth,ReyesArdila_2024_COQ,confirmation,South America|ITS1,30
+A_pH_breadth,Reynolds_2021_SV,confirmation,North America|ITS1,59
+A_pH_breadth,Richy_2024_CKI,confirmation,Europe|ITS2,6
+A_pH_breadth,Rime_2015_89DE,confirmation,Europe|ITS2,36
+A_pH_breadth,Rime_2016_E0E4,confirmation,Europe|ITS2,2
+A_pH_breadth,Rincon_2015_E6C1,confirmation,Europe|ITS1,27
+A_pH_breadth,Ripoll_2025_CRD,discovery,Australia|ITS2,9
+A_pH_breadth,Ritter_2020_BI,confirmation,South America|ITSboth,26
+A_pH_breadth,Robinson_2024_CLY,confirmation,Asia|ITS2,63
+A_pH_breadth,RodriguezRamos_2021_CYA,confirmation,North America|ITS1,671
+A_pH_breadth,RoyBolduc_2015_ED,confirmation,North America|ITSboth,66
+A_pH_breadth,RoyBolduc_2016_E50C,confirmation,North America|ITSboth,30
+A_pH_breadth,Runte_2021_XZ,confirmation,North America|ITS1,43
+A_pH_breadth,Rzehak_2024_BUD,discovery,Europe|ITS2,15
+A_pH_breadth,Saitta_2018_51C8,discovery,Europe|ITS2,16
+A_pH_breadth,Saltonstall_2025_CPS,confirmation,North America|ITS1,67
+A_pH_breadth,Samonil_2020_GB,confirmation,Europe|ITS2,96
+A_pH_breadth,SanEmeterio_2023_BNF,confirmation,Europe|ITS2,13
+A_pH_breadth,Sannino_2021_RS,discovery,Europe|ITS2,18
+A_pH_breadth,Santalahti_2016_74FC,discovery,Europe|ITS2,85
+A_pH_breadth,Santalahti_2018_3794,confirmation,Europe|ITS2,36
+A_pH_breadth,Santillan_2021_MH,confirmation,North America|ITS1,16
+A_pH_breadth,Saona_2025_CPM,confirmation,South America|ITS2,137
+A_pH_breadth,Sauer_2021_QX,confirmation,Europe|ITS1,6
+A_pH_breadth,SaumaSanchez_2024_COP,confirmation,Africa|ITS1,24
+A_pH_breadth,Sawada_2021_TR,discovery,Asia|ITS1,12
+A_pH_breadth,Schmidt_2013_ED26,discovery,Europe|ITS1,16
+A_pH_breadth,Scholier_2023_APS,confirmation,Europe|ITS2,312
+A_pH_breadth,Schuldt_2015_GR,confirmation,Asia|ITSboth,77
+A_pH_breadth,Schutte_2019_CC10,confirmation,North America|ITS2,27
+A_pH_breadth,Seaton_2022_AAQ,discovery,Europe|ITS2,54
+A_pH_breadth,Semenova-Nelsen_2019_add,confirmation,North America|ITS2,58
+A_pH_breadth,Semenova_2016_576B,discovery,North America|ITS2,10
+A_pH_breadth,Sene_2025_CRT,discovery,Africa|ITS2,15
+A_pH_breadth,Sheng_2019_66AC,confirmation,Asia|ITS2,13
+A_pH_breadth,Shi_2020_addO,discovery,Asia|ITS1,12
+A_pH_breadth,Shigyo_2019_5B19,discovery,Asia|ITS2,144
+A_pH_breadth,Shigyo_2021_TF,confirmation,Asia|ITS2,120
+A_pH_breadth,Siciliano_2014_FF,confirmation,Antarctica|ITSboth,148
+A_pH_breadth,Siles_2016_6850,confirmation,Europe|ITS1,15
+A_pH_breadth,Siles_2017_6F2C,discovery,Europe|ITS1,24
+A_pH_breadth,Silva_2024_CDB,confirmation,South America|ITS1,54
+A_pH_breadth,Singleton_2026_CYC,confirmation,Europe|ITSboth,192
+A_pH_breadth,Solly_2017_AKQ,discovery,Europe|ITS2,2
+A_pH_breadth,Song_2019_add,confirmation,Asia|ITS2,46
+A_pH_breadth,Southam_2022_WZ,confirmation,North America|ITS2,6
+A_pH_breadth,Stenger_2025_CSK,confirmation,Australia|ITS2,8
+A_pH_breadth,Sterkenburg_2015_5E14,confirmation,Europe|ITS2,25
+A_pH_breadth,Stursova_2014_IS,confirmation,Europe|ITSboth,3
+A_pH_breadth,Stursova_2016_D385,confirmation,Europe|ITS2,43
+A_pH_breadth,Sukdeo_2018_1DF4,discovery,North America|ITS2,126
+A_pH_breadth,Sun_2015_42A8,confirmation,Europe|ITS2,40
+A_pH_breadth,Sun_2016_ZO,confirmation,Europe|ITSboth,24
+A_pH_breadth,Sun_2021_PK,confirmation,Asia|ITS2,4976
+A_pH_breadth,Tahovska_2020_IL,confirmation,Europe|ITS1,31
+A_pH_breadth,Talbot_2014_A187,confirmation,North America|ITSboth,92
+A_pH_breadth,Tarvainen_2020_AP,confirmation,Europe|ITS2,24
+A_pH_breadth,Tedersoo_2014_B9DD,discovery,Asia|ITS2,354
+A_pH_breadth,Tedersoo_2015_ED81,confirmation,Australia|ITS1,23
+A_pH_breadth,Tedersoo_2016_ISME,confirmation,Europe|ITS2,136
+A_pH_breadth,Tedersoo_2021_TJ,confirmation,Europe|ITSboth,2882
+A_pH_breadth,Tedersoo_2024_CBA,confirmation,Europe|ITSboth,1282
+A_pH_breadth,Teng_2021_PZ,confirmation,Asia|ITS1,36
+A_pH_breadth,Thompson_2018_IZ,confirmation,North America|ITS1,37
+A_pH_breadth,Tian_2017_8EFD,discovery,Asia|ITS1,26
+A_pH_breadth,Tian_2017_A335,confirmation,Asia|ITS1,39
+A_pH_breadth,Tian_2017_F933,confirmation,Asia|ITSboth,3
+A_pH_breadth,Trentini_2020_32d0,discovery,South America|ITS2,9
+A_pH_breadth,Truong_2019_add,confirmation,South America|ITS1,180
+A_pH_breadth,Truong_2024_COF,confirmation,South America|ITS1,118
+A_pH_breadth,Tu_2017_BCFB,confirmation,Asia|ITS2,54
+A_pH_breadth,Tu_2020_LA,discovery,North America|ITS2,126
+A_pH_breadth,Turner_2019_43B2,discovery,Australia|ITS1,14
+A_pH_breadth,UOBC_2016_5CA6,confirmation,North America|ITS2,647
+A_pH_breadth,Umair_2020_mCH,confirmation,Asia|ITS2,5
+A_pH_breadth,Urbanova_2015_25A2,confirmation,Europe|ITSboth,5
+A_pH_breadth,Urbina_2016_CE8E,confirmation,North America|ITS2,21
+A_pH_breadth,Urcelay_2019_JT,confirmation,South America|ITS2,12
+A_pH_breadth,Uroz_2016_8F60,confirmation,Europe|ITS1,5
+A_pH_breadth,Valverde_2016_5E5C,discovery,Africa|ITSboth,5
+A_pH_breadth,VanNuland_2021_QW,confirmation,North America|ITS2,269
+A_pH_breadth,Van_Nuland_2020_BK,confirmation,North America|ITS1,12
+A_pH_breadth,Vasar_2022_WX,confirmation,Asia|ITSboth,335
+A_pH_breadth,Vasilchenko_2025_CXG,confirmation,Asia|ITSboth,15
+A_pH_breadth,Vasutova_2017_3070,confirmation,Europe|ITSboth,27
+A_pH_breadth,Vasutova_2021_b815,discovery,Europe|ITS2,5
+A_pH_breadth,Veach_2015_7FDE,confirmation,North America|ITS2,88
+A_pH_breadth,Veach_2018_TD,confirmation,North America|ITSboth,52
+A_pH_breadth,Veen_2021_PQ,discovery,Europe|ITS2,35
+A_pH_breadth,VelezMartinez_2024_BHF,discovery,South America|ITS1,36
+A_pH_breadth,Velez_2021_RI,confirmation,North America|ITS1,9
+A_pH_breadth,Vermeire_2021_BKI,confirmation,Africa|ITS1,221
+A_pH_breadth,Vikram_2023_AVI,confirmation,Africa|ITS1,38
+A_pH_breadth,Voriskova_2014_7B88,confirmation,Europe|ITSboth,28
+A_pH_breadth,Voriskova_2019_EC0C,discovery,North America|ITS2,48
+A_pH_breadth,Wang_2018_0A7D,discovery,Asia|ITS1,62
+A_pH_breadth,Wang_2019_1D49,discovery,Asia|ITS1,30
+A_pH_breadth,Wang_2019_B506,confirmation,Asia|ITS1,59
+A_pH_breadth,Wang_2019_DACB,discovery,Asia|ITS1,9
+A_pH_breadth,Wang_2020_KM,confirmation,Asia|ITSboth,12
+A_pH_breadth,Wang_2020_T,discovery,Asia|ITS1,60
+A_pH_breadth,Wang_2020_addCL,confirmation,Asia|ITS1,24
+A_pH_breadth,Wang_2021_KU,confirmation,Asia|ITS1,12
+A_pH_breadth,Wang_2021_RZ,discovery,Asia|ITS1,84
+A_pH_breadth,Wang_2021_XP,confirmation,Asia|ITS1,16
+A_pH_breadth,Wang_2022_UK,confirmation,Asia|ITS1,150
+A_pH_breadth,Wang_2022_VL,discovery,Asia|ITS1,116
+A_pH_breadth,Wang_2022_WQ,confirmation,Asia|ITS1,243
+A_pH_breadth,Waring_2016_A54D,discovery,North America|ITSboth,121
+A_pH_breadth,Wasner_2024_CJG,confirmation,South America|ITS2,39
+A_pH_breadth,Wei_2021_TX,confirmation,Asia|ITS1,27
+A_pH_breadth,Weissbecker_2019_6A75,confirmation,Asia|ITSboth,333
+A_pH_breadth,Whalen_2021_QZ,confirmation,North America|ITS2,2
+A_pH_breadth,Whitman_2019_8E28,confirmation,North America|ITS2,205
+A_pH_breadth,Wicaksono_2017_3B9E,confirmation,South America|ITS2,24
+A_pH_breadth,Widdig_2020_mCI,discovery,North America|ITS2,6
+A_pH_breadth,Willing_2021_AFN,discovery,North America|ITS2,127
+A_pH_breadth,Winfrey_2025_CRG,confirmation,North America|ITS1,221
+A_pH_breadth,Wu_2022_ASV,discovery,Asia|ITS1,210
+A_pH_breadth,Wu_2022_YZ,discovery,Asia|ITS1,48
+A_pH_breadth,Xiao_2018_395C,discovery,Asia|ITS1,16
+A_pH_breadth,Xiao_2020_mCP,discovery,Asia|ITS1,5
+A_pH_breadth,Xiao_2022_UO,confirmation,Asia|ITS1,42
+A_pH_breadth,Xing_2020_FN,confirmation,Asia|ITS1,5
+A_pH_breadth,Yamauchi_2021_RO,discovery,South America|ITS2,22
+A_pH_breadth,Yan_2018_A0B2,discovery,Australia|ITSboth,1
+A_pH_breadth,Yang_2016_0B27,confirmation,Asia|ITS1,4
+A_pH_breadth,Yang_2017_2AFC,discovery,Asia|ITS2,180
+A_pH_breadth,Yang_2017_EB1D,confirmation,Asia|ITS2,26
+A_pH_breadth,Yang_2019_D4B1,confirmation,Asia|ITS1,343
+A_pH_breadth,Yang_2020_AO,confirmation,Asia|ITS1,33
+A_pH_breadth,Yang_2020_LM,confirmation,Asia|ITS1,16
+A_pH_breadth,Yang_2020_addH,confirmation,Asia|ITS2,132
+A_pH_breadth,Yang_2021_mCB,discovery,Asia|ITS1,8
+A_pH_breadth,Yang_2022_ABS,discovery,Asia|ITS1,23
+A_pH_breadth,Yao_2017_8EFD,confirmation,Asia|ITS1,30
+A_pH_breadth,Yao_2020_U,confirmation,Asia|ITS1,18
+A_pH_breadth,Yin_2021_SF,confirmation,Asia|ITS1,16
+A_pH_breadth,Ylanne_2021_ACS,discovery,Europe|ITS2,22
+A_pH_breadth,Zeng_2020_RH,confirmation,Asia|ITS1,9
+A_pH_breadth,Zeng_2024_CHK,confirmation,Asia|ITS1,132
+A_pH_breadth,Zhang_2016_1DA0,confirmation,Europe|ITSboth,10
+A_pH_breadth,Zhang_2016_mAQ,confirmation,Asia|ITS1,6
+A_pH_breadth,Zhang_2017_02C2,discovery,Asia|ITS2,54
+A_pH_breadth,Zhang_2017_F933,confirmation,Asia|ITS2,9
+A_pH_breadth,Zhang_2018_1616,confirmation,Asia|ITS1,12
+A_pH_breadth,Zhang_2018_491A,confirmation,Asia|ITS2,17
+A_pH_breadth,Zhang_2018_5B78,confirmation,Antarctica|ITSboth,20
+A_pH_breadth,Zhang_2020_DB,confirmation,Europe|ITS1,48
+A_pH_breadth,Zhang_2020_LQ,confirmation,Asia|ITS1,1
+A_pH_breadth,Zhang_2020_P,discovery,Asia|ITS1,14
+A_pH_breadth,Zhang_2021_KG,discovery,Asia|ITS2,8
+A_pH_breadth,Zhang_2021_LR,discovery,Asia|ITS2,16
+A_pH_breadth,Zhang_2021_PX,confirmation,Antarctica|ITS1,25
+A_pH_breadth,Zhang_2022_VK,confirmation,Asia|ITS2,25
+A_pH_breadth,Zhang_2023_BJO,discovery,Asia|ITS1,100
+A_pH_breadth,Zhang_2025_CSR,confirmation,Asia|ITS2,276
+A_pH_breadth,Zhao_2019_953D,confirmation,Asia|ITS1,16
+A_pH_breadth,Zhao_2020_mBU,confirmation,Asia|ITS1,4
+A_pH_breadth,Zheng_2019_AAI,confirmation,Europe|ITS1,17
+A_pH_breadth,Zheng_2021_QP,confirmation,Asia|ITS2,203
+A_pH_breadth,Zheng_2024_CWK,confirmation,Asia|ITS1,30
+A_pH_breadth,Zhong_2019_9448,confirmation,Asia|ITS1,12
+A_pH_breadth,Zhou_2019_D8C5,confirmation,Asia|ITS1,15
+A_pH_breadth,Zhou_2020_LL,confirmation,Asia|ITS1,12
+A_pH_breadth,Zhou_2020_MV,confirmation,Asia|ITS1,32
+A_pH_breadth,Zhou_2021_mEU,confirmation,Asia|ITS1,6
+A_pH_breadth,Zhou_2022_ABD,discovery,North America|ITS2,107
+A_pH_breadth,Zhuang_2020_MG,confirmation,Asia|ITS1,6
+A_pH_breadth,Zifcakova_2016_4C03,discovery,Europe|ITS2,12
+A_pH_breadth,van_der_Wal_2017_3070,discovery,Europe|ITS2,70
+B_ecm_amf_bio15,Abrego_2020_CV,discovery,Europe|ITS2,81
+B_ecm_amf_bio15,Adamo_2020_JY,confirmation,Europe|ITSboth,8
+B_ecm_amf_bio15,Ahonen_2021_mDW,discovery,Europe|ITS2,3
+B_ecm_amf_bio15,Allingham_2022_APH,confirmation,North America|ITS2,54
+B_ecm_amf_bio15,Almario_2017_2082,confirmation,Europe|ITS2,6
+B_ecm_amf_bio15,Almeida_2018_65FE,confirmation,Europe|ITS2,24
+B_ecm_amf_bio15,AlmonacidMunoz_2022_ZL,discovery,South America|ITS2,6
+B_ecm_amf_bio15,Angst_2024_CAR,discovery,Europe|ITS1,24
+B_ecm_amf_bio15,Ankuda_2024_BVE,confirmation,Europe|ITSboth,21
+B_ecm_amf_bio15,Anslan_2018_AB3E,confirmation,Europe|ITS2,22
+B_ecm_amf_bio15,Anthony_2017_647F,confirmation,North America|ITS2,142
+B_ecm_amf_bio15,Anthony_2020_mBY,confirmation,North America|ITS2,18
+B_ecm_amf_bio15,Araya_2019_add,discovery,South America|ITS2,21
+B_ecm_amf_bio15,Archer_2019_BV,discovery,Antarctica|ITS1,9
+B_ecm_amf_bio15,Argiroff_2021_SY,confirmation,North America|ITS2,72
+B_ecm_amf_bio15,ArraianoCastilho_2020_BA,discovery,Europe|ITS2,82
+B_ecm_amf_bio15,Asad_2021_UY,confirmation,North America|ITS1,77
+B_ecm_amf_bio15,Bahram_2016_7246,confirmation,Europe|ITS2,50
+B_ecm_amf_bio15,Bahram_2020_AZ,confirmation,Europe|ITSboth,81
+B_ecm_amf_bio15,Bahram_2022_XD,confirmation,Europe|ITSboth,64
+B_ecm_amf_bio15,Bai_2020_addB,confirmation,Asia|ITS1,129
+B_ecm_amf_bio15,Balami_2021_PJ,confirmation,Asia|ITS2,25
+B_ecm_amf_bio15,Baldrian_2012_0486,confirmation,Europe|ITSboth,2
+B_ecm_amf_bio15,Ballauff_2021_HI,confirmation,Asia|ITS1,132
+B_ecm_amf_bio15,Banerjee_2018_BC45,confirmation,Australia|ITSboth,18
+B_ecm_amf_bio15,Bao_2020_PB,discovery,Asia|ITS2,15
+B_ecm_amf_bio15,Barbi_2025_CPX,confirmation,Europe|ITS2,159
+B_ecm_amf_bio15,Bastida_2017_498D,confirmation,Europe|ITS2,10
+B_ecm_amf_bio15,Bayranvand_2020_FT,confirmation,Asia|ITS2,18
+B_ecm_amf_bio15,BellDereske_2023_BDA,confirmation,North America|ITS1,445
+B_ecm_amf_bio15,BellDoyon_2022_AON,confirmation,North America|ITS1,28
+B_ecm_amf_bio15,Benucci_2019_EV,confirmation,Australia|ITSboth,52
+B_ecm_amf_bio15,Bergsveinson_2019_EG,discovery,North America|ITS2,1
+B_ecm_amf_bio15,BermudezContreras_2022_XA,confirmation,North America|ITS2,12
+B_ecm_amf_bio15,Beule_2021_SG,discovery,Europe|ITS2,56
+B_ecm_amf_bio15,Bhople_2022_ZA,confirmation,Europe|ITS2,72
+B_ecm_amf_bio15,Bickford_2020_LV,confirmation,North America|ITS2,35
+B_ecm_amf_bio15,Bintarti_2020_LO,discovery,North America|ITS1,45
+B_ecm_amf_bio15,Bissett_AAAA_2016,discovery,Australia|ITSboth,1894
+B_ecm_amf_bio15,Blaalid_2013_HK,confirmation,Europe|ITS2,38
+B_ecm_amf_bio15,Blonska_2024_CBU,confirmation,Europe|ITS1,18
+B_ecm_amf_bio15,Boeraeve_2019_1AJ,confirmation,Europe|ITS2,62
+B_ecm_amf_bio15,Boeraeve_2021_II,confirmation,Europe|ITS2,127
+B_ecm_amf_bio15,Boeraeve_2022_YF,discovery,Europe|ITS2,22
+B_ecm_amf_bio15,Bowd_2022_SU,discovery,Australia|ITSboth,157
+B_ecm_amf_bio15,Bowd_2022_YO,confirmation,Australia|ITS2,42
+B_ecm_amf_bio15,Brearley_2020_LK,confirmation,Asia|ITS1,4
+B_ecm_amf_bio15,Brown_2013_JC,confirmation,North America|ITS1,3
+B_ecm_amf_bio15,Brown_2019_add,confirmation,North America|ITS2,32
+B_ecm_amf_bio15,Buee_2009_C0E2,confirmation,Europe|ITS1,6
+B_ecm_amf_bio15,Cai_2020_addG,confirmation,Asia|ITS1,18
+B_ecm_amf_bio15,Caiafa_2023_BGW,confirmation,North America|ITS2,286
+B_ecm_amf_bio15,Camargo_2023_AQB,confirmation,South America|ITS2,12
+B_ecm_amf_bio15,Canini_2020_AD,confirmation,Antarctica|ITS1,37
+B_ecm_amf_bio15,Canini_2021_IF,confirmation,Antarctica|ITS1,3
+B_ecm_amf_bio15,Cao_2022_XL,confirmation,Asia|ITSboth,24
+B_ecm_amf_bio15,Carson_2019_B39C,discovery,North America|ITS2,80
+B_ecm_amf_bio15,Castano_2018_127D,confirmation,Europe|ITS2,1
+B_ecm_amf_bio15,Castano_2019_1632,discovery,Africa|ITS2,9
+B_ecm_amf_bio15,Chaput_2015_41F7,confirmation,North America|ITSboth,4
+B_ecm_amf_bio15,Che_2019_8140,confirmation,Asia|ITS2,23
+B_ecm_amf_bio15,Che_2019_9CCB,confirmation,Asia|ITS2,8
+B_ecm_amf_bio15,Chen_2018_0647,confirmation,North America|ITS1,15
+B_ecm_amf_bio15,Chen_2019_6B36,discovery,Asia|ITS1,188
+B_ecm_amf_bio15,Chen_2019_A884,confirmation,Asia|ITS1,16
+B_ecm_amf_bio15,Chen_2020_LN,discovery,Asia|ITS2,24
+B_ecm_amf_bio15,Chen_2020_LNX,discovery,Asia|ITS1,30
+B_ecm_amf_bio15,Chen_2020_LZ,confirmation,Asia|ITS2,24
+B_ecm_amf_bio15,Chen_2020_XO,discovery,Asia|ITS1,40
+B_ecm_amf_bio15,Chen_2020_addC,confirmation,Europe|ITS1,14
+B_ecm_amf_bio15,Chen_2021_MK,discovery,Asia|ITS1,7
+B_ecm_amf_bio15,Chen_2021_NC,confirmation,Australia|ITS2,155
+B_ecm_amf_bio15,Chen_2022_AAT,confirmation,Asia|ITS1,120
+B_ecm_amf_bio15,Chen_2022_AKD,confirmation,Asia|ITS2,62
+B_ecm_amf_bio15,Cheng_2025_CVX,confirmation,Asia|ITS1,50
+B_ecm_amf_bio15,Choma_2017_3070,confirmation,Europe|ITS2,13
+B_ecm_amf_bio15,Choma_2023_BHE,discovery,Europe|ITSboth,39
+B_ecm_amf_bio15,Clemmensen_2015_B0AE,confirmation,Europe|ITS2,46
+B_ecm_amf_bio15,Clemmensen_2021_OP,discovery,Europe|ITS2,3
+B_ecm_amf_bio15,Coince_2013_VX,discovery,Europe|ITS1,33
+B_ecm_amf_bio15,Coleine_2018_AQ,discovery,Antarctica|ITS1,50
+B_ecm_amf_bio15,Coleine_2018_EEA5,discovery,Antarctica|ITS1,33
+B_ecm_amf_bio15,Coleine_2021_IC,confirmation,Antarctica|ITS1,3
+B_ecm_amf_bio15,Cowan_2022_AKY,discovery,Africa|ITSboth,779
+B_ecm_amf_bio15,Cox_2016_EDC5,confirmation,Antarctica|ITSboth,135
+B_ecm_amf_bio15,Cregger_2018_added,confirmation,North America|ITS2,20
+B_ecm_amf_bio15,Cruz_2021_UF,discovery,Europe|ITS2,5
+B_ecm_amf_bio15,Cui_2021_mEN,confirmation,Asia|ITS1,8
+B_ecm_amf_bio15,Dahl_2019_TG,confirmation,Europe|ITS2,46
+B_ecm_amf_bio15,Dahl_2023_ARY,confirmation,Europe|ITS2,29
+B_ecm_amf_bio15,Dai_2024_CLZ,confirmation,Asia|ITS1,28
+B_ecm_amf_bio15,Daws_2020_FB,confirmation,North America|ITS1,25
+B_ecm_amf_bio15,DeBeeck_2015_8CE2,confirmation,Europe|ITS2,8
+B_ecm_amf_bio15,Defrenne_2023_BAE,confirmation,North America|ITS2,1
+B_ecm_amf_bio15,Degrune_2019_E0AE,confirmation,Europe|ITS2,36
+B_ecm_amf_bio15,DelgadoBaquerizo_2017_BB88,confirmation,Europe|ITS2,80
+B_ecm_amf_bio15,Delgado_2021_TQ,confirmation,South America|ITS2,3
+B_ecm_amf_bio15,Demenois_2020_CSL,discovery,Australia|ITS2,4
+B_ecm_amf_bio15,Deng_2019_547D,confirmation,Asia|ITS1,15
+B_ecm_amf_bio15,Detheridge_2020_Z,discovery,Africa|ITS2,68
+B_ecm_amf_bio15,DiezHermano_2023_BSF,confirmation,Europe|ITS2,24
+B_ecm_amf_bio15,Ding_2025_CQV,confirmation,Asia|ITS1,189
+B_ecm_amf_bio15,Donald_2021_SQ,confirmation,South America|ITS1,83
+B_ecm_amf_bio15,Dong_2016_ED53,confirmation,Europe|ITS1,31
+B_ecm_amf_bio15,Dong_2021_mEC,confirmation,Asia|ITS1,3
+B_ecm_amf_bio15,Dopheide_2021_UZ,discovery,Australia|ITS2,108
+B_ecm_amf_bio15,Dove_2021_HT,discovery,North America|ITS2,9
+B_ecm_amf_bio15,Dragone_2021_CU,confirmation,Antarctica|ITS1,15
+B_ecm_amf_bio15,Dragone_2025_CPP,confirmation,Antarctica|ITS1,43
+B_ecm_amf_bio15,Duchesneau_2021_JW,discovery,North America|ITS2,17
+B_ecm_amf_bio15,Duran_2018_64E8,discovery,Europe|ITS1,12
+B_ecm_amf_bio15,Egbe_2021_JM,confirmation,Africa|ITS2,1
+B_ecm_amf_bio15,Egidi_2018_75FE,confirmation,Australia|ITSboth,63
+B_ecm_amf_bio15,Egidi_AD_2019,discovery,Australia|ITS2,161
+B_ecm_amf_bio15,Elliott_2015_7CC2,confirmation,Europe|ITS1,16
+B_ecm_amf_bio15,Fan_2018_50C0,confirmation,Asia|ITS2,45
+B_ecm_amf_bio15,Fanin_2022_ACM,confirmation,Europe|ITS2,7
+B_ecm_amf_bio15,Farrer_2019_50DE,discovery,North America|ITS1,95
+B_ecm_amf_bio15,Farrer_2021_MM,confirmation,North America|ITS1,119
+B_ecm_amf_bio15,FelipeLucia_2020_QA,discovery,Europe|ITS2,300
+B_ecm_amf_bio15,FernandezGonzalez_2020_JZ,confirmation,Europe|ITS2,10
+B_ecm_amf_bio15,Fernandez_Martinez_2017_14C3,confirmation,South America|ITSboth,8
+B_ecm_amf_bio15,Fischer_2023_BLL,confirmation,North America|ITS2,559
+B_ecm_amf_bio15,FitzAxen_2024_CND,confirmation,North America|ITS2,30
+B_ecm_amf_bio15,Fort_2021_HS,confirmation,Europe|ITS1,81
+B_ecm_amf_bio15,Fox_2021_VA,confirmation,Europe|ITS2,338
+B_ecm_amf_bio15,Fracchia_2021_OC,confirmation,Europe|ITS2,3
+B_ecm_amf_bio15,Franzetti_2020_GF,discovery,Europe|ITS1,30
+B_ecm_amf_bio15,Freed_2019_B98F,confirmation,North America|ITS1,39
+B_ecm_amf_bio15,Frey_2016_5D5C,discovery,Europe|ITS2,12
+B_ecm_amf_bio15,Frey_2020_mDE,confirmation,Europe|ITS2,15
+B_ecm_amf_bio15,Frey_2021_QQ,discovery,Europe|ITS2,117
+B_ecm_amf_bio15,Froeslev_2019_CA74,confirmation,Europe|ITS2,272
+B_ecm_amf_bio15,Fu_2019_IH,discovery,Asia|ITS1,10
+B_ecm_amf_bio15,Fu_2022_ABB,confirmation,Asia|ITS1,30
+B_ecm_amf_bio15,Fuentes_2022_WY,confirmation,South America|ITS1,9
+B_ecm_amf_bio15,Fujita_2024_CAH,confirmation,Asia|ITS1,2095
+B_ecm_amf_bio15,Gannes_2016_5E98,confirmation,South America|ITSboth,22
+B_ecm_amf_bio15,GarciaCarmona_2022_AIZ,confirmation,Europe|ITS2,35
+B_ecm_amf_bio15,GarridoBenavent_2020_QN,confirmation,Antarctica|ITS1,6
+B_ecm_amf_bio15,Geml_2014_2936,discovery,Europe|ITSboth,10
+B_ecm_amf_bio15,Geml_2015_1A45,confirmation,North America|ITS2,10
+B_ecm_amf_bio15,Geml_2019_8775,confirmation,Europe|ITS2,14
+B_ecm_amf_bio15,Geml_2022_WM,confirmation,South America|ITS2,20
+B_ecm_amf_bio15,George_2019_9BEA,discovery,Europe|ITS1,427
+B_ecm_amf_bio15,Ghignone_2021_TP,confirmation,Africa|ITS2,12
+B_ecm_amf_bio15,GilMartinez_2021_ND,confirmation,Europe|ITS1,99
+B_ecm_amf_bio15,Gimenez_2025_CWD,discovery,South America|ITS1,22
+B_ecm_amf_bio15,Glaser_2022_AJQ,confirmation,Europe|ITS2,16
+B_ecm_amf_bio15,Glassman_2016_E625,discovery,North America|ITS1,21
+B_ecm_amf_bio15,Glassman_2017_E29A,confirmation,North America|ITS1,80
+B_ecm_amf_bio15,Glassman_2023_ASE,confirmation,North America|ITS2,96
+B_ecm_amf_bio15,Goldmann_2015_EA26,confirmation,Europe|ITSboth,47
+B_ecm_amf_bio15,Goldmann_2016_0757,confirmation,Europe|ITSboth,28
+B_ecm_amf_bio15,Gomes_2017_2AFC,discovery,Australia|ITS2,25
+B_ecm_amf_bio15,Gong_2022_UM,confirmation,Asia|ITS2,52
+B_ecm_amf_bio15,Gourmelon_2016_9281,confirmation,Australia|ITS2,5
+B_ecm_amf_bio15,Grau_2017_E29A,confirmation,North America|ITS2,27
+B_ecm_amf_bio15,Grau_2019_B3C6,confirmation,Europe|ITS2,60
+B_ecm_amf_bio15,Gravuer_2020_mCY,confirmation,North America|ITS1,35
+B_ecm_amf_bio15,Greenwood_2023_BJG,confirmation,Australia|ITS2,57
+B_ecm_amf_bio15,Grilli_2023_ASA,confirmation,South America|ITS2,14
+B_ecm_amf_bio15,Gschwend_2020_7501,confirmation,Europe|ITS2,84
+B_ecm_amf_bio15,Gschwend_2021_9214b,confirmation,Europe|ITS2,450
+B_ecm_amf_bio15,Gu_2022_AKS,confirmation,Asia|ITS1,18
+B_ecm_amf_bio15,Guo_2018_0653,confirmation,North America|ITS2,36
+B_ecm_amf_bio15,Guo_2019_7177,confirmation,Asia|ITS1,127
+B_ecm_amf_bio15,Guo_2020_I,confirmation,Asia|ITS1,42
+B_ecm_amf_bio15,Guo_2022_XR,confirmation,Asia|ITS1,54
+B_ecm_amf_bio15,Guo_2025_CSW,discovery,Asia|ITS2,48
+B_ecm_amf_bio15,Gupta_2019_8E61,discovery,Australia|ITS1,52
+B_ecm_amf_bio15,Habiyaremye_2020_AW,discovery,Europe|ITS2,38
+B_ecm_amf_bio15,Han_2021_LF,discovery,Asia|ITS2,60
+B_ecm_amf_bio15,Hanif_2019_2019,confirmation,Asia|ITS2,36
+B_ecm_amf_bio15,Harantova_2017_FU,confirmation,Europe|ITS2,36
+B_ecm_amf_bio15,Hargreaves_2018_027D,discovery,South America|ITS1,17
+B_ecm_amf_bio15,Hartmann_2012_B1A3,discovery,North America|ITS2,6
+B_ecm_amf_bio15,Hartmann_2017_IR,discovery,Europe|ITS2,12
+B_ecm_amf_bio15,He_2016_D113,confirmation,Asia|ITS1,6
+B_ecm_amf_bio15,He_2017_BCFB,confirmation,Asia|ITS1,143
+B_ecm_amf_bio15,He_2017_EB1D,confirmation,Asia|ITS1,12
+B_ecm_amf_bio15,He_2021_UE,discovery,Asia|ITS1,18
+B_ecm_amf_bio15,He_2021_mEA,discovery,Asia|ITS2,24
+B_ecm_amf_bio15,He_2024_BSH,discovery,Asia|ITS1,150
+B_ecm_amf_bio15,Hedenec_2019_0f1b,confirmation,Europe|ITSboth,3
+B_ecm_amf_bio15,Heine_2021_AAE,confirmation,Europe|ITS1,16
+B_ecm_amf_bio15,Hemkemeyer_2019_E7BE,confirmation,Europe|ITS2,45
+B_ecm_amf_bio15,Hendgen_2018_HD,confirmation,Europe|ITS2,47
+B_ecm_amf_bio15,Hiiesalu_2017_E29A,discovery,Europe|ITS2,1
+B_ecm_amf_bio15,Hu_2021_LP,discovery,Asia|ITS1,5
+B_ecm_amf_bio15,Hu_2023_ASY,discovery,North America|ITS1,4
+B_ecm_amf_bio15,Hu_2023_BJB,confirmation,Asia|ITSboth,3
+B_ecm_amf_bio15,Huang_2020_HH,confirmation,Asia|ITS1,16
+B_ecm_amf_bio15,Huet_2020_LE,discovery,Europe|ITS1,66
+B_ecm_amf_bio15,Hughes_2020_CXZ,confirmation,North America|ITS2,83
+B_ecm_amf_bio15,Hui_2019_53DC,discovery,Asia|ITS2,28
+B_ecm_amf_bio15,Ihrmark_2012_3AE5,confirmation,Europe|ITS2,9
+B_ecm_amf_bio15,Ji_2016_C06E,confirmation,Antarctica|ITSboth,47
+B_ecm_amf_bio15,Ji_2021_QH,confirmation,Asia|ITS1,27
+B_ecm_amf_bio15,Ji_2021_ST,discovery,Asia|ITS2,6
+B_ecm_amf_bio15,Ji_2022_TY,confirmation,Asia|ITS2,24
+B_ecm_amf_bio15,Jiao_2018_19D7,confirmation,Asia|ITS1,300
+B_ecm_amf_bio15,Jiao_2020_IB,confirmation,Asia|ITS1,242
+B_ecm_amf_bio15,Jin_2019_5217,confirmation,Asia|ITS1,6
+B_ecm_amf_bio15,Joergensen_2021_TK,confirmation,Europe|ITS2,62
+B_ecm_amf_bio15,Junker_2021_CVI,confirmation,Europe|ITS2,109
+B_ecm_amf_bio15,Kadowaki_2014_B85B,confirmation,Asia|ITS2,3
+B_ecm_amf_bio15,Kamutando_2017_6F2C,confirmation,Africa|ITSboth,39
+B_ecm_amf_bio15,Kang_2021_ACV,confirmation,Asia|ITSboth,32
+B_ecm_amf_bio15,Kang_2021_PW,confirmation,Asia|ITS1,36
+B_ecm_amf_bio15,Kapoor_2023_CYB,confirmation,North America|ITS2,40
+B_ecm_amf_bio15,Kengdo_2022_WW,confirmation,Europe|ITS2,22
+B_ecm_amf_bio15,Kerfahi_2016_19C8,confirmation,Asia|ITS1,25
+B_ecm_amf_bio15,Kiesewetter_2021_QM,discovery,North America|ITSboth,11
+B_ecm_amf_bio15,Kim_2021_SB,confirmation,Asia|ITS2,30
+B_ecm_amf_bio15,Kirkman_2022_XB,discovery,Asia|ITS2,27
+B_ecm_amf_bio15,Klasek_2023_CAA,discovery,North America|ITS2,1429
+B_ecm_amf_bio15,Kluting_2019_AAH,confirmation,Europe|ITS2,42
+B_ecm_amf_bio15,Knight_2024_COO,confirmation,Europe|ITS2,30
+B_ecm_amf_bio15,Korhonen_2024_CJJ,confirmation,Europe|ITS2,73
+B_ecm_amf_bio15,Kosunen_2020_IK,confirmation,Europe|ITS2,6
+B_ecm_amf_bio15,Kupagme_2026_CZF,discovery,Africa|ITSboth,212
+B_ecm_amf_bio15,Kuprina_2025_CPZ,confirmation,Europe|ITS2,21
+B_ecm_amf_bio15,Kyaschenko_2017_89D4,discovery,Europe|ITS2,9
+B_ecm_amf_bio15,Labouyrie_2023_BBS,confirmation,Europe|ITSboth,778
+B_ecm_amf_bio15,Ladwig_2021_aa6b,confirmation,North America|ITS2,56
+B_ecm_amf_bio15,Lakmuang_2025_CQC,discovery,Asia|ITS1,120
+B_ecm_amf_bio15,Lamit_2021_1abq,confirmation,North America|ITS2,10
+B_ecm_amf_bio15,Lankau_2016_MZ,discovery,North America|ITS2,18
+B_ecm_amf_bio15,Lanzen_2016_CCBC,confirmation,Europe|ITS1,37
+B_ecm_amf_bio15,Laperriere_2019_EO,confirmation,North America|ITS2,250
+B_ecm_amf_bio15,Lebre_2023_BGN,confirmation,Antarctica|ITS1,34
+B_ecm_amf_bio15,Lee_2020_OO,confirmation,North America|ITS2,112
+B_ecm_amf_bio15,Legeay_2024_COK,confirmation,Africa|ITS2,106
+B_ecm_amf_bio15,Lepinay_2024_CHD,confirmation,Europe|ITS2,12
+B_ecm_amf_bio15,Li_2016_1EBC,confirmation,Asia|ITS2,21
+B_ecm_amf_bio15,Li_2019_mBN,confirmation,Asia|ITS1,4
+B_ecm_amf_bio15,Li_2019_mEE,confirmation,Asia|ITS2,4
+B_ecm_amf_bio15,Li_2020_AS,discovery,Asia|ITS2,8
+B_ecm_amf_bio15,Li_2020_LO,discovery,Asia|ITS1,20
+B_ecm_amf_bio15,Li_2020_LY,discovery,Asia|ITS2,12
+B_ecm_amf_bio15,Li_2020_TE,confirmation,Asia|ITS2,71
+B_ecm_amf_bio15,Li_2020_addCL,confirmation,Asia|ITS1,78
+B_ecm_amf_bio15,Li_2021_mDU,discovery,North America|ITS2,31
+B_ecm_amf_bio15,Li_2024_CHX,discovery,Asia|ITSboth,24
+B_ecm_amf_bio15,Likulunga_2021_UN,confirmation,Europe|ITS2,120
+B_ecm_amf_bio15,Lin_2020_KX,discovery,Asia|ITS2,70
+B_ecm_amf_bio15,Lin_2021_RK,confirmation,North America|ITS1,117
+B_ecm_amf_bio15,Lin_2022_mEY,confirmation,Asia|ITS1,6
+B_ecm_amf_bio15,Lindahl_2021_ADO,confirmation,Europe|ITS2,69
+B_ecm_amf_bio15,Lindahl_2026_CZJ,confirmation,Europe|ITS2,382
+B_ecm_amf_bio15,Liu_2015_6174,confirmation,Asia|ITSboth,26
+B_ecm_amf_bio15,Liu_2016_F4B3,discovery,Asia|ITS1,27
+B_ecm_amf_bio15,Liu_2019_250D,confirmation,Asia|ITS2,6
+B_ecm_amf_bio15,Liu_2019_A7FB,confirmation,Asia|ITS1,24
+B_ecm_amf_bio15,Liu_2019_ABFE,confirmation,Asia|ITS2,2
+B_ecm_amf_bio15,Liu_2020_F,confirmation,Asia|ITS1,20
+B_ecm_amf_bio15,Liu_2020_FEBA,confirmation,Asia|ITSboth,2
+B_ecm_amf_bio15,Liu_2020_LA,confirmation,Asia|ITS1,32
+B_ecm_amf_bio15,Liu_2020_LV,confirmation,Asia|ITS1,54
+B_ecm_amf_bio15,Liu_2020_M,discovery,Asia|ITS1,16
+B_ecm_amf_bio15,Liu_2020_add,confirmation,Asia|ITS2,144
+B_ecm_amf_bio15,Liu_2020_addU,discovery,Asia|ITS1,137
+B_ecm_amf_bio15,Liu_2021_HQ,confirmation,Asia|ITS2,95
+B_ecm_amf_bio15,Liu_2022_AAZ,confirmation,Asia|ITS1,4
+B_ecm_amf_bio15,Longley_2020_LG,confirmation,North America|ITSboth,99
+B_ecm_amf_bio15,Lori_2024_CKG,confirmation,Asia|ITS2,96
+B_ecm_amf_bio15,Lou_2023_AZB,confirmation,Asia|ITS1,36
+B_ecm_amf_bio15,Lu_2013_KZ,discovery,Asia|ITS1,18
+B_ecm_amf_bio15,Luo_2021_QL,confirmation,Asia|ITS2,44
+B_ecm_amf_bio15,Ma_2020_LT,confirmation,Asia|ITS1,12
+B_ecm_amf_bio15,Ma_2022_UP,confirmation,Asia|ITS1,60
+B_ecm_amf_bio15,Maillard_2023_APV,confirmation,Europe|ITS1,50
+B_ecm_amf_bio15,Makwela_2022_UR,confirmation,Africa|ITSboth,11
+B_ecm_amf_bio15,Mani_2026_CYU,confirmation,Asia|ITSboth,75
+B_ecm_amf_bio15,Marasco_2018_DBE1,confirmation,Africa|ITS2,7
+B_ecm_amf_bio15,Marin_2017_23B5,discovery,South America|ITSboth,18
+B_ecm_amf_bio15,Marin_2023_APF,confirmation,South America|ITS2,31
+B_ecm_amf_bio15,Marin_2025_CPK,confirmation,South America|ITS1,34
+B_ecm_amf_bio15,MartinPinto_2023_AWS,confirmation,Europe|ITS2,27
+B_ecm_amf_bio15,Martinovic_2021_SN,confirmation,Europe|ITS2,65
+B_ecm_amf_bio15,Martirosyan_2016_95DE,discovery,Asia|ITS1,3
+B_ecm_amf_bio15,Marupakula_2021_mDK,discovery,Europe|ITS2,9
+B_ecm_amf_bio15,Masch_2025_CQB,confirmation,Europe|ITS2,32
+B_ecm_amf_bio15,Masoudi_2020_RU,confirmation,Asia|ITS2,98
+B_ecm_amf_bio15,Matsuoka_2021_RL,discovery,Asia|ITS1,10
+B_ecm_amf_bio15,Maurice_2024_BTW,discovery,Asia|ITS2,59
+B_ecm_amf_bio15,Maurice_2024_CKK,discovery,Asia|ITS2,367
+B_ecm_amf_bio15,Mayer_2023_BAJ,discovery,Europe|ITS2,249
+B_ecm_amf_bio15,McGee_2019_ADF4,confirmation,North America|ITSboth,18
+B_ecm_amf_bio15,McGee_2020_LF,confirmation,North America|ITSboth,3
+B_ecm_amf_bio15,McHugh_2014_F229,confirmation,North America|ITSboth,20
+B_ecm_amf_bio15,McHugh_2015_CAE1,confirmation,North America|ITS2,20
+B_ecm_amf_bio15,Meidl_2021_QE,confirmation,Africa|ITSboth,79
+B_ecm_amf_bio15,Mello_2011_676F,confirmation,Europe|ITS1,2
+B_ecm_amf_bio15,Merges_2018_DD53,confirmation,Europe|ITS2,288
+B_ecm_amf_bio15,MerinoMartin_2020_c453,confirmation,Europe|ITS2,17
+B_ecm_amf_bio15,MerinoMartin_2021_4085,confirmation,Europe|ITS2,15
+B_ecm_amf_bio15,MerinoMartin_2022_b647,discovery,Europe|ITS2,69
+B_ecm_amf_bio15,Meszarosova_2024_BVF,discovery,Europe|ITS2,100
+B_ecm_amf_bio15,Meszarosova_2024_CMB,confirmation,Europe|ITS2,35
+B_ecm_amf_bio15,Mikryukov_2018_ZV,confirmation,Asia|ITS2,9
+B_ecm_amf_bio15,Mikryukov_2023_CEG,discovery,Europe|ITSboth,3148
+B_ecm_amf_bio15,Mikryukov_2026_CZI,confirmation,Europe|ITSboth,722
+B_ecm_amf_bio15,Mino_2021_VC,discovery,North America|ITS2,88
+B_ecm_amf_bio15,Mirmajlessi_2018_765D,confirmation,Europe|ITS1,40
+B_ecm_amf_bio15,Montagna_2018_E316,confirmation,Europe|ITSboth,24
+B_ecm_amf_bio15,Monteiro_2023_AOO,confirmation,South America|ITS2,48
+B_ecm_amf_bio15,Moravcova_2023_CWS,confirmation,Europe|ITS2,47
+B_ecm_amf_bio15,Moussa_2017_F933,confirmation,Asia|ITSboth,4
+B_ecm_amf_bio15,Mundra_2022_XF,discovery,Europe|ITS2,27
+B_ecm_amf_bio15,Myeong_2025_CXF,discovery,North America|ITS2,32
+B_ecm_amf_bio15,Nacke_2016_8F49,discovery,Europe|ITSboth,139
+B_ecm_amf_bio15,Nakayama_2019_3780,confirmation,Asia|ITS1,96
+B_ecm_amf_bio15,Nandakumar_2024_BXX,confirmation,Asia|ITSboth,3
+B_ecm_amf_bio15,Narayanan_2021_mDO,discovery,North America|ITS2,39
+B_ecm_amf_bio15,Naumova_2021_KO,confirmation,Asia|ITS2,15
+B_ecm_amf_bio15,Naumova_2022_BJF,discovery,Asia|ITS2,30
+B_ecm_amf_bio15,Navarrete_2022_ALO,confirmation,South America|ITSboth,12
+B_ecm_amf_bio15,Nelson_2022_ALV,confirmation,North America|ITS1,98
+B_ecm_amf_bio15,Netherway_2024_BUB,discovery,Europe|ITS2,274
+B_ecm_amf_bio15,Nevins_2021_LE,confirmation,North America|ITS1,36
+B_ecm_amf_bio15,Nevins_2022_VH,confirmation,North America|ITS1,80
+B_ecm_amf_bio15,Newsham_2016_191B,confirmation,Antarctica|ITS2,29
+B_ecm_amf_bio15,Nieva_2018_C8F4,confirmation,South America|ITSboth,9
+B_ecm_amf_bio15,Nkuekam_2018_1C32,confirmation,Africa|ITSboth,30
+B_ecm_amf_bio15,Nunez_2021_AFM,confirmation,Australia|ITS2,230
+B_ecm_amf_bio15,Odriozola_2020_GA,confirmation,Europe|ITS2,27
+B_ecm_amf_bio15,Odriozola_2021_QY,discovery,Europe|ITS2,58
+B_ecm_amf_bio15,Odriozola_2024_BPV,confirmation,Europe|ITS2,139
+B_ecm_amf_bio15,Ogwu_2019_38FE,confirmation,Asia|ITS2,13
+B_ecm_amf_bio15,Oh_2016_DEBA,discovery,Asia|ITSboth,12
+B_ecm_amf_bio15,Oh_2021_IE,confirmation,Asia|ITS2,45
+B_ecm_amf_bio15,Ohigashi_2025_CVU,confirmation,Africa|ITS1,90
+B_ecm_amf_bio15,Oja_2015_88D4,confirmation,Europe|ITSboth,18
+B_ecm_amf_bio15,Oja_2017_AD29,confirmation,Europe|ITSboth,183
+B_ecm_amf_bio15,Okrasinska_2022_YD,confirmation,Europe|ITS2,53
+B_ecm_amf_bio15,Oliach_2021_TN,confirmation,Europe|ITS2,2
+B_ecm_amf_bio15,Osborne_2018_ER,confirmation,Australia|ITS2,1
+B_ecm_amf_bio15,Packard_2023_BCA,confirmation,North America|ITS2,72
+B_ecm_amf_bio15,Packard_2025_CVM,confirmation,Europe|ITS2,191
+B_ecm_amf_bio15,Pan_2020_addZ,confirmation,Asia|ITS1,3
+B_ecm_amf_bio15,Park_2021_RM,confirmation,Asia|ITS2,75
+B_ecm_amf_bio15,Parlade_2019_3132,confirmation,Europe|ITS1,45
+B_ecm_amf_bio15,Pascual_2018_30D1,discovery,Europe|ITS2,60
+B_ecm_amf_bio15,Peay_2013_74BB,confirmation,South America|ITSboth,25
+B_ecm_amf_bio15,Peay_2017_BCFB,confirmation,North America|ITS1,125
+B_ecm_amf_bio15,Peeters_2022_XQ,discovery,Europe|ITS2,72
+B_ecm_amf_bio15,Peguero_2022_UA,confirmation,South America|ITS1,17
+B_ecm_amf_bio15,Peltoniemi_2024_CGW,confirmation,Europe|ITS1,188
+B_ecm_amf_bio15,Perez-Valera_2018_JX,confirmation,Europe|ITSboth,150
+B_ecm_amf_bio15,PerezIzquierdo_2021_HF,discovery,Europe|ITS2,87
+B_ecm_amf_bio15,Phillips_2019_1CN,confirmation,North America|ITS2,26
+B_ecm_amf_bio15,PicheChoquette_2023_BOY,confirmation,Europe|ITS2,49
+B_ecm_amf_bio15,Polackova_2016_KRTINY,discovery,Europe|ITS2,133
+B_ecm_amf_bio15,Poosakkannu_2017_B342,confirmation,Europe|ITS2,8
+B_ecm_amf_bio15,Porazinska_2018_2471,confirmation,North America|ITS1,38
+B_ecm_amf_bio15,Porter_2016_CD8D,confirmation,North America|ITSboth,2
+B_ecm_amf_bio15,Porter_2023_BAL,discovery,North America|ITS2,82
+B_ecm_amf_bio15,PradaSalcedo_2021_GT,discovery,Europe|ITS2,64
+B_ecm_amf_bio15,Praeg_2019_F04A,confirmation,Europe|ITS2,4
+B_ecm_amf_bio15,Praeg_2020_GI,confirmation,Europe|ITS2,15
+B_ecm_amf_bio15,PriceChristenson_2020_JH,confirmation,North America|ITS2,10
+B_ecm_amf_bio15,PulidoChavez_2023_ATO,confirmation,North America|ITS2,308
+B_ecm_amf_bio15,Pushkareva_2021_ABP,confirmation,Europe|ITS2,20
+B_ecm_amf_bio15,Querejeta_2021_mDX,confirmation,Europe|ITS1,1
+B_ecm_amf_bio15,QuinterosUrquieta_2024_COY,confirmation,South America|ITS1,16
+B_ecm_amf_bio15,Radujkovic_2018_mBA,confirmation,Europe|ITS1,12
+B_ecm_amf_bio15,Rahn_2024_CAZ,confirmation,Europe|ITSboth,39
+B_ecm_amf_bio15,Rakotonindrina_2025_CVP,confirmation,Africa|ITS2,32
+B_ecm_amf_bio15,Ramirez_2019_D0B2,confirmation,Europe|ITS2,318
+B_ecm_amf_bio15,Rao_2020_NW,confirmation,North America|ITS2,70
+B_ecm_amf_bio15,Rasmussen_2018_C8E6,confirmation,Europe|ITS2,4
+B_ecm_amf_bio15,Rasmussen_2020_PL,confirmation,Europe|ITS2,3
+B_ecm_amf_bio15,Reazin_2016_AUC,confirmation,North America|ITS1,22
+B_ecm_amf_bio15,Reese_2016_9410,discovery,North America|ITS1,3
+B_ecm_amf_bio15,Ren_2018_5FED,confirmation,Asia|ITS1,12
+B_ecm_amf_bio15,Ren_2020_LM,confirmation,Asia|ITS1,4
+B_ecm_amf_bio15,Retter_2019_30F9,discovery,Europe|ITS2,14
+B_ecm_amf_bio15,ReyesArdila_2024_COQ,confirmation,South America|ITS1,30
+B_ecm_amf_bio15,Reynolds_2021_SV,confirmation,North America|ITS1,59
+B_ecm_amf_bio15,Rheault_2020_HC,confirmation,North America|ITS2,24
+B_ecm_amf_bio15,Ricci_2025_CVS,confirmation,North America|ITS2,43
+B_ecm_amf_bio15,Richy_2024_CKI,confirmation,Europe|ITS2,6
+B_ecm_amf_bio15,Rijssel_2022_ABT,confirmation,Europe|ITS2,186
+B_ecm_amf_bio15,Rime_2015_89DE,confirmation,Europe|ITS2,36
+B_ecm_amf_bio15,Rime_2016_E0E4,confirmation,Europe|ITS2,2
+B_ecm_amf_bio15,Rincon_2015_E6C1,discovery,Europe|ITS1,27
+B_ecm_amf_bio15,Ripoll_2025_CRD,confirmation,Australia|ITS2,9
+B_ecm_amf_bio15,Ritter_2020_BI,discovery,South America|ITSboth,26
+B_ecm_amf_bio15,Robinson_2024_CLY,confirmation,Asia|ITS2,63
+B_ecm_amf_bio15,RodriguezRamos_2021_CYA,confirmation,North America|ITS1,671
+B_ecm_amf_bio15,RoyBolduc_2015_ED,confirmation,North America|ITSboth,66
+B_ecm_amf_bio15,RoyBolduc_2016_E50C,confirmation,North America|ITSboth,30
+B_ecm_amf_bio15,Ruan_2019_C8F6,discovery,Asia|ITS1,8
+B_ecm_amf_bio15,Runte_2021_XZ,confirmation,North America|ITS1,43
+B_ecm_amf_bio15,Rzehak_2024_BUD,discovery,Europe|ITS2,15
+B_ecm_amf_bio15,Saitta_2018_51C8,confirmation,Europe|ITS2,16
+B_ecm_amf_bio15,Saltonstall_2025_CPS,discovery,North America|ITS1,67
+B_ecm_amf_bio15,Samonil_2020_GB,confirmation,Europe|ITS2,96
+B_ecm_amf_bio15,SanEmeterio_2023_BNF,confirmation,Europe|ITS2,13
+B_ecm_amf_bio15,Sannino_2021_RS,confirmation,Europe|ITS2,18
+B_ecm_amf_bio15,Santalahti_2016_74FC,discovery,Europe|ITS2,85
+B_ecm_amf_bio15,Santalahti_2018_3794,confirmation,Europe|ITS2,36
+B_ecm_amf_bio15,Santillan_2021_MH,confirmation,North America|ITS1,16
+B_ecm_amf_bio15,Saona_2025_CPM,confirmation,South America|ITS2,137
+B_ecm_amf_bio15,Sapkota_2018_119A,discovery,Europe|ITS1,54
+B_ecm_amf_bio15,Sauer_2021_QX,confirmation,Europe|ITS1,41
+B_ecm_amf_bio15,SaumaSanchez_2024_COP,confirmation,Africa|ITS1,24
+B_ecm_amf_bio15,Sawada_2021_TR,discovery,Asia|ITS1,24
+B_ecm_amf_bio15,Schlatter_2018_C2A6,discovery,North America|ITS1,93
+B_ecm_amf_bio15,Schmidt_2013_ED26,discovery,Europe|ITS1,16
+B_ecm_amf_bio15,Scholier_2023_APS,confirmation,Europe|ITS2,312
+B_ecm_amf_bio15,Schuldt_2015_GR,discovery,Asia|ITSboth,77
+B_ecm_amf_bio15,Schutte_2019_CC10,discovery,North America|ITS2,27
+B_ecm_amf_bio15,Seaton_2022_AAQ,confirmation,Europe|ITS2,54
+B_ecm_amf_bio15,Semenova-Nelsen_2019_add,discovery,North America|ITS2,58
+B_ecm_amf_bio15,Semenova_2016_576B,confirmation,North America|ITS2,10
+B_ecm_amf_bio15,Sene_2025_CRT,confirmation,Africa|ITS2,32
+B_ecm_amf_bio15,Sharma_Poudyal_2017_F933,confirmation,North America|ITSboth,52
+B_ecm_amf_bio15,Shen_2017_C7F4,confirmation,Asia|ITS1,18
+B_ecm_amf_bio15,Sheng_2019_66AC,confirmation,Asia|ITS2,13
+B_ecm_amf_bio15,Shi_2020_addO,discovery,Asia|ITS1,12
+B_ecm_amf_bio15,Shigyo_2019_5B19,discovery,Asia|ITS2,144
+B_ecm_amf_bio15,Shigyo_2021_TF,confirmation,Asia|ITS2,120
+B_ecm_amf_bio15,Siciliano_2014_FF,confirmation,Antarctica|ITSboth,148
+B_ecm_amf_bio15,Siles_2016_6850,confirmation,Europe|ITS1,15
+B_ecm_amf_bio15,Siles_2017_6F2C,confirmation,Europe|ITS1,24
+B_ecm_amf_bio15,Silva_2024_CDB,confirmation,South America|ITS1,54
+B_ecm_amf_bio15,Singh_2019_EA7F,discovery,North America|ITSboth,8
+B_ecm_amf_bio15,Singleton_2026_CYC,discovery,Europe|ITSboth,304
+B_ecm_amf_bio15,Solly_2017_AKQ,discovery,Europe|ITS2,2
+B_ecm_amf_bio15,Song_2019_add,confirmation,Asia|ITS2,46
+B_ecm_amf_bio15,Southam_2022_WZ,confirmation,North America|ITS2,6
+B_ecm_amf_bio15,Stenger_2025_CSK,confirmation,Australia|ITS2,24
+B_ecm_amf_bio15,Sterkenburg_2015_5E14,discovery,Europe|ITS2,25
+B_ecm_amf_bio15,Stopnisek_2021_AHS,confirmation,North America|ITS1,7
+B_ecm_amf_bio15,Stursova_2014_IS,discovery,Europe|ITSboth,3
+B_ecm_amf_bio15,Stursova_2016_D385,confirmation,Europe|ITS2,43
+B_ecm_amf_bio15,Sukdeo_2018_1DF4,confirmation,North America|ITS2,126
+B_ecm_amf_bio15,Sun_2015_42A8,confirmation,Europe|ITS2,40
+B_ecm_amf_bio15,Sun_2016_ZO,confirmation,Europe|ITSboth,24
+B_ecm_amf_bio15,Sun_2018_1B01,confirmation,Asia|ITS2,36
+B_ecm_amf_bio15,Sun_2021_PK,confirmation,Asia|ITS2,4976
+B_ecm_amf_bio15,Tahovska_2020_IL,confirmation,Europe|ITS1,31
+B_ecm_amf_bio15,Talbot_2014_A187,discovery,North America|ITSboth,92
+B_ecm_amf_bio15,Tan_2021_SC,confirmation,Asia|ITS2,18
+B_ecm_amf_bio15,Tarvainen_2020_AP,discovery,Europe|ITS2,24
+B_ecm_amf_bio15,Taskin_2021_JL,confirmation,Africa|ITS1,60
+B_ecm_amf_bio15,Tedersoo_2014_B9DD,confirmation,Asia|ITS2,354
+B_ecm_amf_bio15,Tedersoo_2015_ED81,confirmation,Australia|ITS1,23
+B_ecm_amf_bio15,Tedersoo_2016_ISME,discovery,Europe|ITS2,136
+B_ecm_amf_bio15,Tedersoo_2021_TJ,discovery,Europe|ITSboth,3180
+B_ecm_amf_bio15,Tedersoo_2024_CBA,confirmation,Europe|ITSboth,1428
+B_ecm_amf_bio15,Teng_2021_PZ,confirmation,Asia|ITS1,36
+B_ecm_amf_bio15,Thompson_2018_IZ,confirmation,North America|ITS1,37
+B_ecm_amf_bio15,Tian_2017_8EFD,confirmation,Asia|ITS1,26
+B_ecm_amf_bio15,Tian_2017_A335,discovery,Asia|ITS1,39
+B_ecm_amf_bio15,Tian_2017_F933,discovery,Asia|ITSboth,3
+B_ecm_amf_bio15,Tian_2022_AJC,discovery,Asia|ITS1,18
+B_ecm_amf_bio15,Trentini_2020_32d0,confirmation,South America|ITS2,9
+B_ecm_amf_bio15,Truong_2019_add,discovery,South America|ITS1,180
+B_ecm_amf_bio15,Truong_2024_COF,confirmation,South America|ITS1,118
+B_ecm_amf_bio15,Tu_2017_BCFB,confirmation,Asia|ITS2,54
+B_ecm_amf_bio15,Tu_2020_LA,confirmation,North America|ITS2,126
+B_ecm_amf_bio15,Turner_2019_43B2,confirmation,Australia|ITS1,14
+B_ecm_amf_bio15,UOBC_2016_5CA6,confirmation,North America|ITS2,647
+B_ecm_amf_bio15,Umair_2020_mCH,confirmation,Asia|ITS2,5
+B_ecm_amf_bio15,Urbanova_2015_25A2,confirmation,Europe|ITSboth,5
+B_ecm_amf_bio15,Urbina_2016_CE8E,confirmation,North America|ITS2,21
+B_ecm_amf_bio15,Urcelay_2019_JT,confirmation,South America|ITS2,12
+B_ecm_amf_bio15,Uroz_2016_8F60,confirmation,Europe|ITS1,5
+B_ecm_amf_bio15,Vahter_2022_XW,discovery,Europe|ITS2,78
+B_ecm_amf_bio15,Valverde_2016_5E5C,confirmation,Africa|ITSboth,5
+B_ecm_amf_bio15,VanNuland_2021_QW,confirmation,North America|ITS2,269
+B_ecm_amf_bio15,Van_Nuland_2020_BK,confirmation,North America|ITS1,12
+B_ecm_amf_bio15,Vasar_2022_WX,confirmation,Asia|ITSboth,336
+B_ecm_amf_bio15,Vasilchenko_2025_CXG,discovery,Asia|ITSboth,16
+B_ecm_amf_bio15,Vasutova_2017_3070,confirmation,Europe|ITSboth,27
+B_ecm_amf_bio15,Vasutova_2021_b815,discovery,Europe|ITS2,5
+B_ecm_amf_bio15,Veach_2015_7FDE,discovery,North America|ITS2,88
+B_ecm_amf_bio15,Veach_2018_TD,discovery,North America|ITSboth,52
+B_ecm_amf_bio15,Veen_2021_PQ,confirmation,Europe|ITS2,35
+B_ecm_amf_bio15,VelezMartinez_2024_BHF,discovery,South America|ITS1,36
+B_ecm_amf_bio15,Velez_2021_RI,discovery,North America|ITS1,9
+B_ecm_amf_bio15,Veloso_2020_EB,confirmation,South America|ITS1,23
+B_ecm_amf_bio15,Vermeire_2021_BKI,discovery,Africa|ITS1,221
+B_ecm_amf_bio15,Vikram_2023_AVI,discovery,Africa|ITS1,38
+B_ecm_amf_bio15,Voriskova_2014_7B88,discovery,Europe|ITSboth,28
+B_ecm_amf_bio15,Voriskova_2019_EC0C,confirmation,North America|ITS2,48
+B_ecm_amf_bio15,Wang_2017_7E18,confirmation,Asia|ITSboth,6
+B_ecm_amf_bio15,Wang_2018_0A7D,confirmation,Asia|ITS1,62
+B_ecm_amf_bio15,Wang_2018_A301,confirmation,Asia|ITS2,12
+B_ecm_amf_bio15,Wang_2019_1D49,confirmation,Asia|ITS1,36
+B_ecm_amf_bio15,Wang_2019_B506,confirmation,Asia|ITS1,59
+B_ecm_amf_bio15,Wang_2019_DACB,discovery,Asia|ITS1,9
+B_ecm_amf_bio15,Wang_2020_JK,confirmation,Asia|ITS1,16
+B_ecm_amf_bio15,Wang_2020_KM,confirmation,Asia|ITSboth,12
+B_ecm_amf_bio15,Wang_2020_T,confirmation,Asia|ITS1,60
+B_ecm_amf_bio15,Wang_2020_addCL,confirmation,Asia|ITS1,24
+B_ecm_amf_bio15,Wang_2020_addCL1,confirmation,Asia|ITS2,80
+B_ecm_amf_bio15,Wang_2021_KK,confirmation,Asia|ITS1,10
+B_ecm_amf_bio15,Wang_2021_KU,confirmation,Asia|ITS1,29
+B_ecm_amf_bio15,Wang_2021_LB,confirmation,Asia|ITS1,36
+B_ecm_amf_bio15,Wang_2021_RZ,confirmation,Asia|ITS1,84
+B_ecm_amf_bio15,Wang_2021_XP,confirmation,Asia|ITS1,16
+B_ecm_amf_bio15,Wang_2022_UK,confirmation,Asia|ITS1,150
+B_ecm_amf_bio15,Wang_2022_VL,confirmation,Asia|ITS1,116
+B_ecm_amf_bio15,Wang_2022_WQ,discovery,Asia|ITS1,243
+B_ecm_amf_bio15,Wang_2022_YG,confirmation,Asia|ITS1,18
+B_ecm_amf_bio15,Waring_2016_A54D,confirmation,North America|ITSboth,121
+B_ecm_amf_bio15,Wasner_2024_CJG,confirmation,South America|ITS2,39
+B_ecm_amf_bio15,Wei_2021_TX,discovery,Asia|ITS1,27
+B_ecm_amf_bio15,Weissbecker_2019_6A75,confirmation,Asia|ITSboth,333
+B_ecm_amf_bio15,Whalen_2021_QZ,confirmation,North America|ITS2,2
+B_ecm_amf_bio15,Whitman_2019_8E28,confirmation,North America|ITS2,205
+B_ecm_amf_bio15,Wicaksono_2017_3B9E,discovery,South America|ITS2,24
+B_ecm_amf_bio15,Widdig_2020_mCI,discovery,North America|ITS2,6
+B_ecm_amf_bio15,Willing_2021_AFN,confirmation,North America|ITS2,127
+B_ecm_amf_bio15,Winfrey_2025_CRG,discovery,North America|ITS1,221
+B_ecm_amf_bio15,Wolinska_2021_UW,discovery,Europe|ITS1,2
+B_ecm_amf_bio15,Wu_2022_ASV,discovery,Asia|ITS1,210
+B_ecm_amf_bio15,Wu_2022_YZ,discovery,Asia|ITS1,48
+B_ecm_amf_bio15,Xia_2020_LU,confirmation,North America|ITS1,72
+B_ecm_amf_bio15,Xiao_2018_395C,confirmation,Asia|ITS1,16
+B_ecm_amf_bio15,Xiao_2020_mCP,confirmation,Asia|ITS1,5
+B_ecm_amf_bio15,Xiao_2022_UO,confirmation,Asia|ITS1,42
+B_ecm_amf_bio15,Xing_2020_FN,discovery,Asia|ITS1,5
+B_ecm_amf_bio15,Xu_2012_83BB,confirmation,Europe|ITS1,30
+B_ecm_amf_bio15,Yamauchi_2021_RO,discovery,South America|ITS2,44
+B_ecm_amf_bio15,Yan_2018_A0B2,confirmation,Australia|ITSboth,1
+B_ecm_amf_bio15,Yang_2016_0B27,confirmation,Asia|ITS1,4
+B_ecm_amf_bio15,Yang_2017_2AFC,confirmation,Asia|ITS2,180
+B_ecm_amf_bio15,Yang_2017_EB1D,discovery,Asia|ITS2,26
+B_ecm_amf_bio15,Yang_2019_D4B1,confirmation,Asia|ITS1,343
+B_ecm_amf_bio15,Yang_2020_AO,confirmation,Asia|ITS1,33
+B_ecm_amf_bio15,Yang_2020_LM,discovery,Asia|ITS1,20
+B_ecm_amf_bio15,Yang_2020_addH,confirmation,Asia|ITS2,132
+B_ecm_amf_bio15,Yang_2021_mCB,confirmation,Asia|ITS1,8
+B_ecm_amf_bio15,Yang_2022_ABS,confirmation,Asia|ITS1,23
+B_ecm_amf_bio15,Yang_2022_WR,discovery,Asia|ITS2,18
+B_ecm_amf_bio15,Yao_2017_8EFD,confirmation,Asia|ITS1,30
+B_ecm_amf_bio15,Yao_2020_U,confirmation,Asia|ITS1,18
+B_ecm_amf_bio15,Yergeau_2020_mDJ,discovery,North America|ITS1,18
+B_ecm_amf_bio15,Yin_2021_SF,confirmation,Asia|ITS1,16
+B_ecm_amf_bio15,Ylanne_2021_ACS,confirmation,Europe|ITS2,22
+B_ecm_amf_bio15,Yu_2018_EEC7,confirmation,Asia|ITS1,3
+B_ecm_amf_bio15,Zeng_2020_RH,confirmation,Asia|ITS1,9
+B_ecm_amf_bio15,Zeng_2024_CHK,discovery,Asia|ITS1,132
+B_ecm_amf_bio15,Zhang_2016_1DA0,confirmation,Europe|ITSboth,10
+B_ecm_amf_bio15,Zhang_2016_mAQ,discovery,Asia|ITS1,6
+B_ecm_amf_bio15,Zhang_2017_02C2,confirmation,Asia|ITS2,54
+B_ecm_amf_bio15,Zhang_2017_E146,confirmation,Asia|ITS1,3
+B_ecm_amf_bio15,Zhang_2017_F933,discovery,Asia|ITS2,9
+B_ecm_amf_bio15,Zhang_2018_1616,discovery,Asia|ITS1,12
+B_ecm_amf_bio15,Zhang_2018_491A,confirmation,Asia|ITS2,17
+B_ecm_amf_bio15,Zhang_2018_5B78,discovery,Antarctica|ITSboth,20
+B_ecm_amf_bio15,Zhang_2018_C983,confirmation,Asia|ITS2,53
+B_ecm_amf_bio15,Zhang_2018_F81F,discovery,Asia|ITS2,53
+B_ecm_amf_bio15,Zhang_2019_C118,discovery,Asia|ITS2,24
+B_ecm_amf_bio15,Zhang_2020_DB,confirmation,Europe|ITS1,48
+B_ecm_amf_bio15,Zhang_2020_HZ,confirmation,Asia|ITS2,90
+B_ecm_amf_bio15,Zhang_2020_LQ,confirmation,Asia|ITS1,1
+B_ecm_amf_bio15,Zhang_2020_P,discovery,Asia|ITS1,14
+B_ecm_amf_bio15,Zhang_2021_KG,confirmation,Asia|ITS2,8
+B_ecm_amf_bio15,Zhang_2021_LR,confirmation,Asia|ITS2,16
+B_ecm_amf_bio15,Zhang_2021_OZ,discovery,Asia|ITS1,54
+B_ecm_amf_bio15,Zhang_2021_PX,confirmation,Antarctica|ITS1,25
+B_ecm_amf_bio15,Zhang_2022_VK,confirmation,Asia|ITS2,25
+B_ecm_amf_bio15,Zhang_2023_BJO,discovery,Asia|ITS1,100
+B_ecm_amf_bio15,Zhang_2025_CSR,confirmation,Asia|ITS2,276
+B_ecm_amf_bio15,Zhao_2018_NG,confirmation,Asia|ITS1,6
+B_ecm_amf_bio15,Zhao_2019_0CE8,confirmation,Asia|ITS1,124
+B_ecm_amf_bio15,Zhao_2019_0D8E,discovery,Asia|ITS2,148
+B_ecm_amf_bio15,Zhao_2019_953D,discovery,Asia|ITS1,16
+B_ecm_amf_bio15,Zhao_2020_mBU,confirmation,Asia|ITS1,4
+B_ecm_amf_bio15,Zheng_2019_AAI,confirmation,Europe|ITS1,23
+B_ecm_amf_bio15,Zheng_2021_QP,confirmation,Asia|ITS2,203
+B_ecm_amf_bio15,Zheng_2024_CWK,confirmation,Asia|ITS1,120
+B_ecm_amf_bio15,Zhong_2019_9448,confirmation,Asia|ITS1,12
+B_ecm_amf_bio15,Zhou_2017_6F2C,discovery,Asia|ITS1,12
+B_ecm_amf_bio15,Zhou_2019_9A0A,confirmation,Asia|ITS1,18
+B_ecm_amf_bio15,Zhou_2019_D8C5,confirmation,Asia|ITS1,15
+B_ecm_amf_bio15,Zhou_2020_LL,confirmation,Asia|ITS1,12
+B_ecm_amf_bio15,Zhou_2020_MV,confirmation,Asia|ITS1,32
+B_ecm_amf_bio15,Zhou_2021_mEU,confirmation,Asia|ITS1,6
+B_ecm_amf_bio15,Zhou_2022_ABD,discovery,North America|ITS2,107
+B_ecm_amf_bio15,Zhu_2018_1E38,discovery,Asia|ITS2,6
+B_ecm_amf_bio15,Zhuang_2020_MG,discovery,Asia|ITS1,6
+B_ecm_amf_bio15,Zifcakova_2016_4C03,confirmation,Europe|ITS2,12
+B_ecm_amf_bio15,delPilarMartinezDiz_2019_87A2,discovery,Europe|ITS2,20
+B_ecm_amf_bio15,van_der_Wal_2017_3070,confirmation,Europe|ITS2,70
+C_pathogen_bio15,Abrego_2020_CV,confirmation,Europe|ITS2,43
+C_pathogen_bio15,Adamo_2020_JY,confirmation,Europe|ITSboth,8
+C_pathogen_bio15,Ahonen_2021_mDW,discovery,Europe|ITS2,3
+C_pathogen_bio15,Allingham_2022_APH,discovery,North America|ITS2,54
+C_pathogen_bio15,Almario_2017_2082,confirmation,Europe|ITS2,6
+C_pathogen_bio15,Almeida_2018_65FE,discovery,Europe|ITS2,24
+C_pathogen_bio15,AlmonacidMunoz_2022_ZL,confirmation,South America|ITS2,6
+C_pathogen_bio15,Angst_2024_CAR,confirmation,Europe|ITS1,24
+C_pathogen_bio15,Ankuda_2024_BVE,confirmation,Europe|ITSboth,21
+C_pathogen_bio15,Anslan_2018_AB3E,confirmation,Europe|ITS2,22
+C_pathogen_bio15,Anthony_2017_647F,confirmation,North America|ITS2,142
+C_pathogen_bio15,Anthony_2020_mBY,confirmation,North America|ITS2,18
+C_pathogen_bio15,Araya_2019_add,confirmation,South America|ITS2,21
+C_pathogen_bio15,Archer_2019_BV,confirmation,Antarctica|ITS1,9
+C_pathogen_bio15,Argiroff_2021_SY,discovery,North America|ITS2,72
+C_pathogen_bio15,ArraianoCastilho_2020_BA,confirmation,Europe|ITS2,82
+C_pathogen_bio15,Bahram_2016_7246,confirmation,Europe|ITS2,50
+C_pathogen_bio15,Bahram_2020_AZ,confirmation,Europe|ITSboth,77
+C_pathogen_bio15,Bahram_2022_XD,discovery,Europe|ITSboth,57
+C_pathogen_bio15,Bai_2020_addB,confirmation,Asia|ITS1,129
+C_pathogen_bio15,Balami_2021_PJ,confirmation,Asia|ITS2,20
+C_pathogen_bio15,Baldrian_2012_0486,confirmation,Europe|ITSboth,2
+C_pathogen_bio15,Ballauff_2021_HI,confirmation,Asia|ITS1,36
+C_pathogen_bio15,Banerjee_2018_BC45,confirmation,Australia|ITSboth,18
+C_pathogen_bio15,Bao_2020_PB,confirmation,Asia|ITS2,6
+C_pathogen_bio15,Barbi_2025_CPX,confirmation,Europe|ITS2,159
+C_pathogen_bio15,Bastida_2017_498D,confirmation,Europe|ITS2,10
+C_pathogen_bio15,Bayranvand_2020_FT,confirmation,Asia|ITS2,18
+C_pathogen_bio15,BellDoyon_2022_AON,confirmation,North America|ITS1,28
+C_pathogen_bio15,Benucci_2019_EV,confirmation,Australia|ITSboth,28
+C_pathogen_bio15,BermudezContreras_2022_XA,confirmation,North America|ITS2,12
+C_pathogen_bio15,Bhople_2022_ZA,discovery,Europe|ITS2,72
+C_pathogen_bio15,Bickford_2020_LV,discovery,North America|ITS2,35
+C_pathogen_bio15,Bissett_AAAA_2016,confirmation,Australia|ITSboth,1739
+C_pathogen_bio15,Blaalid_2013_HK,confirmation,Europe|ITS2,38
+C_pathogen_bio15,Blonska_2024_CBU,discovery,Europe|ITS1,18
+C_pathogen_bio15,Boeraeve_2019_1AJ,confirmation,Europe|ITS2,62
+C_pathogen_bio15,Boeraeve_2021_II,discovery,Europe|ITS2,127
+C_pathogen_bio15,Boeraeve_2022_YF,confirmation,Europe|ITS2,22
+C_pathogen_bio15,Bowd_2022_SU,discovery,Australia|ITSboth,157
+C_pathogen_bio15,Bowd_2022_YO,discovery,Australia|ITS2,42
+C_pathogen_bio15,Brearley_2020_LK,confirmation,Asia|ITS1,4
+C_pathogen_bio15,Brown_2013_JC,confirmation,North America|ITS1,3
+C_pathogen_bio15,Brown_2019_add,discovery,North America|ITS2,32
+C_pathogen_bio15,Buee_2009_C0E2,confirmation,Europe|ITS1,6
+C_pathogen_bio15,Caiafa_2023_BGW,confirmation,North America|ITS2,286
+C_pathogen_bio15,Camargo_2023_AQB,confirmation,South America|ITS2,12
+C_pathogen_bio15,Canini_2020_AD,confirmation,Antarctica|ITS1,37
+C_pathogen_bio15,Canini_2021_IF,discovery,Antarctica|ITS1,3
+C_pathogen_bio15,Cao_2022_XL,confirmation,Asia|ITSboth,24
+C_pathogen_bio15,Carson_2019_B39C,confirmation,North America|ITS2,80
+C_pathogen_bio15,Castano_2018_127D,confirmation,Europe|ITS2,1
+C_pathogen_bio15,Chaput_2015_41F7,discovery,North America|ITSboth,4
+C_pathogen_bio15,Che_2019_8140,discovery,Asia|ITS2,23
+C_pathogen_bio15,Che_2019_9CCB,confirmation,Asia|ITS2,8
+C_pathogen_bio15,Chen_2019_6B36,confirmation,Asia|ITS1,188
+C_pathogen_bio15,Chen_2019_A884,confirmation,Asia|ITS1,16
+C_pathogen_bio15,Chen_2020_LNX,confirmation,Asia|ITS1,30
+C_pathogen_bio15,Chen_2020_XO,discovery,Asia|ITS1,40
+C_pathogen_bio15,Chen_2021_MK,discovery,Asia|ITS1,7
+C_pathogen_bio15,Chen_2021_NC,confirmation,Australia|ITS2,155
+C_pathogen_bio15,Chen_2022_AAT,discovery,Asia|ITS1,120
+C_pathogen_bio15,Chen_2022_AKD,confirmation,Asia|ITS2,62
+C_pathogen_bio15,Cheng_2025_CVX,confirmation,Asia|ITS1,50
+C_pathogen_bio15,Choma_2017_3070,confirmation,Europe|ITS2,13
+C_pathogen_bio15,Choma_2023_BHE,confirmation,Europe|ITSboth,39
+C_pathogen_bio15,Clemmensen_2015_B0AE,discovery,Europe|ITS2,46
+C_pathogen_bio15,Clemmensen_2021_OP,discovery,Europe|ITS2,3
+C_pathogen_bio15,Coince_2013_VX,discovery,Europe|ITS1,33
+C_pathogen_bio15,Coleine_2018_AQ,confirmation,Antarctica|ITS1,50
+C_pathogen_bio15,Coleine_2018_EEA5,discovery,Antarctica|ITS1,33
+C_pathogen_bio15,Coleine_2021_IC,confirmation,Antarctica|ITS1,3
+C_pathogen_bio15,Cowan_2022_AKY,discovery,Africa|ITSboth,767
+C_pathogen_bio15,Cox_2016_EDC5,discovery,Antarctica|ITSboth,135
+C_pathogen_bio15,Cregger_2018_added,confirmation,North America|ITS2,20
+C_pathogen_bio15,Cui_2021_mEN,confirmation,Asia|ITS1,8
+C_pathogen_bio15,Dahl_2019_TG,confirmation,Europe|ITS2,46
+C_pathogen_bio15,Dahl_2023_ARY,discovery,Europe|ITS2,29
+C_pathogen_bio15,Daws_2020_FB,confirmation,North America|ITS1,25
+C_pathogen_bio15,DeBeeck_2015_8CE2,confirmation,Europe|ITS2,8
+C_pathogen_bio15,Defrenne_2023_BAE,confirmation,North America|ITS2,1
+C_pathogen_bio15,DelgadoBaquerizo_2017_BB88,discovery,Europe|ITS2,80
+C_pathogen_bio15,Delgado_2021_TQ,confirmation,South America|ITS2,3
+C_pathogen_bio15,Demenois_2020_CSL,confirmation,Australia|ITS2,4
+C_pathogen_bio15,Deng_2019_547D,confirmation,Asia|ITS1,15
+C_pathogen_bio15,Detheridge_2020_Z,discovery,Africa|ITS2,68
+C_pathogen_bio15,DiezHermano_2023_BSF,confirmation,Europe|ITS2,24
+C_pathogen_bio15,Ding_2025_CQV,confirmation,Asia|ITS1,189
+C_pathogen_bio15,Donald_2021_SQ,confirmation,South America|ITS1,22
+C_pathogen_bio15,Dong_2016_ED53,confirmation,Europe|ITS1,31
+C_pathogen_bio15,Dove_2021_HT,discovery,North America|ITS2,9
+C_pathogen_bio15,Dragone_2021_CU,confirmation,Antarctica|ITS1,15
+C_pathogen_bio15,Dragone_2025_CPP,discovery,Antarctica|ITS1,43
+C_pathogen_bio15,Duchesneau_2021_JW,discovery,North America|ITS2,17
+C_pathogen_bio15,Egidi_2018_75FE,confirmation,Australia|ITSboth,63
+C_pathogen_bio15,Egidi_AD_2019,confirmation,Australia|ITS2,161
+C_pathogen_bio15,Elliott_2015_7CC2,confirmation,Europe|ITS1,16
+C_pathogen_bio15,Fanin_2022_ACM,confirmation,Europe|ITS2,7
+C_pathogen_bio15,Farrer_2019_50DE,confirmation,North America|ITS1,95
+C_pathogen_bio15,Farrer_2021_MM,confirmation,North America|ITS1,119
+C_pathogen_bio15,FelipeLucia_2020_QA,confirmation,Europe|ITS2,300
+C_pathogen_bio15,FernandezGonzalez_2020_JZ,discovery,Europe|ITS2,5
+C_pathogen_bio15,Fernandez_Martinez_2017_14C3,discovery,South America|ITSboth,8
+C_pathogen_bio15,Fischer_2023_BLL,confirmation,North America|ITS2,559
+C_pathogen_bio15,FitzAxen_2024_CND,confirmation,North America|ITS2,30
+C_pathogen_bio15,Fort_2021_HS,confirmation,Europe|ITS1,81
+C_pathogen_bio15,Fox_2021_VA,confirmation,Europe|ITS2,338
+C_pathogen_bio15,Fracchia_2021_OC,discovery,Europe|ITS2,3
+C_pathogen_bio15,Franzetti_2020_GF,confirmation,Europe|ITS1,30
+C_pathogen_bio15,Freed_2019_B98F,discovery,North America|ITS1,39
+C_pathogen_bio15,Frey_2016_5D5C,discovery,Europe|ITS2,12
+C_pathogen_bio15,Frey_2020_mDE,confirmation,Europe|ITS2,15
+C_pathogen_bio15,Frey_2021_QQ,confirmation,Europe|ITS2,117
+C_pathogen_bio15,Froeslev_2019_CA74,confirmation,Europe|ITS2,203
+C_pathogen_bio15,Fu_2019_IH,confirmation,Asia|ITS1,10
+C_pathogen_bio15,Fuentes_2022_WY,confirmation,South America|ITS1,9
+C_pathogen_bio15,Gannes_2016_5E98,confirmation,South America|ITSboth,22
+C_pathogen_bio15,GarciaCarmona_2022_AIZ,confirmation,Europe|ITS2,35
+C_pathogen_bio15,GarridoBenavent_2020_QN,confirmation,Antarctica|ITS1,6
+C_pathogen_bio15,Geml_2014_2936,discovery,Europe|ITSboth,10
+C_pathogen_bio15,Geml_2015_1A45,discovery,North America|ITS2,10
+C_pathogen_bio15,Geml_2019_8775,confirmation,Europe|ITS2,14
+C_pathogen_bio15,Geml_2022_WM,discovery,South America|ITS2,20
+C_pathogen_bio15,George_2019_9BEA,confirmation,Europe|ITS1,409
+C_pathogen_bio15,Ghignone_2021_TP,confirmation,Africa|ITS2,12
+C_pathogen_bio15,GilMartinez_2021_ND,discovery,Europe|ITS1,99
+C_pathogen_bio15,Gimenez_2025_CWD,discovery,South America|ITS1,12
+C_pathogen_bio15,Glaser_2022_AJQ,confirmation,Europe|ITS2,16
+C_pathogen_bio15,Glassman_2016_E625,confirmation,North America|ITS1,21
+C_pathogen_bio15,Glassman_2017_E29A,confirmation,North America|ITS1,80
+C_pathogen_bio15,Glassman_2023_ASE,confirmation,North America|ITS2,96
+C_pathogen_bio15,Goldmann_2015_EA26,confirmation,Europe|ITSboth,47
+C_pathogen_bio15,Goldmann_2016_0757,confirmation,Europe|ITSboth,28
+C_pathogen_bio15,Gomes_2017_2AFC,confirmation,Australia|ITS2,25
+C_pathogen_bio15,Gong_2022_UM,confirmation,Asia|ITS2,52
+C_pathogen_bio15,Gourmelon_2016_9281,confirmation,Australia|ITS2,5
+C_pathogen_bio15,Grau_2017_E29A,confirmation,North America|ITS2,27
+C_pathogen_bio15,Grau_2019_B3C6,confirmation,Europe|ITS2,60
+C_pathogen_bio15,Gravuer_2020_mCY,confirmation,North America|ITS1,35
+C_pathogen_bio15,Greenwood_2023_BJG,confirmation,Australia|ITS2,57
+C_pathogen_bio15,Gschwend_2021_9214b,confirmation,Europe|ITS2,300
+C_pathogen_bio15,Guo_2018_0653,discovery,North America|ITS2,36
+C_pathogen_bio15,Guo_2025_CSW,confirmation,Asia|ITS2,48
+C_pathogen_bio15,Habiyaremye_2020_AW,confirmation,Europe|ITS2,38
+C_pathogen_bio15,Han_2021_LF,discovery,Asia|ITS2,60
+C_pathogen_bio15,Hanif_2019_2019,confirmation,Asia|ITS2,36
+C_pathogen_bio15,Harantova_2017_FU,confirmation,Europe|ITS2,36
+C_pathogen_bio15,Hargreaves_2018_027D,confirmation,South America|ITS1,17
+C_pathogen_bio15,Hartmann_2012_B1A3,discovery,North America|ITS2,6
+C_pathogen_bio15,Hartmann_2017_IR,discovery,Europe|ITS2,12
+C_pathogen_bio15,He_2016_D113,confirmation,Asia|ITS1,6
+C_pathogen_bio15,He_2017_BCFB,confirmation,Asia|ITS1,143
+C_pathogen_bio15,He_2017_EB1D,discovery,Asia|ITS1,12
+C_pathogen_bio15,He_2021_UE,confirmation,Asia|ITS1,18
+C_pathogen_bio15,He_2021_mEA,confirmation,Asia|ITS2,24
+C_pathogen_bio15,He_2024_BSH,confirmation,Asia|ITS1,150
+C_pathogen_bio15,Hedenec_2019_0f1b,confirmation,Europe|ITSboth,3
+C_pathogen_bio15,Heine_2021_AAE,confirmation,Europe|ITS1,16
+C_pathogen_bio15,Hiiesalu_2017_E29A,confirmation,Europe|ITS2,1
+C_pathogen_bio15,Hu_2021_LP,confirmation,Asia|ITS1,1
+C_pathogen_bio15,Hu_2023_BJB,confirmation,Asia|ITSboth,3
+C_pathogen_bio15,Hughes_2020_CXZ,discovery,North America|ITS2,83
+C_pathogen_bio15,Hui_2019_53DC,confirmation,Asia|ITS2,28
+C_pathogen_bio15,Ihrmark_2012_3AE5,confirmation,Europe|ITS2,9
+C_pathogen_bio15,Ji_2016_C06E,confirmation,Antarctica|ITSboth,47
+C_pathogen_bio15,Ji_2021_ST,discovery,Asia|ITS2,6
+C_pathogen_bio15,Ji_2022_TY,confirmation,Asia|ITS2,24
+C_pathogen_bio15,Jiao_2018_19D7,confirmation,Asia|ITS1,270
+C_pathogen_bio15,Jin_2019_5217,discovery,Asia|ITS1,6
+C_pathogen_bio15,Joergensen_2021_TK,confirmation,Europe|ITS2,62
+C_pathogen_bio15,Junker_2021_CVI,confirmation,Europe|ITS2,109
+C_pathogen_bio15,Kadowaki_2014_B85B,confirmation,Asia|ITS2,3
+C_pathogen_bio15,Kamutando_2017_6F2C,confirmation,Africa|ITSboth,39
+C_pathogen_bio15,Kang_2021_ACV,discovery,Asia|ITSboth,32
+C_pathogen_bio15,Kang_2021_PW,confirmation,Asia|ITS1,36
+C_pathogen_bio15,Kapoor_2023_CYB,confirmation,North America|ITS2,40
+C_pathogen_bio15,Kengdo_2022_WW,confirmation,Europe|ITS2,22
+C_pathogen_bio15,Kerfahi_2016_19C8,confirmation,Asia|ITS1,15
+C_pathogen_bio15,Kiesewetter_2021_QM,confirmation,North America|ITSboth,11
+C_pathogen_bio15,Kluting_2019_AAH,discovery,Europe|ITS2,42
+C_pathogen_bio15,Knight_2024_COO,confirmation,Europe|ITS2,30
+C_pathogen_bio15,Korhonen_2024_CJJ,discovery,Europe|ITS2,73
+C_pathogen_bio15,Kosunen_2020_IK,confirmation,Europe|ITS2,6
+C_pathogen_bio15,Kupagme_2026_CZF,confirmation,Africa|ITSboth,206
+C_pathogen_bio15,Kuprina_2025_CPZ,discovery,Europe|ITS2,21
+C_pathogen_bio15,Kyaschenko_2017_89D4,confirmation,Europe|ITS2,9
+C_pathogen_bio15,Labouyrie_2023_BBS,discovery,Europe|ITSboth,452
+C_pathogen_bio15,Ladwig_2021_aa6b,confirmation,North America|ITS2,56
+C_pathogen_bio15,Lamit_2021_1abq,confirmation,North America|ITS2,10
+C_pathogen_bio15,Lankau_2016_MZ,discovery,North America|ITS2,18
+C_pathogen_bio15,Lanzen_2016_CCBC,discovery,Europe|ITS1,37
+C_pathogen_bio15,Laperriere_2019_EO,confirmation,North America|ITS2,250
+C_pathogen_bio15,Lebre_2023_BGN,confirmation,Antarctica|ITS1,34
+C_pathogen_bio15,Lee_2020_OO,confirmation,North America|ITS2,112
+C_pathogen_bio15,Legeay_2024_COK,confirmation,Africa|ITS2,50
+C_pathogen_bio15,Lepinay_2024_CHD,confirmation,Europe|ITS2,12
+C_pathogen_bio15,Li_2016_1EBC,confirmation,Asia|ITS2,21
+C_pathogen_bio15,Li_2019_mBN,confirmation,Asia|ITS1,4
+C_pathogen_bio15,Li_2019_mEE,discovery,Asia|ITS2,4
+C_pathogen_bio15,Li_2020_AS,confirmation,Asia|ITS2,8
+C_pathogen_bio15,Li_2020_LO,confirmation,Asia|ITS1,20
+C_pathogen_bio15,Li_2020_LY,confirmation,Asia|ITS2,12
+C_pathogen_bio15,Li_2020_TE,discovery,Asia|ITS2,71
+C_pathogen_bio15,Li_2021_mDU,confirmation,North America|ITS2,31
+C_pathogen_bio15,Li_2024_CHX,discovery,Asia|ITSboth,24
+C_pathogen_bio15,Likulunga_2021_UN,confirmation,Europe|ITS2,120
+C_pathogen_bio15,Lin_2020_KX,confirmation,Asia|ITS2,70
+C_pathogen_bio15,Lin_2021_RK,discovery,North America|ITS1,117
+C_pathogen_bio15,Lindahl_2021_ADO,confirmation,Europe|ITS2,69
+C_pathogen_bio15,Lindahl_2026_CZJ,confirmation,Europe|ITS2,382
+C_pathogen_bio15,Liu_2019_250D,discovery,Asia|ITS2,6
+C_pathogen_bio15,Liu_2019_ABFE,discovery,Asia|ITS2,1
+C_pathogen_bio15,Liu_2020_F,discovery,Asia|ITS1,20
+C_pathogen_bio15,Liu_2020_FEBA,discovery,Asia|ITSboth,2
+C_pathogen_bio15,Liu_2020_LA,discovery,Asia|ITS1,32
+C_pathogen_bio15,Liu_2020_add,confirmation,Asia|ITS2,144
+C_pathogen_bio15,Liu_2021_HQ,confirmation,Asia|ITS2,95
+C_pathogen_bio15,Liu_2022_AAZ,discovery,Asia|ITS1,4
+C_pathogen_bio15,Lou_2023_AZB,confirmation,Asia|ITS1,36
+C_pathogen_bio15,Luo_2021_QL,confirmation,Asia|ITS2,44
+C_pathogen_bio15,Ma_2022_UP,discovery,Asia|ITS1,60
+C_pathogen_bio15,Maillard_2023_APV,confirmation,Europe|ITS1,50
+C_pathogen_bio15,Makwela_2022_UR,confirmation,Africa|ITSboth,11
+C_pathogen_bio15,Mani_2026_CYU,confirmation,Asia|ITSboth,68
+C_pathogen_bio15,Marasco_2018_DBE1,confirmation,Africa|ITS2,7
+C_pathogen_bio15,Marin_2017_23B5,confirmation,South America|ITSboth,18
+C_pathogen_bio15,Marin_2023_APF,confirmation,South America|ITS2,31
+C_pathogen_bio15,MartinPinto_2023_AWS,confirmation,Europe|ITS2,27
+C_pathogen_bio15,Martinovic_2021_SN,confirmation,Europe|ITS2,65
+C_pathogen_bio15,Martirosyan_2016_95DE,confirmation,Asia|ITS1,3
+C_pathogen_bio15,Marupakula_2021_mDK,discovery,Europe|ITS2,9
+C_pathogen_bio15,Masch_2025_CQB,discovery,Europe|ITS2,32
+C_pathogen_bio15,Masoudi_2020_RU,discovery,Asia|ITS2,98
+C_pathogen_bio15,Matsuoka_2021_RL,confirmation,Asia|ITS1,10
+C_pathogen_bio15,Maurice_2024_BTW,confirmation,Asia|ITS2,59
+C_pathogen_bio15,Maurice_2024_CKK,discovery,Asia|ITS2,367
+C_pathogen_bio15,Mayer_2023_BAJ,confirmation,Europe|ITS2,249
+C_pathogen_bio15,McGee_2019_ADF4,confirmation,North America|ITSboth,18
+C_pathogen_bio15,McGee_2020_LF,confirmation,North America|ITSboth,3
+C_pathogen_bio15,McHugh_2014_F229,confirmation,North America|ITSboth,20
+C_pathogen_bio15,McHugh_2015_CAE1,confirmation,North America|ITS2,20
+C_pathogen_bio15,Meidl_2021_QE,discovery,Africa|ITSboth,79
+C_pathogen_bio15,Mello_2011_676F,confirmation,Europe|ITS1,2
+C_pathogen_bio15,Merges_2018_DD53,confirmation,Europe|ITS2,288
+C_pathogen_bio15,MerinoMartin_2020_c453,confirmation,Europe|ITS2,17
+C_pathogen_bio15,MerinoMartin_2021_4085,discovery,Europe|ITS2,12
+C_pathogen_bio15,MerinoMartin_2022_b647,confirmation,Europe|ITS2,69
+C_pathogen_bio15,Meszarosova_2024_BVF,confirmation,Europe|ITS2,40
+C_pathogen_bio15,Meszarosova_2024_CMB,discovery,Europe|ITS2,35
+C_pathogen_bio15,Mikryukov_2018_ZV,confirmation,Asia|ITS2,9
+C_pathogen_bio15,Mikryukov_2023_CEG,confirmation,Europe|ITSboth,2852
+C_pathogen_bio15,Mikryukov_2026_CZI,confirmation,Asia|ITSboth,626
+C_pathogen_bio15,Mino_2021_VC,confirmation,North America|ITS2,88
+C_pathogen_bio15,Montagna_2018_E316,discovery,Europe|ITSboth,24
+C_pathogen_bio15,Monteiro_2023_AOO,confirmation,South America|ITS2,48
+C_pathogen_bio15,Moravcova_2023_CWS,confirmation,Europe|ITS2,47
+C_pathogen_bio15,Moussa_2017_F933,confirmation,Asia|ITSboth,4
+C_pathogen_bio15,Mundra_2022_XF,confirmation,Europe|ITS2,27
+C_pathogen_bio15,Myeong_2025_CXF,discovery,North America|ITS2,32
+C_pathogen_bio15,Nacke_2016_8F49,confirmation,Europe|ITSboth,139
+C_pathogen_bio15,Nakayama_2019_3780,discovery,Asia|ITS1,96
+C_pathogen_bio15,Nandakumar_2024_BXX,confirmation,Asia|ITSboth,3
+C_pathogen_bio15,Narayanan_2021_mDO,confirmation,North America|ITS2,39
+C_pathogen_bio15,Naumova_2021_KO,confirmation,Asia|ITS2,15
+C_pathogen_bio15,Naumova_2022_BJF,discovery,Asia|ITS2,10
+C_pathogen_bio15,Navarrete_2022_ALO,confirmation,South America|ITSboth,12
+C_pathogen_bio15,Nelson_2022_ALV,discovery,North America|ITS1,98
+C_pathogen_bio15,Netherway_2024_BUB,discovery,Europe|ITS2,274
+C_pathogen_bio15,Newsham_2016_191B,confirmation,Antarctica|ITS2,29
+C_pathogen_bio15,Nieva_2018_C8F4,confirmation,South America|ITSboth,9
+C_pathogen_bio15,Nkuekam_2018_1C32,confirmation,Africa|ITSboth,15
+C_pathogen_bio15,Nunez_2021_AFM,discovery,Australia|ITS2,230
+C_pathogen_bio15,Odriozola_2020_GA,discovery,Europe|ITS2,27
+C_pathogen_bio15,Odriozola_2021_QY,confirmation,Europe|ITS2,58
+C_pathogen_bio15,Odriozola_2024_BPV,discovery,Europe|ITS2,139
+C_pathogen_bio15,Ogwu_2019_38FE,confirmation,Asia|ITS2,13
+C_pathogen_bio15,Oh_2016_DEBA,confirmation,Asia|ITSboth,12
+C_pathogen_bio15,Oh_2021_IE,discovery,Asia|ITS2,45
+C_pathogen_bio15,Ohigashi_2025_CVU,confirmation,Africa|ITS1,45
+C_pathogen_bio15,Oja_2015_88D4,confirmation,Europe|ITSboth,18
+C_pathogen_bio15,Oja_2017_AD29,discovery,Europe|ITSboth,183
+C_pathogen_bio15,Okrasinska_2022_YD,discovery,Europe|ITS2,31
+C_pathogen_bio15,Osborne_2018_ER,discovery,Australia|ITS2,1
+C_pathogen_bio15,Packard_2023_BCA,confirmation,North America|ITS2,72
+C_pathogen_bio15,Packard_2025_CVM,discovery,Europe|ITS2,191
+C_pathogen_bio15,Park_2021_RM,confirmation,Asia|ITS2,75
+C_pathogen_bio15,Parlade_2019_3132,confirmation,Europe|ITS1,45
+C_pathogen_bio15,Pascual_2018_30D1,discovery,Europe|ITS2,60
+C_pathogen_bio15,Peay_2013_74BB,confirmation,South America|ITSboth,25
+C_pathogen_bio15,Peay_2017_BCFB,confirmation,North America|ITS1,125
+C_pathogen_bio15,Peeters_2022_XQ,confirmation,Europe|ITS2,15
+C_pathogen_bio15,Peguero_2022_UA,discovery,South America|ITS1,17
+C_pathogen_bio15,Perez-Valera_2018_JX,confirmation,Europe|ITSboth,150
+C_pathogen_bio15,PerezIzquierdo_2021_HF,confirmation,Europe|ITS2,87
+C_pathogen_bio15,Phillips_2019_1CN,discovery,North America|ITS2,26
+C_pathogen_bio15,PicheChoquette_2023_BOY,confirmation,Europe|ITS2,49
+C_pathogen_bio15,Polackova_2016_KRTINY,discovery,Europe|ITS2,133
+C_pathogen_bio15,Poosakkannu_2017_B342,confirmation,Europe|ITS2,8
+C_pathogen_bio15,Porazinska_2018_2471,discovery,North America|ITS1,38
+C_pathogen_bio15,Porter_2016_CD8D,confirmation,North America|ITSboth,2
+C_pathogen_bio15,Porter_2023_BAL,confirmation,North America|ITS2,82
+C_pathogen_bio15,PradaSalcedo_2021_GT,confirmation,Europe|ITS2,64
+C_pathogen_bio15,Praeg_2019_F04A,discovery,Europe|ITS2,4
+C_pathogen_bio15,Praeg_2020_GI,confirmation,Europe|ITS2,15
+C_pathogen_bio15,PulidoChavez_2023_ATO,confirmation,North America|ITS2,308
+C_pathogen_bio15,Pushkareva_2021_ABP,confirmation,Europe|ITS2,20
+C_pathogen_bio15,Querejeta_2021_mDX,discovery,Europe|ITS1,1
+C_pathogen_bio15,QuinterosUrquieta_2024_COY,confirmation,South America|ITS1,16
+C_pathogen_bio15,Radujkovic_2018_mBA,confirmation,Europe|ITS1,12
+C_pathogen_bio15,Rahn_2024_CAZ,discovery,Europe|ITSboth,39
+C_pathogen_bio15,Rakotonindrina_2025_CVP,discovery,Africa|ITS2,24
+C_pathogen_bio15,Ramirez_2019_D0B2,confirmation,Europe|ITS2,318
+C_pathogen_bio15,Rao_2020_NW,discovery,North America|ITS2,14
+C_pathogen_bio15,Rasmussen_2018_C8E6,discovery,Europe|ITS2,4
+C_pathogen_bio15,Rasmussen_2020_PL,confirmation,Europe|ITS2,3
+C_pathogen_bio15,Reazin_2016_AUC,discovery,North America|ITS1,22
+C_pathogen_bio15,Ren_2018_5FED,discovery,Asia|ITS1,12
+C_pathogen_bio15,Ren_2020_LM,confirmation,Asia|ITS1,4
+C_pathogen_bio15,Retter_2019_30F9,confirmation,Europe|ITS2,14
+C_pathogen_bio15,ReyesArdila_2024_COQ,discovery,South America|ITS1,30
+C_pathogen_bio15,Reynolds_2021_SV,confirmation,North America|ITS1,59
+C_pathogen_bio15,Richy_2024_CKI,confirmation,Europe|ITS2,6
+C_pathogen_bio15,Rime_2015_89DE,confirmation,Europe|ITS2,36
+C_pathogen_bio15,Rime_2016_E0E4,confirmation,Europe|ITS2,2
+C_pathogen_bio15,Rincon_2015_E6C1,confirmation,Europe|ITS1,27
+C_pathogen_bio15,Ripoll_2025_CRD,confirmation,Australia|ITS2,9
+C_pathogen_bio15,Ritter_2020_BI,discovery,South America|ITSboth,26
+C_pathogen_bio15,Robinson_2024_CLY,confirmation,Asia|ITS2,63
+C_pathogen_bio15,RodriguezRamos_2021_CYA,discovery,North America|ITS1,671
+C_pathogen_bio15,RoyBolduc_2015_ED,discovery,North America|ITSboth,66
+C_pathogen_bio15,RoyBolduc_2016_E50C,discovery,North America|ITSboth,30
+C_pathogen_bio15,Runte_2021_XZ,confirmation,North America|ITS1,43
+C_pathogen_bio15,Rzehak_2024_BUD,confirmation,Europe|ITS2,15
+C_pathogen_bio15,Saitta_2018_51C8,confirmation,Europe|ITS2,16
+C_pathogen_bio15,Saltonstall_2025_CPS,discovery,North America|ITS1,67
+C_pathogen_bio15,Samonil_2020_GB,confirmation,Europe|ITS2,96
+C_pathogen_bio15,SanEmeterio_2023_BNF,discovery,Europe|ITS2,13
+C_pathogen_bio15,Sannino_2021_RS,confirmation,Europe|ITS2,18
+C_pathogen_bio15,Santalahti_2016_74FC,discovery,Europe|ITS2,85
+C_pathogen_bio15,Santalahti_2018_3794,confirmation,Europe|ITS2,36
+C_pathogen_bio15,Santillan_2021_MH,confirmation,North America|ITS1,16
+C_pathogen_bio15,Saona_2025_CPM,confirmation,South America|ITS2,137
+C_pathogen_bio15,Sauer_2021_QX,confirmation,Europe|ITS1,6
+C_pathogen_bio15,SaumaSanchez_2024_COP,discovery,Africa|ITS1,24
+C_pathogen_bio15,Sawada_2021_TR,discovery,Asia|ITS1,12
+C_pathogen_bio15,Schmidt_2013_ED26,discovery,Europe|ITS1,16
+C_pathogen_bio15,Scholier_2023_APS,confirmation,Europe|ITS2,312
+C_pathogen_bio15,Schuldt_2015_GR,confirmation,Asia|ITSboth,77
+C_pathogen_bio15,Schutte_2019_CC10,discovery,North America|ITS2,27
+C_pathogen_bio15,Seaton_2022_AAQ,confirmation,Europe|ITS2,54
+C_pathogen_bio15,Semenova-Nelsen_2019_add,confirmation,North America|ITS2,58
+C_pathogen_bio15,Semenova_2016_576B,confirmation,North America|ITS2,10
+C_pathogen_bio15,Sene_2025_CRT,confirmation,Africa|ITS2,15
+C_pathogen_bio15,Sheng_2019_66AC,confirmation,Asia|ITS2,13
+C_pathogen_bio15,Shi_2020_addO,confirmation,Asia|ITS1,12
+C_pathogen_bio15,Shigyo_2019_5B19,confirmation,Asia|ITS2,144
+C_pathogen_bio15,Shigyo_2021_TF,confirmation,Asia|ITS2,120
+C_pathogen_bio15,Siciliano_2014_FF,confirmation,Antarctica|ITSboth,148
+C_pathogen_bio15,Siles_2016_6850,confirmation,Europe|ITS1,15
+C_pathogen_bio15,Siles_2017_6F2C,confirmation,Europe|ITS1,24
+C_pathogen_bio15,Silva_2024_CDB,confirmation,South America|ITS1,54
+C_pathogen_bio15,Singleton_2026_CYC,confirmation,Europe|ITSboth,192
+C_pathogen_bio15,Solly_2017_AKQ,discovery,Europe|ITS2,2
+C_pathogen_bio15,Song_2019_add,discovery,Asia|ITS2,46
+C_pathogen_bio15,Southam_2022_WZ,confirmation,North America|ITS2,6
+C_pathogen_bio15,Stenger_2025_CSK,confirmation,Australia|ITS2,8
+C_pathogen_bio15,Sterkenburg_2015_5E14,confirmation,Europe|ITS2,25
+C_pathogen_bio15,Stursova_2014_IS,discovery,Europe|ITSboth,3
+C_pathogen_bio15,Stursova_2016_D385,confirmation,Europe|ITS2,43
+C_pathogen_bio15,Sukdeo_2018_1DF4,confirmation,North America|ITS2,126
+C_pathogen_bio15,Sun_2015_42A8,confirmation,Europe|ITS2,40
+C_pathogen_bio15,Sun_2016_ZO,confirmation,Europe|ITSboth,24
+C_pathogen_bio15,Sun_2021_PK,confirmation,Asia|ITS2,4976
+C_pathogen_bio15,Tahovska_2020_IL,discovery,Europe|ITS1,31
+C_pathogen_bio15,Talbot_2014_A187,confirmation,North America|ITSboth,92
+C_pathogen_bio15,Tarvainen_2020_AP,confirmation,Europe|ITS2,24
+C_pathogen_bio15,Tedersoo_2014_B9DD,discovery,Asia|ITS2,354
+C_pathogen_bio15,Tedersoo_2015_ED81,confirmation,Australia|ITS1,23
+C_pathogen_bio15,Tedersoo_2016_ISME,confirmation,Europe|ITS2,136
+C_pathogen_bio15,Tedersoo_2021_TJ,confirmation,Europe|ITSboth,2882
+C_pathogen_bio15,Tedersoo_2024_CBA,confirmation,Europe|ITSboth,1282
+C_pathogen_bio15,Teng_2021_PZ,discovery,Asia|ITS1,36
+C_pathogen_bio15,Thompson_2018_IZ,confirmation,North America|ITS1,37
+C_pathogen_bio15,Tian_2017_8EFD,discovery,Asia|ITS1,26
+C_pathogen_bio15,Tian_2017_A335,confirmation,Asia|ITS1,39
+C_pathogen_bio15,Tian_2017_F933,confirmation,Asia|ITSboth,3
+C_pathogen_bio15,Trentini_2020_32d0,discovery,South America|ITS2,9
+C_pathogen_bio15,Truong_2019_add,confirmation,South America|ITS1,180
+C_pathogen_bio15,Truong_2024_COF,confirmation,South America|ITS1,118
+C_pathogen_bio15,Tu_2017_BCFB,confirmation,Asia|ITS2,54
+C_pathogen_bio15,Tu_2020_LA,confirmation,North America|ITS2,126
+C_pathogen_bio15,Turner_2019_43B2,discovery,Australia|ITS1,14
+C_pathogen_bio15,UOBC_2016_5CA6,confirmation,North America|ITS2,647
+C_pathogen_bio15,Umair_2020_mCH,confirmation,Asia|ITS2,5
+C_pathogen_bio15,Urbanova_2015_25A2,discovery,Europe|ITSboth,5
+C_pathogen_bio15,Urbina_2016_CE8E,discovery,North America|ITS2,21
+C_pathogen_bio15,Urcelay_2019_JT,confirmation,South America|ITS2,12
+C_pathogen_bio15,Uroz_2016_8F60,discovery,Europe|ITS1,5
+C_pathogen_bio15,Valverde_2016_5E5C,confirmation,Africa|ITSboth,5
+C_pathogen_bio15,VanNuland_2021_QW,confirmation,North America|ITS2,269
+C_pathogen_bio15,Van_Nuland_2020_BK,confirmation,North America|ITS1,12
+C_pathogen_bio15,Vasar_2022_WX,confirmation,Asia|ITSboth,335
+C_pathogen_bio15,Vasilchenko_2025_CXG,confirmation,Asia|ITSboth,15
+C_pathogen_bio15,Vasutova_2017_3070,confirmation,Europe|ITSboth,27
+C_pathogen_bio15,Vasutova_2021_b815,confirmation,Europe|ITS2,5
+C_pathogen_bio15,Veach_2015_7FDE,confirmation,North America|ITS2,88
+C_pathogen_bio15,Veach_2018_TD,confirmation,North America|ITSboth,52
+C_pathogen_bio15,Veen_2021_PQ,discovery,Europe|ITS2,35
+C_pathogen_bio15,VelezMartinez_2024_BHF,confirmation,South America|ITS1,36
+C_pathogen_bio15,Velez_2021_RI,confirmation,North America|ITS1,9
+C_pathogen_bio15,Vermeire_2021_BKI,confirmation,Africa|ITS1,221
+C_pathogen_bio15,Vikram_2023_AVI,confirmation,Africa|ITS1,38
+C_pathogen_bio15,Voriskova_2014_7B88,confirmation,Europe|ITSboth,28
+C_pathogen_bio15,Voriskova_2019_EC0C,confirmation,North America|ITS2,48
+C_pathogen_bio15,Wang_2018_0A7D,confirmation,Asia|ITS1,62
+C_pathogen_bio15,Wang_2019_1D49,confirmation,Asia|ITS1,30
+C_pathogen_bio15,Wang_2019_B506,confirmation,Asia|ITS1,59
+C_pathogen_bio15,Wang_2019_DACB,discovery,Asia|ITS1,9
+C_pathogen_bio15,Wang_2020_KM,discovery,Asia|ITSboth,12
+C_pathogen_bio15,Wang_2020_T,discovery,Asia|ITS1,60
+C_pathogen_bio15,Wang_2020_addCL,confirmation,Asia|ITS1,24
+C_pathogen_bio15,Wang_2021_KU,discovery,Asia|ITS1,12
+C_pathogen_bio15,Wang_2021_RZ,confirmation,Asia|ITS1,84
+C_pathogen_bio15,Wang_2021_XP,confirmation,Asia|ITS1,16
+C_pathogen_bio15,Wang_2022_UK,confirmation,Asia|ITS1,150
+C_pathogen_bio15,Wang_2022_VL,confirmation,Asia|ITS1,116
+C_pathogen_bio15,Wang_2022_WQ,discovery,Asia|ITS1,243
+C_pathogen_bio15,Waring_2016_A54D,confirmation,North America|ITSboth,121
+C_pathogen_bio15,Wasner_2024_CJG,confirmation,South America|ITS2,39
+C_pathogen_bio15,Wei_2021_TX,confirmation,Asia|ITS1,27
+C_pathogen_bio15,Weissbecker_2019_6A75,discovery,Asia|ITSboth,333
+C_pathogen_bio15,Whalen_2021_QZ,confirmation,North America|ITS2,2
+C_pathogen_bio15,Whitman_2019_8E28,confirmation,North America|ITS2,205
+C_pathogen_bio15,Wicaksono_2017_3B9E,discovery,South America|ITS2,24
+C_pathogen_bio15,Widdig_2020_mCI,confirmation,North America|ITS2,6
+C_pathogen_bio15,Willing_2021_AFN,confirmation,North America|ITS2,127
+C_pathogen_bio15,Winfrey_2025_CRG,confirmation,North America|ITS1,221
+C_pathogen_bio15,Wu_2022_ASV,confirmation,Asia|ITS1,210
+C_pathogen_bio15,Wu_2022_YZ,confirmation,Asia|ITS1,48
+C_pathogen_bio15,Xiao_2018_395C,discovery,Asia|ITS1,16
+C_pathogen_bio15,Xiao_2020_mCP,confirmation,Asia|ITS1,5
+C_pathogen_bio15,Xiao_2022_UO,confirmation,Asia|ITS1,42
+C_pathogen_bio15,Xing_2020_FN,confirmation,Asia|ITS1,5
+C_pathogen_bio15,Yamauchi_2021_RO,discovery,South America|ITS2,22
+C_pathogen_bio15,Yan_2018_A0B2,discovery,Australia|ITSboth,1
+C_pathogen_bio15,Yang_2016_0B27,confirmation,Asia|ITS1,4
+C_pathogen_bio15,Yang_2017_2AFC,confirmation,Asia|ITS2,180
+C_pathogen_bio15,Yang_2017_EB1D,discovery,Asia|ITS2,26
+C_pathogen_bio15,Yang_2019_D4B1,confirmation,Asia|ITS1,343
+C_pathogen_bio15,Yang_2020_AO,discovery,Asia|ITS1,33
+C_pathogen_bio15,Yang_2020_LM,discovery,Asia|ITS1,16
+C_pathogen_bio15,Yang_2020_addH,confirmation,Asia|ITS2,132
+C_pathogen_bio15,Yang_2021_mCB,confirmation,Asia|ITS1,8
+C_pathogen_bio15,Yang_2022_ABS,confirmation,Asia|ITS1,23
+C_pathogen_bio15,Yao_2017_8EFD,confirmation,Asia|ITS1,30
+C_pathogen_bio15,Yao_2020_U,confirmation,Asia|ITS1,18
+C_pathogen_bio15,Yin_2021_SF,discovery,Asia|ITS1,16
+C_pathogen_bio15,Ylanne_2021_ACS,confirmation,Europe|ITS2,22
+C_pathogen_bio15,Zeng_2020_RH,confirmation,Asia|ITS1,9
+C_pathogen_bio15,Zeng_2024_CHK,confirmation,Asia|ITS1,132
+C_pathogen_bio15,Zhang_2016_1DA0,confirmation,Europe|ITSboth,10
+C_pathogen_bio15,Zhang_2016_mAQ,discovery,Asia|ITS1,6
+C_pathogen_bio15,Zhang_2017_02C2,confirmation,Asia|ITS2,54
+C_pathogen_bio15,Zhang_2017_F933,confirmation,Asia|ITS2,9
+C_pathogen_bio15,Zhang_2018_1616,confirmation,Asia|ITS1,12
+C_pathogen_bio15,Zhang_2018_491A,confirmation,Asia|ITS2,17
+C_pathogen_bio15,Zhang_2018_5B78,confirmation,Antarctica|ITSboth,20
+C_pathogen_bio15,Zhang_2020_DB,confirmation,Europe|ITS1,48
+C_pathogen_bio15,Zhang_2020_LQ,confirmation,Asia|ITS1,1
+C_pathogen_bio15,Zhang_2020_P,confirmation,Asia|ITS1,14
+C_pathogen_bio15,Zhang_2021_KG,confirmation,Asia|ITS2,8
+C_pathogen_bio15,Zhang_2021_LR,discovery,Asia|ITS2,16
+C_pathogen_bio15,Zhang_2021_PX,confirmation,Antarctica|ITS1,25
+C_pathogen_bio15,Zhang_2022_VK,confirmation,Asia|ITS2,25
+C_pathogen_bio15,Zhang_2023_BJO,confirmation,Asia|ITS1,100
+C_pathogen_bio15,Zhang_2025_CSR,confirmation,Asia|ITS2,276
+C_pathogen_bio15,Zhao_2019_953D,confirmation,Asia|ITS1,16
+C_pathogen_bio15,Zhao_2020_mBU,discovery,Asia|ITS1,4
+C_pathogen_bio15,Zheng_2019_AAI,confirmation,Europe|ITS1,17
+C_pathogen_bio15,Zheng_2021_QP,discovery,Asia|ITS2,203
+C_pathogen_bio15,Zheng_2024_CWK,discovery,Asia|ITS1,30
+C_pathogen_bio15,Zhong_2019_9448,confirmation,Asia|ITS1,12
+C_pathogen_bio15,Zhou_2019_D8C5,discovery,Asia|ITS1,15
+C_pathogen_bio15,Zhou_2020_LL,confirmation,Asia|ITS1,12
+C_pathogen_bio15,Zhou_2020_MV,confirmation,Asia|ITS1,32
+C_pathogen_bio15,Zhou_2021_mEU,confirmation,Asia|ITS1,6
+C_pathogen_bio15,Zhou_2022_ABD,confirmation,North America|ITS2,107
+C_pathogen_bio15,Zhuang_2020_MG,confirmation,Asia|ITS1,6
+C_pathogen_bio15,Zifcakova_2016_4C03,confirmation,Europe|ITS2,12
+C_pathogen_bio15,van_der_Wal_2017_3070,discovery,Europe|ITS2,70

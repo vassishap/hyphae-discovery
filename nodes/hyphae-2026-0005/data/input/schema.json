@@ -1,0 +1,245 @@
+{
+  "schema_version": "0.1",
+  "table": "natural_soil_samples.parquet",
+  "row_count": 43716,
+  "columns": [
+    {
+      "name": "sample_ID",
+      "type": "string",
+      "units": "identifier",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 unique sample identifier"
+    },
+    {
+      "name": "paper_ID",
+      "type": "string",
+      "units": "identifier",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 study/paper identifier"
+    },
+    {
+      "name": "split_set",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "Pre-declared split assignment (discovery or confirmation)"
+    },
+    {
+      "name": "split_stratum",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "Stratification cell (modal continent | modal marker)"
+    },
+    {
+      "name": "sample_type",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 sample_type (soil or topsoil)"
+    },
+    {
+      "name": "environment_type",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 natural environment_type"
+    },
+    {
+      "name": "latitude",
+      "type": "number",
+      "units": "degrees_north",
+      "missing_count": 0,
+      "description": "Sample latitude (WGS84, float64)"
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "units": "degrees_east",
+      "missing_count": 0,
+      "description": "Sample longitude (WGS84, float64)"
+    },
+    {
+      "name": "cell_001_id",
+      "type": "string",
+      "units": "grid_cell",
+      "missing_count": 0,
+      "description": "0.01-degree spatial cell identifier floor(lat*100)_floor(lon*100)"
+    },
+    {
+      "name": "block_5deg_id",
+      "type": "string",
+      "units": "grid_cell",
+      "missing_count": 0,
+      "description": "5-degree spatial block identifier floor(lat/5)_floor(lon/5)"
+    },
+    {
+      "name": "continent",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 continent"
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 country"
+    },
+    {
+      "name": "barcoding_region",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 barcoding_region (ITS1, ITS2, ITSboth)"
+    },
+    {
+      "name": "PCR_primers",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 PCR_primers"
+    },
+    {
+      "name": "sequencing_platform",
+      "type": "string",
+      "units": "category",
+      "missing_count": 0,
+      "description": "GlobalFungi v6 sequencing_platform"
+    },
+    {
+      "name": "year_of_sampling_from",
+      "type": "number",
+      "units": "year",
+      "missing_count": 120,
+      "description": "Sampling start year"
+    },
+    {
+      "name": "year_of_sampling_to",
+      "type": "number",
+      "units": "year",
+      "missing_count": 120,
+      "description": "Sampling end year"
+    },
+    {
+      "name": "sampling_year_mid",
+      "type": "number",
+      "units": "year",
+      "missing_count": 120,
+      "description": "Midpoint of year_of_sampling_from and year_of_sampling_to"
+    },
+    {
+      "name": "sample_depth_raw",
+      "type": "string",
+      "units": "text",
+      "missing_count": 3758,
+      "description": "Raw GlobalFungi v6 sample_depth string"
+    },
+    {
+      "name": "sample_depth_max_cm",
+      "type": "number",
+      "units": "cm",
+      "missing_count": 3758,
+      "description": "Maximum numeric depth parsed from sample_depth"
+    },
+    {
+      "name": "is_topsoil_le10cm",
+      "type": "boolean",
+      "units": "boolean",
+      "missing_count": 0,
+      "description": "True if sample_depth_max_cm <= 10.0 cm"
+    },
+    {
+      "name": "measured_pH",
+      "type": "number",
+      "units": "pH",
+      "missing_count": 17847,
+      "description": "Study-measured soil pH from GlobalFungi pH field"
+    },
+    {
+      "name": "pH_method",
+      "type": "string",
+      "units": "category",
+      "missing_count": 21968,
+      "description": "Study-reported pH measurement method"
+    },
+    {
+      "name": "chelsa_bio1_c",
+      "type": "number",
+      "units": "degrees_C",
+      "missing_count": 0,
+      "description": "CHELSA v2.1 bio1 mean annual temperature (1981-2010)"
+    },
+    {
+      "name": "chelsa_bio12_mm",
+      "type": "number",
+      "units": "mm_per_year",
+      "missing_count": 16,
+      "description": "CHELSA v2.1 bio12 annual precipitation (1981-2010)"
+    },
+    {
+      "name": "soilgrids_ph_0_5cm",
+      "type": "number",
+      "units": "pH",
+      "missing_count": 5029,
+      "description": "SoilGrids v2.0 phh2o 0-5 cm mean"
+    },
+    {
+      "name": "total_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Total reads in combined ITS1+ITS2 genus table"
+    },
+    {
+      "name": "genus_assigned_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Genus-assigned reads excluding all_other_fungal_sequences"
+    },
+    {
+      "name": "clean_genus_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Genus-assigned reads excluding all_other_fungal_sequences and incertae sedis"
+    },
+    {
+      "name": "ecm_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Reads assigned to FungalTraits 1.2 ectomycorrhizal genera"
+    },
+    {
+      "name": "soil_sap_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Reads assigned to FungalTraits 1.2 soil_saprotroph genera"
+    },
+    {
+      "name": "plant_pathogen_reads",
+      "type": "integer",
+      "units": "reads",
+      "missing_count": 0,
+      "description": "Reads assigned to FungalTraits 1.2 plant_pathogen genera"
+    },
+    {
+      "name": "keep_dedup_exact",
+      "type": "boolean",
+      "units": "boolean",
+      "missing_count": 0,
+      "description": "True if retained after cross-paper exact-coordinate duplicate resolution"
+    },
+    {
+      "name": "keep_dedup_001deg",
+      "type": "boolean",
+      "units": "boolean",
+      "missing_count": 0,
+      "description": "True if retained after cross-paper 0.01-degree cell duplicate resolution"
+    }
+  ]
+}

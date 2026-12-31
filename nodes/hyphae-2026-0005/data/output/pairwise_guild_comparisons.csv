@@ -1,0 +1,4 @@
+pair,guild_1,guild_2,n1,n2,n_total,U,p_value,hl_shift,ci_low,ci_high,rank_biserial,has_ties,method
+ecm_vs_soil_sap,ectomycorrhizal,soil_saprotroph,102,196,298,5247.0,1.7205913833118704e-11,-0.15021468922298142,-0.18654163243086502,-0.11049187452445768,-0.4750900360144058,False,mannwhitneyu_asymptotic_tie_continuity_correction
+ecm_vs_plant_pathogen,ectomycorrhizal,plant_pathogen,102,249,351,5920.0,4.051756020054632e-15,-0.15926324161785815,-0.19303660458595504,-0.1258237846009312,-0.5338215607528152,False,mannwhitneyu_asymptotic_tie_continuity_correction
+soil_sap_vs_plant_pathogen,soil_saprotroph,plant_pathogen,196,249,445,23788.0,0.648733219679756,-0.007604164049936191,-0.04576838333232559,0.027380491042333338,-0.025161871977706696,False,mannwhitneyu_asymptotic_tie_continuity_correction

@@ -1,0 +1,1010 @@
+genus,is_incertae_sedis,total_reads,read_fraction,n_samples
+Podila,False,79353170,0.041627162048358715,25793
+Fungi gen Incertae sedis,True,53477985,0.02805353267695162,40692
+Helotiales gen Incertae sedis,True,41058696,0.021538610138527522,37586
+Linnemannia,False,40764594,0.021384329829212262,27143
+Hypocreaceae gen Incertae sedis,True,32747610,0.01717877267116679,21164
+Ascomycota gen Incertae sedis,True,32407417,0.017000313900852798,41974
+Sordariales gen Incertae sedis,True,14088317,0.007390462847894381,32795
+Hyaloscyphaceae gen Incertae sedis,True,13135073,0.006890409195852179,28332
+Agaricomycetes gen Incertae sedis,True,12608686,0.0066142765983875865,32091
+Leotiomycetes gen Incertae sedis,True,11102294,0.005824052037826853,29717
+Dothideomycetes gen Incertae sedis,True,9164423,0.004807481809494261,29265
+Pleosporales gen Incertae sedis,True,8755081,0.004592748790420174,31445
+Hypocreales gen Incertae sedis,True,8536720,0.004478200767549234,31733
+Mortierellaceae gen Incertae sedis,True,7768018,0.004074954334912738,25774
+Sordariomycetes gen Incertae sedis,True,7711788,0.00404545714756686,33058
+Chaetothyriales gen Incertae sedis,True,7449334,0.003907778776454025,28819
+Agaricales gen Incertae sedis,True,7328438,0.0038443590367889507,31280
+Herpotrichiellaceae gen Incertae sedis,True,6670470,0.00349920155210832,27431
+Microbotryomycetes gen Incertae sedis,True,6646335,0.00348654079065371,23872
+Rozellomycota gen Incertae sedis,True,5962819,0.003127981311622866,30518
+Nectriaceae gen Incertae sedis,True,5502463,0.0028864873194870233,25693
+GS11 gen Incertae sedis,True,5359297,0.0028113851618565802,19132
+Saccharomycetales gen Incertae sedis,True,4775116,0.0025049349324256422,19346
+Pyronemataceae gen Incertae sedis,True,4669987,0.002449786260747095,17867
+Plectosphaerellaceae gen Incertae sedis,True,4236058,0.002222155369624759,9323
+Basidiomycota gen Incertae sedis,True,3978513,0.0020870521664415145,20929
+Rhizophydiales gen Incertae sedis,True,3779788,0.0019828048152889383,21855
+Cantharellales gen Incertae sedis,True,3499274,0.0018356525120497191,10377
+Thelephoraceae gen Incertae sedis,True,2860285,0.0015004510493971408,15479
+Bionectriaceae gen Incertae sedis,True,2691953,0.001412147287342968,15984
+Pleosporaceae gen Incertae sedis,True,2658420,0.0013945565140321148,9292
+Trichocomaceae gen Incertae sedis,True,2585131,0.0013561105001001928,2744
+Pezizomycotina gen Incertae sedis,True,2325127,0.0012197173523378355,20259
+Inosperma,False,2190089,0.0011488789887452247,6161
+Microascaceae gen Incertae sedis,True,2111845,0.0011078336761595803,3293
+Chaetomiaceae gen Incertae sedis,True,2085377,0.001093949067326739,13950
+Dothidotthiaceae gen Incertae sedis,True,2045598,0.0010730817613436047,2808
+Onygenales gen Incertae sedis,True,2043798,0.0010721375156167226,11167
+Venturiales gen Incertae sedis,True,1999104,0.0010486918942182412,14495
+Tympanidaceae gen Incertae sedis,True,1991013,0.0010444475096759063,16068
+Russulaceae gen Incertae sedis,True,1979933,0.0010386351526459879,1332
+Clavariaceae gen Incertae sedis,True,1962420,0.0010294481663043848,14032
+Sporormiaceae gen Incertae sedis,True,1871504,0.0009817553638014906,10571
+Gryganskiella,False,1822603,0.000956102830306902,10453
+Capnodiales gen Incertae sedis,True,1808389,0.00094864643655029,19684
+Spizellomycetales gen Incertae sedis,True,1792198,0.0009401529462369859,21134
+Pezizales gen Incertae sedis,True,1755642,0.00092097636468593,14219
+Trechisporales gen Incertae sedis,True,1549266,0.0008127154446131454,7658
+Amphisphaeriaceae gen Incertae sedis,True,1543791,0.0008098433638605458,9354
+Leotiales gen Incertae sedis,True,1524355,0.0007996476083340572,15872
+Inocybaceae gen Incertae sedis,True,1508820,0.0007914982431301056,6707
+Onygenaceae gen Incertae sedis,True,1393006,0.000730744423900595,5347
+Clavicipitaceae gen Incertae sedis,True,1342125,0.0007040532201064362,14452
+Melanommataceae gen Incertae sedis,True,1317959,0.000691376196642085,7646
+Coniochaetaceae gen Incertae sedis,True,1206122,0.0006327086358880246,7850
+Pezizaceae gen Incertae sedis,True,1200401,0.0006297075082194178,9802
+Helotiaceae gen Incertae sedis,True,1178271,0.0006180985315883622,10695
+Aspergillaceae gen Incertae sedis,True,1160261,0.0006086508285099478,8677
+Chaetosphaeriaceae gen Incertae sedis,True,1125087,0.0005901992178447535,13299
+Orbiliales gen Incertae sedis,True,1107310,0.0005808737421298745,16001
+Penicillago,False,1073364,0.0005630663168827975,4272
+Sclerococcales gen Incertae sedis,True,1045190,0.0005482867729332559,6971
+Testudinaceae gen Incertae sedis,True,1039568,0.0005453375787796275,4821
+GS25 ord Incertae sedis gen Incertae sedis,True,1015876,0.0005329092066900221,3949
+Coniochaetales gen Incertae sedis,True,962220,0.0005047622907335867,10271
+Trichosporonaceae gen Incertae sedis,True,907016,0.00047580332345203264,3838
+Didymosphaeriaceae gen Incertae sedis,True,903426,0.0004739200778078623,9124
+GS35 gen Incertae sedis,True,896540,0.000470307813321579,4185
+Phaeosphaeriaceae gen Incertae sedis,True,891648,0.0004677415632682973,8551
+Marquandomyces,False,838577,0.00043990152717309855,9031
+Pezizellaster,False,820965,0.00043066260731651696,8525
+Xylariales gen Incertae sedis,True,795700,0.0004174090693778085,14467
+Polyporales gen Incertae sedis,True,767259,0.00040248946231211254,10722
+GS17 gen Incertae sedis,True,754525,0.00039580944837538137,3439
+Eurotiomycetes gen Incertae sedis,True,739046,0.00038768945970515505,5929
+Eurotiales gen Incertae sedis,True,729717,0.0003827956439351091,12328
+Xylariaceae gen Incertae sedis,True,723509,0.0003795390453392847,8757
+Keithomyces,False,716826,0.0003760332707877554,10529
+Tremellales gen Incertae sedis,True,713983,0.0003745418871202411,17310
+Chytridiomycota gen Incertae sedis,True,712719,0.00037387881678758615,20632
+Sporidiobolales gen Incertae sedis,True,684158,0.00035889626000676475,9938
+Venturiaceae gen Incertae sedis,True,650113,0.00034103690124470936,8686
+Entomortierella,False,641613,0.00033657796308998847,3983
+Lasiosphaeriaceae gen Incertae sedis,True,638595,0.00033499477775458293,8915
+Agaricaceae gen Incertae sedis,True,633439,0.00033229003832802517,3407
+Auriculariales gen Incertae sedis,True,615445,0.00032285072854496086,7125
+Hydnaceae gen Incertae sedis,True,613768,0.0003219710062760824,2389
+Parachaetomium,False,611220,0.0003206343739915849,1973
+Stachybotryaceae gen Incertae sedis,True,605014,0.0003173788245576793,7475
+Lobulomycetales gen Incertae sedis,True,593109,0.00031113368823627326,11299
+Archaeorhizomycetales gen Incertae sedis,True,589442,0.00030921004985823075,2340
+Botryosphaeriaceae gen Incertae sedis,True,568722,0.0002983407323798995,1812
+Glomeraceae gen Incertae sedis,True,567030,0.00029745314139663034,11822
+Dermateaceae gen Incertae sedis,True,560994,0.00029428677072581915,9127
+Cordycipitaceae gen Incertae sedis,True,554395,0.00029082506097487763,5716
+Teratosphaeriaceae gen Incertae sedis,True,539786,0.00028316145773931095,9863
+Lentitheciaceae gen Incertae sedis,True,516029,0.0002706989878873459,7607
+Clavulinaceae gen Incertae sedis,True,511917,0.00026854191098237977,2725
+Cucurbitariaceae gen Incertae sedis,True,496643,0.00026052946140882614,8368
+Mortierellales gen Incertae sedis,True,483961,0.00025387672568198265,9637
+Thelebolales gen Incertae sedis,True,477383,0.00025042603213118805,2961
+Geoglossaceae gen Incertae sedis,True,467157,0.0002450616672405792,2856
+Mytilinidiales gen Incertae sedis,True,458115,0.000240318406205875,5705
+Ceratobasidiaceae gen Incertae sedis,True,454598,0.00023847345497173932,10721
+Orbiliaceae gen Incertae sedis,True,452331,0.00023728422993682732,11948
+Pseudosperma,False,444903,0.0002333876425705607,2532
+Sebacinales gen Incertae sedis,True,429683,0.0002254035203688135,8084
+Branch06 gen Incertae sedis,True,428982,0.00022503578911628886,4656
+Apiosporaceae gen Incertae sedis,True,408106,0.00021408463700829447,3429
+Trematosphaeriaceae gen Incertae sedis,True,408069,0.00021406522751279747,939
+Flavocillium,False,403522,0.0002116799578905015,5582
+Ophiocordycipitaceae gen Incertae sedis,True,400422,0.00021005375691642684,8888
+Teloschistaceae gen Incertae sedis,True,398857,0.0002092327877149988,185
+Glomerellales gen Incertae sedis,True,397404,0.00020847057158102124,6613
+Didymellaceae gen Incertae sedis,True,387103,0.00020306686311845896,3931
+Lyophyllaceae gen Incertae sedis,True,382056,0.00020041930301647356,3348
+Hymenochaetales gen Incertae sedis,True,379712,0.00019918968524768935,10000
+Tremellodendropsidales gen Incertae sedis,True,375634,0.00019705044409534212,6960
+Mycenaceae gen Incertae sedis,True,364543,0.0001912323166748705,6872
+Caliciaceae gen Incertae sedis,True,363680,0.00019077960330692647,297
+Pseudothielavia,False,359384,0.00018852600350543463,2445
+Cortinariaceae gen Incertae sedis,True,359088,0.00018837072754145846,2542
+Cryptocoryneaceae gen Incertae sedis,True,348483,0.000182807546467245,266
+Endogonomycetes gen Incertae sedis,True,332403,0.00017437228464043191,6077
+Lecanoromycetes gen Incertae sedis,True,328444,0.00017229546862225078,8205
+Acarosporales gen Incertae sedis,True,317281,0.00016643957137270387,5234
+GS22 gen Incertae sedis,True,308359,0.00016175926005312512,7413
+Diatrypaceae gen Incertae sedis,True,302408,0.00015863747876386115,1388
+Boletaceae gen Incertae sedis,True,302363,0.00015861387262068908,2084
+Olpidiomycota gen Incertae sedis,True,302180,0.00015851787430512274,1120
+GS10 gen Incertae sedis,True,300424,0.00015759671014045336,4751
+Podosporaceae gen Incertae sedis,True,298263,0.00015646309068723552,5731
+Sympoventuriaceae gen Incertae sedis,True,295896,0.0001552214075563856,6973
+Lecanoraceae gen Incertae sedis,True,285932,0.00014999448287713403,419
+Gloniaceae gen Incertae sedis,True,283396,0.00014866414556414907,4252
+Serendipitaceae gen Incertae sedis,True,282141,0.00014800579646012852,4935
+Agaricostilbales gen Incertae sedis,True,275204,0.00014436677834491694,6042
+Rhizophlyctidales gen Incertae sedis,True,270061,0.00014166885847083114,5320
+Sareales gen Incertae sedis,True,266648,0.00013987846365647087,2189
+Cephalothecaceae gen Incertae sedis,True,253431,0.00013294507711635967,4040
+Hygrophoraceae gen Incertae sedis,True,250639,0.0001314804470777737,1502
+Rhizophydiaceae gen Incertae sedis,True,249496,0.0001308808510412036,4193
+Zoopagales gen Incertae sedis,True,249243,0.00013074813205848074,6846
+Lachnaceae gen Incertae sedis,True,248788,0.00013050944772196332,4245
+Ploettnerulaceae gen Incertae sedis,True,247481,0.00012982382040805507,3050
+Lasionectriopsis,False,245618,0.00012884652608073215,8978
+GS36 gen Incertae sedis,True,242733,0.00012733311001292396,5342
+GS23 gen Incertae sedis,True,241208,0.00012653312404987109,3294
+Spizellomycetaceae gen Incertae sedis,True,235230,0.0001233971790747039,4657
+Diaporthaceae gen Incertae sedis,True,232227,0.000121821862453689,3417
+Annulatascales gen Incertae sedis,True,228667,0.00011995435423830003,4762
+Dictyosporiaceae gen Incertae sedis,True,227555,0.00011937102021147067,3290
+Roussoellaceae gen Incertae sedis,True,223316,0.00011714732152466342,2507
+Amorphothecaceae gen Incertae sedis,True,223227,0.00011710063381927869,1556
+Tremellomycetes gen Incertae sedis,True,215257,0.00011291972357302869,7348
+Pseudophialocephala,False,215087,0.00011283054480993427,4631
+GS35 ord Incertae sedis gen Incertae sedis,True,214084,0.00011230439010767721,1405
+Rhizophlyctidaceae gen Incertae sedis,True,202964,0.00010647104983938359,3543
+Geastrales gen Incertae sedis,True,202123,0.00010602987725254591,4277
+Tubeufiaceae gen Incertae sedis,True,201471,0.00010568785046703086,7510
+Lulworthiaceae gen Incertae sedis,True,199755,0.00010478766954073663,1399
+Pseudeurotiaceae gen Incertae sedis,True,196488,0.00010307386354644569,4310
+Hyaloriaceae gen Incertae sedis,True,196409,0.00010303242165065475,3919
+Sanguinoderma,False,193599,0.00010155834915479998,2312
+Hydnodontaceae gen Incertae sedis,True,193009,0.00010124884638876642,3282
+Geastraceae gen Incertae sedis,True,192889,0.00010118589667364095,2366
+Atheliaceae gen Incertae sedis,True,189747,9.953766329927238e-05,4436
+Basidiobolales gen Incertae sedis,True,177764,9.325160966303474e-05,2845
+Ascobolaceae gen Incertae sedis,True,172978,9.074096519144722e-05,2512
+Lophiostomataceae gen Incertae sedis,True,170475,8.942793905012178e-05,3256
+Pulvinulaceae gen Incertae sedis,True,162655,8.532571594777862e-05,1646
+Halosphaeriaceae gen Incertae sedis,True,162101,8.503509809628269e-05,3247
+GS31 gen Incertae sedis,True,161788,8.487090425599709e-05,607
+Elaphomycetaceae gen Incertae sedis,True,160102,8.398646075848423e-05,424
+Bolbitiaceae gen Incertae sedis,True,158915,8.336378315970144e-05,1331
+Mytilinidiaceae gen Incertae sedis,True,149531,7.844111543688964e-05,4762
+Neoschizothecium,False,146656,7.693294517867524e-05,4018
+Entimomentora,False,146008,7.659301671699769e-05,3702
+Pannariaceae gen Incertae sedis,True,143034,7.503291294380478e-05,983
+Endoradiciella,False,141679,7.432210574384633e-05,1854
+Geoglossales gen Incertae sedis,True,141515,7.42360744665082e-05,2214
+Trichosporonales gen Incertae sedis,True,140546,7.372775551687002e-05,2450
+GS16 gen Incertae sedis,True,135723,7.119770154978547e-05,3750
+Dipodascaceae gen Incertae sedis,True,135444,7.105134346211875e-05,1376
+Pleuroascaceae gen Incertae sedis,True,128168,6.723449240167771e-05,1113
+Gomphaceae gen Incertae sedis,True,125541,6.585641822138928e-05,1242
+Microascales gen Incertae sedis,True,123705,6.48932875799696e-05,2430
+Septobasidiales gen Incertae sedis,True,122041,6.402038486356306e-05,1404
+Atractosporales gen Incertae sedis,True,122030,6.40146144730099e-05,4211
+Trichomeriaceae gen Incertae sedis,True,120162,6.303469724089007e-05,2271
+Stephanosporaceae gen Incertae sedis,True,119117,6.24865101383391e-05,1228
+Psathyrellaceae gen Incertae sedis,True,116283,6.099984769945923e-05,2484
+GS12 gen Incertae sedis,True,115978,6.0839850506848656e-05,687
+Extremaceae gen Incertae sedis,True,114513,6.0071339401358534e-05,804
+Candolleomyces,False,114203,5.990871930395107e-05,3705
+Phacidiales gen Incertae sedis,True,111443,5.846087585606524e-05,2577
+Pleomassariaceae gen Incertae sedis,True,111230,5.834914011171753e-05,1724
+Branch03 gen Incertae sedis,True,109098,5.723073350632167e-05,1891
+Sebacinaceae gen Incertae sedis,True,108600,5.6969492188550966e-05,1377
+Mycosphaerellales gen Incertae sedis,True,107655,5.6473763181937886e-05,3093
+Camptobasidiaceae gen Incertae sedis,True,107387,5.6333175484824335e-05,792
+Calloriaceae gen Incertae sedis,True,107236,5.6253963759958115e-05,1419
+Pezizellaceae gen Incertae sedis,True,106965,5.6111802319966424e-05,5085
+Pseudohamigera,False,104920,5.503903425803653e-05,1786
+Microsphaeropsidaceae gen Incertae sedis,True,104332,5.473058065392173e-05,849
+Ramalinaceae gen Incertae sedis,True,103646,5.4370718115787785e-05,203
+Paramacroventuria,False,102518,5.377899079360836e-05,2608
+Aphelidiomycota gen Incertae sedis,True,100768,5.2860974114695244e-05,608
+Glomeromycota gen Incertae sedis,True,100027,5.2472259623795466e-05,5165
+Ascodesmidaceae gen Incertae sedis,True,98146,5.1485522839203714e-05,1640
+Aureonarius,False,96903,5.083346870669571e-05,277
+Melaspileellaceae gen Incertae sedis,True,94929,4.979794589288172e-05,839
+Paraglomerales gen Incertae sedis,True,93226,4.8904584519059414e-05,1099
+GS27 ord Incertae sedis gen Incertae sedis,True,93203,4.88925191569937e-05,5521
+Discinellaceae gen Incertae sedis,True,93125,4.885160184216214e-05,883
+GS07 gen Incertae sedis,True,92953,4.876137391714897e-05,1806
+Mucorales gen Incertae sedis,True,91472,4.798446951630878e-05,2993
+Chytridiales gen Incertae sedis,True,91404,4.794879801107102e-05,5625
+Entolomataceae gen Incertae sedis,True,90216,4.7325595831328854e-05,3882
+Phlegmacium,False,90115,4.727261315443158e-05,2122
+Leptosphaeriaceae gen Incertae sedis,True,89755,4.7083764009055175e-05,2175
+Phacidiaceae gen Incertae sedis,True,89095,4.673754057586509e-05,2338
+Orbiliomycetes gen Incertae sedis,True,84903,4.4538497194148644e-05,1760
+Tricholomataceae gen Incertae sedis,True,84442,4.429666537187496e-05,1553
+Babjevia,False,82904,4.3489859856350174e-05,2610
+Verrucariaceae gen Incertae sedis,True,82771,4.342009058875278e-05,1525
+Teichosporaceae gen Incertae sedis,True,81184,4.258758060621843e-05,2413
+Entorrhizaceae gen Incertae sedis,True,80598,4.2280176164022384e-05,729
+Coniothyriaceae gen Incertae sedis,True,80194,4.20682454564333e-05,339
+GS33 gen Incertae sedis,True,79950,4.194024770234484e-05,1415
+Mollisiaceae gen Incertae sedis,True,76022,3.987969369390443e-05,1801
+GS18 gen Incertae sedis,True,74438,3.904875745424822e-05,3202
+Taphrinales gen Incertae sedis,True,74224,3.893649712894113e-05,77
+Calonarius,False,73024,3.8306999977686426e-05,874
+Sarcosomataceae gen Incertae sedis,True,71697,3.76108810445906e-05,1433
+Mycosphaerellaceae gen Incertae sedis,True,71452,3.748235870954276e-05,3791
+Pezizomycetes gen Incertae sedis,True,71251,3.73769179367076e-05,1078
+Myxotrichaceae gen Incertae sedis,True,71057,3.727514923058808e-05,1448
+Auriculariaceae gen Incertae sedis,True,69306,3.635660797071559e-05,2076
+Schizoporaceae gen Incertae sedis,True,68262,3.5808945449124e-05,2781
+GS08 gen Incertae sedis,True,68182,3.576697897237368e-05,3637
+Tulosesus,False,67321,3.531531476634843e-05,904
+Brocchiosphaera,False,67212,3.525813544177613e-05,1155
+GS18 ord Incertae sedis gen Incertae sedis,True,65949,3.459558969008055e-05,3224
+Spiculogloeales gen Incertae sedis,True,65881,3.455991818484278e-05,2162
+Inopinatum,False,64997,3.4096188616751815e-05,1128
+Monoblepharidales gen Incertae sedis,True,63819,3.3478232246603446e-05,1549
+Neophaeotheca,False,63550,3.3337119968530515e-05,206
+Hymenochaetaceae gen Incertae sedis,True,61805,3.2421726194414295e-05,1539
+Porotheleaceae gen Incertae sedis,True,60917,3.195589830248581e-05,606
+Verrucariales gen Incertae sedis,True,58722,3.080444309664908e-05,1505
+Cenangiaceae gen Incertae sedis,True,58398,3.0634478865810305e-05,2007
+Leucosporidiaceae gen Incertae sedis,True,57576,3.020327331720083e-05,326
+Septobasidiaceae gen Incertae sedis,True,57395,3.0108324163553246e-05,295
+Aphelidiomycetes gen Incertae sedis,True,55227,2.8971032643619745e-05,1629
+Peniophoraceae gen Incertae sedis,True,53511,2.8070851717325513e-05,919
+Powellomycetaceae gen Incertae sedis,True,53435,2.8030983564412713e-05,3373
+Tetragoniomycetaceae gen Incertae sedis,True,52906,2.7753480236901264e-05,2081
+Amphisphaeriales gen Incertae sedis,True,52749,2.7671121026278775e-05,1739
+Cyphellophoraceae gen Incertae sedis,True,52628,2.7607646730193926e-05,2302
+Corticiaceae gen Incertae sedis,True,51286,2.690365908270741e-05,991
+GS14 gen Incertae sedis,True,51128,2.682077529112554e-05,2459
+Hebelomataceae gen Incertae sedis,True,50565,2.6525436210995206e-05,409
+Archaeorhizomycetes gen Incertae sedis,True,50327,2.6400585942663023e-05,377
+Cephalothecales gen Incertae sedis,True,50312,2.639271722827234e-05,547
+Rutstroemiaceae gen Incertae sedis,True,48657,2.5524535740500223e-05,1186
+Blastocladiomycota gen Incertae sedis,True,48499,2.5441651948918353e-05,2166
+Arthopyreniaceae gen Incertae sedis,True,47259,2.479117155928849e-05,971
+Archaeosporales gen Incertae sedis,True,46821,2.4561405099080522e-05,2025
+Archaeosporaceae gen Incertae sedis,True,46392,2.4336359867506964e-05,1010
+Ostropales gen Incertae sedis,True,46235,2.4254000656884474e-05,1788
+Hamatocanthoscyphaceae gen Incertae sedis,True,45691,2.396862861498234e-05,1012
+Pseudorhypophila,False,45017,2.3615061048360947e-05,1490
+Pyxidiophorales gen Incertae sedis,True,43690,2.2918942115265118e-05,2115
+Atheliales gen Incertae sedis,True,43217,2.2670815321478888e-05,2388
+Coniocessiaceae gen Incertae sedis,True,42575,2.2334034345557617e-05,353
+Magnaporthales gen Incertae sedis,True,42287,2.218295502925649e-05,2514
+Diaporthales gen Incertae sedis,True,42227,2.2151480171693753e-05,2306
+Paragalactinia,False,42179,2.2126300285643564e-05,169
+Ceratocystidaceae gen Incertae sedis,True,41505,2.1772732719022172e-05,283
+GS02 gen Incertae sedis,True,41391,2.1712930489652974e-05,739
+GS17 ord Incertae sedis gen Incertae sedis,True,41040,2.1528802572910973e-05,2609
+Violaceomycetales gen Incertae sedis,True,40909,2.1460082467232334e-05,905
+Endogonales gen Incertae sedis,True,40661,2.132998638930636e-05,3233
+Phaeotrichales gen Incertae sedis,True,40281,2.113064562474237e-05,324
+GS21 gen Incertae sedis,True,40015,2.0991107089547577e-05,3086
+Myrotheciomycetaceae gen Incertae sedis,True,39375,2.0655375275545066e-05,421
+Nagrajchalara,False,39144,2.0534197073928537e-05,1825
+Dothideales gen Incertae sedis,True,39077,2.0499050149650147e-05,1149
+Togniniales gen Incertae sedis,True,38848,2.0378921109952374e-05,838
+Boletales gen Incertae sedis,True,37358,1.9597295480477782e-05,1735
+Cordanaceae gen Incertae sedis,True,37229,1.95296245367179e-05,489
+Tilachlidiaceae gen Incertae sedis,True,37215,1.9522280403286596e-05,1121
+Amanitaceae gen Incertae sedis,True,37189,1.950864129834274e-05,256
+Nothoseiridium,False,37087,1.9455134040486094e-05,129
+Chaetothyriaceae gen Incertae sedis,True,36961,1.938903683960435e-05,834
+Gamszarea,False,35739,1.8747998907243304e-05,1007
+Strophariaceae gen Incertae sedis,True,35593,1.867141008717398e-05,986
+Lipomycetaceae gen Incertae sedis,True,35219,1.8475216808366265e-05,524
+Actinomortierella,False,34990,1.8355087768668492e-05,518
+Leotiaceae gen Incertae sedis,True,34458,1.8076010698278907e-05,737
+Neodevriesiaceae gen Incertae sedis,True,34430,1.8061322431416295e-05,2398
+Extremopsis,False,34060,1.7867227476446093e-05,1081
+Monoblepharomycota gen Incertae sedis,True,34002,1.7836801780802117e-05,1979
+Populomyces,False,33508,1.757765878686893e-05,1131
+Archaeorhizomycetaceae gen Incertae sedis,True,32101,1.6839573377022784e-05,279
+Rhytismataceae gen Incertae sedis,True,31188,1.636063096110983e-05,1161
+Purpureomyces,False,31180,1.63564343134348e-05,391
+Caespitomonium,False,30925,1.622266616879317e-05,1581
+GS05 gen Incertae sedis,True,30887,1.6202732092336773e-05,4277
+Filobasidiales gen Incertae sedis,True,30288,1.5888508097668798e-05,1577
+Pyxidiophoraceae gen Incertae sedis,True,30264,1.5875918154643704e-05,1243
+Leucosporidiales gen Incertae sedis,True,30060,1.5768903638930405e-05,1601
+Cunninghamellaceae gen Incertae sedis,True,29566,1.5509760644997218e-05,964
+Glomeromycetes gen Incertae sedis,True,29565,1.5509236064037838e-05,2456
+Codinaeella,False,28927,1.5174553411954086e-05,1189
+Carcinomycetaceae gen Incertae sedis,True,28763,1.5088522134615943e-05,1783
+Pluteaceae gen Incertae sedis,True,28669,1.5039211524434324e-05,538
+Parametarhizium,False,28174,1.4779543949541758e-05,1111
+Junewangiaceae gen Incertae sedis,True,26982,1.4154243445962083e-05,1393
+GS01 phy Incertae sedis gen Incertae sedis,True,26875,1.4098113283308538e-05,2628
+Tremellaceae gen Incertae sedis,True,26808,1.406296635903015e-05,1667
+Pseudopenicillium,False,25766,1.3516352999357313e-05,1174
+Zoopagomycota gen Incertae sedis,True,25554,1.3405141835968981e-05,1702
+Perilachnea,False,25432,1.3341142958924753e-05,171
+Talbotiomycetales gen Incertae sedis,True,25251,1.3246193805277168e-05,687
+Celotheliaceae gen Incertae sedis,True,25087,1.3160162527939025e-05,1097
+Brahmaculus,False,24799,1.3009083211637894e-05,88
+Pleurotaceae gen Incertae sedis,True,24785,1.300173907820659e-05,326
+GS13 gen Incertae sedis,True,24715,1.2965018411050066e-05,997
+Pleomonodictydaceae gen Incertae sedis,True,23340,1.2243719591904047e-05,778
+Gomphales gen Incertae sedis,True,23185,1.2162409543200315e-05,270
+Entorrhizomycota gen Incertae sedis,True,22631,1.1871791691704392e-05,445
+Cladochytriales gen Incertae sedis,True,22184,1.1637304002862013e-05,1101
+Kickxellomycota gen Incertae sedis,True,21831,1.1452126924201253e-05,2582
+Rhytismatales gen Incertae sedis,True,21826,1.1449504019404358e-05,718
+Wiesneriomycetaceae gen Incertae sedis,True,21507,1.1282162693362483e-05,690
+Sarcoscyphaceae gen Incertae sedis,True,21438,1.1245966607165337e-05,365
+Parathielavia,False,20891,1.0959020822385067e-05,292
+Russulales gen Incertae sedis,True,20874,1.0950102946075625e-05,838
+Thelebolaceae gen Incertae sedis,True,20874,1.0950102946075625e-05,604
+Protomycetaceae gen Incertae sedis,True,20714,1.0866169992574998e-05,334
+Dacrymycetes gen Incertae sedis,True,20696,1.0856727535306177e-05,196
+Sclerotiniaceae gen Incertae sedis,True,20498,1.075286050534915e-05,1068
+Collybiopsis,False,20440,1.0722434809705173e-05,291
+Tulasnellaceae gen Incertae sedis,True,20400,1.0701451571330015e-05,1892
+Pseudopeyronellaea,False,20392,1.0697254923654984e-05,301
+Bankeraceae gen Incertae sedis,True,19894,1.043601360588428e-05,114
+Botryosphaeriales gen Incertae sedis,True,19278,1.0112871734906864e-05,846
+Mucoraceae gen Incertae sedis,True,19085,1.0011627609746733e-05,1202
+Pyrenochaetopsidaceae gen Incertae sedis,True,18986,9.959694094768219e-06,449
+Lecanorales gen Incertae sedis,True,18861,9.894121474845853e-06,927
+Anthracoideaceae gen Incertae sedis,True,18336,9.61871647117192e-06,149
+Kriegeriales gen Incertae sedis,True,18259,9.578323737299743e-06,1537
+Mucoromycota gen Incertae sedis,True,18102,9.495964526677252e-06,688
+Thelephorales gen Incertae sedis,True,18007,9.446129335536254e-06,300
+Oliveoniaceae gen Incertae sedis,True,18003,9.444031011698739e-06,440
+Chytridiomycetes gen Incertae sedis,True,17996,9.440358944983086e-06,66
+Atractosporaceae gen Incertae sedis,True,17842,9.359573477238732e-06,1390
+Geminibasidiaceae gen Incertae sedis,True,17716,9.293476276356989e-06,105
+Cystobasidiomycetes gen Incertae sedis,True,17371,9.11249584537126e-06,1691
+Dothideaceae gen Incertae sedis,True,16892,8.861221565828756e-06,781
+Lunasporangiospora,False,15953,8.368640044971948e-06,273
+Keratinophyton,False,15686,8.228576928817775e-06,1071
+GS09 gen Incertae sedis,True,15666,8.218085309630198e-06,2192
+Helgardiomyces,False,15354,8.054416050303973e-06,538
+Laboulbeniomycetes gen Incertae sedis,True,15322,8.037629459603848e-06,871
+Trichomonascaceae gen Incertae sedis,True,15321,8.037104878644468e-06,594
+Omphalotaceae gen Incertae sedis,True,15190,7.96838477296583e-06,569
+Ganodermataceae gen Incertae sedis,True,15013,7.87553394315576e-06,291
+Pleurocordyceps,False,14849,7.789502665817618e-06,744
+Patellariales gen Incertae sedis,True,14703,7.712913845748296e-06,1259
+Aliquandostipitaceae gen Incertae sedis,True,14671,7.69612725504817e-06,442
+Marasmiaceae gen Incertae sedis,True,14614,7.66622614036357e-06,176
+Dimorphoma,False,14171,7.433836775358708e-06,964
+Glomerales gen Incertae sedis,True,14124,7.409181470267899e-06,674
+GS04 gen Incertae sedis,True,14119,7.406558565471004e-06,1788
+Liangia,False,14074,7.3829524222989525e-06,1457
+Ascospirella,False,13881,7.281708297138821e-06,1011
+Debaryomycetaceae gen Incertae sedis,True,13780,7.228725620241549e-06,308
+Platygloeales gen Incertae sedis,True,13685,7.178890429100552e-06,550
+Typhulaceae gen Incertae sedis,True,13317,6.985844636049109e-06,512
+Thyridariaceae gen Incertae sedis,True,13267,6.959615588080163e-06,451
+Phallaceae gen Incertae sedis,True,12884,6.758701080638035e-06,372
+Helicobasidiaceae gen Incertae sedis,True,12782,6.705193822781385e-06,304
+GS29 gen Incertae sedis,True,12690,6.656932374518524e-06,377
+Neocamarosporiaceae gen Incertae sedis,True,12597,6.608146345296285e-06,201
+Micropeltidaceae gen Incertae sedis,True,12549,6.582966459246096e-06,916
+Periconiaceae gen Incertae sedis,True,12460,6.536278753861372e-06,217
+Reticulascaceae gen Incertae sedis,True,12355,6.481197753126585e-06,1291
+Tubeufiales gen Incertae sedis,True,12347,6.477001105451554e-06,714
+Polyporaceae gen Incertae sedis,True,12339,6.472804457776523e-06,987
+Branch02 gen Incertae sedis,True,12199,6.399363123463474e-06,466
+Phomatosporaceae gen Incertae sedis,True,12168,6.383101113722727e-06,599
+Bulleribasidiaceae gen Incertae sedis,True,12022,6.306512293653404e-06,565
+Massarinaceae gen Incertae sedis,True,11987,6.2881519600751416e-06,423
+Atractiellales gen Incertae sedis,True,11580,6.07464750960792e-06,540
+Chrysocorona,False,11487,6.025861480385681e-06,293
+Castanediellaceae gen Incertae sedis,True,11458,6.010648632563692e-06,575
+Loramycetaceae gen Incertae sedis,True,11421,5.991239137066672e-06,53
+Juncorrhiza,False,11298,5.926715679063064e-06,51
+Chaetosphaeriales gen Incertae sedis,True,11272,5.913076574119212e-06,803
+Lycoperdaceae gen Incertae sedis,True,11199,5.874782164084551e-06,598
+Radulomycetaceae gen Incertae sedis,True,11063,5.803439153609018e-06,393
+Cladocillium,False,11046,5.794521277299576e-06,174
+Pseudoechria,False,10927,5.732096143133485e-06,686
+Spiromastigaceae gen Incertae sedis,True,10900,5.7179324572302534e-06,241
+Basidiobolomycota gen Incertae sedis,True,10878,5.7063916761239175e-06,1077
+Pseudocyclothyriella,False,10792,5.66127771361733e-06,459
+Sphaerobolaceae gen Incertae sedis,True,10738,5.632950341810868e-06,208
+Microbotryales gen Incertae sedis,True,10537,5.527509568975705e-06,490
+Microthyriales gen Incertae sedis,True,10478,5.496559292372348e-06,964
+Exidiaceae gen Incertae sedis,True,10396,5.4535436537032764e-06,705
+Umbelopsidomycetes gen Incertae sedis,True,10092,5.2940710420520845e-06,510
+Parathyridariella,False,10064,5.279382775189474e-06,361
+Ophiostomatales gen Incertae sedis,True,9998,5.2447604318704656e-06,271
+Nigrogranaceae gen Incertae sedis,True,9997,5.244235850911086e-06,538
+Volvanarius,False,9929,5.20856434567332e-06,126
+Ceratostomataceae gen Incertae sedis,True,9824,5.153483344938533e-06,724
+Neosorocybe,False,9737,5.107844801472567e-06,483
+Sanchytriaceae gen Incertae sedis,True,9658,5.066402905681632e-06,922
+Bulleraceae gen Incertae sedis,True,9599,5.0354526290782755e-06,593
+Niessliaceae gen Incertae sedis,True,9525,4.996633638084235e-06,295
+Claroideoglomeraceae gen Incertae sedis,True,9510,4.988764923693552e-06,1156
+GS15 gen Incertae sedis,True,9197,4.824571083407949e-06,1580
+Cytosporaceae gen Incertae sedis,True,9138,4.793620806804592e-06,412
+Tritirachiaceae gen Incertae sedis,True,9123,4.785752092413909e-06,318
+Parmeliaceae gen Incertae sedis,True,9032,4.738015225110427e-06,167
+Lulworthiales gen Incertae sedis,True,8971,4.7060157865883125e-06,131
+GS37 gen Incertae sedis,True,8813,4.6231319950064425e-06,790
+Latoruaceae gen Incertae sedis,True,8760,4.5953292041593594e-06,359
+Xenasmataceae gen Incertae sedis,True,8684,4.555461051246561e-06,238
+Muyocopronaceae gen Incertae sedis,True,8514,4.466282288152145e-06,350
+Hyphodermataceae gen Incertae sedis,True,8366,4.3886443061640646e-06,321
+Hymenogastraceae gen Incertae sedis,True,8130,4.264843199750639e-06,140
+Savoryellaceae gen Incertae sedis,True,8112,4.255400742481818e-06,563
+Nothodactylaria,False,7801,4.092256064114973e-06,318
+Sporidiobolaceae gen Incertae sedis,True,7774,4.078092378211742e-06,1132
+Gymnoascaceae gen Incertae sedis,True,7759,4.070223663821058e-06,421
+Asterinales gen Incertae sedis,True,7753,4.067076178064785e-06,427
+GS32 gen Incertae sedis,True,7602,3.9878644531985675e-06,307
+Filobasidiaceae gen Incertae sedis,True,7595,3.984192386482915e-06,356
+Kosmimatomyces,False,7530,3.950094624123285e-06,119
+Blastocladiales gen Incertae sedis,True,7500,3.934357195341917e-06,469
+Antarctolichenia,False,7497,3.9327834524637806e-06,79
+Papiliomyces,False,7456,3.911275633129245e-06,533
+Paragaeumannomyces,False,7389,3.876128708850857e-06,125
+Microthielavia,False,7052,3.6993449255401602e-06,258
+Byssocorticiaceae gen Incertae sedis,True,7029,3.687279563474445e-06,679
+Corticiales gen Incertae sedis,True,6966,3.654230963033573e-06,456
+Pisorisporiales gen Incertae sedis,True,6929,3.634821467536553e-06,229
+Mortierellomycetes gen Incertae sedis,True,6768,3.5503639330765462e-06,800
+Porodiplodiaceae gen Incertae sedis,True,6741,3.5362002471733155e-06,130
+Cantharellaceae gen Incertae sedis,True,6698,3.5136432659200216e-06,54
+Magnaporthaceae gen Incertae sedis,True,6524,3.4223661789880893e-06,432
+Amicodiscaceae gen Incertae sedis,True,6521,3.4207924361099525e-06,304
+Boliniales gen Incertae sedis,True,6510,3.4150220455567846e-06,704
+Anteagloniaceae gen Incertae sedis,True,6366,3.3394823874062198e-06,136
+Allocanariomyces,False,6327,3.3190237299904415e-06,196
+Pseudombrophilaceae gen Incertae sedis,True,6296,3.302761720249695e-06,873
+Dacryobolaceae gen Incertae sedis,True,6267,3.2875488724277064e-06,714
+Graphostromataceae gen Incertae sedis,True,6245,3.27600809132137e-06,606
+Cystostereaceae gen Incertae sedis,True,6239,3.2728606055650965e-06,295
+Bambusicolaceae gen Incertae sedis,True,6151,3.226697481139751e-06,281
+Hysterangiales gen Incertae sedis,True,6148,3.2251237382616144e-06,161
+Gnomoniaceae gen Incertae sedis,True,6106,3.2030913379676997e-06,310
+Anthracina,False,6005,3.1501086610704288e-06,301
+Chionaster,False,5950,3.1212567083045877e-06,161
+Hypoxylaceae gen Incertae sedis,True,5883,3.0861097840262e-06,492
+Albatrellaceae gen Incertae sedis,True,5779,3.031553364250792e-06,234
+Bryorbilia,False,5760,3.0215863260225927e-06,355
+Crinitomyces,False,5742,3.012143868753772e-06,72
+Hantamomyces,False,5681,2.9801444302316577e-06,48
+Zoopagomycetes gen Incertae sedis,True,5557,2.915096391268671e-06,237
+Phyllachorales gen Incertae sedis,True,5523,2.897260638649788e-06,126
+Branch01 gen Incertae sedis,True,5505,2.8878181813809674e-06,681
+Phaeochloridium,False,5505,2.8878181813809674e-06,448
+Stictidaceae gen Incertae sedis,True,5503,2.8867690194622098e-06,284
+Montagnulaceae gen Incertae sedis,True,5338,2.8002131611646874e-06,31
+Leptodontidiaceae gen Incertae sedis,True,5320,2.7907707038958667e-06,300
+Dactylosporaceae gen Incertae sedis,True,5291,2.775557856073878e-06,596
+Lindgomycetaceae gen Incertae sedis,True,5251,2.7545746176987213e-06,281
+GS06 gen Incertae sedis,True,5205,2.7304438935672906e-06,436
+Lachnocladiaceae gen Incertae sedis,True,5179,2.7168047886234387e-06,30
+Arachnopezizaceae gen Incertae sedis,True,5130,2.6911003216138716e-06,126
+Gigasporales gen Incertae sedis,True,5098,2.674313730913746e-06,513
+Torulaceae gen Incertae sedis,True,5093,2.6716908261168513e-06,263
+Stilbochaeta,False,5086,2.668018759401199e-06,389
+Cylindromonium,False,5005,2.6255277016915064e-06,470
+Phaeomoniellales gen Incertae sedis,True,4952,2.5977249108444233e-06,486
+Coccodiniaceae gen Incertae sedis,True,4774,2.504349500074975e-06,148
+Occultibambusaceae gen Incertae sedis,True,4746,2.4896612332123655e-06,351
+Sclerodermataceae gen Incertae sedis,True,4728,2.4802187759435447e-06,43
+Morosphaeriaceae gen Incertae sedis,True,4701,2.466055090040314e-06,141
+Stereopsidales gen Incertae sedis,True,4665,2.4471701755026725e-06,47
+Piskurozymaceae gen Incertae sedis,True,4642,2.4351048134369574e-06,907
+Botryobasidiaceae gen Incertae sedis,True,4602,2.4141215750618007e-06,295
+Piptocephalidaceae gen Incertae sedis,True,4565,2.3947120795647804e-06,884
+Hoehnelomycetaceae gen Incertae sedis,True,4551,2.3873679461334756e-06,233
+Flexuomyces,False,4525,2.3737288411896237e-06,348
+Parahelicomyces,False,4487,2.3537947647332246e-06,340
+Amylocorticiaceae gen Incertae sedis,True,4425,2.321270745251731e-06,228
+Ascocorticiaceae gen Incertae sedis,True,4422,2.3196970023735944e-06,254
+Necromortierella,False,4305,2.2583210301262607e-06,250
+Solenopeziaceae gen Incertae sedis,True,4291,2.2509768966949556e-06,281
+Strelitziomyces,False,4209,2.207961258025884e-06,147
+Diversisporaceae gen Incertae sedis,True,4150,2.1770109814225276e-06,523
+Mucoromycetes gen Incertae sedis,True,4128,2.1654702003161912e-06,378
+Hyalosphaerella,False,4081,2.140814895225382e-06,113
+Meruliaceae gen Incertae sedis,True,4054,2.126651209322151e-06,353
+Dacrymycetaceae gen Incertae sedis,True,4023,2.1103891995814047e-06,314
+Megasporaceae gen Incertae sedis,True,3975,2.0852093135312165e-06,54
+Sonoraphlyctidaceae gen Incertae sedis,True,3959,2.0768160181811537e-06,131
+Xenoplectosphaerella,False,3874,2.032226636633945e-06,413
+Chionosphaeraceae gen Incertae sedis,True,3873,2.0317020556745664e-06,513
+Leucopenicillifer,False,3848,2.0185875316900932e-06,470
+Alloexidiopsis,False,3825,2.006522169624378e-06,20
+Togniniaceae gen Incertae sedis,True,3819,2.0033746838681045e-06,28
+Spiculogloeomycetes gen Incertae sedis,True,3616,1.896884749114183e-06,388
+Nothoseptoria,False,3600,1.8884914537641203e-06,24
+Phaeothecaceae gen Incertae sedis,True,3551,1.8627869867545532e-06,37
+Belonopsis,False,3547,1.8606886629170375e-06,259
+Lecideales gen Incertae sedis,True,3538,1.8559674342826273e-06,75
+Alphamycetaceae gen Incertae sedis,True,3517,1.8449512341356697e-06,404
+GS27 gen Incertae sedis,True,3473,1.8218696719229973e-06,294
+Phaeococcomycetaceae gen Incertae sedis,True,3400,1.7835752618883359e-06,71
+Chadefaudiellaceae gen Incertae sedis,True,3366,1.7657395092694526e-06,160
+Entylomatales gen Incertae sedis,True,3365,1.7652149283100736e-06,211
+GS28 gen Incertae sedis,True,3365,1.7652149283100736e-06,134
+Cystofilobasidiales gen Incertae sedis,True,3360,1.762592023513179e-06,417
+Subuliphorum,False,3357,1.7610182806350422e-06,342
+GS03 gen Incertae sedis,True,3356,1.7604936996756634e-06,497
+Hericiaceae gen Incertae sedis,True,3337,1.7505266614474638e-06,150
+GS26 ord Incertae sedis gen Incertae sedis,True,3328,1.7458054328130535e-06,327
+Mystinarius,False,3316,1.7395104613005065e-06,21
+Hermatomycetaceae gen Incertae sedis,True,3290,1.7258713563566544e-06,77
+Dissoderma,False,3279,1.7201009658034864e-06,551
+Lentariaceae gen Incertae sedis,True,3214,1.6860032034438564e-06,44
+Naviculispora,False,3099,1.6256763931152803e-06,145
+Pachnocybaceae gen Incertae sedis,True,3061,1.6057423166588812e-06,79
+Minutisphaerales gen Incertae sedis,True,3050,1.599971926105713e-06,208
+Ustilaginaceae gen Incertae sedis,True,3039,1.5942015355525449e-06,471
+Amniculicolaceae gen Incertae sedis,True,3036,1.5926277926744083e-06,40
+Microsporomycetaceae gen Incertae sedis,True,3021,1.5847590782837243e-06,533
+Pseudoarachniotus,False,2941,1.5427926015334106e-06,119
+Acrospermales gen Incertae sedis,True,2940,1.5422680205740316e-06,255
+Chrysozymaceae gen Incertae sedis,True,2910,1.526530591792664e-06,259
+Steccherinaceae gen Incertae sedis,True,2902,1.5223339441176327e-06,420
+Umbilicariales gen Incertae sedis,True,2902,1.5223339441176327e-06,623
+Thermothielavioides,False,2886,1.51394064876757e-06,205
+Pilodermataceae gen Incertae sedis,True,2828,1.4835149531235923e-06,159
+Nesothele,False,2817,1.4777445625704243e-06,37
+Parasympodiellaceae gen Incertae sedis,True,2796,1.4667283624234668e-06,312
+Kickxellales gen Incertae sedis,True,2795,1.466203781464088e-06,467
+Currahomyces,False,2785,1.4609579718702988e-06,71
+Paralulworthia,False,2777,1.4567613241952672e-06,53
+Sarocladiaceae gen Incertae sedis,True,2731,1.432630600063837e-06,281
+Hygronarius,False,2695,1.4137456855261956e-06,99
+Branch07 gen Incertae sedis,True,2669,1.4001065805823437e-06,107
+Sareaceae gen Incertae sedis,True,2649,1.3896149613947652e-06,360
+Vibrisseaceae gen Incertae sedis,True,2643,1.3864674756384918e-06,134
+Skvortzoviella,False,2617,1.3728283706946397e-06,49
+Teloschistales gen Incertae sedis,True,2613,1.370730046857124e-06,22
+Chromelosporiopsis,False,2610,1.3691563039789873e-06,164
+Cystofilobasidiaceae gen Incertae sedis,True,2568,1.3471239036850726e-06,125
+Arcuatospora,False,2565,1.3455501608069358e-06,214
+Acarosporaceae gen Incertae sedis,True,2554,1.3397797702537676e-06,135
+Cudoniaceae gen Incertae sedis,True,2553,1.3392551892943886e-06,79
+Microbotryaceae gen Incertae sedis,True,2520,1.3219440176348843e-06,429
+Mortierellomycota gen Incertae sedis,True,2510,1.316698208041095e-06,245
+Fomitopsidaceae gen Incertae sedis,True,2435,1.277354636087676e-06,175
+Intumescentia,False,2425,1.2721088264938866e-06,131
+Cystobasidiales gen Incertae sedis,True,2419,1.2689613407376132e-06,272
+Ophiostomataceae gen Incertae sedis,True,2364,1.2401093879717724e-06,237
+Stereaceae gen Incertae sedis,True,2324,1.2191261495966155e-06,244
+Olpidiaceae gen Incertae sedis,True,2309,1.2112574352059317e-06,192
+Pleurotheciaceae gen Incertae sedis,True,2309,1.2112574352059317e-06,182
+Ajellomycetaceae gen Incertae sedis,True,2286,1.1991920731402164e-06,293
+Phanerochaetella,False,2248,1.1792579966838175e-06,137
+Exobasidiomycetes gen Incertae sedis,True,2242,1.176110510927544e-06,163
+Sphaerophoraceae gen Incertae sedis,True,2217,1.1629959869430708e-06,42
+Helotium,False,2203,1.1556518535117658e-06,322
+GS19 gen Incertae sedis,True,2193,1.1504060439179767e-06,607
+Saxispiralis,False,2161,1.1336194532178511e-06,7
+Hyponectriaceae gen Incertae sedis,True,2157,1.1315211293803356e-06,297
+Dothioraceae gen Incertae sedis,True,2146,1.1257507388271674e-06,150
+Ustilaginales gen Incertae sedis,True,2063,1.0822105191987168e-06,125
+Sertulicium,False,2006,1.0523094045141182e-06,45
+Biannulariaceae gen Incertae sedis,True,1998,1.0481127568390868e-06,100
+Savoryellales gen Incertae sedis,True,1998,1.0481127568390868e-06,450
+Hasegawaea,False,1983,1.040244042448403e-06,137
+Entorrhizomycetes gen Incertae sedis,True,1981,1.039194880529645e-06,177
+Helicogoniaceae gen Incertae sedis,True,1959,1.027654099423309e-06,361
+Sporocadaceae gen Incertae sedis,True,1917,1.005621699129394e-06,240
+Purpureodiscus,False,1844,9.673272890947328e-07,45
+Microdochiaceae gen Incertae sedis,True,1768,9.274591361819346e-07,255
+Elsinoaceae gen Incertae sedis,True,1757,9.216887456287666e-07,236
+Phlyctochytriaceae gen Incertae sedis,True,1746,9.159183550755984e-07,50
+Spodocybe,False,1734,9.096233835630513e-07,87
+Hysteriaceae gen Incertae sedis,True,1675,8.786731069596949e-07,129
+Physodermatales gen Incertae sedis,True,1673,8.776239450409371e-07,106
+Symmetrosporaceae gen Incertae sedis,True,1670,8.760502021628003e-07,420
+Solaloca,False,1650,8.655585829752219e-07,106
+Callistosporiaceae gen Incertae sedis,True,1646,8.634602591377062e-07,31
+Synchytriaceae gen Incertae sedis,True,1642,8.613619353001905e-07,357
+Nothocybe,False,1625,8.524440589907487e-07,21
+Clavariadelphaceae gen Incertae sedis,True,1624,8.519194780313698e-07,21
+Nadsoniella,False,1624,8.519194780313698e-07,194
+Rhamphoriaceae gen Incertae sedis,True,1605,8.419524398031703e-07,164
+Xenospadicoidaceae gen Incertae sedis,True,1604,8.414278588437914e-07,42
+Pervetustaceae gen Incertae sedis,True,1595,8.367066302093811e-07,204
+Melanostictus,False,1561,8.188708775904977e-07,68
+Arthrodermataceae gen Incertae sedis,True,1505,7.894943438652781e-07,159
+Paxillaceae gen Incertae sedis,True,1502,7.879206009871414e-07,288
+Annulatascaceae gen Incertae sedis,True,1500,7.868714390683835e-07,147
+Peribolospora,False,1500,7.868714390683835e-07,160
+Pterulaceae gen Incertae sedis,True,1462,7.669373626119844e-07,69
+Neoleptodontidium,False,1420,7.449049623180697e-07,43
+Rapidomyces,False,1383,7.254954668210496e-07,38
+Pleocatenata,False,1378,7.228725620241549e-07,37
+Ramicandelaberales gen Incertae sedis,True,1363,7.150038476334712e-07,177
+Cochlearomycetaceae gen Incertae sedis,True,1351,7.087088761209241e-07,155
+Appendopyricularia,False,1347,7.066105522834084e-07,59
+Boliniaceae gen Incertae sedis,True,1338,7.01889323648998e-07,302
+Neodactylariaceae gen Incertae sedis,True,1332,6.987418378927246e-07,67
+Limnoperdaceae gen Incertae sedis,True,1325,6.950697711770721e-07,133
+Entorrhizales gen Incertae sedis,True,1313,6.88774799664525e-07,241
+Pucciniales gen Incertae sedis,True,1298,6.809060852738412e-07,263
+Astrosphaeriellaceae gen Incertae sedis,True,1295,6.793323423957044e-07,51
+Alboefibula,False,1288,6.75660275680052e-07,122
+Parabambusicolaceae gen Incertae sedis,True,1270,6.662178184112313e-07,69
+Pygmaeomyces,False,1261,6.614965897768211e-07,113
+Calosphaeriales gen Incertae sedis,True,1254,6.578245230611686e-07,71
+Saccotheciaceae gen Incertae sedis,True,1247,6.541524563455161e-07,96
+Amoenoboletus,False,1194,6.263496654984333e-07,18
+Tremellodendropsidaceae gen Incertae sedis,True,1185,6.21628436864023e-07,54
+Wallemiaceae gen Incertae sedis,True,1175,6.163826272702337e-07,34
+Glomerellaceae gen Incertae sedis,True,1172,6.14808884392097e-07,142
+Nothophaeotheca,False,1167,6.121859795952023e-07,50
+Delitschiaceae gen Incertae sedis,True,1163,6.100876557576866e-07,6
+Sordariaceae gen Incertae sedis,True,1163,6.100876557576866e-07,44
+Patellariaceae gen Incertae sedis,True,1157,6.069401700014132e-07,94
+Bezerromycetaceae gen Incertae sedis,True,1142,5.990714556107293e-07,42
+Neoarthrinium,False,1133,5.94350226976319e-07,98
+Lobulomycetes gen Incertae sedis,True,1121,5.88055255463772e-07,305
+Cyphellaceae gen Incertae sedis,True,1109,5.817602839512249e-07,109
+Cylindrotorula,False,1093,5.733669886011621e-07,84
+Limtongozyma,False,1092,5.728424076417831e-07,118
+Homortomycetaceae gen Incertae sedis,True,1088,5.707440838042674e-07,103
+Heterophaeomoniella,False,1086,5.696949218855097e-07,293
+Helminthosphaeriaceae gen Incertae sedis,True,1069,5.60777045576068e-07,147
+Tricladiaceae gen Incertae sedis,True,1069,5.60777045576068e-07,59
+Crepidotaceae gen Incertae sedis,True,1068,5.60252464616689e-07,180
+Desertiserpentica,False,1062,5.571049788604155e-07,113
+Myrmecridiales gen Incertae sedis,True,1051,5.513345883072474e-07,89
+Zaanenomyces,False,1025,5.376954833633954e-07,66
+Aquabispora,False,1020,5.350725785665007e-07,37
+Conioscyphaceae gen Incertae sedis,True,1009,5.293021880133327e-07,180
+Podoscyphaceae gen Incertae sedis,True,994,5.214334736226488e-07,26
+Saccharomycetaceae gen Incertae sedis,True,976,5.119910163538282e-07,75
+Sporidesmiaceae gen Incertae sedis,True,965,5.062206258006601e-07,77
+Mrakiaceae gen Incertae sedis,True,959,5.030731400443865e-07,166
+Grigorovia,False,955,5.009748162068708e-07,34
+Venustampulla,False,948,4.973027494912183e-07,68
+Glomosporiaceae gen Incertae sedis,True,939,4.925815208568081e-07,68
+Praearthromyces,False,939,4.925815208568081e-07,17
+Lundqvistomyces,False,918,4.815653207098507e-07,66
+Phylloscypha,False,914,4.79466996872335e-07,31
+Lichenostigmatales gen Incertae sedis,True,901,4.72647444400409e-07,242
+Hyaloraphidiales gen Incertae sedis,True,888,4.65827891928483e-07,97
+Operculomycetaceae gen Incertae sedis,True,888,4.65827891928483e-07,166
+Neoganoderma,False,884,4.637295680909673e-07,49
+Pseudostilbella,False,880,4.6163124425345163e-07,13
+Elixjohnia,False,875,4.5900833945655705e-07,25
+Dissingia,False,872,4.5743459657842025e-07,50
+Phallales gen Incertae sedis,True,862,4.5218878698463103e-07,46
+Neospermospora,False,857,4.4956588218773645e-07,198
+Neochalara,False,855,4.485167202689786e-07,68
+Niaceae gen Incertae sedis,True,845,4.432709106751894e-07,74
+Muyocopronales gen Incertae sedis,True,834,4.375005201220212e-07,65
+Macronectria,False,830,4.354021962845055e-07,41
+Hertzogia,False,820,4.301563866907163e-07,51
+Irpicaceae gen Incertae sedis,True,796,4.1756644366562217e-07,88
+Agaricostilbomycetes gen Incertae sedis,True,779,4.086485673561805e-07,90
+Dendrostilbella,False,773,4.05501081599907e-07,140
+Elaiopezia,False,772,4.0497650064052804e-07,28
+Pisorisporiaceae gen Incertae sedis,True,749,3.9291113857481285e-07,35
+Pseudohormonema,False,748,3.923865576154339e-07,64
+Paravamsapriya,False,747,3.91861976656055e-07,45
+Erysiphaceae gen Incertae sedis,True,739,3.876653289810236e-07,73
+Colacogloeaceae gen Incertae sedis,True,733,3.8451784322475004e-07,49
+Gelatinofungus,False,732,3.8399326226537115e-07,68
+Chaetomellaceae gen Incertae sedis,True,715,3.7507538595592944e-07,26
+Saccharomycopsidaceae gen Incertae sedis,True,714,3.7455080499655055e-07,32
+Pseudoproboscisporaceae gen Incertae sedis,True,708,3.71403319240277e-07,78
+Acaulosporaceae gen Incertae sedis,True,707,3.7087873828089807e-07,113
+Myriangiales gen Incertae sedis,True,686,3.5986253813394073e-07,48
+Salinomyces,False,679,3.5619047141828825e-07,44
+Microstromatales gen Incertae sedis,True,678,3.5566589045890935e-07,48
+Batnamyces,False,666,3.493709189463623e-07,30
+Jobellisiaceae gen Incertae sedis,True,666,3.493709189463623e-07,101
+Macrodiplodiopsidaceae gen Incertae sedis,True,664,3.4832175702760444e-07,77
+Umbelopsidaceae gen Incertae sedis,True,664,3.4832175702760444e-07,35
+Mycobernardia,False,659,3.456988522307098e-07,42
+Fuscocatenula,False,651,3.415022045556784e-07,31
+Pulverolepiota,False,650,3.4097762359629953e-07,19
+Tubariaceae gen Incertae sedis,True,648,3.399284616775417e-07,49
+Meripilaceae gen Incertae sedis,True,642,3.3678097592126815e-07,33
+Hysteriales gen Incertae sedis,True,635,3.3310890920561567e-07,29
+Botryodiplodia,False,623,3.268139376930686e-07,134
+Verruciconidia,False,608,3.189452233023848e-07,65
+Myrmicinosporidium,False,595,3.121256708304588e-07,44
+Tapinellaceae gen Incertae sedis,True,577,3.026832135616382e-07,54
+Helvellaceae gen Incertae sedis,True,564,2.958636610897122e-07,50
+Nothophaeomoniella,False,556,2.9166701341468084e-07,139
+Exobasidiales gen Incertae sedis,True,548,2.874703657396494e-07,11
+Aquidictyomyces,False,547,2.869457847802705e-07,66
+Ophioceraceae gen Incertae sedis,True,542,2.843228799833759e-07,108
+Paraglomeromycetes gen Incertae sedis,True,530,2.780279084708288e-07,91
+Longinectria,False,524,2.748804227145553e-07,14
+Coniophoraceae gen Incertae sedis,True,515,2.70159194080145e-07,69
+Ramicandelaberaceae gen Incertae sedis,True,511,2.680608702426293e-07,25
+Coronophorales gen Incertae sedis,True,504,2.6438880352697684e-07,89
+Racodiaceae gen Incertae sedis,True,493,2.586184129738087e-07,60
+Xenodactylariaceae gen Incertae sedis,True,483,2.533726033800195e-07,69
+Shiraiaceae gen Incertae sedis,True,479,2.512742795425038e-07,110
+Arthoniomycetes gen Incertae sedis,True,477,2.5022511762374596e-07,36
+Vermiculariopsiellaceae gen Incertae sedis,True,476,2.49700536664367e-07,111
+Fusculinaceae gen Incertae sedis,True,475,2.491759557049881e-07,57
+Cryptococcaceae gen Incertae sedis,True,472,2.476022128268513e-07,42
+Phanerochaetaceae gen Incertae sedis,True,470,2.465530509080935e-07,74
+Cystinarius,False,453,2.376351745986518e-07,13
+Coleosporiaceae gen Incertae sedis,True,448,2.350122698017572e-07,98
+Rubikia,False,445,2.3343852692362043e-07,15
+Cladosporiaceae gen Incertae sedis,True,441,2.3134020308610474e-07,128
+Pyriculariaceae gen Incertae sedis,True,436,2.2871729828921013e-07,38
+Pleurotheciales gen Incertae sedis,True,434,2.2766813637045228e-07,129
+Nothoramichloridium,False,421,2.208485838985263e-07,22
+Cucurbitinus,False,420,2.2032400293914737e-07,61
+Neodothiora,False,420,2.2032400293914737e-07,72
+Melanopsaceae gen Incertae sedis,True,409,2.1455361238597923e-07,75
+Cladoniaceae gen Incertae sedis,True,406,2.1297986950784246e-07,33
+Rhizophydiomycetes gen Incertae sedis,True,403,2.114061266297057e-07,36
+Hygrophoropsidaceae gen Incertae sedis,True,397,2.0825864087343216e-07,31
+Paracladophialophoraceae gen Incertae sedis,True,394,2.066848979952954e-07,24
+Cyclothyriellaceae gen Incertae sedis,True,376,1.972424407264748e-07,28
+Peltulaceae gen Incertae sedis,True,371,1.9461953592958018e-07,6
+Cladoriellaceae gen Incertae sedis,True,367,1.925212120920645e-07,47
+Entrophosporaceae gen Incertae sedis,True,361,1.8937372633579096e-07,74
+Pertusariaceae gen Incertae sedis,True,355,1.8622624057951743e-07,38
+Resinoscypha,False,354,1.857016596201385e-07,72
+Chaunopycnis,False,348,1.8255417386386497e-07,37
+Jobellisiales gen Incertae sedis,True,343,1.7993126906697036e-07,50
+Antidactylaria,False,339,1.7783294522945467e-07,67
+GS19 ord Incertae sedis gen Incertae sedis,True,339,1.7783294522945467e-07,87
+Lopadostomataceae gen Incertae sedis,True,338,1.7730836427007575e-07,56
+Tritirachiomycetes gen Incertae sedis,True,338,1.7730836427007575e-07,9
+Branch04 gen Incertae sedis,True,337,1.7678378331069683e-07,13
+Trigonopsidaceae gen Incertae sedis,True,336,1.762592023513179e-07,18
+Cippumomyces,False,324,1.6996423083877084e-07,79
+Nigropunctata,False,324,1.6996423083877084e-07,10
+Condenascus,False,319,1.6734132604187623e-07,61
+Hysterangiaceae gen Incertae sedis,True,307,1.6104635452932916e-07,38
+Wallemiales gen Incertae sedis,True,306,1.6052177356995024e-07,13
+Magnostiolata,False,304,1.594726116511924e-07,10
+Harpochytriaceae gen Incertae sedis,True,298,1.5632512589491887e-07,52
+Pseudoschizothecium,False,295,1.547513830167821e-07,3
+Longiappendispora,False,291,1.526530591792664e-07,12
+Sydowiellaceae gen Incertae sedis,True,283,1.4845641150423503e-07,28
+Pisolithaceae gen Incertae sedis,True,275,1.4425976382920363e-07,13
+Capillisphaeria,False,272,1.4268602095106686e-07,60
+Tarzettaceae gen Incertae sedis,True,266,1.3953853519479333e-07,15
+Phaeopezia,False,260,1.363910494385198e-07,34
+Neognomoniopsis,False,257,1.3481730656038303e-07,21
+Pseudodactylariales gen Incertae sedis,True,257,1.3481730656038303e-07,11
+Capnodiaceae gen Incertae sedis,True,250,1.3114523984473057e-07,31
+Barbatosphaeriaceae gen Incertae sedis,True,249,1.3062065888535165e-07,20
+Classiculales gen Incertae sedis,True,241,1.2642401121032027e-07,36
+Discinaceae gen Incertae sedis,True,241,1.2642401121032027e-07,25
+Fulvoderma,False,239,1.2537484929156243e-07,44
+Microstrobilinia,False,233,1.222273635352889e-07,11
+Xanthoperenniporia,False,230,1.2065362065715213e-07,57
+Coryneliaceae gen Incertae sedis,True,229,1.201290396977732e-07,2
+Hyphodiscaceae gen Incertae sedis,True,229,1.201290396977732e-07,10
+Chytridiaceae gen Incertae sedis,True,218,1.1435864914460506e-07,14
+Rhynchostomataceae gen Incertae sedis,True,217,1.1383406818522614e-07,20
+Cryphonectriaceae gen Incertae sedis,True,208,1.0911283955081584e-07,29
+Auriscalpiaceae gen Incertae sedis,True,207,1.0858825859143692e-07,9
+Distoseptisporaceae gen Incertae sedis,True,204,1.0701451571330015e-07,35
+Hypsotheca,False,203,1.0648993475392123e-07,45
+Submersispora,False,201,1.0544077283516339e-07,19
+Schizosaccharomycetaceae gen Incertae sedis,True,200,1.0491619187578446e-07,18
+Trichobelonium,False,198,1.0386702995702662e-07,24
+Fuscideaceae gen Incertae sedis,True,196,1.0281786803826878e-07,8
+Quasiphlebia,False,194,1.0176870611951093e-07,20
+Caeliomyces,False,193,1.0124412516013201e-07,23
+Neocelosporiaceae gen Incertae sedis,True,193,1.0124412516013201e-07,60
+Neocallimastigomycota gen Incertae sedis,True,190,9.967038228199524e-08,99
+Lophiotremataceae gen Incertae sedis,True,186,9.757205844447955e-08,51
+Xenomonodictys,False,186,9.757205844447955e-08,24
+Peltigeraceae gen Incertae sedis,True,180,9.442457268820602e-08,10
+Xenocalonectria,False,179,9.38999917288271e-08,33
+Neolauriomycetaceae gen Incertae sedis,True,178,9.337541076944818e-08,18
+Taphrinaceae gen Incertae sedis,True,177,9.285082981006925e-08,63
+Physciaceae gen Incertae sedis,True,176,9.232624885069033e-08,48
+Paracymostachys,False,174,9.127708693193249e-08,26
+Archaeosporomycetes gen Incertae sedis,True,173,9.075250597255357e-08,44
+Ceratosphaeriaceae gen Incertae sedis,True,163,8.550669637876434e-08,33
+Agroathelia,False,162,8.498211541938542e-08,36
+Pucciniastraceae gen Incertae sedis,True,162,8.498211541938542e-08,21
+Septochytriaceae gen Incertae sedis,True,162,8.498211541938542e-08,31
+Sparassidaceae gen Incertae sedis,True,161,8.44575344600065e-08,9
+Exobasidiaceae gen Incertae sedis,True,152,7.97363058255962e-08,9
+Acyanoboletus,False,148,7.763798198808051e-08,10
+Morenoinaceae gen Incertae sedis,True,148,7.763798198808051e-08,34
+Neocalonectria,False,145,7.606423910994374e-08,11
+Tetraplosphaeriaceae gen Incertae sedis,True,145,7.606423910994374e-08,13
+Hormodochis,False,143,7.50150771911859e-08,51
+Lichtheimiaceae gen Incertae sedis,True,143,7.50150771911859e-08,13
+Gossypinidium,False,141,7.396591527242806e-08,42
+Lepidostromataceae gen Incertae sedis,True,140,7.344133431304913e-08,15
+Synchytriales gen Incertae sedis,True,140,7.344133431304913e-08,48
+Phleogenaceae gen Incertae sedis,True,139,7.291675335367021e-08,12
+Chloridiopsiella,False,138,7.239217239429128e-08,28
+Jahnulales gen Incertae sedis,True,133,6.976926759739666e-08,6
+Schizothyriaceae gen Incertae sedis,True,131,6.872010567863882e-08,15
+Hypocrea,False,129,6.767094375988098e-08,22
+Sanchytriomycetes gen Incertae sedis,True,128,6.714636280050205e-08,9
+Australiascaceae gen Incertae sedis,True,125,6.557261992236529e-08,21
+Absconditonia,False,123,6.452345800360744e-08,27
+Acidotalaromyces,False,123,6.452345800360744e-08,34
+Physalacriaceae gen Incertae sedis,True,123,6.452345800360744e-08,43
+Diplochorella,False,121,6.34742960848496e-08,55
+Erythrobasidiales gen Incertae sedis,True,118,6.190055320671283e-08,58
+Neomultiseptospora,False,114,5.980222936919714e-08,12
+Phaffomycetaceae gen Incertae sedis,True,114,5.980222936919714e-08,23
+Phialoturbella,False,114,5.980222936919714e-08,27
+Coryneaceae gen Incertae sedis,True,113,5.927764840981822e-08,24
+Neoacrodontium,False,109,5.717932457230253e-08,16
+Ostropomyces,False,109,5.717932457230253e-08,13
+Tainosphaeriella,False,108,5.665474361292361e-08,5
+Qarounispora,False,101,5.2982676897271154e-08,4
+Apoharknessiaceae gen Incertae sedis,True,99,5.193351497851331e-08,4
+Dacrymycetales gen Incertae sedis,True,98,5.140893401913439e-08,4
+Paradissoconium,False,97,5.0884353059755466e-08,51
+Clathraceae gen Incertae sedis,True,96,5.0359772100376543e-08,5
+Haniomyces,False,95,4.983519114099762e-08,17
+Millesimomyces,False,91,4.773686730348193e-08,8
+Keqinzhangia,False,88,4.6163124425345166e-08,11
+Hagnosa,False,84,4.406480058782948e-08,8
+Phialoseptomonium,False,83,4.3540219628450555e-08,31
+Pichiaceae gen Incertae sedis,True,82,4.301563866907163e-08,28
+Ambisporaceae gen Incertae sedis,True,79,4.1441895790934866e-08,23
+Woswasiaceae gen Incertae sedis,True,77,4.039273387217702e-08,2
+Setofusarium,False,76,3.98681529127981e-08,29
+Polonospora,False,72,3.776982907528241e-08,35
+Pucciniomycetes gen Incertae sedis,True,72,3.776982907528241e-08,19
+Saccharomycodaceae gen Incertae sedis,True,72,3.776982907528241e-08,3
+Neomassarinaceae gen Incertae sedis,True,70,3.6720667156524566e-08,5
+Pseudomarasmius,False,69,3.619608619714564e-08,7
+Leptodophora,False,66,3.462234331900887e-08,50
+GS24 gen Incertae sedis,True,65,3.409776235962995e-08,18
+Isthmomyces,False,64,3.3573181400251027e-08,32
+Trimorphomycetaceae gen Incertae sedis,True,63,3.3048600440872104e-08,9
+Zygosporiaceae gen Incertae sedis,True,63,3.3048600440872104e-08,7
+Achrochaeta,False,62,3.252401948149318e-08,14
+Kazuakitanaka,False,62,3.252401948149318e-08,10
+Angularia,False,61,3.199943852211426e-08,23
+Rodmanochytrium,False,61,3.199943852211426e-08,5
+Cainiaceae gen Incertae sedis,True,60,3.147485756273534e-08,10
+Coryneliales gen Incertae sedis,True,60,3.147485756273534e-08,23
+Fominiella,False,59,3.0950276603356416e-08,11
+Lophiomurispora,False,58,3.0425695643977494e-08,8
+Haudseptoria,False,57,2.990111468459857e-08,40
+Heteropsathyrella,False,57,2.990111468459857e-08,27
+Catenariaceae gen Incertae sedis,True,56,2.937653372521965e-08,18
+Disarticulatus,False,55,2.8851952765840727e-08,10
+Protrudomycetaceae gen Incertae sedis,True,54,2.8327371806461805e-08,7
+Serpulaceae gen Incertae sedis,True,54,2.8327371806461805e-08,6
+Cyanoporus,False,53,2.7802790847082883e-08,4
+Mniaeciaceae gen Incertae sedis,True,52,2.727820988770396e-08,12
+Aquafiliformis,False,50,2.6229047968946116e-08,13
+Paxilloboletus,False,50,2.6229047968946116e-08,5
+Dendrodacrys,False,48,2.5179886050188272e-08,8
+Moringomyces,False,47,2.465530509080935e-08,8
+Caatingomyces,False,46,2.4130724131430427e-08,13
+Jugisporipsathyra,False,46,2.4130724131430427e-08,2
+Barlaeina,False,42,2.203240029391474e-08,9
+Melanconiellaceae gen Incertae sedis,True,42,2.203240029391474e-08,3
+Eupezizella,False,40,2.0983238375156894e-08,15
+Gilbertaria,False,40,2.0983238375156894e-08,5
+Natipusillaceae gen Incertae sedis,True,40,2.0983238375156894e-08,6
+Ramoconidiophora,False,38,1.993407645639905e-08,3
+Parvomorbus,False,36,1.8884914537641205e-08,5
+Penttilamyces,False,36,1.8884914537641205e-08,26
+Pruniphilomyces,False,35,1.8360333578262283e-08,27
+Sanchytriales gen Incertae sedis,True,35,1.8360333578262283e-08,19
+Sporocybe,False,35,1.8360333578262283e-08,19
+Xenoacrodontium,False,35,1.8360333578262283e-08,13
+Mangifericomes,False,34,1.7835752618883358e-08,12
+Neodiluviicola,False,34,1.7835752618883358e-08,9
+Evansstolkia,False,32,1.6786590700125513e-08,8
+Owingsia,False,32,1.6786590700125513e-08,7
+Silvaspora,False,32,1.6786590700125513e-08,4
+Juncomyces,False,28,1.4688266862609825e-08,10
+Vuilleminiaceae gen Incertae sedis,True,28,1.4688266862609825e-08,4
+Cyphobasidiales gen Incertae sedis,True,26,1.363910494385198e-08,13
+Neotracylla,False,26,1.363910494385198e-08,8
+Austropostia,False,25,1.3114523984473058e-08,14
+Husseyia,False,24,1.2589943025094136e-08,19
+Neodermea,False,24,1.2589943025094136e-08,8
+Hansenopezia,False,23,1.2065362065715214e-08,10
+Sterellum,False,21,1.101620014695737e-08,12
+Dematiosporium,False,20,1.0491619187578447e-08,9
+Mesophelliaceae gen Incertae sedis,True,20,1.0491619187578447e-08,10
+Multiguttulispora,False,20,1.0491619187578447e-08,6
+Paraxerochrysium,False,20,1.0491619187578447e-08,12
+Pulvinata,False,20,1.0491619187578447e-08,8
+Chicitaea,False,19,9.967038228199525e-09,4
+Neoheleiosa,False,19,9.967038228199525e-09,4
+Kaskaskia,False,16,8.393295350062757e-09,1
+Mariorajchenbergia,False,16,8.393295350062757e-09,7
+Meanderella,False,16,8.393295350062757e-09,1
+Neocryphonectria,False,14,7.344133431304912e-09,7
+Psilolechiaceae gen Incertae sedis,True,14,7.344133431304912e-09,11
+Yuxiensis,False,14,7.344133431304912e-09,8
+Pucciniaceae gen Incertae sedis,True,12,6.294971512547068e-09,5
+Valsaceae gen Incertae sedis,True,12,6.294971512547068e-09,3
+Gobabebomyces,False,11,5.770390553168146e-09,5
+Luteochaete,False,11,5.770390553168146e-09,7
+Mimicoscypha,False,11,5.770390553168146e-09,4
+Tuckermanopsis,False,11,5.770390553168146e-09,5
+Loculosulcatispora,False,10,5.2458095937892235e-09,6
+Marantokordyana,False,10,5.2458095937892235e-09,3
+Neomollisia,False,10,5.2458095937892235e-09,2
+Trapeliaceae gen Incertae sedis,True,10,5.2458095937892235e-09,4
+Neomanoharachariella,False,9,4.721228634410301e-09,6
+Pseudodiatrype,False,9,4.721228634410301e-09,5
+Sphaeria,False,9,4.721228634410301e-09,7
+Thysanolaenae,False,9,4.721228634410301e-09,5
+Zyzygomyces,False,9,4.721228634410301e-09,7
+Floropilus,False,8,4.196647675031378e-09,3
+Montanitestudina,False,8,4.196647675031378e-09,1
+Lanceolata,False,7,3.672066715652456e-09,3
+Monoblepharidomycetes gen Incertae sedis,True,7,3.672066715652456e-09,6
+Nigrohirschioporus,False,7,3.672066715652456e-09,1
+Sirobasidiaceae gen Incertae sedis,True,7,3.672066715652456e-09,4
+Fusiformispora,False,6,3.147485756273534e-09,4
+Intubia,False,6,3.147485756273534e-09,2
+Neoostropa,False,6,3.147485756273534e-09,1
+Neothyrostroma,False,6,3.147485756273534e-09,2
+Xenovaginatispora,False,6,3.147485756273534e-09,4
+Atrozythia,False,5,2.6229047968946118e-09,4
+Neocallimastigaceae gen Incertae sedis,True,5,2.6229047968946118e-09,5
+Aurantipostia,False,4,2.098323837515689e-09,2
+Calyptospora,False,4,2.098323837515689e-09,2
+Crassisporus,False,4,2.098323837515689e-09,3
+Dekkeromyces,False,4,2.098323837515689e-09,2
+Linosporopsis,False,4,2.098323837515689e-09,2
+Pallidophorina,False,4,2.098323837515689e-09,2
+Paralloneottiosporina,False,4,2.098323837515689e-09,3
+Roccellaceae gen Incertae sedis,True,4,2.098323837515689e-09,2
+Stephanophorella,False,4,2.098323837515689e-09,3
+Strigulaceae gen Incertae sedis,True,4,2.098323837515689e-09,2
+Tilletiaceae gen Incertae sedis,True,4,2.098323837515689e-09,3
+Villoboletus,False,4,2.098323837515689e-09,3
+Xenosphaeropsis,False,4,2.098323837515689e-09,3
+Arthoniales gen Incertae sedis,True,3,1.573742878136767e-09,2
+Crystallicutis,False,3,1.573742878136767e-09,2
+Gallowayella,False,3,1.573742878136767e-09,2
+Hydropodia,False,3,1.573742878136767e-09,2
+Jorgewrightia,False,3,1.573742878136767e-09,1
+Mesochytriales gen Incertae sedis,True,3,1.573742878136767e-09,3
+Neoasbolisia,False,3,1.573742878136767e-09,2
+Paramicrothecium,False,3,1.573742878136767e-09,2
+Pewenomyces,False,3,1.573742878136767e-09,2
+Sungia,False,3,1.573742878136767e-09,2
+Terrestriporia,False,3,1.573742878136767e-09,1
+Aureoconidiella,False,2,1.0491619187578446e-09,2
+Beltraniaceae gen Incertae sedis,True,2,1.0491619187578446e-09,2
+Cordieritidaceae gen Incertae sedis,True,2,1.0491619187578446e-09,2
+Daleomyces,False,2,1.0491619187578446e-09,1
+Holleya,False,2,1.0491619187578446e-09,2
+Lilapila,False,2,1.0491619187578446e-09,2
+Linteromyces,False,2,1.0491619187578446e-09,2
+Midotis,False,2,1.0491619187578446e-09,1
+Neoxylaria,False,2,1.0491619187578446e-09,1
+Paradinemasporium,False,2,1.0491619187578446e-09,2
+Petalosporus,False,2,1.0491619187578446e-09,2
+Rubropezicula,False,2,1.0491619187578446e-09,2
+Scolecohyalosporium,False,2,1.0491619187578446e-09,2
+Anungitiomyces,False,1,5.245809593789223e-10,1
+Cronartiaceae gen Incertae sedis,True,1,5.245809593789223e-10,1
+Eustilbum,False,1,5.245809593789223e-10,1
+Hirticrusta,False,1,5.245809593789223e-10,1
+Melampsoraceae gen Incertae sedis,True,1,5.245809593789223e-10,1
+Neoangustimassarina,False,1,5.245809593789223e-10,1
+Neoantennariella,False,1,5.245809593789223e-10,1
+Neohypochnicium,False,1,5.245809593789223e-10,1
+Neopyrenopeziza,False,1,5.245809593789223e-10,1
+Nothotrichosporon,False,1,5.245809593789223e-10,1
+Opeltiella,False,1,5.245809593789223e-10,1
+Paramultiseptospora,False,1,5.245809593789223e-10,1
+Phlebiodontia,False,1,5.245809593789223e-10,1
+Punctulariaceae gen Incertae sedis,True,1,5.245809593789223e-10,1
+Rhizocarpaceae gen Incertae sedis,True,1,5.245809593789223e-10,1
+Roigiella,False,1,5.245809593789223e-10,1
+Scolecoleotia,False,1,5.245809593789223e-10,1
+Tuberaceae gen Incertae sedis,True,1,5.245809593789223e-10,1
